@@ -9,7 +9,7 @@
 | `Subfield` | ASA section or subfield the award belongs to |
 | `Title` | Article title |
 | `Author_1`...`Author_9` | Author names in order; blank if the article has fewer authors |
-| `Author_1_Gender`...`Author_9_Gender` | Gender code for the corresponding author: `male`, `female`, `nonbinary`, `unknown` (researched but undeterminable), or blank (no such author, or an author of the 85-author article, which is left out of the gender analysis) |
+| `Author_1_Gender`...`Author_9_Gender` | Gender code for the corresponding author: `male`, `female`, `nonbinary`, or `unknown` (researched but undeterminable) |
 | `Year_Won` | Year the prize was awarded |
 | `Year_Published` | Year the article was first published, online or in print (the earlier of the publisher's dates) |
 | `Journal` | Journal of publication, with one spelling per journal (193 distinct journals) |
