@@ -1,9 +1,8 @@
-"""Step 2c. Build the list of prize-winning articles from the web pages and the decision log.
+"""Step 2. Build the list of prize-winning articles from the page entries and the decision log.
 
-Usage, from the project root:  python3 code/02c_build_winner_list.py YYYY-MM-DD
-Run 01c and 01d first. Reads their two extracted_winners.csv files and
-data/02_apply_rules/decisions.csv. articles.csv is read only at the end, to
-report how the new list compares with it; it is never changed.
+Usage, from the project root:  python3 code/02a_build_winner_list.py
+Run 01c and 01d first. Reads data/01_winner_pages/extracted_asa.csv,
+extracted_european.csv and data/02_apply_rules/decisions.csv.
 
   1. Automatic rule: keep entries that name an article (types article,
      article_unquoted and title_only). Books, chapters, years without an award
@@ -12,21 +11,16 @@ report how the new list compares with it; it is never changed.
      points to its page entry with Entry_Text, some words that occur in exactly
      one entry of that award. The script stops if it finds none or several.
 
-Writes to data/02_apply_rules/comparison_<date>/:
-  winner_list.csv       one row per prize-winning article, as printed on the page
-                        plus the decisions; Decision_IDs names those applied
-  left_out.csv          every page entry not used, and why
-  list_vs_articles.csv  rows found only in the new list or only in articles.csv,
-                        and rows whose prize year or rank differ
+Writes to data/02_apply_rules/:
+  winner_list.csv  one row per prize-winning article, as printed on the page
+                   plus the decisions; Decision_IDs names those applied
+  left_out.csv     every page entry not used, and why
 """
 import csv
-import importlib
-import sys
-from collections import Counter, defaultdict
 from pathlib import Path
 
-compare = importlib.import_module("02a_compare_asa_winners")
-
+PAGES = Path("data/01_winner_pages")
+OUT = Path("data/02_apply_rules")
 KEEP = {"article", "article_unquoted", "title_only"}
 WHY_OUT = {"book": "book", "chapter": "book chapter", "no_award": "no award given that year",
            "no_title": "page names no article title"}
@@ -61,22 +55,23 @@ def apply(decisions, entries):
     return out
 
 
+def read(path):
+    with open(path, encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
 def main():
-    date = sys.argv[1]
-    folder = Path("data/02_apply_rules") / f"comparison_{date}"
-    folder.mkdir(parents=True, exist_ok=True)
-    entries = [e for part in ("asa", "european")
-               for e in compare.read(Path("data/01_winner_pages") / part / date / "extracted_winners.csv")]
+    entries = read(PAGES / "extracted_asa.csv") + read(PAGES / "extracted_european.csv")
     for e in entries:
         e["Page_File"] = e["File"]
-    out = apply(compare.read("data/02_apply_rules/decisions.csv"), entries)
+    out = apply(read(OUT / "decisions.csv"), entries)
     kept = [e for e in entries if id(e) not in out]
     blank = [e["Raw_Text"][:90] for e in kept if not e["Title"] and e["Type"] != "article_unquoted" or not e["Year_Won"]]
     if blank:
         raise SystemExit("Needs a decision (no title or prize year):\n" + "\n".join(blank))
 
     def write(name, fields, rows):
-        with open(folder / name, "w", newline="", encoding="utf-8") as f:
+        with open(OUT / name, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fields, extrasaction="ignore")
             w.writeheader()
             w.writerows(rows)
@@ -84,32 +79,8 @@ def main():
     write("winner_list.csv", FIELDS, kept)
     write("left_out.csv", ["Award_ID", "Year_Won", "Reason", "Page_File", "Raw_Text"],
           [e | {"Reason": out[id(e)]} for e in entries if id(e) in out])
-
-    new, old, rows = defaultdict(list), defaultdict(list), []
-    for e in kept:
-        new[e["Award_ID"]].append(e)
-    for a in compare.read("data/articles.csv"):
-        old[a["Award_ID"]].append(a)
-    same = 0
-    for award in sorted(new.keys() | old.keys()):
-        N, O = new[award], old[award]
-        pairs = compare.pair(N, O)
-        for i, j, _ in pairs:
-            diffs = [f"{f}: list {N[i][f]}, articles.csv {O[j][g]}"
-                     for f, g in (("Year_Won", "Year_Won"), ("Rank", "Prize_Rank")) if N[i][f] != O[j][g]]
-            same += not diffs
-            if diffs:
-                rows.append([award, O[j]["Year_Won"], "differs", O[j]["Title"], "; ".join(diffs)])
-        for i in set(range(len(N))) - {p[0] for p in pairs}:
-            rows.append([award, N[i]["Year_Won"], "only in new list", N[i]["Title"] or N[i]["Citation"], ""])
-        for j in set(range(len(O))) - {p[1] for p in pairs}:
-            rows.append([award, O[j]["Year_Won"], "only in articles.csv", O[j]["Title"], ""])
-    header = ["Award_ID", "Year_Won", "Status", "Title", "Detail"]
-    write("list_vs_articles.csv", header, [dict(zip(header, r)) for r in rows])
-
     print(f"{len(entries)} entries -> {len(kept)} prize-winning articles; {len(out)} left out")
     print("used a logged decision:", sum(bool(e.get("Decision_IDs")) for e in kept))
-    print(f"same award, year and rank as articles.csv: {same}; other rows:", dict(Counter(r[2] for r in rows)))
 
 
 if __name__ == "__main__":

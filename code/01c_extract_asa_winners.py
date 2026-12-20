@@ -3,10 +3,9 @@
 Usage, from the project root:  python3 code/01c_extract_asa_winners.py YYYY-MM-DD
 Reads data/01_winner_pages/asa/<date>/*.html and data/00_prizes/asa_page_headings.csv, the list of
 prize headings on those pages. A heading with an Award_ID is extracted; the
-others are skipped. Never reads data/articles.csv, so the result can be
-compared with it.
+others are skipped.
 
-Writes data/01_winner_pages/asa/<date>/extracted_winners.csv, one row per listed work,
+Writes data/01_winner_pages/extracted_asa.csv, one row per listed work,
 with the text exactly as printed on the page (Raw_Text) and the parts read
 from it. Type is a guess from the citation's wording:
   article      quoted title followed by a journal
@@ -206,7 +205,7 @@ def main():
                 continue
             rows.append(make_row(award_id, heading, path.name, line, year, body, flags))
 
-    with open(folder / "extracted_winners.csv", "w", newline="", encoding="utf-8") as f:
+    with open(folder.parent.parent / "extracted_asa.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, FIELDS)
         w.writeheader()
         w.writerows(rows)

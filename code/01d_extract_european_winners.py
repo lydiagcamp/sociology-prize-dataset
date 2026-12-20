@@ -1,8 +1,8 @@
 """Step 1d. Extract every listed winner from the saved European prize pages.
 
 Usage, from the project root:  python3 code/01d_extract_european_winners.py YYYY-MM-DD
-Reads data/01_winner_pages/european/<date>/*.html. Never reads data/articles.csv.
-Writes extracted_winners.csv in the same folder, with the same columns as the
+Reads data/01_winner_pages/european/<date>/*.html.
+Writes data/01_winner_pages/extracted_european.csv, with the same columns as the
 ASA file from step 1c.
 
 Each prize has its own page layout, so each has its own function below. A
@@ -316,7 +316,7 @@ def main():
         journal = "European Sociological Review" if award.startswith("esr") else "British Journal of Sociology"
         rows.append(row(award, "News story", year, rank, m["a"], m["t"], "", journal, file, m[0]))
 
-    with open(folder / "extracted_winners.csv", "w", newline="", encoding="utf-8") as f:
+    with open(folder.parent.parent / "extracted_european.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, FIELDS)
         w.writeheader()
         w.writerows(rows)

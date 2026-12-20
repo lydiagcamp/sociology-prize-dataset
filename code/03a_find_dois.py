@@ -1,8 +1,7 @@
 """Step 3a. Find the DOI and publisher details of every article in the winner list.
 
-Usage, from the project root:  python3 code/03a_match_articles.py YYYY-MM-DD [how many]
-Reads data/02_apply_rules/comparison_<date>/winner_list.csv (step 2c). It does not
-use data/articles.csv. Every answer it uses is saved in
+Usage, from the project root:  python3 code/03a_find_dois.py [how many]
+Reads data/02_apply_rules/winner_list.csv (step 2). Every answer it uses is saved in
 data/03_metadata/publisher_answers.jsonl.gz, so the same winner list gives the same
 result without the internet. To ask Crossref and OpenAlex again, move that file and the
 folder data/03_metadata/cache/ elsewhere first.
@@ -13,13 +12,21 @@ For each different article, in this order:
   2. the DOI printed on the prize page, if any
   3. a Crossref search
   4. an OpenAlex search, only if Crossref gave no safe match
-Candidates are scored on title, publication year, author surname and journal.
+Each record found is compared with the prize page on four things: title, author
+surname, publication year and journal. Rules used in the comparison:
+  - every kind of dash counts as a hyphen, and accents and capitals are ignored;
+  - a title without its subtitle counts as the same title;
+  - a name written "Surname, Given" is turned around;
+  - a repository (where a copy is kept) is not a journal, so it is not compared.
+A record is accepted (auto) if it is a journal article and all four agree, or if three
+agree and the title is still at least half the same: the fourth is then a mistake or
+a short form on the prize page, and Why says which.
 
 Writes data/03_metadata/winner_matches.csv, one row per article. Match_Status is
-auto (safe), review (a person should look) or none. The DOI, Pub_ columns come
+auto (accepted), review (a person should look) or none. The DOI, Pub_ columns come
 from the publisher record; Pub_Year is the earliest date, online or in print. To
-settle a review row, add it to doi_decisions.csv and rerun; DOI "none" there means
-that the article has no DOI.
+settle a review row, add it to doi_decisions.csv, with the reason, and rerun; DOI
+"none" there means that the article has no DOI.
 """
 
 import csv
@@ -54,8 +61,12 @@ NOTICE = re.compile(r"(erratum|corrigendum|correction|retraction)\b", re.I)  # n
 PAGE_DOI = re.compile(r"\b10\.\d{4,9}/[^\s?\"”]+")
 
 
+DASHES = re.compile("[\u2010-\u2015\u2212]")  # every kind of dash counts as a hyphen
+
+
 def ascii_lower(s):
-    return unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    s = DASHES.sub("-", s or "")
+    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
 
 
 def title_key(t):
@@ -93,7 +104,11 @@ def main_title_sim(a, b):
 
 
 def title_sim(a, b):
-    full = difflib.SequenceMatcher(None, title_key(a), title_key(b)).ratio()
+    ka, kb = title_key(a), title_key(b)
+    short, long = sorted((ka, kb), key=len)
+    if len(short.split()) >= 3 and long.startswith(short + " "):
+        return 0.95  # one title is the other without its subtitle
+    full = difflib.SequenceMatcher(None, ka, kb).ratio()
     # Award pages often drop subtitles; count a strong main-title match, slightly discounted.
     return max(full, 0.95 * main_title_sim(a, b))
 
@@ -120,7 +135,7 @@ def saved_answers():
 
 
 def save_answers():
-    """Add the answers used in this run to the file that goes on GitHub."""
+    """Add the answers used in this run to the file that goes on GitHub (steps 3a and 4a share it)."""
     together = saved_answers() | USED
     with open(ANSWERS, "wb") as raw, gzip.GzipFile("", "wb", fileobj=raw, mtime=0) as f:
         for key in sorted(together):
@@ -176,9 +191,9 @@ def entry_key(r):
     return title_key(entry_text(r))
 
 
-def load_winners(date):
+def load_winners():
     """One record per different article; the same title in several prizes is merged."""
-    with open(ROOT / "data/02_apply_rules" / f"comparison_{date}" / "winner_list.csv", newline="", encoding="utf-8") as f:
+    with open(ROOT / "data/02_apply_rules/winner_list.csv", newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     groups = defaultdict(list)
     for r in rows:
@@ -230,6 +245,10 @@ def status(ts, yd, am, js, kind):
         why.append(f"not a journal article: {kind}")
     if not why:
         return "auto", ""
+    # Three of four agree: a journal article whose title, author, year or journal differs,
+    # but only one of them, is the same article with a mistake on the prize page.
+    if len(why) == 1 and not why[0].startswith("not a journal article") and ts >= 0.5:
+        return "auto", why[0] + " (the other three agree)"
     return ("review" if ts >= 0.6 else "none"), "; ".join(why)
 
 
@@ -258,6 +277,12 @@ def crossref_search(art):
     return [crossref_record(it) for it in (data or {}).get("message", {}).get("items", []) if it.get("type") in wanted]
 
 
+def given_first(name):
+    """'Karatasli, Sahan Savas' -> 'Sahan Savas Karatasli'."""
+    surname_part, _, given = name.partition(",")
+    return f"{given.strip()} {surname_part.strip()}" if given.strip() else name
+
+
 def openalex_search(art):
     data = get_json("https://api.openalex.org/works?" + urllib.parse.urlencode({
         "search": art["Title_Key"][:250], "per-page": 5,
@@ -269,8 +294,9 @@ def openalex_search(art):
                     "openalex_id": w["id"].replace("https://openalex.org/", ""), "title": clean(w.get("title")),
                     "full_title": clean(w.get("title")), "type": w.get("type") or "",
                     "years": {w["publication_year"]} if w.get("publication_year") else set(),
-                    "journal": clean(src.get("display_name")),
-                    "authors": [a["author"]["display_name"] for a in w.get("authorships", [])]})
+                    # A repository is where a copy is kept, not the journal: then the page's journal is used.
+                    "journal": "" if src.get("type") == "repository" else clean(src.get("display_name")),
+                    "authors": [given_first(a["author"]["display_name"]) for a in w.get("authorships", [])]})
     return out
 
 
@@ -306,18 +332,16 @@ def match_one(art, decided):
 
 
 def main():
-    if len(sys.argv) < 2:
-        raise SystemExit(__doc__)
     decided = {}
     if DECISIONS.exists():
         with open(DECISIONS, newline="", encoding="utf-8") as f:
             decided = {r["Title_Key"]: r["DOI"].strip().lower() for r in csv.DictReader(f)}
-    arts = load_winners(sys.argv[1])
+    arts = load_winners()
     unused = decided.keys() - {a["Title_Key"] for a in arts}
     if unused:
         raise SystemExit("doi_decisions.csv has titles that are not in the winner list:\n" + "\n".join(sorted(unused)))
-    if len(sys.argv) > 2:
-        arts = arts[::max(1, len(arts) // int(sys.argv[2]))]
+    if len(sys.argv) > 1:
+        arts = arts[::max(1, len(arts) // int(sys.argv[1]))]
     print(f"{len(arts)} different articles", flush=True)
 
     order, searches_left = {"auto": 2, "review": 1, "none": 0}, True
@@ -336,7 +360,7 @@ def main():
         if n % 100 == 0:
             print(f"  {n} done", flush=True)
     out.sort(key=lambda r: (-{"review": 2, "none": 1, "auto": 0}[r["Match_Status"]], r["Title_Key"]))
-    target = MATCHES if len(sys.argv) < 3 else CACHE / "test_matches.csv"
+    target = MATCHES if len(sys.argv) < 2 else CACHE / "test_matches.csv"
     with open(target, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()

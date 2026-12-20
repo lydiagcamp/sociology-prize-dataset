@@ -1,18 +1,23 @@
-"""Step 3d. Build the articles table from nothing but the winner list, the list of prizes
+"""Step 3b. Build the articles table from nothing but the winner list, the list of prizes
 and the publisher records. Does not read or change data/articles.csv.
 
-Usage, from the project root:  python3 code/03d_build_articles.py YYYY-MM-DD
+Usage, from the project root:  python3 code/03b_build_table.py
 
-One row per entry of the winner list (step 2c). The prize columns come from
+One row per entry of the winner list (step 2). The prize columns come from
 data/awards.csv. Year, rank and the article come from the winner list, and the article's
 details from the publisher record found in step 3a:
   Title           the publisher's. The prize page's if there is no record, if the record
-                  lacks the subtitle, or if the record is all in capitals
+                  lacks the subtitle, or if the record is all in capitals. If the page gives
+                  the subtitle without a colon, the colon is added. Words the record runs
+                  together are split where the prize page has spaces
   Authors         the publisher's. The prize page's if there is no record, or if the
                   record gives only the initial of a first name. A suffix on the prize page
                   (Jr., III) is kept, because publisher records often leave it out
   Journal         the publisher's, or the prize page's if there is no record
   Year_Published  the earliest date in the record (R10), or the prize page's
+  Notes           short notes: the step-2 decisions used, a DOI chosen by hand, a record
+                  accepted although one detail differs, and a journal or year that the
+                  prize page lacks or gives differently
 Rows for the same article (same DOI) get the same details. Nothing is respelled here:
 that is step 4. Gender is blank until step 5.
 
@@ -26,7 +31,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-match = importlib.import_module("03a_match_articles")
+match = importlib.import_module("03a_find_dois")
 OUT = match.OUT_DIR
 SLOTS = range(1, 10)
 COLUMNS = ["Award_ID", "Award_Name", "Subfield", "Title"] + \
@@ -63,12 +68,38 @@ def choose_title(records):
     pages = [m["Title"] for m in records]
     if not pub:
         return max(pages, key=len)
+    pub = split_run_together(pub, pages)
     key = match.title_key(pub)
     for page in sorted(pages, key=len, reverse=True):
-        longer = match.title_key(page).startswith(key + " ") and ":" in page and ":" not in pub
-        if longer or in_capitals(pub) and match.title_key(page) == key:
+        longer = match.title_key(page).startswith(key + " ") and ":" not in pub
+        if longer and ":" in page or in_capitals(pub) and match.title_key(page) == key:
             return page
+        words = page.split()
+        n = next((n for n in range(1, len(words)) if match.title_key(" ".join(words[:n])) == key), 0)
+        if longer and n and len(words) - n >= 3:  # the page gives the subtitle without a colon
+            return f"{pub}: {' '.join(words[n:])}"
     return pub
+
+
+def split_run_together(pub, pages):
+    """'a digital test ofGabrielTardes' monads' -> 'of Gabriel Tardes'', where a prize page has the spaces."""
+    page_words = [w for page in pages for w in page.split()]
+    out = []
+    for word in pub.split(" "):
+        for i in range(len(page_words) if re.search("[a-z][A-Z]", word) else 0):
+            for j in range(i + 2, min(i + 5, len(page_words)) + 1):
+                if "".join(page_words[i:j]).lower() == word.lower():
+                    parts, at = [], 0
+                    for w in page_words[i:j]:
+                        parts.append(word[at:at + len(w)])
+                        at += len(w)
+                    word = " ".join(parts)
+                    break
+            else:
+                continue
+            break
+        out.append(word)
+    return " ".join(out)
 
 
 def only_initial(name):
@@ -95,12 +126,31 @@ def choose_authors(records):
     return chosen
 
 
+def notes(entry, found, row, decisions, doi_reasons):
+    """Short notes on what did not come straight from the prize page and the publisher record."""
+    out = [f"{d}: {decisions[d]['Decision']} ({decisions[d]['Reason'].rstrip('.')})" for d in names_in(entry["Decision_IDs"])]
+    if found["Match_Source"] == "decision":
+        reason = doi_reasons[found["Title_Key"]]
+        out.append(f"DOI chosen by hand: {reason}" if found["DOI"] else reason if reason.startswith("No DOI") else f"No DOI: {reason}")
+    elif found["Why"]:
+        out.append(f"Publisher record accepted: {found['Why']}")
+    if not entry["Journal"] and row["Journal"]:
+        out.append("Journal from the publisher record; the prize page names none")
+    if not entry["Year_Published"] and row["Year_Published"]:
+        out.append("Year_Published from the publisher record; the prize page gives none")
+    elif row["Year_Published"] != entry["Year_Published"]:
+        out.append(f"Year_Published is the earliest publisher date (R10); the prize page says {entry['Year_Published']}")
+    if row["Author_Count"] > len(SLOTS):
+        out.append(f"{row['Author_Count']} authors: the first {len(SLOTS)} are listed, and the article is left out of the gender analysis (R12)")
+    return ". ".join(out) + "." if out else ""
+
+
 def main():
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: python3 code/03d_build_articles.py YYYY-MM-DD")
-    winners = read(match.ROOT / "data/02_apply_rules" / f"comparison_{sys.argv[1]}" / "winner_list.csv")
+    winners = read(match.ROOT / "data/02_apply_rules/winner_list.csv")
     awards = {a["Award_ID"]: a for a in read(match.ROOT / "data/awards.csv")}
     found = {r["Title_Key"]: r for r in read(match.MATCHES)}
+    decisions = {d["Decision_ID"]: d for d in read(match.ROOT / "data/02_apply_rules/decisions.csv")}
+    doi_reasons = {d["Title_Key"]: d["Reason"] for d in read(match.DECISIONS)}
 
     groups = defaultdict(list)  # the records of each article
     for m in found.values():
@@ -118,6 +168,7 @@ def main():
             "Year_Published": first["Pub_Year"] or first["Year_Published"],
             "Journal": first["Pub_Journal"] or first["Journal"], "Author_Count": len(names)}
         row |= {f"Author_{n}": name for n, name in zip(SLOTS, names)}
+        row["Notes"] = notes(e, m, row, decisions, doi_reasons)
         rows.append(row)
 
     order = {a: i for i, a in enumerate(awards)}

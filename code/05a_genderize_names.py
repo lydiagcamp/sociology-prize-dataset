@@ -13,17 +13,18 @@ If a first name with accents has no saved answer but the same name without accen
 A first name that is a single letter ("J. Scott Long") is not sent, because it has no
 gender to find. It is marked as needing review.
 
-Every answer is saved in raw_answers.json as it arrives. With the same date, only names
-without a saved answer are sent, so a run that stops can be started again, and a date
-already in the repository costs nothing. A new date sends every name again.
+Every answer is saved in data/05_gender/genderize_answers_2026-12-20.json as it arrives.
+Only names without a saved answer are sent, so a run that stops can be started again, and
+a rerun with the saved answers costs nothing and needs no key. To ask genderize.io again
+for every name, change the date in ANSWERS below.
 
 Needs a genderize.io key in the environment variable GENDERIZE_API_KEY. The script
 stops after the first ten names if the key does not have enough names left. Without a key,
 saved answers are used, and first names that were never sent are marked as needing review.
 
-Usage:  python3 code/05a_genderize_names.py 2026-12-20
+Usage, from the project root, after step 4a:  python3 code/05a_genderize_names.py
 
-Output: data/05_gender/rerun_<date>/scores.csv
+Output: data/05_gender/scores.csv
     First_Name, Gender, Probability, Count, Needs_Review
     Needs_Review is True when the probability is below 0.90, the count is below 20,
     or genderize.io has no answer.
@@ -32,8 +33,6 @@ Output: data/05_gender/rerun_<date>/scores.csv
 import csv
 import json
 import os
-import re
-import sys
 import time
 import unicodedata
 import urllib.error
@@ -44,6 +43,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_CSV = ROOT / "data" / "04_clean" / "articles_clean.csv"
 GENDER_DIR = ROOT / "data" / "05_gender"
+ANSWERS = GENDER_DIR / "genderize_answers_2026-12-20.json"
 SLOTS = range(1, 10)
 BATCH_SIZE = 10
 PROBABILITY_THRESHOLD = 0.90
@@ -89,11 +89,7 @@ def ask(names, key):
 
 
 def main():
-    if len(sys.argv) != 2 or not re.fullmatch(r"\d{4}-\d\d-\d\d", sys.argv[1]):
-        raise SystemExit("Usage: python3 code/05a_genderize_names.py YYYY-MM-DD")
-    date = sys.argv[1]
-    out = GENDER_DIR / f"rerun_{date}"
-    cache = out / "raw_answers.json"
+    cache = ANSWERS
     saved = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {}
     names = sorted({first_name(a) for a, _ in author_rows()} - {""})
     todo = [n for n in names if len(n) > 1 and n not in saved and no_accents(n) not in saved]
@@ -105,7 +101,6 @@ def main():
         if not key:
             print("No key: these first names were not sent and need a person:", ", ".join(todo))
             todo = []
-        out.mkdir(parents=True, exist_ok=True)
         for i in range(0, len(todo), BATCH_SIZE):
             batch = todo[i : i + BATCH_SIZE]
             answers, left = ask(batch, key)
@@ -116,8 +111,7 @@ def main():
                 raise SystemExit("The key does not have enough names left for the rest. Answers so far are saved.")
             time.sleep(0.25)
 
-    out.mkdir(parents=True, exist_ok=True)
-    with open(out / "scores.csv", "w", newline="", encoding="utf-8") as f:
+    with open(GENDER_DIR / "scores.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["First_Name", "Gender", "Probability", "Count", "Needs_Review"])
         for n in names:
@@ -125,7 +119,7 @@ def main():
             p, c = a.get("probability") or 0, a.get("count") or 0
             needs = not a.get("gender") or p < PROBABILITY_THRESHOLD or c < COUNT_THRESHOLD
             w.writerow([n, a.get("gender") or "", p, c, needs])
-    print(f"Saved {out.relative_to(ROOT)}/scores.csv")
+    print("Saved data/05_gender/scores.csv")
 
 
 if __name__ == "__main__":

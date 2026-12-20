@@ -1,18 +1,20 @@
 """Step 4a. Clean the titles, author names and journals, so that each has one spelling.
 
-Usage, from the project root, after step 3d:  python3 code/04a_clean_table.py
+Usage, from the project root, after step 3b:  python3 code/04a_clean_table.py
 Does not read or change data/articles.csv. The rules, in order:
 
 Titles
   1. Straight quotation marks, plain hyphens for every short dash, no footnote marks
-     or chapter numbers.
+     or chapter numbers, no space beside a hyphen inside a word or a range ("DSM-5",
+     "1958-1990"), and no award text run into the end of the title.
   2. Headline capitals: every word starts with a capital, except articles, short
      conjunctions and prepositions in the middle of the title. A word that already has a
      capital inside it (US, ImPACT) is left as it is.
 Journals
   3. Straight marks, and only the English name if the journal has two.
 Author names
-  4. Capitals only at the start of a name, and a full stop after each initial.
+  4. Capitals only at the start of a name, a full stop after each initial and after a
+     two-consonant short form ("Ch."), and a lower-case "y" joining two surnames.
   5. One spelling per person. Two names are compared when the letters are the same, when
      the surname is the same and the first name is the same, starts the other one or is
      nearly the same, when the first name is the same and one name contains the surname of
@@ -30,7 +32,9 @@ Corrections
   6. data/04_clean/corrections.csv holds what the rules cannot know, such as a typing
      fault in the publisher record, with the reason and who decided. It is applied before
      rule 5. A correction that fits nothing stops the script.
-  7. The Notes column is filled from data/04_clean/article_notes.csv.
+Notes
+  7. Each correction and each spelling replaced in rule 5 adds a short note to the row,
+     after the notes written in step 3b.
 
 Writes
   data/04_clean/articles_clean.csv      the clean table, with gender still blank
@@ -47,8 +51,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-match = importlib.import_module("03a_match_articles")
-build = importlib.import_module("03d_build_articles")
+match = importlib.import_module("03a_find_dois")
+build = importlib.import_module("03b_build_table")
 OUT, SLOTS = match.ROOT / "data" / "04_clean", build.SLOTS
 SMALL = set("""a an the and but or nor as at by for from in into of on onto per to via vs with
     about across after against among around before behind beneath beside between beyond during
@@ -63,7 +67,9 @@ def plain(text):
 
 
 def clean_title(title):
-    title = re.sub(r"\s+:", ":", plain(title)).rstrip("*, ")
+    title = re.sub(r"(?<=[a-z])Honou?rable Mention\b.*", "", plain(title))  # award text run into the title
+    title = re.sub(r"(?<=\d)- (?=\d)|(?<=\w) -(?=\w)", "-", title)          # "1958- 1990", "DSM -5"
+    title = re.sub(r"\s+:", ":", title).rstrip("*, ")
     title = re.sub(r"(?<![.\s]\w)\.$|^\d\. |(?<=[a-z])\d$", "", title)
     if build.in_capitals(title):  # only the parts in capitals are changed
         title = ":".join(part.lower() if part.isupper() else part for part in title.split(":"))
@@ -95,6 +101,8 @@ def clean_author(name):
         name = name.title()
     name = re.sub(r"\b([A-Z])\.(?=[A-Z]\w*)", r"\1. ", name)      # "S.H. Au" -> "S. H. Au"
     name = re.sub(r"(?<![\w'-])([A-Z])(?= )", r"\1.", name)       # "Linda L Price" -> "Linda L. Price"
+    name = re.sub(r"(?<![\w'-])([B-DF-HJ-NP-TV-Z][b-df-hj-np-tv-z])(?= )", r"\1.", name)  # "Jan Ch Karlsson" -> "Jan Ch. Karlsson"
+    name = name.replace("-Y-", "-y-")                                      # "Pérez-y-Pérez"
     return re.sub(r"\b(Jr|Sr)$", r"\1.", name)
 
 
@@ -142,6 +150,10 @@ def ids(name, dois):
     return "", "", "", ""
 
 
+def add_note(row, note):
+    row["Notes"] = " ".join(filter(None, [row["Notes"], note.rstrip(".") + "."]))
+
+
 def apply_corrections(rows):
     """Each correction names the article (DOI, or title without punctuation; blank for every
     article), the field, the cleaned value it replaces and the right one."""
@@ -154,6 +166,7 @@ def apply_corrections(rows):
             for field in fields:
                 if row[field] == c["From"]:
                     row[field], used = c["To"], used + 1
+                    add_note(row, f"{field} corrected from {c['From']!r}: {c['Reason']}")
         if not used:
             raise SystemExit(f"corrections.csv: nothing to correct for {c['Field']} {c['From']!r}")
 
@@ -197,7 +210,9 @@ def one_spelling_each(rows):
     for row in rows:
         for n in SLOTS:
             if row[f"Author_{n}"] in use:
-                row[f"Author_{n}"] = use[row[f"Author_{n}"]]["Use"]
+                u = use[row[f"Author_{n}"]]
+                row[f"Author_{n}"] = u["Use"]
+                add_note(row, f"Author {u['Listed_As']} written as {u['Use']}: {u['Reason'].lower()}")
     return pairs, [use[k] for k in sorted(use)]
 
 
@@ -214,15 +229,6 @@ def main():
             row[f"Author_{n}"] = clean_author(row[f"Author_{n}"])
     apply_corrections(rows)
     pairs, names = one_spelling_each(rows)
-
-    notes = defaultdict(list)
-    for r in build.read(OUT / "article_notes.csv"):
-        notes[r["Award_ID"], r["Year_Won"], r["Article"]].append(r["Note"])
-    for row in rows:
-        found = notes.pop((row["Award_ID"], row["Year_Won"], row["DOI"] or match.title_key(row["Title"])), [])
-        row["Notes"] = " ".join(found)
-    if notes:
-        raise SystemExit(f"article_notes.csv: no row for {list(notes)[:5]}")
 
     build.write(OUT / "author_name_pairs.csv", PAIR_COLUMNS, pairs)
     build.write(OUT / "author_names.csv", NAME_COLUMNS, names)
