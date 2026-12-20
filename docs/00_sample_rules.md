@@ -1,7 +1,7 @@
 # Sample Rules
 
 
-Prize-winning journal articles published in English, for prizes announced by December 31, 2026.
+Prize-winning sociology journal articles published in English, for prizes announced by December 31, 2026.
 
 - **Included:** winners, plus honorable mentions and runners-up, which are flagged in `Prize_Rank`.
 - **Excluded:** student-only and early-career-only prizes, books, chapters, reports and unpublished papers.
