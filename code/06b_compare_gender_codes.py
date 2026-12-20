@@ -1,27 +1,21 @@
-"""
-compare_genderize.py
-Compare the gender codes in data/articles.csv with the genderize.io rerun and,
-where supplied, the original lookup and manual-review files. Read-only with
-respect to articles.csv.
+"""Step 6b. Compare the gender codes in data/articles.csv with the genderize.io rerun and
+with the original lookup and manual-review files in data/06_gender/original_run/.
+Read-only with respect to articles.csv.
 
-Set GENDER_ORIGINAL_DIR to the folder holding gender_lookup.csv and
-gender_review_needed.csv.
-
-Output: data/genderize/genderize_comparison.csv
+Output: data/06_gender/genderize_comparison.csv
     One row per author name in articles.csv.
 """
 
 import csv
-import os
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_CSV = ROOT / "data" / "articles.csv"
-RERUN_CSV = ROOT / "data" / "genderize" / "genderize_rerun.csv"
-OUTPUT_CSV = ROOT / "data" / "genderize" / "genderize_comparison.csv"
-ORIG_DIR = Path(os.environ["GENDER_ORIGINAL_DIR"])
+RERUN_CSV = ROOT / "data" / "06_gender" / "genderize_rerun.csv"
+OUTPUT_CSV = ROOT / "data" / "06_gender" / "genderize_comparison.csv"
+ORIG_DIR = ROOT / "data" / "06_gender" / "original_run"
 
 
 def token(author):

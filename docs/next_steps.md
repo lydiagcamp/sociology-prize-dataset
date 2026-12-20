@@ -1,24 +1,34 @@
 # Next Steps
 
-Open items after the data review of November 2, 2026.
+Updated December 19, 2026. Step numbers match the README.
 
-## Sample
+## Step 2: prizes
 
-- **Prize eligibility:** check the rules of the other 54 prizes for student-only awards. `Selection_Criteria_Text` is blank in `awards.csv`. This is the main remaining risk to the sample's definition.
-- **Ethnomethodology prize:** look up the 2025 and 2026 winners.
-- **Acosta/Braun:** settle whether the entry is a winner or an honorable mention.
-- **Red Unions:** the political sociology page's 1992 "book award" entry was not added.
-- **Books dropped:** the percentage cannot come from `dropped_rows.csv`, which holds one book. It requires counting book winners from the award pages of mixed prizes.
+- **BSA Climate Change Study Group Article Prize (2012-2018):** approved December 19, 2026. Add it to `awards.csv` and collect its winners (19 winners, 3 special mentions).
+- **European Academy of Sociology Prize for Best Article:** get the full list of winners; the site blocks scripts.
+- **ASA sections not in `awards.csv`:** the Science, Knowledge and Technology (Star-Nelkin) and Indigenous Peoples sections have award pages. Check them against the rule.
 
-## Articles
+## Step 4: winners
 
-- **Mueller, *Producing Colorblindness*:** DOI added from the publisher's page (not registered at doi.org). `Year_Published` 2017 is the print issue year. Check the online publication date on the Oxford Academic page and use the earlier year if it first appeared online in 2016.
-- **Partly verified citations:** Silver (*Review* 1995) and Facio (*Global Development Studies* 1998) rest on limited sources, recorded in `Notes`.
+- **Confirm the decisions proposed by Claude:** rows in `decisions.csv` whose `Decided_By` starts with "proposed by Claude".
+- **Add the 101 winners on hold:** 89 in `asa_winners_on_hold.csv` (rows marked `add`) and 12 in `european_winners_on_hold.csv`. Each needs steps 5 and 6.
+- **Winner or honorable mention?** Robbins (`altruism_outstanding` 2018) and Goldstein (`marxist_outstanding` 2015) are honorable mentions in the data but winners on the ASA page. Acosta/Braun is also unsettled.
+- **Not confirmed on a saved page:** Bygren, "Do Employers Prefer Fathers?" (`esr_best_article`, runner-up 2018).
+- **No published version found:** Collom/Aronson (`polsoc_distinguished` 1997).
 
-## Documentation and outputs
+## Step 5: metadata
 
-- **`gender_dynamics_report.html`:** uses old numbers. Needs a full rerun before any figure is used. Not committed.
-- **README:** reconsider the "major European prizes" wording. "Spanning 1980-2026" describes years won; years published run 1977-2025.
-- **Title punctuation:** most titles omit commas and 45 still have them, some with a stray end period or long dash. Left as is by decision on November 2, 2026.
-- **`genderize_rerun.csv`:** 14 first names are no longer used in `articles.csv`. Left in place and noted in the data dictionary.
-- **`Primary_Method`:** not yet coded.
+- **Start from the new winner list:** `05a_match_articles.py` still reads `articles.csv`. It should read `winner_list.csv`, so that the whole dataset can be rebuilt from the beginning. Step 6 needs the same change.
+- **Mueller, *Producing Colorblindness*:** check whether it appeared online in 2016; `Year_Published` is 2017.
+- **Partly verified citations:** Silver (*Review* 1995) and Facio (*Global Development Studies* 1998), see `Notes`.
+- **Run `05b_pull_openalex.py`** once the winners on hold are in.
+
+## Steps 7 and 8
+
+- Draw and check a random 10%, then save the frozen version.
+
+## After the dataset is frozen
+
+- **`Primary_Method`:** code with a language model on full texts, and check a sample.
+- **Books dropped:** the percentage can be estimated from `extracted_winners.csv`, which lists books on the ASA pages.
+- **Gender report:** needs a full rerun. The copy in `archive/` uses old numbers.

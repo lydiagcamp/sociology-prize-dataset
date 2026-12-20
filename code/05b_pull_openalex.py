@@ -1,10 +1,10 @@
-"""Pull OpenAlex records for matched articles and write them as tables.
+"""Step 5b. Pull OpenAlex records for matched articles and write them as tables.
 
-Reads data/openalex/article_matches.csv (from match_openalex.py). An article
+Reads data/05_metadata/article_matches.csv (from 05a_match_articles.py). An article
 is linked if Confirmed_DOI is filled in (and not "none"), or if Match_Status
 is "auto". Works are fetched 50 DOIs per request (1 OpenAlex credit each).
 
-Outputs in data/openalex/:
+Outputs in data/05_metadata/:
   works.csv              one row per work: bibliographic info, citation counts, FWCI, primary topic
   authorships.csv        one row per work x author: OpenAlex author ID, ORCID, institutions
   citations_by_year.csv  one row per work x year: citations received that year
@@ -16,7 +16,7 @@ Outputs in data/openalex/:
 
 Also adds an OpenAlex_ID column to data/articles.csv and fills blank DOIs.
 
-Usage: python code/pull_openalex.py
+Usage: python3 code/05b_pull_openalex.py
 """
 
 import csv
@@ -24,9 +24,12 @@ import io
 import json
 import re
 import urllib.parse
-from pathlib import Path
+from importlib import import_module
 
-from match_openalex import ARTICLES, CACHE, MAILTO, MATCHES, OUT_DIR, ROOT, get_json, title_key
+# import_module because a file name that starts with a number cannot be imported directly.
+step5a = import_module("05a_match_articles")
+ARTICLES, CACHE, MATCHES, OUT_DIR = step5a.ARTICLES, step5a.CACHE, step5a.MATCHES, step5a.OUT_DIR
+get_json, title_key = step5a.get_json, step5a.title_key
 
 
 def linked_dois():
@@ -50,14 +53,14 @@ def fetch_works(keys):
     Returns {doi or OpenAlex ID: work}."""
     works = {}
     for wid in sorted(k for k in set(keys) if re.fullmatch(r"W\d+", k)):
-        w = get_json(f"https://api.openalex.org/works/{wid}?mailto={MAILTO}", "oa_work")
+        w = get_json(f"https://api.openalex.org/works/{wid}", "oa_work")
         if w:
             works[wid] = w
     dois = sorted(k for k in set(keys) if not re.fullmatch(r"W\d+", k))
     for i in range(0, len(dois), 50):
         chunk = dois[i:i + 50]
         url = "https://api.openalex.org/works?" + urllib.parse.urlencode({
-            "filter": "doi:" + "|".join(chunk), "per-page": 50, "mailto": MAILTO,
+            "filter": "doi:" + "|".join(chunk), "per-page": 50,
         })
         for w in (get_json(url, "oa_works") or {}).get("results", []):
             doi = (w.get("doi") or "").replace("https://doi.org/", "").lower()

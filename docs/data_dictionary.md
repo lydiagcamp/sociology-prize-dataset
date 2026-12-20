@@ -1,6 +1,6 @@
 # Data Dictionary
 
-## `articles.csv` (1,227 rows — one per article-prize pair; 1,059 unique articles)
+## `data/articles.csv` (1,235 rows — one per article-prize pair; 1,066 unique articles)
 
 | Column | Description |
 |---|---|
@@ -12,8 +12,8 @@
 | `Author_1_Gender`...`Author_9_Gender` | Gender code for the corresponding author: `male`, `female`, `nonbinary`, `unknown` (researched but undeterminable), or blank |
 | `Year_Won` | Year the prize was awarded |
 | `Year_Published` | Year the article was first published, online or in print (the earlier of the publisher's dates) |
-| `Journal` | Journal of publication, with one spelling per journal (162 distinct journals) |
-| `DOI` | Digital Object Identifier, where available (1,055 of 1,059 articles). Mostly matched automatically through Crossref and OpenAlex; not yet checked by hand |
+| `Journal` | Journal of publication, with one spelling per journal (163 distinct journals) |
+| `DOI` | Digital Object Identifier, where available (1,062 of 1,066 articles). Mostly matched automatically through Crossref and OpenAlex; not checked one by one by hand |
 | `Prize_Type` | Award category/type as named on the award's own page (e.g. "Winner", "Best Article Award") |
 | `Prize_Rank` | `Prize_Type` collapsed into three categories: `Winner`, `Honorable Mention`, `Runner-up` |
 | `Author_Count` | Number of authors on the article |
@@ -22,7 +22,7 @@
 | `Notes` | Free-text notes, e.g. disambiguation or edge cases |
 | `ASA` | `1` if an ASA section award, `0` otherwise (European/other) |
 
-## `awards.csv` (59 rows — one per award/prize)
+## `data/awards.csv` (62 rows — one per award/prize)
 
 | Column | Description |
 |---|---|
@@ -38,7 +38,7 @@
 | `Notes` | Free-text notes |
 | `ASA` | `1` if an ASA section award, `0` otherwise (European/other) |
 
-## `dropped_rows.csv` (35 rows — one per winner removed in data review)
+## `data/04_apply_rules/dropped_rows.csv` (35 rows — one per winner removed in data review)
 
 Has the same columns as `articles.csv`, plus:
 
@@ -49,15 +49,15 @@ Has the same columns as `articles.csv`, plus:
 | `Drop_Evidence` | Source used to establish the reason |
 | `Drop_Date` | Date the row was removed |
 
-## `dropped_awards.csv` (1 row — one per prize removed from the sample)
+## `data/02_prizes/dropped_awards.csv` (1 row — one per prize removed from the sample)
 
 Has the same columns as `awards.csv`, plus `Drop_Reason` and `Drop_Date`.
 
 ## Gender coding
 
-Gender codes (`male`/`female`/`nonbinary`/`unknown`) were assigned via a genderize.io + manual-review process. See [`docs/methodology.md`](../docs/methodology.md) for the full methodology and its limitations.
+Gender codes (`male`/`female`/`nonbinary`/`unknown`) were assigned via a genderize.io + manual-review process. See [`06_gender_coding.md`](06_gender_coding.md) for the full methodology and its limitations.
 
-## `genderize/genderize_rerun.csv` (852 rows — one per first name)
+## `data/06_gender/genderize_rerun.csv` (852 rows — one per first name)
 
 Scores from the November 2026 genderize.io rerun. `articles.csv` was not changed by it. Fourteen first names are no longer used in `articles.csv` after later name corrections.
 
@@ -69,7 +69,7 @@ Scores from the November 2026 genderize.io rerun. `articles.csv` was not changed
 | `Count` | Number of records supporting the prediction |
 | `Needs_Review` | `True` if probability is below 0.90, count is below 20, or there is no prediction |
 
-## `genderize/genderize_comparison.csv` (1,454 rows — one per author name)
+## `data/06_gender/genderize_comparison.csv` (1,465 rows — one per author name)
 
 Compares the code in `articles.csv` with the rerun and the original run.
 
@@ -85,16 +85,58 @@ Compares the code in `articles.csv` with the rerun and the original run.
 | `Corrected_In_Review` | `True` if the code was corrected in the November 2026 data review |
 | `Main_Matches_Rerun` | `True` if `Main_Code` equals `Rerun_Gender` |
 
-## `openalex/doi_review.csv` (1,059 rows — one per unique article)
+## `data/05_metadata/doi_review.csv` (1,059 rows — one per unique article at the time)
 
 The DOI proposed for each article in December 2026 and the publisher record it was matched to. `Review_Group` is `strong_match`, `flagged` (a title, author or journal difference; records compared, links not opened), `previously_confirmed`, `already_in_articles`, or `unresolved` (no DOI found). `Flag` gives the reason for a flag. `Approved` is unused.
+
+## `data/02_prizes/asa_page_headings.csv` (264 rows — one per heading on the ASA pages)
+
+Links each heading (`File`, `Page_Heading`) to its `Award_ID`. Headings with a blank `Award_ID` are skipped in step 3c.
+
+## `data/03_winner_pages/` (dated copies of prize pages)
+
+One folder per date under `asa/` and `european/`. `manifest.csv` gives each page's address, download time (`Fetched_UTC`), HTTP `Status` and checksum (`SHA256`). `extracted_winners.csv` in each dated folder lists every entry read from its pages, with the original wording in `Raw_Text`; its columns are explained at the top of `code/03c_extract_asa_winners.py`.
+
+## `data/04_apply_rules/`
+
+| File | Description |
+|---|---|
+| `comparison_<date>/asa_winner_comparison.csv` | Whether each winner is on the ASA page, in the data, or both |
+| `comparison_<date>/asa_field_differences.csv` | Matched winners where the page and the data disagree on a field |
+| `comparison_<date>/european_comparison.csv` | Each European article, and whether it was found on a saved page |
+| `comparison_<date>/winner_list.csv` | The winner list built by step 4c from the pages and the decision log |
+| `comparison_<date>/left_out.csv` | Every page entry that is not in the list, with the reason |
+| `comparison_<date>/list_vs_articles.csv` | Each article in the list or in `articles.csv`, and whether the two agree |
+| `decisions.csv` | The decision log, explained below |
+| `asa_winners_on_hold.csv` | Winners missing from the data: 89 marked `add`, 5 marked `leave out` with the reason |
+| `european_winners_on_hold.csv` | 12 European winners waiting to be added |
+
+## `data/04_apply_rules/decisions.csv` (43 rows — one per decision)
+
+| Column | Description |
+|---|---|
+| `Decision_ID` | `R` rule, `P` prize, `E` exclusion, `A` addition, `C` correction |
+| `Action` | `exclude`, `add` and `correct` are applied by step 4c; the others are for the record |
+| `Award_ID` | The award concerned, if any |
+| `Entry_Text` | Words that identify the entry on the page; blank if the page has no such entry |
+| `Year_Won`, `Rank`, `Authors`, `Title` | For `add` and `correct`, the values to use; for `exclude`, for information only |
+| `Decision`, `Reason`, `Evidence` | What was decided, why, and the source |
+| `Decided_By`, `Decision_Date` | Who decided and when; "not recorded" or blank if it was not written down at the time |
+
+## `data/05_metadata/article_matches.csv` (1,059 rows)
+
+Best Crossref or OpenAlex match for each article, from the last saved run of step 5a. The seven articles added in December 2026 are not in it. `Match_Status` is `auto`, `review` or `none`; `Confirmed_DOI` is filled in by hand.
+
+## `data/06_gender/original_run/`
+
+The original genderize.io results (`gender_lookup.csv`) and the names researched by hand, with the code chosen in `Confirmed_Gender` (`gender_review_needed.csv`).
 
 ## Known limitations
 
 - `Primary_Method` is not yet populated.
 - Book prizes and student-paper awards (e.g. ASA Ronald Burt Outstanding Student Paper Award) are intentionally excluded; article prizes are otherwise not restricted by career stage. Where a single prize alternated between honoring a book and an article across different years, only article years were retained.
 - The sample covers journal articles only. Books found in review, book chapters (including chapters in recurring book series), and reports are logged in `dropped_rows.csv`.
-- Book winners excluded when the dataset was built were not stored as rows; `dropped_rows.csv` holds only the one book found later. A percentage of books dropped therefore cannot yet be computed. It requires counting book winners from the award pages of mixed prizes.
+- Book winners excluded when the dataset was built were not stored as rows; `dropped_rows.csv` holds only the one book found later. A percentage of books dropped has not been computed; it requires counting the books in `extracted_winners.csv`.
 - The Reinhard Bendix Prize was removed as a graduate student paper award (24 rows). Eligibility rules for the other prizes have not all been checked, and `Selection_Criteria_Text` is blank in `awards.csv`.
-- Author name variants were merged in the November 2026 data review, with each change recorded in `Notes`. The 1,454 names approximate people: a name change with no similar spelling would not have been detected, and two people sharing one exact name would be counted once.
+- Author name variants were merged in the November 2026 data review, with each change recorded in `Notes`. The 1,465 names approximate people: a name change with no similar spelling would not have been detected, and two people sharing one exact name would be counted once.
 - A few journal names are short forms of the official title (e.g. Socius, Labor), and titles and journal names generally omit commas.

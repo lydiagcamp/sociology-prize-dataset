@@ -1,18 +1,18 @@
-"""Match each unique article in data/articles.csv to a DOI and OpenAlex work.
+"""Step 5a. Match each unique article in data/articles.csv to a DOI and OpenAlex work.
 
 Matching order:
   1. Existing DOI in articles.csv
-  2. Crossref bibliographic search (free, no rate cap)
+  2. Crossref bibliographic search (free)
   3. OpenAlex title search, only for articles Crossref could not match
      (OpenAlex charges 10 credits per search, so this is the fallback)
 
 Each candidate is scored on title similarity, year difference, first-author
-surname, and journal. Output: data/openalex/article_matches.csv, one row per
+surname, and journal. Output: data/05_metadata/article_matches.csv, one row per
 unique article, with Match_Status = auto | review | none. To accept or fix a
 "review" row, fill in Confirmed_DOI with a DOI or an OpenAlex work ID (W...),
 or write "none" to reject it, and rerun; confirmed values are kept across reruns.
 
-Usage: python code/match_openalex.py
+Usage, from the project root: python3 code/05a_match_articles.py
 """
 
 import csv
@@ -23,18 +23,18 @@ import re
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ARTICLES = ROOT / "data" / "articles.csv"
-OUT_DIR = ROOT / "data" / "openalex"
+OUT_DIR = ROOT / "data" / "05_metadata"
 CACHE = OUT_DIR / "cache"
 MATCHES = OUT_DIR / "article_matches.csv"
-MAILTO = "lydia.cp02@gmail.com"
+USER_AGENT = "bibliographic-check/1.0"
 
 FIELDS = [
     "Title_Key", "Title", "Author_1", "Year_Published", "Journal", "N_Prize_Rows",
@@ -80,7 +80,7 @@ def get_json(url, tag):
         return json.loads(f.read_text())
     for attempt in range(5):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": f"sociology-prize-dataset (mailto:{MAILTO})"})
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             data = json.load(urllib.request.urlopen(req, timeout=30))
             f.write_text(json.dumps(data))
             time.sleep(0.25)  # stay under Crossref's public rate limit
@@ -102,7 +102,8 @@ def get_json(url, tag):
 
 
 def load_articles():
-    rows = list(csv.DictReader(open(ARTICLES, newline="", encoding="utf-8")))
+    with open(ARTICLES, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
     groups = defaultdict(list)
     for r in rows:
         groups[title_key(r["Title"])].append(r)
@@ -145,7 +146,7 @@ def status(ts, yd, am, js):
 def crossref_candidates(art):
     q = f"{art['Title']} {surname(art['Author_1'])}"
     url = ("https://api.crossref.org/works?" + urllib.parse.urlencode({
-        "query.bibliographic": q, "rows": 5, "mailto": MAILTO,
+        "query.bibliographic": q, "rows": 5,
         "select": "DOI,title,issued,published-print,published-online,container-title,author,type",
     }))
     data = get_json(url, "crossref")
@@ -165,7 +166,7 @@ def crossref_candidates(art):
 
 def openalex_candidates(art):
     url = ("https://api.openalex.org/works?" + urllib.parse.urlencode({
-        "search": title_key(art["Title"])[:250], "per-page": 5, "mailto": MAILTO,
+        "search": title_key(art["Title"])[:250], "per-page": 5,
         "select": "id,doi,title,publication_year,primary_location,authorships",
     }))
     data = get_json(url, "oa_search")
@@ -201,13 +202,7 @@ def best(art, cands, source):
     }
 
 
-_done = [0]
-
-
 def match_one(art):
-    _done[0] += 1
-    if _done[0] % 100 == 0:
-        print(f"  {_done[0]} done", flush=True)
     if art["DOI"]:
         return {"Match_Status": "auto", "Match_Source": "existing_doi", "Candidate_DOI": art["DOI"].lower()}
     return best(art, crossref_candidates(art), "crossref") or {"Match_Status": "none", "Match_Source": "crossref"}
@@ -217,14 +212,18 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     confirmed = {}
     if MATCHES.exists():
-        for r in csv.DictReader(open(MATCHES, newline="", encoding="utf-8")):
-            if r.get("Confirmed_DOI", "").strip():
-                confirmed[r["Title_Key"]] = r["Confirmed_DOI"].strip()
+        with open(MATCHES, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("Confirmed_DOI", "").strip():
+                    confirmed[r["Title_Key"]] = r["Confirmed_DOI"].strip()
 
     arts = load_articles()
     print(f"{len(arts)} unique articles; matching via Crossref...")
-    with ThreadPoolExecutor(max_workers=1) as ex:
-        results = list(ex.map(match_one, arts))
+    results = []
+    for n, art in enumerate(arts, 1):
+        results.append(match_one(art))
+        if n % 100 == 0:
+            print(f"  {n} done", flush=True)
 
     # OpenAlex search fallback for anything Crossref did not auto-match.
     weak = [i for i, r in enumerate(results) if r["Match_Status"] != "auto"]
