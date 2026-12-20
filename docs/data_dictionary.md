@@ -119,12 +119,3 @@ Gender codes (`male`/`female`/`nonbinary`/`unknown`) come from genderize.io and 
 | `gender_codes.csv` | Written by step 5b, one row per author: the genderize.io answer, the hand code, the code used (`Gender`) and where it comes from (`Code_From`) |
 | `uncertain_names.csv` | Written by step 5b: the authors whose first name is uncertain. `To_Do` is `look up` for those that still need a hand code |
 
-## Known limitations
-
-- `Primary_Method` is not yet populated.
-- Book prizes and student-paper awards (e.g. ASA Ronald Burt Outstanding Student Paper Award) are intentionally excluded; article prizes are otherwise not restricted by career stage. Where a single prize alternated between honoring a book and an article across different years, only article years were retained.
-- The sample covers journal articles only. Books, book chapters (including chapters in recurring book series) and reports listed on the pages are in `left_out.csv`, with the reason.
-- The Reinhard Bendix Prize was removed as a graduate student paper award. Eligibility rules for the other prizes have not all been checked, and `Selection_Criteria_Text` is blank in `awards.csv`.
-- The 1,683 author names approximate people: a name change with no similar spelling would not have been detected, and two people sharing one exact name would be counted once.
-- A few journal names are short forms of the official title (e.g. Socius, Labor).
-- Names and titles follow the publisher record where the prize page is shorter, so two authors (ChangHwan Kim, Andréa Becker) are spelled as their publishers spell them (Chang Hwan Kim, Andrea Becker), and an author who changed surname appears under the name printed on the article when only one article is in the table (Cassi Pittman, Jessica A. Kelley-Moore).
