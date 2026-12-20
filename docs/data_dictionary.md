@@ -14,12 +14,12 @@
 | `Year_Published` | Year the article was first published, online or in print (the earlier of the publisher's dates) |
 | `Journal` | Journal of publication, with one spelling per journal (193 distinct journals) |
 | `DOI` | Digital Object Identifier, where available (1,204 of 1,208 articles). Mostly matched automatically through Crossref and OpenAlex; not checked one by one by hand |
-| `Prize_Type` | Award category/type as named on the award's own page (e.g. "Winner", "Best Article Award") |
-| `Prize_Rank` | `Prize_Type` collapsed into three categories: `Winner`, `Honorable Mention`, `Runner-up` |
+| `Prize_Type` | `Winner`, `Honorable Mention` or `Runner-up`, as read from the prize page by step 1 (since December 20, 2026; it used to repeat the page's wording) |
+| `Prize_Rank` | Same as `Prize_Type`; kept so that earlier code still works |
 | `Author_Count` | Number of authors on the article. One article has 85 authors; only the first nine are listed, and it is left out of the gender analysis only (decision R12) |
 | `Primary_Method` | Primary methodological approach (not yet coded; currently blank for all rows) |
 | `Source_Award_Page` | URL or citation for the source used to identify the winner |
-| `Notes` | Free-text notes, e.g. disambiguation or edge cases |
+| `Notes` | Free-text notes, e.g. disambiguation or edge cases; kept in `data/04_clean/article_notes.csv` |
 | `ASA` | `1` if an ASA section award, `0` otherwise (European/other) |
 
 ## `data/awards.csv` (66 rows — one per award/prize)
@@ -55,23 +55,35 @@ Has the same columns as `awards.csv`, plus `Drop_Reason` and `Drop_Date`.
 
 ## Gender coding
 
-Gender codes (`male`/`female`/`nonbinary`/`unknown`) were assigned via a genderize.io + manual-review process. See [`04_gender_coding.md`](04_gender_coding.md) for the full methodology and its limitations.
+Gender codes (`male`/`female`/`nonbinary`/`unknown`) were assigned via a genderize.io + manual-review process. See [`05_gender_coding.md`](05_gender_coding.md) for the full methodology and its limitations.
 
-## `data/04_gender/`: files used by step 4
+## `data/04_clean/`: files used by step 4
 
 | File | Description |
 |---|---|
-| `author_name_pairs.csv` | Pairs of similar names found in the last run of step 4a, with OpenAlex IDs, ORCIDs and the verdict. Empty but for the pairs kept apart once the names are clean |
+| `articles_clean.csv` | The table after cleaning, written by step 4a from `data/03_metadata/articles_built.csv`. Same columns as `articles.csv`, without gender |
+| `corrections.csv` | Corrections the rules cannot know (a missing subtitle, a name the author uses now). `Article` is a DOI or a title, or `all` for every article; `Field`, `From`, `To`, then `Reason`, `Decided_By` and `Decision_Date` |
+| `article_notes.csv` | The `Notes` of each article, copied once from the earlier `articles.csv`; step 4a puts them back in |
+| `author_name_pairs.csv` | Pairs of similar names, with OpenAlex IDs, ORCIDs, workplaces and the verdict: same person, different people, or not enough known |
 | `author_names.csv` | Each spelling that was replaced (`Listed_As`), the spelling used (`Use`), the reason and the evidence |
-| `hand_codes.csv` | Authors looked up by hand: `Gender`, when it was checked, and the `Source` (a link, or `not recorded`). It combines the original review list, the corrections of November 2026 and the 25 authors looked up in December 2026, whose `Note` quotes the pronoun found or says who checked the page |
+| `changes_<date>.csv` | Written by step 4b: every cell that differs between `articles.csv` and the clean table, with its `Kind` (`style`, `initial` or `wording`) |
+| `old_spellings_<date>.csv` | Written by step 4b: each author name in `articles.csv` (`Old`) and the name it became (`New`) |
+
+Title style: words are capitalised except small words (a, of, the…) that are not at the start of a phrase; a full stop at the end is removed; parts written all in capitals are put in normal case. A suffix (Jr., III) on a prize page is kept. Journals have one spelling each.
+
+## `data/05_gender/`: files used by step 5
+
+| File | Description |
+|---|---|
+| `hand_codes.csv` | Authors looked up by hand: `Gender`, when it was checked, and the `Source` (a link, or `not recorded`). It combines the original review list, the corrections of November 2026 and the authors looked up in December 2026, whose `Note` quotes the pronoun found or says who checked the page |
 | `earlier_codes.csv` | The gender code of each author before the December 2026 rerun, kept for comparison |
-| `articles_changes_2026-12-20_names.csv` | The 15 names changed in `articles.csv` by step 4a, and the 5 gender codes filled in as a result |
-| `articles_changes_2026-12-20_gender.csv` | The 228 gender cells changed in `articles.csv` by step 4c: 227 filled in, and 1 blanked because it belongs to the 85-author article |
-| `rerun_<date>/` | Results of steps 4b and 4c: `raw_answers.json`, `scores.csv`, `comparison.csv`, `uncertain_names.csv` and `articles_proposed.csv`, explained at the top of each script |
+| `articles_changes_2026-12-20_names.csv` | The 15 names changed in `articles.csv` by an earlier version of the name step, and the 5 gender codes filled in as a result |
+| `articles_changes_2026-12-20_gender.csv` | The 228 gender cells changed in `articles.csv` by an earlier run of step 5b: 227 filled in, and 1 blanked because it belongs to the 85-author article |
+| `rerun_<date>/` | Results of steps 5a and 5b: `raw_answers.json` (every genderize.io answer, so the names need not be sent again), `scores.csv`, `comparison.csv`, `uncertain_names.csv` and `articles_proposed.csv`, explained at the top of each script |
 
 The two files below are from November 2026 and are kept for the record.
 
-## `data/04_gender/genderize_rerun.csv` (852 rows — one per first name)
+## `data/05_gender/genderize_rerun.csv` (852 rows — one per first name)
 
 Scores from the November 2026 genderize.io rerun. `articles.csv` was not changed by it, and the winners added on December 20, 2026 are not in it. Fourteen first names are no longer used in `articles.csv` after later name corrections.
 
@@ -83,7 +95,7 @@ Scores from the November 2026 genderize.io rerun. `articles.csv` was not changed
 | `Count` | Number of records supporting the prediction |
 | `Needs_Review` | `True` if probability is below 0.90, count is below 20, or there is no prediction |
 
-## `data/04_gender/genderize_comparison.csv` (1,465 rows — one per author name)
+## `data/05_gender/genderize_comparison.csv` (1,465 rows — one per author name)
 
 Compares the code in `articles.csv` with the rerun and the original run. Made before the winners of December 20, 2026 were added.
 
@@ -125,7 +137,7 @@ One folder per date under `asa/` and `european/`. `manifest.csv` gives each page
 | `asa_winners_on_hold.csv` | Earlier working list of missing winners, kept for the record: 89 marked `add`, 5 marked `leave out` with the reason |
 | `european_winners_on_hold.csv` | Earlier working list of 12 missing European winners, kept for the record; all are now in `articles.csv` |
 
-## `data/02_apply_rules/decisions.csv` (58 rows — one per decision)
+## `data/02_apply_rules/decisions.csv` (59 rows — one per decision)
 
 | Column | Description |
 |---|---|
@@ -162,15 +174,23 @@ DOIs chosen by hand for articles that step 3a could not match safely. `DOI` is `
 
 Written by step 3c: each field where the publisher record and `articles.csv` differ.
 
-## `data/03_metadata/articles_proposed.csv` (1,400 rows) and `articles_changes.csv`
+## `data/03_metadata/articles_built.csv` (1,400 rows)
 
-Written by step 3d. `articles_proposed.csv` has the same columns as `articles.csv` and replaces it once approved. `articles_changes.csv` lists every row `added`, `changed` or `removed`. A row that is not in the winner list is removed (decision R13). Gender is blank for authors not yet coded. Both files are rewritten at every run; `articles_changes_2026-12-20.csv` is the permanent record of the update made that day (147 rows added, 13 corrections, 1 removed), `articles_changes_2026-12-20_eas.csv` of the 20 rows added later that day for the European Academy of Sociology prize, and `articles_changes_2026-12-20_r13.csv` of the one row removed because it had no source.
+Written by step 3d from the winner list, `awards.csv`, `winner_matches.csv` and `doi_decisions.csv`, without reading `articles.csv` (decision R14). Same columns as `articles.csv`; titles and names are not yet cleaned and gender is blank.
+
+## `data/03_metadata/publisher_answers.jsonl.gz`
+
+The Crossref and OpenAlex answers used by step 3a, one per line, with only the fields the scripts use. With this file the steps can be rerun without the internet and give the same result. (`cache/`, the full answers, stays on the computer and is not on GitHub.)
+
+## Earlier change records
+
+Earlier versions of step 3d wrote `articles_proposed.csv` and `articles_changes.csv`; the last ones are in `archive/earlier_step_outputs/`. `articles_changes_2026-12-20.csv` is the permanent record of the update made that day (147 rows added, 13 corrections, 1 removed), `articles_changes_2026-12-20_eas.csv` of the 20 rows added later that day for the European Academy of Sociology prize, and `articles_changes_2026-12-20_r13.csv` of the one row removed because it had no source.
 
 ## `data/03_metadata/article_matches.csv` (1,059 rows)
 
 Best Crossref or OpenAlex match for each article, from an earlier version of step 3a that read `articles.csv`. The seven articles added in December 2026 are not in it. `Match_Status` is `auto`, `review` or `none`; `Confirmed_DOI` is filled in by hand.
 
-## `data/04_gender/original_run/`
+## `data/05_gender/original_run/`
 
 The original genderize.io results (`gender_lookup.csv`) and the names researched by hand, with the code chosen in `Confirmed_Gender` (`gender_review_needed.csv`).
 
@@ -181,5 +201,6 @@ The original genderize.io results (`gender_lookup.csv`) and the names researched
 - The sample covers journal articles only. Books found in review, book chapters (including chapters in recurring book series), and reports are logged in `dropped_rows.csv`.
 - Book winners excluded when the dataset was built were not stored as rows; `dropped_rows.csv` holds only the one book found later. A percentage of books dropped has not been computed; it requires counting the books in `extracted_winners.csv`.
 - The Reinhard Bendix Prize was removed as a graduate student paper award (24 rows). Eligibility rules for the other prizes have not all been checked, and `Selection_Criteria_Text` is blank in `awards.csv`.
-- Author name variants were merged in the November 2026 data review, with each change recorded in `Notes`. Step 4a checked all names again on December 20, 2026 and replaced ten more spellings. The 1,683 names approximate people: a name change with no similar spelling would not have been detected, and two people sharing one exact name would be counted once.
-- A few journal names are short forms of the official title (e.g. Socius, Labor), and titles and journal names generally omit commas.
+- Author name variants were given one spelling in the November 2026 data review, with each change recorded in `Notes`. Step 4a now does this by rule for every name (see `author_names.csv`). The 1,683 names approximate people: a name change with no similar spelling would not have been detected, and two people sharing one exact name would be counted once.
+- A few journal names are short forms of the official title (e.g. Socius, Labor).
+- Names and titles follow the publisher record where the prize page is shorter, so two authors (ChangHwan Kim, Andréa Becker) are spelled as their publishers spell them (Chang Hwan Kim, Andrea Becker).

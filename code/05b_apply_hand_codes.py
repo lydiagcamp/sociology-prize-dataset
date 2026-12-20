@@ -1,14 +1,15 @@
-"""Step 4c. Combine the genderize.io scores with the hand-checked codes, and compare the
+"""Step 5b. Combine the genderize.io scores with the hand-checked codes, and compare the
 result with the codes used before the rerun. Does not change data/articles.csv.
 
-Usage:  python3 code/04c_apply_hand_codes.py 2026-12-20
+Usage:  python3 code/05b_apply_hand_codes.py 2026-12-20
 
 Reads
-  data/articles.csv                          the authors
-  data/04_gender/rerun_<date>/scores.csv     the scores from step 4b
-  data/04_gender/hand_codes.csv              people looked up by hand, with the source
-  data/04_gender/earlier_codes.csv           the codes used before December 20, 2026
-  data/04_gender/author_names.csv            one spelling per author
+  data/04_clean/articles_clean.csv           the authors (step 4a)
+  data/05_gender/rerun_<date>/scores.csv     the scores from step 5a
+  data/05_gender/hand_codes.csv              people looked up by hand, with the source
+  data/05_gender/earlier_codes.csv           the codes used before December 20, 2026
+  data/04_clean/author_names.csv             one spelling per author (step 4a)
+  data/04_clean/old_spellings_<date>.csv     spellings used before the cleaning (step 4b)
 
 The code for each author is
   1. the hand-checked code, if there is one
@@ -16,11 +17,12 @@ The code for each author is
      20 or more
   3. otherwise blank: a person looks the author up and adds a row to hand_codes.csv
 
-Writes in data/04_gender/rerun_<date>/
+Writes in data/05_gender/rerun_<date>/
   comparison.csv         one row per author: score, hand-checked, earlier and new code
   uncertain_names.csv    authors whose name is uncertain, or whose new code differs from
                          the earlier one. To_Do says which ones a person has to look up
-  articles_proposed.csv  articles.csv with every gender code replaced by the new one
+  articles_proposed.csv  the clean table with the gender codes filled in. Replaces
+                         data/articles.csv once a person approves
 """
 
 import csv
@@ -30,8 +32,9 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-step4b = importlib.import_module("04b_genderize_names")
-GENDER_DIR, SLOTS = step4b.GENDER_DIR, step4b.SLOTS
+genderize = importlib.import_module("05a_genderize_names")
+GENDER_DIR, SLOTS = genderize.GENDER_DIR, genderize.SLOTS
+CLEAN_DIR = genderize.ROOT / "data" / "04_clean"
 CODES = {"male", "female", "nonbinary", "unknown"}
 
 
@@ -60,25 +63,29 @@ def by_author(path, use):
 
 def main():
     if len(sys.argv) != 2:
-        raise SystemExit("Usage: python3 code/04c_apply_hand_codes.py YYYY-MM-DD")
+        raise SystemExit("Usage: python3 code/05b_apply_hand_codes.py YYYY-MM-DD")
     out = GENDER_DIR / f"rerun_{sys.argv[1]}"
-    use = {r["Listed_As"]: r["Use"] for r in read(GENDER_DIR / "author_names.csv")}
+    people = {}
+    for author, row in genderize.author_rows():
+        p = people.setdefault(author, {"Author": author, "Times_Listed": 0, "Example_Article": row["Title"],
+                                       "Journal": row["Journal"], "Year_Published": row["Year_Published"]})
+        p["Times_Listed"] += 1
+    # The spelling used now for each spelling in hand_codes.csv and earlier_codes.csv
+    use = {r["Listed_As"]: r["Use"] for r in read(CLEAN_DIR / "author_names.csv")}
+    for path in sorted(CLEAN_DIR.glob("old_spellings_*.csv")):
+        for r in read(path):
+            if r["Old"] not in people:
+                use[r["Old"]] = use.get(r["New"], r["New"])
     scores = {r["First_Name"]: r for r in read(out / "scores.csv")}
     hand = by_author(GENDER_DIR / "hand_codes.csv", use)
     earlier = by_author(GENDER_DIR / "earlier_codes.csv", use)
 
-    people = {}
-    for name, _, row in step4b.author_rows():
-        author = use.get(name, name)
-        p = people.setdefault(author, {"Author": author, "Times_Listed": 0, "Example_Article": row["Title"],
-                                       "Journal": row["Journal"], "Year_Published": row["Year_Published"]})
-        p["Times_Listed"] += 1
     for author in hand:
         if author not in people:
-            print("WARNING: in hand_codes.csv but not in articles.csv:", author)
+            print("WARNING: in hand_codes.csv but not in the table:", author)
 
     for author, p in people.items():
-        s, h = scores[step4b.first_name(author)], hand.get(author, {})
+        s, h = scores[genderize.first_name(author)], hand.get(author, {})
         clear = s["Needs_Review"] == "False"
         new = h.get("Gender") or (s["Gender"] if clear else "")
         old = earlier.get(author, {}).get("Gender", "")
@@ -104,13 +111,11 @@ def main():
           ["To_Do", "Author", "Genderize_Answer", "Probability", "Count", "Hand_Code", "Hand_Source",
            "Earlier_Code", "Example_Article", "Journal", "Year_Published"])
 
-    articles = read(step4b.ARTICLES_CSV)
+    articles = read(genderize.ARTICLES_CSV)
     for row in articles:
         for n in SLOTS:
             name = row[f"Author_{n}"].strip()
-            name = use.get(name, name)
             in_analysis = name and int(row["Author_Count"]) <= len(SLOTS)  # R12
-            row[f"Author_{n}"] = name
             row[f"Author_{n}_Gender"] = people[name]["New_Code"] if in_analysis else ""
     write(out / "articles_proposed.csv", articles, list(articles[0]))
 

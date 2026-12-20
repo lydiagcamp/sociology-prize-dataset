@@ -2,7 +2,10 @@
 
 Usage, from the project root:  python3 code/03a_match_articles.py YYYY-MM-DD [how many]
 Reads data/02_apply_rules/comparison_<date>/winner_list.csv (step 2c). It does not
-use data/articles.csv. Needs the internet; answers are cached, so a rerun is fast.
+use data/articles.csv. Every answer it uses is saved in
+data/03_metadata/publisher_answers.jsonl.gz, so the same winner list gives the same
+result without the internet. To ask Crossref and OpenAlex again, move that file and the
+folder data/03_metadata/cache/ elsewhere first.
 With a number at the end it only tries that many articles, as a test.
 
 For each different article, in this order:
@@ -21,6 +24,7 @@ that the article has no DOI.
 
 import csv
 import difflib
+import gzip
 import hashlib
 import html
 import json
@@ -37,6 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "data" / "03_metadata"
 CACHE = OUT_DIR / "cache"
+ANSWERS = OUT_DIR / "publisher_answers.jsonl.gz"  # on GitHub; the cache folder is not
 MATCHES = OUT_DIR / "winner_matches.csv"
 DECISIONS = OUT_DIR / "doi_decisions.csv"
 USER_AGENT = "bibliographic-check/1.0"
@@ -93,10 +98,46 @@ def title_sim(a, b):
     return max(full, 0.95 * main_title_sim(a, b))
 
 
+USED, SAVED = {}, {}  # answers used in this run; answers in publisher_answers.jsonl.gz
+
+
+def slim(x):
+    """Keep only the parts of an answer that the scripts use. Leaves out abstracts."""
+    keep = {"message", "items", "DOI", "title", "subtitle", "issued", "published-print", "published-online",
+            "date-parts", "container-title", "author", "type", "given", "family", "name", "results", "id", "doi",
+            "publication_year", "primary_location", "source", "display_name", "authorships", "raw_author_name",
+            "institutions", "orcid"}
+    if isinstance(x, dict):
+        return {k: slim(v) for k, v in x.items() if k in keep}
+    return [slim(v) for v in x] if isinstance(x, list) else x
+
+
+def saved_answers():
+    if not SAVED and ANSWERS.exists():
+        with gzip.open(ANSWERS, "rt", encoding="utf-8") as f:
+            SAVED.update(json.loads(line) for line in f)
+    return SAVED
+
+
+def save_answers():
+    """Add the answers used in this run to the file that goes on GitHub."""
+    together = saved_answers() | USED
+    with open(ANSWERS, "wb") as raw, gzip.GzipFile("", "wb", fileobj=raw, mtime=0) as f:
+        for key in sorted(together):
+            f.write((json.dumps([key, together[key]], ensure_ascii=False, sort_keys=True) + "\n").encode())
+
+
 def get_json(url, tag):
-    """GET with an on-disk cache so reruns cost nothing."""
+    """The saved answer if there is one; otherwise ask, and save the answer."""
+    key = f"{tag}_{hashlib.sha1(url.encode()).hexdigest()}"
+    if key not in USED:
+        saved = saved_answers()
+        USED[key] = saved[key] if key in saved else slim(fetch_json(url, CACHE / f"{key}.json"))
+    return USED[key]
+
+
+def fetch_json(url, f):
     CACHE.mkdir(parents=True, exist_ok=True)
-    f = CACHE / f"{tag}_{hashlib.sha1(url.encode()).hexdigest()}.json"
     if f.exists():
         return json.loads(f.read_text())
     for attempt in range(5):
@@ -300,6 +341,8 @@ def main():
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         w.writerows(out)
+    if target == MATCHES:
+        save_answers()
     # The same article can appear under two spellings of its title; its DOI shows it is one.
     print(len({r["DOI"] or r["Title_Key"] for r in out}), "different articles once equal DOIs are merged")
     print(dict(Counter(r["Match_Status"] for r in out)), "->", target.relative_to(ROOT))
