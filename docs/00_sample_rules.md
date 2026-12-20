@@ -1,8 +1,6 @@
 # Sample Rules
 
 
-## Rule
-
 Prize-winning journal articles published in English, for prizes announced by December 31, 2026.
 
 - **Included:** winners, plus honorable mentions and runners-up, which are flagged in `Prize_Rank`.
