@@ -77,6 +77,3 @@ The scripts apply the same rules to every row. What the rules cannot settle is w
 | [`data/04_clean/corrections.csv`](../data/04_clean/corrections.csv) | 4 | Titles and names the rules cannot know, such as a title the prize page cuts short, or the same person under two surnames | 7 |
 | [`data/05_gender/hand_codes.csv`](../data/05_gender/hand_codes.csv) | 5 | Authors whose gender was looked up by hand, applied after genderize.io | 224 |
 
-The decision log was put together on December 19, 2026 from earlier notes, so where the person or date had not been written down, it says so or is blank. Of the 224 hand codes, 36 have a link to the source so far; the others date from the original review, where the source was not recorded. The `Notes` column of `articles.csv` is written by the scripts: it says which of these decisions a row uses, and where the journal or year comes from the publisher record instead of the prize page.
-
-Websites change. Pages fetched on another day can differ, which is why dated copies are kept, with the address and time of each in `manifest.csv`.
