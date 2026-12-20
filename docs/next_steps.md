@@ -4,14 +4,12 @@ Updated December 20, 2026. Step numbers match the README.
 
 ## Step 2: winners
 
-- **Not confirmed on a saved page:** Bygren, "Do Employers Prefer Fathers?" (`esr_best_article`, runner-up 2018). Find a source or remove it.
 - **Confirm one correction:** `C04` in `decisions.csv` adds danah boyd as second author of *The Resource Bind*.
 - **No published version found:** Collom/Aronson (`polsoc_distinguished` 1997); left out of the list.
 
 ## Step 3: metadata
 
 - **Confirm the DOIs chosen by Claude:** rows in `doi_decisions.csv` marked "not yet confirmed".
-- **Confirm how to treat the article with 85 authors:** `R12` in `decisions.csv`.
 - **Check author names added on December 20, 2026** for different spellings of the same person, for example Jean-Philippe Cointet, who is spelled "Jean-Phillipe" in the 2018 `religion_distinguished` row.
 - **Mueller, *Producing Colorblindness*:** check whether it appeared online in 2016; `Year_Published` is 2017.
 - **Partly verified citations:** Silver (*Review* 1995) and Facio (*Global Development Studies* 1998), see `Notes`.
@@ -19,7 +17,7 @@ Updated December 20, 2026. Step numbers match the README.
 
 ## Step 4: gender
 
-- **Code the 228 authors without a gender code:** run `04a_genderize_names.py`, then research the uncertain names by hand.
+- **Code the 220 authors without a gender code:** adapt `04a` and `04b` to leave out the 85-author article (decision R12), run `04a_genderize_names.py`, then research the uncertain names by hand.
 
 ## Steps 5 and 6
 

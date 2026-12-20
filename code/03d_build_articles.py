@@ -6,13 +6,14 @@ data/articles.csv, whose hand-checked titles, names and gender codes are kept.
   - an entry already in articles.csv keeps its row; only Prize_Rank, DOI and
     Year_Published are updated (decisions R08 to R10)
   - a new entry for an article already in the table copies that article's details
+  - a row that is not in the winner list is removed (decision R13)
   - any other new entry is filled from the publisher record, or from the prize page
     if there is no record
 Gender is filled only for authors who already have a code; the rest wait for step 4.
 
 Writes in data/03_metadata/:
   articles_proposed.csv   the proposed table, same columns as articles.csv
-  articles_changes.csv    every row added, changed, removed or left unconfirmed
+  articles_changes.csv    every row added, changed or removed
 """
 import csv
 import importlib
@@ -99,11 +100,7 @@ def main():
         if e is None:
             out = next((x for x in left_out if x["Award_ID"] == a["Award_ID"] and x["Year_Won"] == a["Year_Won"]
                         and match.title_key(a["Title"]) in match.title_key(x["Raw_Text"])), None)
-            if out:
-                note("removed", a, out["Reason"])
-                continue
-            note("kept, not on a saved page", a)
-            rows.append(a)
+            note("removed", a, out["Reason"] if out else "not in the winner list: no saved page or decision names it (R13)")
             continue
         m, row = found[match.entry_key(e)], dict(a)
         updates = {"Prize_Rank": e["Rank"], "DOI": m["DOI"], "Year_Published": str(m["Pub_Year"])}
@@ -154,7 +151,8 @@ def main():
         last = max((i for i, r in enumerate(rows) if r["Award_ID"] == row["Award_ID"]), default=len(rows) - 1)
         rows.insert(last + 1, row)
 
-    no_code = {r[f"Author_{n}"] for r in rows for n in SLOTS if r[f"Author_{n}"] and not r[f"Author_{n}_Gender"]}
+    no_code = {r[f"Author_{n}"] for r in rows if int(r["Author_Count"]) <= len(SLOTS)  # R12
+               for n in SLOTS if r[f"Author_{n}"] and not r[f"Author_{n}_Gender"]}
     with open(OUT / "articles_proposed.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()

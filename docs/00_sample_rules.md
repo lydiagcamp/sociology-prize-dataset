@@ -10,6 +10,7 @@ Prize-winning journal articles published in English, for prizes announced by Dec
 
 - **Included:** winners, plus honorable mentions and runners-up, which are flagged in `Prize_Rank`.
 - **Excluded:** student-only and early-career-only prizes, books, chapters, reports and unpublished papers.
+- **Source required:** an article is kept only if a saved page or a decision in the log names it as a prize winner (decision R13).
 - **Shortlists and nominees** do not count as prizes.
 - **Why English only:** the dataset compares prizes within English-language sociology. Claims should be limited to that.
 

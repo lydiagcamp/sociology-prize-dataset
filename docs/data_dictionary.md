@@ -1,6 +1,6 @@
 # Data Dictionary
 
-## `data/articles.csv` (1,401 rows — one per article-prize pair; 1,209 unique articles)
+## `data/articles.csv` (1,400 rows — one per article-prize pair; 1,208 unique articles)
 
 | Column | Description |
 |---|---|
@@ -9,14 +9,14 @@
 | `Subfield` | ASA section or subfield the award belongs to |
 | `Title` | Article title |
 | `Author_1`...`Author_9` | Author names in order; blank if the article has fewer authors |
-| `Author_1_Gender`...`Author_9_Gender` | Gender code for the corresponding author: `male`, `female`, `nonbinary`, `unknown` (researched but undeterminable), or blank (no such author, or not yet coded: 228 authors) |
+| `Author_1_Gender`...`Author_9_Gender` | Gender code for the corresponding author: `male`, `female`, `nonbinary`, `unknown` (researched but undeterminable), or blank (no such author, or not coded: 220 authors still to do, plus those of the 85-author article) |
 | `Year_Won` | Year the prize was awarded |
 | `Year_Published` | Year the article was first published, online or in print (the earlier of the publisher's dates) |
 | `Journal` | Journal of publication, with one spelling per journal (193 distinct journals) |
-| `DOI` | Digital Object Identifier, where available (1,205 of 1,209 articles). Mostly matched automatically through Crossref and OpenAlex; not checked one by one by hand |
+| `DOI` | Digital Object Identifier, where available (1,204 of 1,208 articles). Mostly matched automatically through Crossref and OpenAlex; not checked one by one by hand |
 | `Prize_Type` | Award category/type as named on the award's own page (e.g. "Winner", "Best Article Award") |
 | `Prize_Rank` | `Prize_Type` collapsed into three categories: `Winner`, `Honorable Mention`, `Runner-up` |
-| `Author_Count` | Number of authors on the article. One article has 85 authors; only the first nine are listed |
+| `Author_Count` | Number of authors on the article. One article has 85 authors; only the first nine are listed, and it is left out of the gender analysis only (decision R12) |
 | `Primary_Method` | Primary methodological approach (not yet coded; currently blank for all rows) |
 | `Source_Award_Page` | URL or citation for the source used to identify the winner |
 | `Notes` | Free-text notes, e.g. disambiguation or edge cases |
@@ -38,13 +38,13 @@
 | `Notes` | Free-text notes |
 | `ASA` | `1` if an ASA section award, `0` otherwise (European/other) |
 
-## `data/02_apply_rules/dropped_rows.csv` (36 rows — one per winner removed in data review)
+## `data/02_apply_rules/dropped_rows.csv` (37 rows — one per winner removed in data review)
 
 Has the same columns as `articles.csv`, plus:
 
 | Column | Description |
 |---|---|
-| `Drop_Category` | Why the row is out of scope: `book`, `book_chapter`, `report`, `student_paper_award`, or `not_in_english` |
+| `Drop_Category` | Why the row is out of scope: `book`, `book_chapter`, `report`, `student_paper_award`, `not_in_english`, or `no_source` (no saved page or decision names it as a winner) |
 | `Drop_Reason` | Why the row was removed |
 | `Drop_Evidence` | Source used to establish the reason |
 | `Drop_Date` | Date the row was removed |
@@ -111,7 +111,7 @@ One folder per date under `asa/` and `european/`. `manifest.csv` gives each page
 | `asa_winners_on_hold.csv` | Earlier working list of missing winners, kept for the record: 89 marked `add`, 5 marked `leave out` with the reason |
 | `european_winners_on_hold.csv` | Earlier working list of 12 missing European winners, kept for the record; all are now in `articles.csv` |
 
-## `data/02_apply_rules/decisions.csv` (57 rows — one per decision)
+## `data/02_apply_rules/decisions.csv` (58 rows — one per decision)
 
 | Column | Description |
 |---|---|
@@ -148,9 +148,9 @@ DOIs chosen by hand for articles that step 3a could not match safely. `DOI` is `
 
 Written by step 3c: each field where the publisher record and `articles.csv` differ.
 
-## `data/03_metadata/articles_proposed.csv` (1,401 rows) and `articles_changes.csv`
+## `data/03_metadata/articles_proposed.csv` (1,400 rows) and `articles_changes.csv`
 
-Written by step 3d. `articles_proposed.csv` has the same columns as `articles.csv` and replaces it once approved. `articles_changes.csv` lists every row `added`, `changed` or `removed`, and any row `kept, not on a saved page`. Gender is blank for authors not yet coded. Both files are rewritten at every run; `articles_changes_2026-12-20.csv` is the permanent record of the update made that day (147 rows added, 13 corrections, 1 removed), and `articles_changes_2026-12-20_eas.csv` of the 20 rows added later that day for the European Academy of Sociology prize.
+Written by step 3d. `articles_proposed.csv` has the same columns as `articles.csv` and replaces it once approved. `articles_changes.csv` lists every row `added`, `changed` or `removed`. A row that is not in the winner list is removed (decision R13). Gender is blank for authors not yet coded. Both files are rewritten at every run; `articles_changes_2026-12-20.csv` is the permanent record of the update made that day (147 rows added, 13 corrections, 1 removed), `articles_changes_2026-12-20_eas.csv` of the 20 rows added later that day for the European Academy of Sociology prize, and `articles_changes_2026-12-20_r13.csv` of the one row removed because it had no source.
 
 ## `data/03_metadata/article_matches.csv` (1,059 rows)
 
@@ -167,5 +167,5 @@ The original genderize.io results (`gender_lookup.csv`) and the names researched
 - The sample covers journal articles only. Books found in review, book chapters (including chapters in recurring book series), and reports are logged in `dropped_rows.csv`.
 - Book winners excluded when the dataset was built were not stored as rows; `dropped_rows.csv` holds only the one book found later. A percentage of books dropped has not been computed; it requires counting the books in `extracted_winners.csv`.
 - The Reinhard Bendix Prize was removed as a graduate student paper award (24 rows). Eligibility rules for the other prizes have not all been checked, and `Selection_Criteria_Text` is blank in `awards.csv`.
-- Author name variants were merged in the November 2026 data review, with each change recorded in `Notes`. The 1,696 names approximate people, and the variants of the authors added on December 20, 2026 have not been checked: a name change with no similar spelling would not have been detected, and two people sharing one exact name would be counted once.
+- Author name variants were merged in the November 2026 data review, with each change recorded in `Notes`. The 1,693 names approximate people, and the variants of the authors added on December 20, 2026 have not been checked: a name change with no similar spelling would not have been detected, and two people sharing one exact name would be counted once.
 - A few journal names are short forms of the official title (e.g. Socius, Labor), and titles and journal names generally omit commas.
