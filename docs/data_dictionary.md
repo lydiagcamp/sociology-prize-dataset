@@ -13,7 +13,7 @@
 | `Year_Won` | Year the prize was awarded |
 | `Year_Published` | Year the article was first published, online or in print (the earlier of the publisher's dates) |
 | `Journal` | Journal of publication, with one spelling per journal (193 distinct journals) |
-| `DOI` | Digital Object Identifier, where available (1,204 of 1,208 articles). Mostly matched automatically through Crossref and OpenAlex; not checked one by one by hand |
+| `DOI` | Digital Object Identifier, where available (1,204 of 1,208 articles). Matched automatically through Crossref and OpenAlex. |
 | `Prize_Type` | `Winner`, `Honorable Mention` or `Runner-up`, as read from the prize page by step 1 |
 | `Prize_Rank` | Same as `Prize_Type`; kept so that earlier code still works |
 | `Author_Count` | Number of authors on the article. One article has 85 authors; only the first nine are listed, and it is left out of the gender analysis only (decision R12) |
