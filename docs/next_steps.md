@@ -16,8 +16,8 @@ Updated December 20, 2026. Step numbers match the README.
 
 ## Step 4: gender
 
-- **Look up 25 authors:** they are marked `look up` in `data/04_gender/rerun_2026-12-20/uncertain_names.csv`. Add them to `hand_codes.csv` with a link, then rerun `04c`.
-- **Add the missing links:** 188 of the 196 rows in `hand_codes.csv` have no source recorded.
+- **Add the missing links:** 188 of the 221 rows in `hand_codes.csv` have no source recorded. They date from the original review.
+- **Michele Vespe** is coded `unknown`: no page with a pronoun was found.
 
 ## Steps 5 and 6
 

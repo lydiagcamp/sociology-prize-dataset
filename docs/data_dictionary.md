@@ -9,7 +9,7 @@
 | `Subfield` | ASA section or subfield the award belongs to |
 | `Title` | Article title |
 | `Author_1`...`Author_9` | Author names in order; blank if the article has fewer authors |
-| `Author_1_Gender`...`Author_9_Gender` | Gender code for the corresponding author: `male`, `female`, `nonbinary`, `unknown` (researched but undeterminable), or blank (no such author, or not coded: 215 authors still to do, plus those of the 85-author article) |
+| `Author_1_Gender`...`Author_9_Gender` | Gender code for the corresponding author: `male`, `female`, `nonbinary`, `unknown` (researched but undeterminable), or blank (no such author, or an author of the 85-author article, which is left out of the gender analysis) |
 | `Year_Won` | Year the prize was awarded |
 | `Year_Published` | Year the article was first published, online or in print (the earlier of the publisher's dates) |
 | `Journal` | Journal of publication, with one spelling per journal (193 distinct journals) |
@@ -63,9 +63,10 @@ Gender codes (`male`/`female`/`nonbinary`/`unknown`) were assigned via a genderi
 |---|---|
 | `author_name_pairs.csv` | Pairs of similar names found in the last run of step 4a, with OpenAlex IDs, ORCIDs and the verdict. Empty but for the pairs kept apart once the names are clean |
 | `author_names.csv` | Each spelling that was replaced (`Listed_As`), the spelling used (`Use`), the reason and the evidence |
-| `hand_codes.csv` | Authors looked up by hand: `Gender`, when it was checked, and the `Source` (a link, or `not recorded`). It combines the original review list with the corrections of November 2026 |
+| `hand_codes.csv` | Authors looked up by hand: `Gender`, when it was checked, and the `Source` (a link, or `not recorded`). It combines the original review list, the corrections of November 2026 and the 25 authors looked up in December 2026, whose `Note` quotes the pronoun found or says who checked the page |
 | `earlier_codes.csv` | The gender code of each author before the December 2026 rerun, kept for comparison |
 | `articles_changes_2026-12-20_names.csv` | The 15 names changed in `articles.csv` by step 4a, and the 5 gender codes filled in as a result |
+| `articles_changes_2026-12-20_gender.csv` | The 228 gender cells changed in `articles.csv` by step 4c: 227 filled in, and 1 blanked because it belongs to the 85-author article |
 | `rerun_<date>/` | Results of steps 4b and 4c: `raw_answers.json`, `scores.csv`, `comparison.csv`, `uncertain_names.csv` and `articles_proposed.csv`, explained at the top of each script |
 
 The two files below are from November 2026 and are kept for the record.
