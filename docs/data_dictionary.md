@@ -26,7 +26,7 @@
 
 | Column | Description |
 |---|---|
-| `Award_ID` | Slug identifying the award; primary key |
+| `Award_ID` | ID for the award; primary key |
 | `Award_Name` | Full name of the award/prize |
 | `Sponsoring_Body` | Organization that sponsors the award |
 | `Subfield` | ASA section or subfield the award belongs to |
