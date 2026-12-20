@@ -16,7 +16,7 @@ Updated December 20, 2026. Step numbers match the README.
 
 ## Step 4: gender
 
-- **Rerun all first names:** run `04b` and `04c`, then look up the authors marked `look up` in `uncertain_names.csv`.
+- **Look up 25 authors:** they are marked `look up` in `data/04_gender/rerun_2026-12-20/uncertain_names.csv`. Add them to `hand_codes.csv` with a link, then rerun `04c`.
 - **Add the missing links:** 188 of the 196 rows in `hand_codes.csv` have no source recorded.
 
 ## Steps 5 and 6
