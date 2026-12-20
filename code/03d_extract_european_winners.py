@@ -249,12 +249,41 @@ def bjs(soup, file):
         yield row("bjs_prize", "BJS Prize", year, "Winner", m[2], m[3], "", "British Journal of Sociology", file, raw)
 
 
+def climate(soup, file):
+    """Numbered lists under '<year> Prize Winners'. The journal is in italics;
+    the title sits between the authors (or the year) and the journal."""
+    year, heading, rank = "", "", "Winner"
+    for el in leaves(soup):
+        raw = clean(el.get_text(" ")).split("View from the judges")[0]
+        m = re.fullmatch(rf"({YEAR}) Prize winners", raw, re.I)
+        if m:
+            year, heading, rank = m[1], raw, "Winner"
+        elif "for commendation" in raw:
+            rank = "Honorable Mention"
+        elif raw.startswith("Special Recognition"):
+            m = re.match(r"Special Recognition is given to (.+?)'s paper in (.+?) entitled '(.+?)' with", raw)
+            yield row("bsa_climate_article", heading, year, "Honorable Mention", m[1], m[3], "", m[2], file, m[0])
+        elif year and el.name == "li" and el.find("em"):
+            mark = el.find("em")
+            journal = clean(mark.get_text(" "))
+            mark.replace_with("\n@@\n")  # split here: a title can contain the journal's name
+            before, after = clean(el.get_text(" ")).split("View from the judges")[0].split("@@", 1)
+            m = (re.match(rf"(.+?) ?\(?({YEAR})\)?[.,]? (.+)", before) or re.match(r"(.+?) ?()('.+)", before))
+            if not m:
+                raise SystemExit(f"{file}: cannot read {year} entry: {raw[:100]}")
+            authors = re.sub(r" for( her article)?,?$", "", m[1].strip())
+            title = re.sub(r"published in$", "", m[3].strip()).strip(" ,.")
+            title = re.sub(r"^['\"](.+)['’\"]$", r"\1", title)
+            yield row("bsa_climate_article", heading, year, rank, re.sub(r"\bet$", "et al", authors), title,
+                      (f"({m[2]}) " if m[2] else "") + after, journal.strip(" ,"), file, raw)
+
+
 def main():
     folder = Path("data/03_winner_pages/european") / sys.argv[1]
     rows = []
     for file, read in [("bsa_sage_current.html", bsa), ("bsa_sage_archive.html", bsa),
                        ("esr_best_article.html", esr), ("sase_ser_best_article.html", sase),
-                       ("bjs_prize.html", bjs)]:
+                       ("bjs_prize.html", bjs), ("bsa_climate_article.html", climate)]:
         found = list(read(load(folder / file), file))
         if not found:
             raise SystemExit(f"{file}: no winners read; the page layout has changed")

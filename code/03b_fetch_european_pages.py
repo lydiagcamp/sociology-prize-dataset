@@ -22,6 +22,7 @@ PAGES = {
     "esr_best_article.html": "https://ecsrnet.eu/esr-best-article-of-the-year-prize/",
     "sase_ser_best_article.html": "https://web.archive.org/web/20251118230409id_/https://sase.org/awards/ser-best-article-prize/",
     "bjs_prize.html": "https://web.archive.org/web/20250810154517id_/https://www.lse.ac.uk/sociology/british-journal-of-sociology/prizes",
+    "bsa_climate_article.html": "https://www.britsoc.co.uk/groups/study-groups/environment-society-and-changing-climates-study-group/climate-change-article-prize/previous-prize-winners/",
     "bjs_news.html": "https://www.lse.ac.uk/sociology/british-journal-of-sociology/news-and-events",
     "news_esr_2026.html": "https://ecsrnet.eu/news/prize-to-the-best-paper-published-in-the-european-sociological-review-in-2025-announced-at-the-ecsr-annual-conference-in-dublin/",
     "news_esr_2018.html": "https://www.fafo.no/en/about-fafo/news/topplassering-for-artikkel",

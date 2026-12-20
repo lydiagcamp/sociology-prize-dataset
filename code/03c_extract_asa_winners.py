@@ -40,7 +40,7 @@ VOLUME = re.compile(r"\d+ ?\(\d+([-–/]\d+)?\)")
 RANK = re.compile(r"^\W*(Honorable Men?tions?|Runners?[- ]up|Co-?winners?|Winners?)\b\W*", re.I)
 NO_AWARD = re.compile(r"\b(no award|not (given|awarded|presented)|no (winner|recipient))", re.I)
 INSTITUTION = re.compile(r"\b(Universi\w*|Univ\w*|College|Institut\w*|School|Sciences?|Cent(er|re)|Centro|"
-                         r"Academy|Foundation|Bureau|Department|Council|Laborator\w*|Hospital|Polytechnic\w*|"
+                         r"Academy|Academia Sinica|Foundation|Bureau|Department|Council|Laborator\w*|Hospital|Polytechnic\w*|"
                          r"Corporation|Research|MIT|UCLA|CUNY|SUNY|NYU|RAND|INSEAD|CNRS|HEC|ETH|KU|EHESS|"
                          r"Business|Economics|Technology|Technion|Observatoire|Program|Graduate|State|"
                          r"Emeritus|Professor|Microsoft|Google|Caltech|Virginia Tech|Georgia Tech)\b")
@@ -49,7 +49,7 @@ PLACE = re.compile(r"^(the )?(Los Angeles|San Diego|San Francisco|Santa (Barbara
                    r"Las Vegas|Hong Kong|Twin Cities|College Park|College Station|Stony Brook|St\.? Louis|"
                    r"Baton Rouge|United (States|Kingdom)|(The )?Netherlands|Urbana[- –]Champaign|"
                    r"West Lafayette|Santa Clara|South Korea|New Zealand|New Haven|District of Columbia|"
-                   r"Kansas City|Colorado Springs|Boulder Colorado)\W*$", re.I)
+                   r"Kansas City|El Paso|Colorado Springs|Boulder Colorado)\W*$", re.I)
 
 
 def clean(s):

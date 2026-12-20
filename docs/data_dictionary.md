@@ -22,7 +22,7 @@
 | `Notes` | Free-text notes, e.g. disambiguation or edge cases |
 | `ASA` | `1` if an ASA section award, `0` otherwise (European/other) |
 
-## `data/awards.csv` (62 rows — one per award/prize)
+## `data/awards.csv` (65 rows — one per award/prize)
 
 | Column | Description |
 |---|---|
@@ -89,7 +89,7 @@ Compares the code in `articles.csv` with the rerun and the original run.
 
 The DOI proposed for each article in December 2026 and the publisher record it was matched to. `Review_Group` is `strong_match`, `flagged` (a title, author or journal difference; records compared, links not opened), `previously_confirmed`, `already_in_articles`, or `unresolved` (no DOI found). `Flag` gives the reason for a flag. `Approved` is unused.
 
-## `data/02_prizes/asa_page_headings.csv` (264 rows — one per heading on the ASA pages)
+## `data/02_prizes/asa_page_headings.csv` (273 rows — one per heading on the ASA pages)
 
 Links each heading (`File`, `Page_Heading`) to its `Award_ID`. Headings with a blank `Award_ID` are skipped in step 3c.
 
@@ -111,7 +111,7 @@ One folder per date under `asa/` and `european/`. `manifest.csv` gives each page
 | `asa_winners_on_hold.csv` | Winners missing from the data: 89 marked `add`, 5 marked `leave out` with the reason |
 | `european_winners_on_hold.csv` | 12 European winners waiting to be added |
 
-## `data/04_apply_rules/decisions.csv` (43 rows — one per decision)
+## `data/04_apply_rules/decisions.csv` (50 rows — one per decision)
 
 | Column | Description |
 |---|---|
@@ -123,9 +123,34 @@ One folder per date under `asa/` and `european/`. `manifest.csv` gives each page
 | `Decision`, `Reason`, `Evidence` | What was decided, why, and the source |
 | `Decided_By`, `Decision_Date` | Who decided and when; "not recorded" or blank if it was not written down at the time |
 
+## `data/05_metadata/winner_matches.csv` (1,214 rows — one per different title in the winner list)
+
+Written by step 5a from the winner list, without using `articles.csv`.
+
+| Column | Description |
+|---|---|
+| `Title_Key` | The title in lower case without punctuation; links this file to `doi_decisions.csv` |
+| `Title`, `Authors`, `Year_Published`, `Journal` | As printed on the prize page |
+| `N_Prize_Rows`, `Award_IDs` | How many times the article is in the winner list, and for which prizes |
+| `Match_Status` | `auto` (safe match), `review` (a person should look) or `none` |
+| `Match_Source` | `decision`, `doi_on_page`, `crossref_search` or `openalex_search` |
+| `Why` | What is uncertain, if anything |
+| `Title_Sim`, `Year_Diff`, `Author_Match`, `Journal_Sim` | How well the page and the publisher record agree |
+| `DOI`, `OpenAlex_ID` | Identifiers of the matched record |
+| `Pub_Type`, `Pub_Title`, `Pub_Authors`, `Pub_Journal` | From the publisher record |
+| `Pub_Year` | The earliest date in the publisher record, online or in print |
+
+## `data/05_metadata/doi_decisions.csv` (36 rows)
+
+DOIs chosen by hand for articles that step 5a could not match safely. `DOI` is `none` if the article has no DOI. `Reason`, `Decided_By` and `Decision_Date` record why, who and when.
+
+## `data/05_metadata/metadata_vs_articles.csv`
+
+Written by step 5c: each field where the publisher record and `articles.csv` differ.
+
 ## `data/05_metadata/article_matches.csv` (1,059 rows)
 
-Best Crossref or OpenAlex match for each article, from the last saved run of step 5a. The seven articles added in December 2026 are not in it. `Match_Status` is `auto`, `review` or `none`; `Confirmed_DOI` is filled in by hand.
+Best Crossref or OpenAlex match for each article, from an earlier version of step 5a that read `articles.csv`. The seven articles added in December 2026 are not in it. `Match_Status` is `auto`, `review` or `none`; `Confirmed_DOI` is filled in by hand.
 
 ## `data/06_gender/original_run/`
 

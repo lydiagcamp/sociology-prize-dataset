@@ -1,23 +1,28 @@
-"""Step 5a. Match each unique article in data/articles.csv to a DOI and OpenAlex work.
+"""Step 5a. Find the DOI and publisher details of every article in the winner list.
 
-Matching order:
-  1. Existing DOI in articles.csv
-  2. Crossref bibliographic search (free)
-  3. OpenAlex title search, only for articles Crossref could not match
-     (OpenAlex charges 10 credits per search, so this is the fallback)
+Usage, from the project root:  python3 code/05a_match_articles.py YYYY-MM-DD [how many]
+Reads data/04_apply_rules/comparison_<date>/winner_list.csv (step 4c). It does not
+use data/articles.csv. Needs the internet; answers are cached, so a rerun is fast.
+With a number at the end it only tries that many articles, as a test.
 
-Each candidate is scored on title similarity, year difference, first-author
-surname, and journal. Output: data/05_metadata/article_matches.csv, one row per
-unique article, with Match_Status = auto | review | none. To accept or fix a
-"review" row, fill in Confirmed_DOI with a DOI or an OpenAlex work ID (W...),
-or write "none" to reject it, and rerun; confirmed values are kept across reruns.
+For each different article, in this order:
+  1. the DOI a person chose in data/05_metadata/doi_decisions.csv, if any
+  2. the DOI printed on the prize page, if any
+  3. a Crossref search
+  4. an OpenAlex search, only if Crossref gave no safe match
+Candidates are scored on title, publication year, author surname and journal.
 
-Usage, from the project root: python3 code/05a_match_articles.py
+Writes data/05_metadata/winner_matches.csv, one row per article. Match_Status is
+auto (safe), review (a person should look) or none. The DOI, Pub_ columns come
+from the publisher record; Pub_Year is the earliest date, online or in print. To
+settle a review row, add it to doi_decisions.csv and rerun; DOI "none" there means
+that the article has no DOI.
 """
 
 import csv
 import difflib
 import hashlib
+import html
 import json
 import re
 import sys
@@ -30,18 +35,18 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ARTICLES = ROOT / "data" / "articles.csv"
 OUT_DIR = ROOT / "data" / "05_metadata"
 CACHE = OUT_DIR / "cache"
-MATCHES = OUT_DIR / "article_matches.csv"
+MATCHES = OUT_DIR / "winner_matches.csv"
+DECISIONS = OUT_DIR / "doi_decisions.csv"
 USER_AGENT = "bibliographic-check/1.0"
 
-FIELDS = [
-    "Title_Key", "Title", "Author_1", "Year_Published", "Journal", "N_Prize_Rows",
-    "Match_Status", "Match_Source", "Title_Sim", "Year_Diff", "Author_Match", "Journal_Sim",
-    "Candidate_DOI", "Candidate_OpenAlex_ID", "Candidate_Title", "Candidate_Year", "Candidate_Journal",
-    "Confirmed_DOI",
-]
+FIELDS = ["Title_Key", "Title", "Authors", "Year_Published", "Journal", "N_Prize_Rows", "Award_IDs",
+          "Match_Status", "Match_Source", "Why", "Title_Sim", "Year_Diff", "Author_Match", "Journal_Sim",
+          "DOI", "OpenAlex_ID", "Pub_Type", "Pub_Title", "Pub_Authors", "Pub_Year", "Pub_Journal"]
+SELECT = "DOI,title,subtitle,issued,published-print,published-online,container-title,author,type"
+NOTICE = re.compile(r"(erratum|corrigendum|correction|retraction)\b", re.I)  # not the article itself
+PAGE_DOI = re.compile(r"\b10\.\d{4,9}/[^\s?\"”]+")
 
 
 def ascii_lower(s):
@@ -59,6 +64,22 @@ def surname(name):
     while parts and parts[-1] in {"jr", "sr", "ii", "iii", "iv"}:
         parts.pop()
     return parts[-1] if parts else ""
+
+
+def clean(text):
+    """Remove the HTML tags and codes that publishers leave in titles and journal names."""
+    return " ".join(html.unescape(re.sub(r"</?[a-z]+[^<>]*>", "", text or "")).split())
+
+
+def journal_sim(page, published):
+    a, b = title_key(page), title_key(published)
+    if not a or not b:
+        return ""
+    # Award pages shorten names: "Socius" for "Socius: Sociological Research...", "ASR", "PNAS".
+    words = [w for w in b.split() if w not in {"of", "the", "and", "in", "for"}]
+    if (len(a) > 3 and b.startswith(a + " ")) or (len(a) > 2 and "".join(w[0] for w in words).startswith(a)):
+        return 0.9
+    return difflib.SequenceMatcher(None, a, b).ratio()
 
 
 def main_title_sim(a, b):
@@ -83,11 +104,13 @@ def get_json(url, tag):
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             data = json.load(urllib.request.urlopen(req, timeout=30))
             f.write_text(json.dumps(data))
-            time.sleep(0.25)  # stay under Crossref's public rate limit
+            time.sleep(1.1)  # Crossref's public limit is one request per second
             return data
         except urllib.error.HTTPError as e:
             if e.code == 429:
                 wait = int(e.headers.get("Retry-After", "60"))
+                if wait > 300:
+                    raise RuntimeError(f"rate limited for {wait}s: {url[:80]}")
                 print(f"  rate limited; waiting {wait}s", file=sys.stderr)
                 time.sleep(min(wait, 600))
             elif e.code == 404:
@@ -95,160 +118,191 @@ def get_json(url, tag):
             else:
                 print(f"  HTTP {e.code} (attempt {attempt + 1}): {url[:120]}", file=sys.stderr, flush=True)
                 time.sleep(2 ** attempt)
+        except RuntimeError:
+            raise
         except Exception as e:
             print(f"  {type(e).__name__} (attempt {attempt + 1}): {url[:120]}", file=sys.stderr, flush=True)
             time.sleep(2 ** attempt)
     raise RuntimeError(f"failed: {url}")
 
 
-def load_articles():
-    with open(ARTICLES, newline="", encoding="utf-8") as f:
+def entry_text(r):
+    """The title, or the whole line if the page has no quotation marks to mark the title."""
+    return r["Title"] or re.sub(r"^\W*\d{4}\W*", "", r["Raw_Text"])
+
+
+def entry_key(r):
+    return title_key(entry_text(r))
+
+
+def load_winners(date):
+    """One record per different article; the same title in several prizes is merged."""
+    with open(ROOT / "data/04_apply_rules" / f"comparison_{date}" / "winner_list.csv", newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     groups = defaultdict(list)
     for r in rows:
-        groups[title_key(r["Title"])].append(r)
+        r["Text"] = entry_text(r)
+        groups[entry_key(r)].append(r)
     arts = []
     for k, rs in groups.items():
-        years = Counter(r["Year_Published"].split(".")[0] for r in rs if r["Year_Published"])
-        journals = Counter(r["Journal"] for r in rs if r["Journal"])
-        dois = [r["DOI"].strip() for r in rs if r["DOI"].strip()]
-        arts.append({
-            "Title_Key": k, "Title": rs[0]["Title"], "Author_1": rs[0]["Author_1"],
-            "Year_Published": years.most_common(1)[0][0] if years else "",
-            "Journal": journals.most_common(1)[0][0] if journals else "",
-            "N_Prize_Rows": len(rs), "DOI": dois[0] if dois else "",
-        })
+        def common(field):
+            c = Counter(r[field] for r in rs if r[field])
+            return c.most_common(1)[0][0] if c else ""
+        dois = [m[0].rstrip(".,;)").lower() for r in rs if (m := PAGE_DOI.search(r["Raw_Text"]))]
+        arts.append({"Title_Key": k, "Title": rs[0]["Text"], "Whole_Line": not rs[0]["Title"],
+                     "Authors": max((r["Authors"] for r in rs), key=len), "Year_Published": common("Year_Published"),
+                     "Journal": common("Journal"), "N_Prize_Rows": len(rs),
+                     "Award_IDs": "; ".join(sorted({r["Award_ID"] for r in rs})), "Page_DOI": dois[0] if dois else ""})
     return arts
 
 
 def score(art, cand):
-    ts = title_sim(art["Title"], cand["title"])
+    names = {surname(n) for n in cand["authors"]} - {""}
+    if art["Whole_Line"]:
+        text = f" {art['Title_Key']} "
+        ts = 1.0 if len(title_key(cand["title"])) > 15 and title_key(cand["title"]) in text else 0.0
+        am = any(f" {title_key(n)} " in text for n in names)
+    else:
+        ts = max(title_sim(art["Title"], cand["title"]), title_sim(art["Title"], cand["full_title"]))
+        # Compare spaces-free surnames, so that "De Leon" and "de León" agree.
+        page = {re.sub(r" (jr|sr|ii|iii|iv)$", "", title_key(n)).replace(" ", "") for n in art["Authors"].split(";")}
+        am = any(p.endswith(title_key(n).replace(" ", "")) for n in names for p in page if p)
     yd = ""
     if art["Year_Published"] and cand["years"]:
         yd = min(abs(int(art["Year_Published"]) - y) for y in cand["years"])
-    am = surname(art["Author_1"]) in {surname(n) for n in cand["authors"]} if art["Author_1"] else False
-    js = difflib.SequenceMatcher(None, title_key(art["Journal"]), title_key(cand["journal"])).ratio() \
-        if art["Journal"] and cand["journal"] else ""
+    js = journal_sim(art["Journal"], cand["journal"])
     return ts, yd, am, js
 
 
-def status(ts, yd, am, js):
-    year_ok = yd == "" or yd <= 2
-    if ts >= 0.93 and am and year_ok:
-        return "auto"
-    if ts >= 0.85 and am and year_ok and (js == "" or js >= 0.6):
-        return "auto"
-    if ts >= 0.6:
-        return "review"
-    return "none"
+def status(ts, yd, am, js, kind):
+    """Return (status, what is uncertain)."""
+    why = []
+    if ts < 0.93 and not (ts >= 0.85 and js != "" and js >= 0.6):
+        why.append("title differs")
+    if not am:
+        why.append("author not found")
+    if yd != "" and yd > 2:
+        why.append("year differs")
+    if js != "" and js < 0.5:
+        why.append("journal differs")
+    if kind not in ("journal-article", "article"):
+        why.append(f"not a journal article: {kind}")
+    if not why:
+        return "auto", ""
+    return ("review" if ts >= 0.6 else "none"), "; ".join(why)
 
 
-def crossref_candidates(art):
-    q = f"{art['Title']} {surname(art['Author_1'])}"
-    url = ("https://api.crossref.org/works?" + urllib.parse.urlencode({
-        "query.bibliographic": q, "rows": 5,
-        "select": "DOI,title,issued,published-print,published-online,container-title,author,type",
-    }))
-    data = get_json(url, "crossref")
-    out = []
-    for it in (data or {}).get("message", {}).get("items", []):
-        if it.get("type") not in {"journal-article", "proceedings-article", "book-chapter"}:
-            continue
-        years = {d["date-parts"][0][0] for k in ("issued", "published-print", "published-online")
-                 if (d := it.get(k)) and d.get("date-parts") and d["date-parts"][0] and d["date-parts"][0][0]}
-        out.append({
-            "doi": it["DOI"].lower(), "title": (it.get("title") or [""])[0],
-            "years": years, "journal": (it.get("container-title") or [""])[0],
-            "authors": [f"{a.get('given', '')} {a.get('family', '')}" for a in it.get("author", [])],
-        })
-    return out
+def crossref_record(it):
+    years = {d["date-parts"][0][0] for k in ("issued", "published-print", "published-online")
+             if (d := it.get(k)) and d.get("date-parts") and d["date-parts"][0] and d["date-parts"][0][0]}
+    title = clean((it.get("title") or [""])[0])
+    sub = clean((it.get("subtitle") or [""])[0])
+    full = f"{title}: {sub}" if sub and title_key(sub) not in title_key(title) else title
+    return {"doi": it["DOI"].lower(), "title": title, "full_title": full, "years": years, "type": it.get("type", ""),
+            "journal": clean((it.get("container-title") or [""])[0]),
+            "authors": [f"{a.get('given', '')} {a.get('family', '') or a.get('name', '')}".strip()
+                        for a in it.get("author", [])]}
 
 
-def openalex_candidates(art):
-    url = ("https://api.openalex.org/works?" + urllib.parse.urlencode({
-        "search": title_key(art["Title"])[:250], "per-page": 5,
-        "select": "id,doi,title,publication_year,primary_location,authorships",
-    }))
-    data = get_json(url, "oa_search")
+def crossref_by_doi(doi):
+    data = get_json("https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="/"), "crossref_doi")
+    return [crossref_record(data["message"])] if data else []
+
+
+def crossref_search(art):
+    q = art["Title"][:400] if art["Whole_Line"] else f"{art['Title']} {surname(art['Authors'].split(';')[0])}"
+    data = get_json("https://api.crossref.org/works?" + urllib.parse.urlencode(
+        {"query.bibliographic": q, "rows": 5, "select": SELECT}), "crossref")
+    wanted = {"journal-article", "proceedings-article", "book-chapter"}
+    return [crossref_record(it) for it in (data or {}).get("message", {}).get("items", []) if it.get("type") in wanted]
+
+
+def openalex_search(art):
+    data = get_json("https://api.openalex.org/works?" + urllib.parse.urlencode({
+        "search": art["Title_Key"][:250], "per-page": 5,
+        "select": "id,doi,title,publication_year,type,primary_location,authorships"}), "oa_search")
     out = []
     for w in (data or {}).get("results", []):
         src = ((w.get("primary_location") or {}).get("source") or {})
-        out.append({
-            "doi": (w.get("doi") or "").replace("https://doi.org/", "").lower(),
-            "openalex_id": w["id"], "title": w.get("title") or "",
-            "years": {w["publication_year"]} if w.get("publication_year") else set(),
-            "journal": src.get("display_name") or "",
-            "authors": [a["author"]["display_name"] for a in w.get("authorships", [])],
-        })
+        out.append({"doi": (w.get("doi") or "").replace("https://doi.org/", "").lower(),
+                    "openalex_id": w["id"].replace("https://openalex.org/", ""), "title": clean(w.get("title")),
+                    "full_title": clean(w.get("title")), "type": w.get("type") or "",
+                    "years": {w["publication_year"]} if w.get("publication_year") else set(),
+                    "journal": clean(src.get("display_name")),
+                    "authors": [a["author"]["display_name"] for a in w.get("authorships", [])]})
     return out
 
 
 def best(art, cands, source):
     scored = []
     for c in cands:
+        if NOTICE.match(c["title"]) and not NOTICE.match(art["Title"]):
+            continue
         ts, yd, am, js = score(art, c)
-        rank = ts + 0.1 * am - 0.02 * (yd if yd != "" else 0)
+        rank = ts + 0.1 * am + 0.1 * (js or 0) - 0.02 * min(yd or 0, 10) + 0.05 * (c["type"] in ("journal-article", "article"))
         scored.append((rank, ts, yd, am, js, c))
     if not scored:
-        return None
-    rank, ts, yd, am, js, c = max(scored, key=lambda x: x[0])
-    return {
-        "Match_Status": status(ts, yd, am, js), "Match_Source": source,
-        "Title_Sim": round(ts, 3), "Year_Diff": yd, "Author_Match": int(am),
-        "Journal_Sim": round(js, 3) if js != "" else "",
-        "Candidate_DOI": c["doi"], "Candidate_OpenAlex_ID": c.get("openalex_id", "").replace("https://openalex.org/", ""),
-        "Candidate_Title": c["title"],
-        "Candidate_Year": "/".join(map(str, sorted(c["years"]))), "Candidate_Journal": c["journal"],
-    }
+        return {"Match_Status": "none", "Match_Source": source, "Why": "nothing found", "Title_Sim": 0}
+    _, ts, yd, am, js, c = max(scored, key=lambda x: x[0])
+    state, why = status(ts, yd, am, js, c["type"])
+    return {"Match_Status": state, "Match_Source": source, "Why": why, "Title_Sim": round(ts, 3), "Year_Diff": yd,
+            "Author_Match": int(am), "Journal_Sim": round(js, 3) if js != "" else "", "DOI": c["doi"],
+            "OpenAlex_ID": c.get("openalex_id", ""), "Pub_Type": c["type"], "Pub_Title": c["full_title"],
+            "Pub_Authors": "; ".join(c["authors"]), "Pub_Year": min(c["years"]) if c["years"] else "",
+            "Pub_Journal": c["journal"]}
 
 
-def match_one(art):
-    if art["DOI"]:
-        return {"Match_Status": "auto", "Match_Source": "existing_doi", "Candidate_DOI": art["DOI"].lower()}
-    return best(art, crossref_candidates(art), "crossref") or {"Match_Status": "none", "Match_Source": "crossref"}
+def match_one(art, decided):
+    if art["Title_Key"] in decided:
+        doi = decided[art["Title_Key"]]
+        found = best(art, crossref_by_doi(doi), "decision") if doi != "none" else {}
+        return found | {"Match_Status": "auto", "Match_Source": "decision", "Why": "", "DOI": "" if doi == "none" else doi}
+    if art["Page_DOI"]:
+        found = best(art, crossref_by_doi(art["Page_DOI"]), "doi_on_page")
+        if found["Match_Status"] == "auto":
+            return found
+    return best(art, crossref_search(art), "crossref_search")
 
 
 def main():
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    confirmed = {}
-    if MATCHES.exists():
-        with open(MATCHES, newline="", encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                if r.get("Confirmed_DOI", "").strip():
-                    confirmed[r["Title_Key"]] = r["Confirmed_DOI"].strip()
+    if len(sys.argv) < 2:
+        raise SystemExit(__doc__)
+    decided = {}
+    if DECISIONS.exists():
+        with open(DECISIONS, newline="", encoding="utf-8") as f:
+            decided = {r["Title_Key"]: r["DOI"].strip().lower() for r in csv.DictReader(f)}
+    arts = load_winners(sys.argv[1])
+    unused = decided.keys() - {a["Title_Key"] for a in arts}
+    if unused:
+        raise SystemExit("doi_decisions.csv has titles that are not in the winner list:\n" + "\n".join(sorted(unused)))
+    if len(sys.argv) > 2:
+        arts = arts[::max(1, len(arts) // int(sys.argv[2]))]
+    print(f"{len(arts)} different articles", flush=True)
 
-    arts = load_articles()
-    print(f"{len(arts)} unique articles; matching via Crossref...")
-    results = []
+    order, searches_left = {"auto": 2, "review": 1, "none": 0}, True
+    out = []
     for n, art in enumerate(arts, 1):
-        results.append(match_one(art))
+        res = match_one(art, decided)
+        if res["Match_Status"] != "auto" and searches_left:
+            try:
+                alt = best(art, openalex_search(art), "openalex_search")
+                if (order[alt["Match_Status"]], alt["Title_Sim"]) > (order[res["Match_Status"]], res["Title_Sim"]):
+                    res = alt
+            except RuntimeError as e:
+                searches_left = "rate limited" not in str(e)
+                print(f"  OpenAlex search failed: {e}", file=sys.stderr, flush=True)
+        out.append({k: art.get(k, "") for k in FIELDS} | res)
         if n % 100 == 0:
             print(f"  {n} done", flush=True)
-
-    # OpenAlex search fallback for anything Crossref did not auto-match.
-    weak = [i for i, r in enumerate(results) if r["Match_Status"] != "auto"]
-    print(f"{len(weak)} not auto-matched by Crossref; trying OpenAlex search...")
-    for n, i in enumerate(weak, 1):
-        try:
-            oa = best(arts[i], openalex_candidates(arts[i]), "openalex_search")
-        except RuntimeError as e:
-            print(f"  skipped OpenAlex search for article {n}/{len(weak)}: {e}", file=sys.stderr)
-            continue
-        rank = {"auto": 2, "review": 1, "none": 0}
-        if oa and (rank[oa["Match_Status"]], oa["Title_Sim"]) > (rank[results[i]["Match_Status"]], results[i].get("Title_Sim", 0)):
-            results[i] = oa
-
-    out = []
-    for art, res in zip(arts, results):
-        row = {k: art.get(k, "") for k in FIELDS} | res
-        row["Confirmed_DOI"] = confirmed.get(art["Title_Key"], "")
-        out.append(row)
-    out.sort(key=lambda r: ({"review": 0, "none": 1, "auto": 2}[r["Match_Status"]], r["Title_Key"]))
-    with open(MATCHES, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
+    out.sort(key=lambda r: (-{"review": 2, "none": 1, "auto": 0}[r["Match_Status"]], r["Title_Key"]))
+    target = MATCHES if len(sys.argv) < 3 else CACHE / "test_matches.csv"
+    with open(target, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         w.writerows(out)
-    print(Counter(r["Match_Status"] for r in out), "->", MATCHES.relative_to(ROOT))
+    # The same article can appear under two spellings of its title; its DOI shows it is one.
+    print(len({r["DOI"] or r["Title_Key"] for r in out}), "different articles once equal DOIs are merged")
+    print(dict(Counter(r["Match_Status"] for r in out)), "->", target.relative_to(ROOT))
 
 
 if __name__ == "__main__":

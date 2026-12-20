@@ -21,6 +21,9 @@ Prize-winning journal articles published in English, for prizes announced by Dec
 | European Sociological Review Best Article of the Year | `esr_best_article` |
 | Socio-Economic Review Best Article Prize | `sase_ser_best_article` |
 | British Journal of Sociology (BJS) Prize | `bjs_prize` |
+| BSA Climate Change Study Group Article Prize (2012-2018) | `bsa_climate_article` |
+
+The American Sociological Association (ASA) prizes are listed in `data/awards.csv`.
 
 ## Prizes considered and excluded
 
@@ -34,9 +37,12 @@ Prize-winning journal articles published in English, for prizes announced by Dec
 | BSA Race & Ethnicity Study Group Paper Prize | Unpublished papers |
 | BSA Philip Abrams Memorial Prize; Foundation for the Sociology of Health and Illness Book Prize | Books |
 | BSA Phil Strong Memorial Prize | Research funding, not an article prize |
+| ASA Ida B. Wells-Troy Duster Award | Early-career only |
+| ASA Hacker-Mullins Student Paper Award | Graduate students only |
+| ASA Robert K. Merton Award | Books |
 | ASA Junior Theorist Award | Excluded by Lydia Camp, December 19, 2026 |
 
 ## Still open
 
-- **BSA Climate Change Study Group Article Prize (2012-2018):** approved by Lydia Camp on December 19, 2026; not yet added to `awards.csv` or `articles.csv`.
+- **Two ASA prizes added under the rule, waiting for Lydia Camp to confirm:** the Star-Nelkin Paper Award (`skat_star_nelkin`) and the Indigenous Peoples and Native Nations Best Publication Award (`indigenous_best_publication`, article years only).
 - **European Academy of Sociology Prize for Best Article:** the full list of winners has not been obtained.
