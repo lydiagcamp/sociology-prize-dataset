@@ -9,7 +9,7 @@
 | `Subfield` | ASA section or subfield the award belongs to |
 | `Title` | Article title |
 | `Author_1`...`Author_9` | Author names in order; blank if the article has fewer authors |
-| `Author_1_Gender`...`Author_9_Gender` | Gender code for the corresponding author: `male`, `female`, `nonbinary`, `unknown` (researched but undeterminable), or blank (no such author, or not coded: 220 authors still to do, plus those of the 85-author article) |
+| `Author_1_Gender`...`Author_9_Gender` | Gender code for the corresponding author: `male`, `female`, `nonbinary`, `unknown` (researched but undeterminable), or blank (no such author, or not coded: 215 authors still to do, plus those of the 85-author article) |
 | `Year_Won` | Year the prize was awarded |
 | `Year_Published` | Year the article was first published, online or in print (the earlier of the publisher's dates) |
 | `Journal` | Journal of publication, with one spelling per journal (193 distinct journals) |
@@ -57,6 +57,19 @@ Has the same columns as `awards.csv`, plus `Drop_Reason` and `Drop_Date`.
 
 Gender codes (`male`/`female`/`nonbinary`/`unknown`) were assigned via a genderize.io + manual-review process. See [`04_gender_coding.md`](04_gender_coding.md) for the full methodology and its limitations.
 
+## `data/04_gender/`: files used by step 4
+
+| File | Description |
+|---|---|
+| `author_name_pairs.csv` | Pairs of similar names found in the last run of step 4a, with OpenAlex IDs, ORCIDs and the verdict. Empty but for the pairs kept apart once the names are clean |
+| `author_names.csv` | Each spelling that was replaced (`Listed_As`), the spelling used (`Use`), the reason and the evidence |
+| `hand_codes.csv` | Authors looked up by hand: `Gender`, when it was checked, and the `Source` (a link, or `not recorded`). It combines the original review list with the corrections of November 2026 |
+| `earlier_codes.csv` | The gender code of each author before the December 2026 rerun, kept for comparison |
+| `articles_changes_2026-12-20_names.csv` | The 15 names changed in `articles.csv` by step 4a, and the 5 gender codes filled in as a result |
+| `rerun_<date>/` | Results of steps 4b and 4c: `raw_answers.json`, `scores.csv`, `comparison.csv`, `uncertain_names.csv` and `articles_proposed.csv`, explained at the top of each script |
+
+The two files below are from November 2026 and are kept for the record.
+
 ## `data/04_gender/genderize_rerun.csv` (852 rows — one per first name)
 
 Scores from the November 2026 genderize.io rerun. `articles.csv` was not changed by it, and the winners added on December 20, 2026 are not in it. Fourteen first names are no longer used in `articles.csv` after later name corrections.
@@ -71,7 +84,7 @@ Scores from the November 2026 genderize.io rerun. `articles.csv` was not changed
 
 ## `data/04_gender/genderize_comparison.csv` (1,465 rows — one per author name)
 
-Compares the code in `articles.csv` with the rerun and the original run. Made before the winners of December 20, 2026 were added; it will be remade once they are coded.
+Compares the code in `articles.csv` with the rerun and the original run. Made before the winners of December 20, 2026 were added.
 
 | Column | Description |
 |---|---|
@@ -167,5 +180,5 @@ The original genderize.io results (`gender_lookup.csv`) and the names researched
 - The sample covers journal articles only. Books found in review, book chapters (including chapters in recurring book series), and reports are logged in `dropped_rows.csv`.
 - Book winners excluded when the dataset was built were not stored as rows; `dropped_rows.csv` holds only the one book found later. A percentage of books dropped has not been computed; it requires counting the books in `extracted_winners.csv`.
 - The Reinhard Bendix Prize was removed as a graduate student paper award (24 rows). Eligibility rules for the other prizes have not all been checked, and `Selection_Criteria_Text` is blank in `awards.csv`.
-- Author name variants were merged in the November 2026 data review, with each change recorded in `Notes`. The 1,693 names approximate people, and the variants of the authors added on December 20, 2026 have not been checked: a name change with no similar spelling would not have been detected, and two people sharing one exact name would be counted once.
+- Author name variants were merged in the November 2026 data review, with each change recorded in `Notes`. Step 4a checked all names again on December 20, 2026 and replaced ten more spellings. The 1,683 names approximate people: a name change with no similar spelling would not have been detected, and two people sharing one exact name would be counted once.
 - A few journal names are short forms of the official title (e.g. Socius, Labor), and titles and journal names generally omit commas.

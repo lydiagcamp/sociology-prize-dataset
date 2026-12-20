@@ -4,7 +4,7 @@ A dataset of sociology article prizes and the articles that won them, built to s
 
 **Sample:** prize-winning journal articles published in English, excluding student-only and early-career-only prizes, for prizes announced by December 31, 2026. Honorable mentions and runners-up are included and flagged.
 
-**Status:** in progress. `data/articles.csv` now holds every winner found, but 220 of its 1,693 authors still need a gender code, and the final random check has not been done.
+**Status:** in progress. `data/articles.csv` now holds every winner found, but 215 of its 1,683 authors still need a gender code, and the final random check has not been done.
 
 ## The dataset
 
@@ -39,7 +39,7 @@ Each step reads the files of the step before and writes its own, so every step c
 | 1. Collect the winners | Save dated copies of the prize pages and read the winners from them | `code/01a` to `01d`; `data/01_winner_pages/` | Done |
 | 2. Apply the rules | Build the winner list from the pages and the decision log, then compare it with the dataset | `code/02a`, `02b`, `02c`; `data/02_apply_rules/` | Done |
 | 3. Add the metadata | Find DOI, journal and year in Crossref and OpenAlex, fix gaps and errors, then update `articles.csv` | `code/03a` to `03d`; `data/03_metadata/` | Done; `articles.csv` updated on December 20, 2026. 4 articles have no DOI |
-| 4. Code gender | genderize.io, then check uncertain names by hand | `code/04a`, `04b`; `data/04_gender/`; [`docs/04_gender_coding.md`](docs/04_gender_coding.md) | Next: 220 authors to code |
+| 4. Code gender | Give each author one spelling, run genderize.io, then look up uncertain names by hand | `code/04a`, `04b`, `04c`; `data/04_gender/`; [`docs/04_gender_coding.md`](docs/04_gender_coding.md) | Next: 215 authors to code |
 | 5. Random check | Check about 10% of the final dataset by hand | no files yet | Not started |
 | 6. Freeze the dataset | Save a final version that no longer changes | no files yet | Not started |
 
@@ -87,8 +87,9 @@ Expected: every article is settled, 35 of the 1,231 titles by a decision in `dat
 | 3c | `python3 code/03c_compare_metadata.py 2027-01-15` | Lists where the publisher record and `articles.csv` differ. Changes no data |
 | 3d | `python3 code/03d_build_articles.py 2027-01-15` | Writes the proposed new table and its changes. **By hand:** read `articles_changes.csv`. If you approve, save a dated copy of it and replace `articles.csv` with `articles_proposed.csv` |
 | 3b | `python3 code/03b_pull_openalex.py` | **Changes `data/articles.csv`:** fills blank DOIs and adds an `OpenAlex_ID` column. Still reads files from an earlier version of step 3a, so do not run it yet |
-| 4a | `python3 code/04a_genderize_names.py` | Needs a genderize.io key in `GENDERIZE_API_KEY`. **By hand:** research the names marked `Needs_Review` and enter the codes |
-| 4b | `python3 code/04b_compare_gender_codes.py` | Check the disagreements it prints |
+| 4a | `python3 code/04a_clean_author_names.py` | Run it right after 3d. It gives each author one spelling in `articles_proposed.csv`. Read `data/04_gender/author_name_pairs.csv`, then replace `articles.csv` as in 3d |
+| 4b | `python3 code/04b_genderize_names.py 2027-01-15` | Sends each first name to genderize.io. Needs a key in `GENDERIZE_API_KEY`. Answers are saved, so using the same date again costs nothing |
+| 4c | `python3 code/04c_apply_hand_codes.py 2027-01-15` | Applies the hand-checked codes. **By hand:** look up each author marked `look up` in `uncertain_names.csv`, add a row to `data/04_gender/hand_codes.csv`, and rerun until it says that every author has a code. Then replace `articles.csv` with the `articles_proposed.csv` in `data/04_gender/rerun_<date>/` |
 
 ## The decision log
 
@@ -101,7 +102,7 @@ The winner list can be rebuilt from the saved pages and the decision log. `artic
 - **The first list of winners** was copied by hand from the prize pages. The step 1 and 2 scripts were written later. They read the winners from the pages without using that list, and then compare the two.
 - **Adding and removing articles** is a human decision, recorded in the decision log.
 - **DOIs** were mostly matched automatically. Step 3a finds them from the prize pages alone, and its results are in `data/03_metadata/winner_matches.csv`. An earlier round, whose script was not kept, is in `data/03_metadata/doi_review.csv`. Corrections are recorded in the `Notes` column of `articles.csv`.
-- **Uncertain genders** were researched person by person. The codes are in `data/04_gender/original_run/`, but the sources consulted were not recorded.
+- **Uncertain genders** were researched person by person. The codes are in `data/04_gender/hand_codes.csv`. Only 8 of the 196 have a link to the source so far.
 - **Websites change.** Pages fetched on another day can differ, which is why dated copies are kept, with the address and time of each in `manifest.csv`.
 
 Open tasks are in [`docs/next_steps.md`](docs/next_steps.md).

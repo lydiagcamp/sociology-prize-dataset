@@ -10,14 +10,14 @@ Updated December 20, 2026. Step numbers match the README.
 ## Step 3: metadata
 
 - **Confirm the DOIs chosen by Claude:** rows in `doi_decisions.csv` marked "not yet confirmed".
-- **Check author names added on December 20, 2026** for different spellings of the same person, for example Jean-Philippe Cointet, who is spelled "Jean-Phillipe" in the 2018 `religion_distinguished` row.
 - **Mueller, *Producing Colorblindness*:** check whether it appeared online in 2016; `Year_Published` is 2017.
 - **Partly verified citations:** Silver (*Review* 1995) and Facio (*Global Development Studies* 1998), see `Notes`.
 - **Step 3b** still needs to be adapted to the new files, then run.
 
 ## Step 4: gender
 
-- **Code the 220 authors without a gender code:** adapt `04a` and `04b` to leave out the 85-author article (decision R12), run `04a_genderize_names.py`, then research the uncertain names by hand.
+- **Rerun all first names:** run `04b` and `04c`, then look up the authors marked `look up` in `uncertain_names.csv`.
+- **Add the missing links:** 188 of the 196 rows in `hand_codes.csv` have no source recorded.
 
 ## Steps 5 and 6
 
