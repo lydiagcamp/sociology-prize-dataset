@@ -13,7 +13,7 @@
 | `Year_Won` | Year the prize was awarded |
 | `Year_Published` | Year the article was first published, online or in print (the earlier of the publisher's dates) |
 | `Journal` | Journal of publication, with one spelling per journal (162 distinct journals) |
-| `DOI` | Digital Object Identifier, where available |
+| `DOI` | Digital Object Identifier, where available (1,055 of 1,059 articles). Mostly matched automatically through Crossref and OpenAlex; not yet checked by hand |
 | `Prize_Type` | Award category/type as named on the award's own page (e.g. "Winner", "Best Article Award") |
 | `Prize_Rank` | `Prize_Type` collapsed into three categories: `Winner`, `Honorable Mention`, `Runner-up` |
 | `Author_Count` | Number of authors on the article |
@@ -84,6 +84,10 @@ Compares the code in `articles.csv` with the rerun and the original run.
 | `Original_Manual_Code` | Code from the original manual review, where the person was reviewed |
 | `Corrected_In_Review` | `True` if the code was corrected in the November 2026 data review |
 | `Main_Matches_Rerun` | `True` if `Main_Code` equals `Rerun_Gender` |
+
+## `openalex/doi_review.csv` (1,059 rows — one per unique article)
+
+The DOI proposed for each article in December 2026 and the publisher record it was matched to. `Review_Group` is `strong_match`, `flagged` (a title, author or journal difference; records compared, links not opened), `previously_confirmed`, `already_in_articles`, or `unresolved` (no DOI found). `Flag` gives the reason for a flag. `Approved` is unused.
 
 ## Known limitations
 

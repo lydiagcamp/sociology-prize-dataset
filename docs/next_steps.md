@@ -12,7 +12,7 @@ Open items after the data review of November 2, 2026.
 
 ## Articles
 
-- **Mueller, *Producing Colorblindness*:** `Year_Published` 2017 comes from the erratum (online April 2017). Check the article's Oxford Academic page, which would also give its DOI. Use the earlier year if it first appeared online in 2016.
+- **Mueller, *Producing Colorblindness*:** DOI added from the publisher's page (not registered at doi.org). `Year_Published` 2017 is the print issue year. Check the online publication date on the Oxford Academic page and use the earlier year if it first appeared online in 2016.
 - **Partly verified citations:** Silver (*Review* 1995) and Facio (*Global Development Studies* 1998) rest on limited sources, recorded in `Notes`.
 
 ## Documentation and outputs
