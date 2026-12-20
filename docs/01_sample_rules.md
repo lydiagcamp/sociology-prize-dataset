@@ -44,5 +44,5 @@ The American Sociological Association (ASA) prizes are listed in `data/awards.cs
 
 ## Still open
 
-- **Two ASA prizes added under the rule, waiting for Lydia Camp to confirm:** the Star-Nelkin Paper Award (`skat_star_nelkin`) and the Indigenous Peoples and Native Nations Best Publication Award (`indigenous_best_publication`, article years only).
+- **Two ASA prizes added under the rule, confirmed by Lydia Camp:** the Star-Nelkin Paper Award (`skat_star_nelkin`) and the Indigenous Peoples and Native Nations Best Publication Award (`indigenous_best_publication`, article years only).
 - **European Academy of Sociology Prize for Best Article:** the full list of winners has not been obtained.

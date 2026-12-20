@@ -36,7 +36,7 @@ archive/           files no longer used
 | 2. Choose the prizes | List the prizes and record why any are excluded | `data/awards.csv`, `data/02_prizes/`, `docs/01_sample_rules.md` | Nearly done: a few prizes undecided |
 | 3. Collect the winners | Save dated copies of the prize pages and read the winners from them | `code/03a` to `03d`; `data/03_winner_pages/` | Done, except one European prize whose list is missing |
 | 4. Apply the rules | Build the winner list from the pages and the decision log, then compare it with the dataset | `code/04a`, `04b`, `04c`; `data/04_apply_rules/` | List built; 147 of its winners still to be added to `articles.csv` |
-| 5. Add the metadata | Find DOI, journal and year in Crossref and OpenAlex, then fix gaps and errors | `code/05a` to `05c`; `data/05_metadata/` | DOIs found for the whole new list except 4 articles that have none; `articles.csv` not updated yet |
+| 5. Add the metadata | Find DOI, journal and year in Crossref and OpenAlex, then fix gaps and errors | `code/05a` to `05d`; `data/05_metadata/` | DOIs found for the whole new list except 4 articles that have none; the proposed new `articles.csv` is waiting for approval |
 | 6. Code gender | genderize.io, then check uncertain names by hand | `code/06a`, `06b`; `data/06_gender/`; [`docs/06_gender_coding.md`](docs/06_gender_coding.md) | Done for current articles; waiting winners not started |
 | 7. Random check | Check about 10% of the final dataset by hand | no files yet | Not started |
 | 8. Freeze the dataset | Save a final version that no longer changes | no files yet | Not started |
@@ -60,16 +60,17 @@ python3 code/04c_build_winner_list.py 2026-12-19
 python3 code/06b_compare_gender_codes.py
 ```
 
-Expected: 1,552 entries read from the ASA pages and 147 from the European pages, plus 2 added from the decision log. These 1,701 entries become a list of **1,381 winning entries** (1,191 different articles) in `data/04_apply_rules/comparison_2026-12-19/winner_list.csv`. Compared with `articles.csv`, 1,232 rows have the same award, year and rank, 2 differ in rank, 147 are new, and 1 article in the dataset is not on any saved page. Differences in authors, publication year and journal are not counted here; step 5 settles those.
+Expected: 1,552 entries read from the ASA pages and 147 from the European pages, plus 2 added from the decision log. These 1,701 entries become a list of **1,380 winning entries** (1,190 different articles) in `data/04_apply_rules/comparison_2026-12-19/winner_list.csv`. Compared with `articles.csv`, 1,231 rows have the same award, year and rank, 2 differ in rank, 147 are new, and 2 are only in `articles.csv`: one is not on any saved page, and one was left out because it is in French. Differences in authors, publication year and journal are not counted here; step 5 settles those.
 
 **Rebuild the DOI matches.** This needs the internet, takes about 30 minutes, and does not change the two main tables:
 
 ```
 python3 code/05a_match_articles.py 2026-12-19
 python3 code/05c_compare_metadata.py 2026-12-19
+python3 code/05d_build_articles.py 2026-12-19
 ```
 
-Expected: every article is settled, 36 of the 1,214 titles by a decision in `data/05_metadata/doi_decisions.csv`. (Some articles appear under two spellings of their title, so 1,214 titles are 1,191 articles.) Where both have a DOI, 1,224 of 1,230 rows agree with `articles.csv`. Crossref and OpenAlex change over time, so a later run may differ slightly.
+Expected: every article is settled, 35 of the 1,213 titles by a decision in `data/05_metadata/doi_decisions.csv`. (Some articles appear under two spellings of their title, so 1,213 titles are 1,190 articles.) Where both have a DOI, 1,223 of 1,229 rows agree with `articles.csv`. Crossref and OpenAlex change over time, so a later run may differ slightly. The last command writes the proposed new table, `data/05_metadata/articles_proposed.csv` (1,381 rows), and a list of every change.
 
 **Collect everything again.** Use a new date, so the old copies are kept:
 
@@ -83,6 +84,7 @@ Expected: every article is settled, 36 of the 1,214 titles by a decision in `dat
 | 4c | `python3 code/04c_build_winner_list.py 2027-01-15` | Check `left_out.csv` and `list_vs_articles.csv`. It stops if a decision no longer fits the pages |
 | 5a | `python3 code/05a_match_articles.py 2027-01-15` | About 30 minutes the first time. **By hand:** settle each row marked `review` or `none` in `data/05_metadata/winner_matches.csv` by adding a row to `data/05_metadata/doi_decisions.csv`, then rerun |
 | 5c | `python3 code/05c_compare_metadata.py 2027-01-15` | Lists where the publisher record and `articles.csv` differ. Changes no data |
+| 5d | `python3 code/05d_build_articles.py 2027-01-15` | Writes the proposed new table and its changes. **By hand:** read `articles_changes.csv` before replacing `articles.csv` |
 | 5b | `python3 code/05b_pull_openalex.py` | **Changes `data/articles.csv`:** fills blank DOIs and adds an `OpenAlex_ID` column. Not yet run on the current data |
 | 6a | `python3 code/06a_genderize_names.py` | Needs a genderize.io key in `GENDERIZE_API_KEY`. **By hand:** research the names marked `Needs_Review` and enter the codes |
 | 6b | `python3 code/06b_compare_gender_codes.py` | Check the disagreements it prints |

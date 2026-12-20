@@ -111,7 +111,7 @@ One folder per date under `asa/` and `european/`. `manifest.csv` gives each page
 | `asa_winners_on_hold.csv` | Winners missing from the data: 89 marked `add`, 5 marked `leave out` with the reason |
 | `european_winners_on_hold.csv` | 12 European winners waiting to be added |
 
-## `data/04_apply_rules/decisions.csv` (50 rows — one per decision)
+## `data/04_apply_rules/decisions.csv` (54 rows — one per decision)
 
 | Column | Description |
 |---|---|
@@ -123,7 +123,7 @@ One folder per date under `asa/` and `european/`. `manifest.csv` gives each page
 | `Decision`, `Reason`, `Evidence` | What was decided, why, and the source |
 | `Decided_By`, `Decision_Date` | Who decided and when; "not recorded" or blank if it was not written down at the time |
 
-## `data/05_metadata/winner_matches.csv` (1,214 rows — one per different title in the winner list)
+## `data/05_metadata/winner_matches.csv` (1,213 rows — one per different title in the winner list)
 
 Written by step 5a from the winner list, without using `articles.csv`.
 
@@ -140,13 +140,17 @@ Written by step 5a from the winner list, without using `articles.csv`.
 | `Pub_Type`, `Pub_Title`, `Pub_Authors`, `Pub_Journal` | From the publisher record |
 | `Pub_Year` | The earliest date in the publisher record, online or in print |
 
-## `data/05_metadata/doi_decisions.csv` (36 rows)
+## `data/05_metadata/doi_decisions.csv` (35 rows)
 
 DOIs chosen by hand for articles that step 5a could not match safely. `DOI` is `none` if the article has no DOI. `Reason`, `Decided_By` and `Decision_Date` record why, who and when.
 
 ## `data/05_metadata/metadata_vs_articles.csv`
 
 Written by step 5c: each field where the publisher record and `articles.csv` differ.
+
+## `data/05_metadata/articles_proposed.csv` (1,381 rows) and `articles_changes.csv`
+
+Written by step 5d. `articles_proposed.csv` has the same columns as `articles.csv` and will replace it once approved. `articles_changes.csv` lists every row `added`, `changed` or `removed`, and any row `kept, not on a saved page`. Gender is blank for authors not yet coded.
 
 ## `data/05_metadata/article_matches.csv` (1,059 rows)
 
