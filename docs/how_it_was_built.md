@@ -27,7 +27,7 @@ Each step reads the files of the step before and writes its own, so every step c
 | 3. Add the metadata | Find each article's DOI, journal and year in Crossref and OpenAlex, then build the table | `code/03a`, `03b`; `data/03_metadata/` | Done. 4 articles have no DOI |
 | 4. Clean names, titles and journals | Same style rules for every row, and one spelling per person | `code/04a`; `data/04_clean/` | Done |
 | 5. Code gender | Run genderize.io on every first name, then look up uncertain names by hand; write `data/articles.csv` | `code/05a`, `05b`; `data/05_gender/`; [`docs/05_gender_coding.md`](05_gender_coding.md) | Done: 1,675 authors coded |
-| 6. Random check | Check about 10% of the final dataset by hand | no files yet | Not started |
+| 6. Random check | Draw 160 of the 14,587 cells that can be checked, with a fixed seed, and check each one by hand. 0 or 1 wrong cells means, with 95% confidence, that fewer than 3% of all cells are wrong | `code/06a` (run on its own, after `run_all.py`); `data/06_random_check/` | Sample drawn; checking by hand |
 | 7. Freeze the dataset | Save a final version that no longer changes | no files yet | Not started |
 
 After the freeze: 8, code the methods of each article; 9, descriptive results.
