@@ -4,7 +4,7 @@
 
 | Column | Description |
 |---|---|
-| `Award_ID` | Slug identifying the award; joins to `awards.csv` |
+| `Award_ID` | ID for the award; joins to `awards.csv` |
 | `Award_Name` | Full name of the award/prize |
 | `Subfield` | ASA section or subfield the award belongs to |
 | `Title` | Article title |
