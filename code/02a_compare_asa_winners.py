@@ -1,14 +1,14 @@
-"""Step 4a. Compare the winners extracted from the ASA pages with data/articles.csv.
+"""Step 2a. Compare the winners extracted from the ASA pages with data/articles.csv.
 
-Usage, from the project root:  python3 code/04a_compare_asa_winners.py YYYY-MM-DD
-Run code/03c_extract_asa_winners.py first. Changes no data. Within each award, pairs
+Usage, from the project root:  python3 code/02a_compare_asa_winners.py YYYY-MM-DD
+Run code/01c_extract_asa_winners.py first. Changes no data. Within each award, pairs
 each extracted entry with the recorded article whose title is closest, then
-writes to data/04_apply_rules/comparison_<date>/:
+writes to data/02_apply_rules/comparison_<date>/:
   asa_winner_comparison.csv  one row per entry or article, with Status
       matched              on the page and in the data
       on_page_not_in_data  listed on the page, not recorded for that award
       in_data_not_on_page  recorded, no entry on the page pairs with it
-      logged_as_dropped    listed, and already excluded in data/04_apply_rules/dropped_rows.csv
+      logged_as_dropped    listed, and already excluded in data/02_apply_rules/dropped_rows.csv
   asa_field_differences.csv  matched pairs where a field differs
 """
 import csv
@@ -89,8 +89,8 @@ def differences(e, a):
 
 
 def main():
-    folder = Path("data/03_winner_pages/asa") / sys.argv[1]
-    out = Path("data/04_apply_rules") / f"comparison_{sys.argv[1]}"
+    folder = Path("data/01_winner_pages/asa") / sys.argv[1]
+    out = Path("data/02_apply_rules") / f"comparison_{sys.argv[1]}"
     out.mkdir(parents=True, exist_ok=True)
     entries, articles, dropped = defaultdict(list), defaultdict(list), defaultdict(list)
     for r in read(folder / "extracted_winners.csv"):
@@ -98,7 +98,7 @@ def main():
     for r in read("data/articles.csv"):
         if r["ASA"] == "1":
             articles[r["Award_ID"]].append(r)
-    for r in read("data/04_apply_rules/dropped_rows.csv"):
+    for r in read("data/02_apply_rules/dropped_rows.csv"):
         dropped[r["Award_ID"]].append(r["Title"])
 
     results, diffs = [], []

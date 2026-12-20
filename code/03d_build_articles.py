@@ -1,16 +1,16 @@
-"""Step 5d. Build the proposed new articles table. Does not change data/articles.csv.
+"""Step 3d. Build the proposed new articles table. Does not change data/articles.csv.
 
-Usage, from the project root:  python3 code/05d_build_articles.py YYYY-MM-DD
-Combines the winner list (step 4c), the publisher details (step 5a) and the current
+Usage, from the project root:  python3 code/03d_build_articles.py YYYY-MM-DD
+Combines the winner list (step 2c), the publisher details (step 3a) and the current
 data/articles.csv, whose hand-checked titles, names and gender codes are kept.
   - an entry already in articles.csv keeps its row; only Prize_Rank, DOI and
     Year_Published are updated (decisions R08 to R10)
   - a new entry for an article already in the table copies that article's details
   - any other new entry is filled from the publisher record, or from the prize page
     if there is no record
-Gender is filled only for authors who already have a code; the rest wait for step 6.
+Gender is filled only for authors who already have a code; the rest wait for step 4.
 
-Writes in data/05_metadata/:
+Writes in data/03_metadata/:
   articles_proposed.csv   the proposed table, same columns as articles.csv
   articles_changes.csv    every row added, changed, removed or left unconfirmed
 """
@@ -21,9 +21,9 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-compare = importlib.import_module("04a_compare_asa_winners")
-match = importlib.import_module("05a_match_articles")
-OUT = Path("data/05_metadata")
+compare = importlib.import_module("02a_compare_asa_winners")
+match = importlib.import_module("03a_match_articles")
+OUT = Path("data/03_metadata")
 SLOTS = range(1, 10)
 # Typing faults in the publisher record where the prize page has a fault too
 TITLE_FIXES = {"dead of Helmand1": "dead of Helmand", "ofGabrielTardes": "of Gabriel Tardes"}
@@ -67,7 +67,7 @@ def new_title(m):
 
 
 def main():
-    folder = Path("data/04_apply_rules") / f"comparison_{sys.argv[1]}"
+    folder = Path("data/02_apply_rules") / f"comparison_{sys.argv[1]}"
     current = compare.read("data/articles.csv")
     fields = list(current[0])
     awards = {a["Award_ID"]: a for a in compare.read("data/awards.csv")}
@@ -125,7 +125,6 @@ def main():
                 codes[match.title_key(a[f"Author_{n}"])][a[f"Author_{n}_Gender"]] += 1
 
     # New rows
-    no_code = set()
     for e in unpaired:
         m, award = found[match.entry_key(e)], awards[e["Award_ID"]]
         row = dict.fromkeys(fields, "") | {
@@ -147,11 +146,11 @@ def main():
             if len(names) > len(SLOTS):
                 row["Notes"] = f"{len(names)} authors; only the first {len(SLOTS)} are listed"
             details[m["DOI"] or m["Title_Key"]] = row
-        no_code |= {row[f"Author_{n}"] for n in SLOTS if row[f"Author_{n}"] and not row[f"Author_{n}_Gender"]}
         note("added", row, "article already in the table for another prize" if same else "new article")
         last = max((i for i, r in enumerate(rows) if r["Award_ID"] == row["Award_ID"]), default=len(rows) - 1)
         rows.insert(last + 1, row)
 
+    no_code = {r[f"Author_{n}"] for r in rows for n in SLOTS if r[f"Author_{n}"] and not r[f"Author_{n}_Gender"]}
     with open(OUT / "articles_proposed.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()

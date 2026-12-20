@@ -1,8 +1,8 @@
-"""Step 4c. Build the list of prize-winning articles from the web pages and the decision log.
+"""Step 2c. Build the list of prize-winning articles from the web pages and the decision log.
 
-Usage, from the project root:  python3 code/04c_build_winner_list.py YYYY-MM-DD
+Usage, from the project root:  python3 code/02c_build_winner_list.py YYYY-MM-DD
 Run 03c and 03d first. Reads their two extracted_winners.csv files and
-data/04_apply_rules/decisions.csv. articles.csv is read only at the end, to
+data/02_apply_rules/decisions.csv. articles.csv is read only at the end, to
 report how the new list compares with it; it is never changed.
 
   1. Automatic rule: keep entries that name an article (types article,
@@ -12,7 +12,7 @@ report how the new list compares with it; it is never changed.
      points to its page entry with Entry_Text, some words that occur in exactly
      one entry of that award. The script stops if it finds none or several.
 
-Writes to data/04_apply_rules/comparison_<date>/:
+Writes to data/02_apply_rules/comparison_<date>/:
   winner_list.csv       one row per prize-winning article, as printed on the page
                         plus the decisions; Decision_IDs names those applied
   left_out.csv          every page entry not used, and why
@@ -25,7 +25,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-compare = importlib.import_module("04a_compare_asa_winners")
+compare = importlib.import_module("02a_compare_asa_winners")
 
 KEEP = {"article", "article_unquoted", "title_only"}
 WHY_OUT = {"book": "book", "chapter": "book chapter", "no_award": "no award given that year",
@@ -39,7 +39,7 @@ def apply(decisions, entries):
     out = {id(e): WHY_OUT[e["Type"]] for e in entries if e["Type"] not in KEEP}
     for d in decisions:
         if d["Action"] not in ("exclude", "add", "correct"):
-            continue  # rules and whole-prize decisions are applied in steps 1 and 2
+            continue  # rules and whole-prize decisions are applied in step 0
         if d["Action"] == "add" and not d["Entry_Text"]:
             entries.append(dict.fromkeys(FIELDS, "") | {
                 "Award_ID": d["Award_ID"], "Year_Won": d["Year_Won"], "Rank": d["Rank"], "Title": d["Title"],
@@ -63,13 +63,13 @@ def apply(decisions, entries):
 
 def main():
     date = sys.argv[1]
-    folder = Path("data/04_apply_rules") / f"comparison_{date}"
+    folder = Path("data/02_apply_rules") / f"comparison_{date}"
     folder.mkdir(parents=True, exist_ok=True)
     entries = [e for part in ("asa", "european")
-               for e in compare.read(Path("data/03_winner_pages") / part / date / "extracted_winners.csv")]
+               for e in compare.read(Path("data/01_winner_pages") / part / date / "extracted_winners.csv")]
     for e in entries:
         e["Page_File"] = e["File"]
-    out = apply(compare.read("data/04_apply_rules/decisions.csv"), entries)
+    out = apply(compare.read("data/02_apply_rules/decisions.csv"), entries)
     kept = [e for e in entries if id(e) not in out]
     blank = [e["Raw_Text"][:90] for e in kept if not e["Title"] and e["Type"] != "article_unquoted" or not e["Year_Won"]]
     if blank:

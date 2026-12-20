@@ -1,7 +1,7 @@
-"""Step 3b. Save a dated copy of the pages that list European prize winners.
+"""Step 1b. Save a dated copy of the pages that list European prize winners.
 
-Usage, from the project root:  python3 code/03b_fetch_european_pages.py [YYYY-MM-DD]
-Pages go to data/03_winner_pages/european/<date>/, with manifest.csv recording the
+Usage, from the project root:  python3 code/01b_fetch_european_pages.py [YYYY-MM-DD]
+Pages go to data/01_winner_pages/european/<date>/, with manifest.csv recording the
 URL, time, HTTP status and SHA-256 of each. Pages already saved are not refetched.
 The SASE page is an Internet Archive copy because sase.org was down on 2026-12-19.
 """
@@ -31,7 +31,7 @@ PAGES = {
 KEYS = re.compile(rb"AIza[0-9A-Za-z_-]{35}")  # Google keys some sites print in their pages; blanked before saving
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; award-page-archiver/1.0)"}
 
-out = Path("data/03_winner_pages/european") / (sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat())
+out = Path("data/01_winner_pages/european") / (sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat())
 out.mkdir(parents=True, exist_ok=True)
 manifest = out / "manifest.csv"
 old = {}

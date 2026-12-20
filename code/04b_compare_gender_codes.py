@@ -1,8 +1,8 @@
-"""Step 6b. Compare the gender codes in data/articles.csv with the genderize.io rerun and
-with the original lookup and manual-review files in data/06_gender/original_run/.
+"""Step 4b. Compare the gender codes in data/articles.csv with the genderize.io rerun and
+with the original lookup and manual-review files in data/04_gender/original_run/.
 Read-only with respect to articles.csv.
 
-Output: data/06_gender/genderize_comparison.csv
+Output: data/04_gender/genderize_comparison.csv
     One row per author name in articles.csv.
 """
 
@@ -13,9 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_CSV = ROOT / "data" / "articles.csv"
-RERUN_CSV = ROOT / "data" / "06_gender" / "genderize_rerun.csv"
-OUTPUT_CSV = ROOT / "data" / "06_gender" / "genderize_comparison.csv"
-ORIG_DIR = ROOT / "data" / "06_gender" / "original_run"
+RERUN_CSV = ROOT / "data" / "04_gender" / "genderize_rerun.csv"
+OUTPUT_CSV = ROOT / "data" / "04_gender" / "genderize_comparison.csv"
+ORIG_DIR = ROOT / "data" / "04_gender" / "original_run"
 
 
 def token(author):

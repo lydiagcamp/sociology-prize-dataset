@@ -1,7 +1,7 @@
-"""Step 3a. Save a dated copy of every ASA award page listed in data/awards.csv.
+"""Step 1a. Save a dated copy of every ASA award page listed in data/awards.csv.
 
-Usage, from the project root:  python3 code/03a_fetch_asa_pages.py [YYYY-MM-DD]
-Pages go to data/03_winner_pages/asa/<date>/, with manifest.csv recording the URL,
+Usage, from the project root:  python3 code/01a_fetch_asa_pages.py [YYYY-MM-DD]
+Pages go to data/01_winner_pages/asa/<date>/, with manifest.csv recording the URL,
 time, HTTP status and SHA-256 of each. Pages already saved are not refetched.
 """
 import csv
@@ -19,7 +19,7 @@ KEYS = re.compile(rb"AIza[0-9A-Za-z_-]{35}")  # Google keys some sites print in 
 PAUSE = 1.0  # seconds between requests
 
 day = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
-out = Path("data/03_winner_pages/asa") / day
+out = Path("data/01_winner_pages/asa") / day
 out.mkdir(parents=True, exist_ok=True)
 manifest = out / "manifest.csv"
 

@@ -1,7 +1,7 @@
-"""Step 4b. Compare the saved European prize pages with data/articles.csv. Changes no data.
+"""Step 2b. Compare the saved European prize pages with data/articles.csv. Changes no data.
 
-Usage, from the project root:  python3 code/04b_compare_european_winners.py YYYY-MM-DD
-Writes data/04_apply_rules/comparison_<date>/european_comparison.csv: every European article in the data, with the
+Usage, from the project root:  python3 code/02b_compare_european_winners.py YYYY-MM-DD
+Writes data/02_apply_rules/comparison_<date>/european_comparison.csv: every European article in the data, with the
 prize year and text found on the page. Then prints page lines that match no
 article, so that missing winners can be spotted by eye.
 """
@@ -14,8 +14,8 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-folder = Path("data/03_winner_pages/european") / sys.argv[1]
-out = Path("data/04_apply_rules") / f"comparison_{sys.argv[1]}"
+folder = Path("data/01_winner_pages/european") / sys.argv[1]
+out = Path("data/02_apply_rules") / f"comparison_{sys.argv[1]}"
 out.mkdir(parents=True, exist_ok=True)
 FILES = {"bsa_sage": ["bsa_sage_current.html", "bsa_sage_archive.html"], "esr_best": ["esr_best_article.html", "news_esr_2026.html", "news_esr_2018.html"],
          "sase_ser": ["sase_ser_best_article.html"], "bjs_prize": ["bjs_prize.html", "bjs_news.html", "news_bjs_2020.html"]}

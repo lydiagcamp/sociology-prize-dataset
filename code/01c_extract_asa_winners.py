@@ -1,12 +1,12 @@
-"""Step 3c. Extract every listed winner from the saved ASA award pages.
+"""Step 1c. Extract every listed winner from the saved ASA award pages.
 
-Usage, from the project root:  python3 code/03c_extract_asa_winners.py YYYY-MM-DD
-Reads data/03_winner_pages/asa/<date>/*.html and data/02_prizes/asa_page_headings.csv, the list of
+Usage, from the project root:  python3 code/01c_extract_asa_winners.py YYYY-MM-DD
+Reads data/01_winner_pages/asa/<date>/*.html and data/00_prizes/asa_page_headings.csv, the list of
 prize headings on those pages. A heading with an Award_ID is extracted; the
 others are skipped. Never reads data/articles.csv, so the result can be
 compared with it.
 
-Writes data/03_winner_pages/asa/<date>/extracted_winners.csv, one row per listed work,
+Writes data/01_winner_pages/asa/<date>/extracted_winners.csv, one row per listed work,
 with the text exactly as printed on the page (Raw_Text) and the parts read
 from it. Type is a guess from the citation's wording:
   article      quoted title followed by a journal
@@ -27,7 +27,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-HEADINGS = Path("data/02_prizes/asa_page_headings.csv")
+HEADINGS = Path("data/00_prizes/asa_page_headings.csv")
 FIELDS = ["Award_ID", "Page_Heading", "Year_Won", "Rank", "Type", "Authors", "Author_Count",
           "Title", "Citation", "Journal", "Year_Published", "Flags", "File", "Raw_Text"]
 
@@ -162,7 +162,7 @@ def make_row(award_id, heading, file, raw, year, body, flags):
 
 
 def main():
-    folder = Path("data/03_winner_pages/asa") / sys.argv[1]
+    folder = Path("data/01_winner_pages/asa") / sys.argv[1]
     with open(HEADINGS, encoding="utf-8") as f:
         wanted = {(r["File"], r["Page_Heading"]): r["Award_ID"] for r in csv.DictReader(f)}
     seen, rows, notes = set(), [], []

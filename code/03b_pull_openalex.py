@@ -1,10 +1,10 @@
-"""Step 5b. Pull OpenAlex records for matched articles and write them as tables.
+"""Step 3b. Pull OpenAlex records for matched articles and write them as tables.
 
-Reads data/05_metadata/article_matches.csv (from 05a_match_articles.py). An article
+Reads data/03_metadata/article_matches.csv (from 03a_match_articles.py). An article
 is linked if Confirmed_DOI is filled in (and not "none"), or if Match_Status
 is "auto". Works are fetched 50 DOIs per request (1 OpenAlex credit each).
 
-Outputs in data/05_metadata/:
+Outputs in data/03_metadata/:
   works.csv              one row per work: bibliographic info, citation counts, FWCI, primary topic
   authorships.csv        one row per work x author: OpenAlex author ID, ORCID, institutions
   citations_by_year.csv  one row per work x year: citations received that year
@@ -16,7 +16,7 @@ Outputs in data/05_metadata/:
 
 Also adds an OpenAlex_ID column to data/articles.csv and fills blank DOIs.
 
-Usage: python3 code/05b_pull_openalex.py
+Usage: python3 code/03b_pull_openalex.py
 """
 
 import csv
@@ -27,9 +27,9 @@ import urllib.parse
 from importlib import import_module
 
 # import_module because a file name that starts with a number cannot be imported directly.
-step5a = import_module("05a_match_articles")
-ARTICLES, CACHE, MATCHES, OUT_DIR = step5a.ARTICLES, step5a.CACHE, step5a.MATCHES, step5a.OUT_DIR
-get_json, title_key = step5a.get_json, step5a.title_key
+step3a = import_module("03a_match_articles")
+ARTICLES, CACHE, MATCHES, OUT_DIR = step3a.ARTICLES, step3a.CACHE, step3a.MATCHES, step3a.OUT_DIR
+get_json, title_key = step3a.get_json, step3a.title_key
 
 
 def linked_dois():

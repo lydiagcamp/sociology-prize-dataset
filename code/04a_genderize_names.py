@@ -1,5 +1,5 @@
-"""Step 6a. Query genderize.io for every first name in data/articles.csv and write the
-scores to data/06_gender/. Read-only with respect to articles.csv.
+"""Step 4a. Query genderize.io for every first name in data/articles.csv and write the
+scores to data/04_gender/. Read-only with respect to articles.csv.
 
 The first name is extracted the same way as the original coding run: the first
 word of the author name, keeping only letters and hyphens. Raw responses are
@@ -7,7 +7,7 @@ cached so a re-run does not spend quota on a name already looked up.
 
 Requires GENDERIZE_API_KEY in the environment or in the .env named by GENDERIZE_ENV.
 
-Output: data/06_gender/genderize_rerun.csv
+Output: data/04_gender/genderize_rerun.csv
     First_Name, Gender, Probability, Count, Needs_Review
     Needs_Review is True when probability < 0.90 or count < 20, or when the name
     returned no result.
@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ARTICLES_CSV = ROOT / "data" / "articles.csv"
-OUT_DIR = ROOT / "data" / "06_gender"
+OUT_DIR = ROOT / "data" / "04_gender"
 CACHE_DIR = OUT_DIR / "cache"
 OUTPUT_CSV = OUT_DIR / "genderize_rerun.csv"
 

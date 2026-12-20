@@ -1,9 +1,9 @@
-"""Step 3d. Extract every listed winner from the saved European prize pages.
+"""Step 1d. Extract every listed winner from the saved European prize pages.
 
-Usage, from the project root:  python3 code/03d_extract_european_winners.py YYYY-MM-DD
-Reads data/03_winner_pages/european/<date>/*.html. Never reads data/articles.csv.
+Usage, from the project root:  python3 code/01d_extract_european_winners.py YYYY-MM-DD
+Reads data/01_winner_pages/european/<date>/*.html. Never reads data/articles.csv.
 Writes extracted_winners.csv in the same folder, with the same columns as the
-ASA file from step 3c.
+ASA file from step 1c.
 
 Each prize has its own page layout, so each has its own function below. A
 winner that is only named in a news story is read with a pattern in NEWS. The
@@ -279,7 +279,7 @@ def climate(soup, file):
 
 
 def main():
-    folder = Path("data/03_winner_pages/european") / sys.argv[1]
+    folder = Path("data/01_winner_pages/european") / sys.argv[1]
     rows = []
     for file, read in [("bsa_sage_current.html", bsa), ("bsa_sage_archive.html", bsa),
                        ("esr_best_article.html", esr), ("sase_ser_best_article.html", sase),

@@ -1,6 +1,6 @@
 # Sample Rules
 
-Decisions about single winners are in `data/04_apply_rules/decisions.csv`.
+Decisions about single winners are in `data/02_apply_rules/decisions.csv`.
 
 Approved by Lydia Camp on December 19, 2026.
 

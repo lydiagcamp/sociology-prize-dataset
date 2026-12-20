@@ -1,18 +1,18 @@
-"""Step 5a. Find the DOI and publisher details of every article in the winner list.
+"""Step 3a. Find the DOI and publisher details of every article in the winner list.
 
-Usage, from the project root:  python3 code/05a_match_articles.py YYYY-MM-DD [how many]
-Reads data/04_apply_rules/comparison_<date>/winner_list.csv (step 4c). It does not
+Usage, from the project root:  python3 code/03a_match_articles.py YYYY-MM-DD [how many]
+Reads data/02_apply_rules/comparison_<date>/winner_list.csv (step 2c). It does not
 use data/articles.csv. Needs the internet; answers are cached, so a rerun is fast.
 With a number at the end it only tries that many articles, as a test.
 
 For each different article, in this order:
-  1. the DOI a person chose in data/05_metadata/doi_decisions.csv, if any
+  1. the DOI a person chose in data/03_metadata/doi_decisions.csv, if any
   2. the DOI printed on the prize page, if any
   3. a Crossref search
   4. an OpenAlex search, only if Crossref gave no safe match
 Candidates are scored on title, publication year, author surname and journal.
 
-Writes data/05_metadata/winner_matches.csv, one row per article. Match_Status is
+Writes data/03_metadata/winner_matches.csv, one row per article. Match_Status is
 auto (safe), review (a person should look) or none. The DOI, Pub_ columns come
 from the publisher record; Pub_Year is the earliest date, online or in print. To
 settle a review row, add it to doi_decisions.csv and rerun; DOI "none" there means
@@ -35,7 +35,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = ROOT / "data" / "05_metadata"
+OUT_DIR = ROOT / "data" / "03_metadata"
 CACHE = OUT_DIR / "cache"
 MATCHES = OUT_DIR / "winner_matches.csv"
 DECISIONS = OUT_DIR / "doi_decisions.csv"
@@ -137,7 +137,7 @@ def entry_key(r):
 
 def load_winners(date):
     """One record per different article; the same title in several prizes is merged."""
-    with open(ROOT / "data/04_apply_rules" / f"comparison_{date}" / "winner_list.csv", newline="", encoding="utf-8") as f:
+    with open(ROOT / "data/02_apply_rules" / f"comparison_{date}" / "winner_list.csv", newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     groups = defaultdict(list)
     for r in rows:
