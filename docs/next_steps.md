@@ -2,10 +2,6 @@
 
 Updated December 20, 2026. Step numbers match the README.
 
-## Step 0: prizes
-
-- **European Academy of Sociology Prize for Best Article:** get the full list of winners; the site blocks scripts.
-
 ## Step 2: winners
 
 - **Not confirmed on a saved page:** Bygren, "Do Employers Prefer Fathers?" (`esr_best_article`, runner-up 2018). Find a source or remove it.
@@ -16,14 +12,14 @@ Updated December 20, 2026. Step numbers match the README.
 
 - **Confirm the DOIs chosen by Claude:** rows in `doi_decisions.csv` marked "not yet confirmed".
 - **Confirm how to treat the article with 85 authors:** `R12` in `decisions.csv`.
-- **Check author names added on December 20, 2026** for different spellings of the same person.
+- **Check author names added on December 20, 2026** for different spellings of the same person, for example Jean-Philippe Cointet, who is spelled "Jean-Phillipe" in the 2018 `religion_distinguished` row.
 - **Mueller, *Producing Colorblindness*:** check whether it appeared online in 2016; `Year_Published` is 2017.
 - **Partly verified citations:** Silver (*Review* 1995) and Facio (*Global Development Studies* 1998), see `Notes`.
 - **Step 3b** still needs to be adapted to the new files, then run.
 
 ## Step 4: gender
 
-- **Code the 202 authors without a gender code:** run `04a_genderize_names.py`, then research the uncertain names by hand.
+- **Code the 228 authors without a gender code:** run `04a_genderize_names.py`, then research the uncertain names by hand.
 
 ## Steps 5 and 6
 

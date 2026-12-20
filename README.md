@@ -4,16 +4,16 @@ A dataset of sociology article prizes and the articles that won them, built to s
 
 **Sample:** prize-winning journal articles published in English, excluding student-only and early-career-only prizes, for prizes announced by December 31, 2026. Honorable mentions and runners-up are included and flagged.
 
-**Status:** in progress. `data/articles.csv` now holds every winner found, but 202 of its 1,670 authors still need a gender code, and the final random check has not been done.
+**Status:** in progress. `data/articles.csv` now holds every winner found, but 228 of its 1,696 authors still need a gender code, and the final random check has not been done.
 
 ## The dataset
 
 | File | What it holds | Size now |
 |---|---|---|
-| [`data/articles.csv`](data/articles.csv) | One row per article and prize | 1,381 rows, 1,191 different articles |
-| [`data/awards.csv`](data/awards.csv) | One row per prize | 65 prizes |
+| [`data/articles.csv`](data/articles.csv) | One row per article and prize | 1,401 rows, 1,209 different articles |
+| [`data/awards.csv`](data/awards.csv) | One row per prize | 66 prizes |
 
-Of the 1,381 rows, 1,233 are American Sociological Association (ASA) prizes and 148 are European. Prize years run from 1980 to 2026. Every column is explained in the [data dictionary](docs/data_dictionary.md).
+Of the 1,401 rows, 1,233 are American Sociological Association (ASA) prizes and 168 are European. Prize years run from 1980 to 2026. Every column is explained in the [data dictionary](docs/data_dictionary.md).
 
 ## How the folder is organized
 
@@ -35,11 +35,11 @@ Each step reads the files of the step before and writes its own, so every step c
 | Step | What happens | Where | Status |
 |---|---|---|---|
 | 0a. Define the rules | Decide what counts as a winner | [`docs/00_sample_rules.md`](docs/00_sample_rules.md) | Done |
-| 0b. Choose the prizes | List the prizes and record why any are excluded | `data/awards.csv`, `data/00_prizes/`, `docs/00_sample_rules.md` | Done, except one European prize whose list of winners is missing |
+| 0b. Choose the prizes | List the prizes and record why any are excluded | `data/awards.csv`, `data/00_prizes/`, `docs/00_sample_rules.md` | Done |
 | 1. Collect the winners | Save dated copies of the prize pages and read the winners from them | `code/01a` to `01d`; `data/01_winner_pages/` | Done |
 | 2. Apply the rules | Build the winner list from the pages and the decision log, then compare it with the dataset | `code/02a`, `02b`, `02c`; `data/02_apply_rules/` | Done; one older article is not on any saved page |
 | 3. Add the metadata | Find DOI, journal and year in Crossref and OpenAlex, fix gaps and errors, then update `articles.csv` | `code/03a` to `03d`; `data/03_metadata/` | Done; `articles.csv` updated on December 20, 2026. 4 articles have no DOI |
-| 4. Code gender | genderize.io, then check uncertain names by hand | `code/04a`, `04b`; `data/04_gender/`; [`docs/04_gender_coding.md`](docs/04_gender_coding.md) | Next: 202 authors to code |
+| 4. Code gender | genderize.io, then check uncertain names by hand | `code/04a`, `04b`; `data/04_gender/`; [`docs/04_gender_coding.md`](docs/04_gender_coding.md) | Next: 228 authors to code |
 | 5. Random check | Check about 10% of the final dataset by hand | no files yet | Not started |
 | 6. Freeze the dataset | Save a final version that no longer changes | no files yet | Not started |
 
@@ -61,7 +61,7 @@ python3 code/02b_compare_european_winners.py 2026-12-19
 python3 code/02c_build_winner_list.py 2026-12-19
 ```
 
-Expected: 1,552 entries read from the ASA pages and 147 from the European pages, plus 2 added from the decision log. These 1,701 entries become a list of **1,380 winning entries** (1,190 different articles) in `data/02_apply_rules/comparison_2026-12-19/winner_list.csv`. All 1,380 are in `articles.csv` with the same award, year and rank. `articles.csv` has one more row, an article that is not on any saved page (see [next steps](docs/next_steps.md)).
+Expected: 1,552 entries read from the ASA pages and 173 from the European pages, plus 2 added from the decision log. These 1,727 entries become a list of **1,400 winning entries** (1,208 different articles) in `data/02_apply_rules/comparison_2026-12-19/winner_list.csv`. All 1,400 are in `articles.csv` with the same award, year and rank. `articles.csv` has one more row, an article that is not on any saved page (see [next steps](docs/next_steps.md)).
 
 **Rebuild the DOI matches.** This needs the internet, takes about 30 minutes, and does not change the two main tables:
 
@@ -71,7 +71,7 @@ python3 code/03c_compare_metadata.py 2026-12-19
 python3 code/03d_build_articles.py 2026-12-19
 ```
 
-Expected: every article is settled, 35 of the 1,213 titles by a decision in `data/03_metadata/doi_decisions.csv`. (Some articles appear under two spellings of their title, so 1,213 titles are 1,190 articles.) All DOIs agree with `articles.csv`. Crossref and OpenAlex change over time, so a later run may differ slightly. The last command writes the proposed new table, `data/03_metadata/articles_proposed.csv`, and a list of every change. Because the table was updated on December 20, 2026, the proposed table is now identical to `articles.csv`. The changes made that day are in `data/03_metadata/articles_changes_2026-12-20.csv`.
+Expected: every article is settled, 35 of the 1,231 titles by a decision in `data/03_metadata/doi_decisions.csv`. (Some articles appear under two spellings of their title, so 1,231 titles are 1,208 articles.) All DOIs agree with `articles.csv`. Crossref and OpenAlex change over time, so a later run may differ slightly. The last command writes the proposed new table, `data/03_metadata/articles_proposed.csv`, and a list of every change. Because the table was updated on December 20, 2026, the proposed table is now identical to `articles.csv`. The changes made that day are in `data/03_metadata/articles_changes_2026-12-20.csv` and, for the European Academy of Sociology prize, `articles_changes_2026-12-20_eas.csv`.
 
 **Collect everything again.** Use a new date, so the old copies are kept:
 

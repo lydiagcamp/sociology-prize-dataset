@@ -118,9 +118,11 @@ def main():
         by_title.setdefault(match.title_key(row["Title"]), row)
 
     known_journals = {journal_key(a["Journal"]): a["Journal"] for a in current if a["Journal"]}
-    codes = defaultdict(Counter)
+    codes, spellings = defaultdict(Counter), defaultdict(Counter)
     for a in current:
         for n in SLOTS:
+            if a[f"Author_{n}"]:
+                spellings[match.title_key(a[f"Author_{n}"])][a[f"Author_{n}"]] += 1
             if a[f"Author_{n}"] and a[f"Author_{n}_Gender"]:
                 codes[match.title_key(a[f"Author_{n}"])][a[f"Author_{n}_Gender"]] += 1
 
@@ -140,7 +142,9 @@ def main():
                     "Year_Published": m["Pub_Year"] or m["Year_Published"],
                     "Journal": journal_name(m["Pub_Journal"] or m["Journal"], known_journals)}
             for n, name in zip(SLOTS, names):
-                row[f"Author_{n}"] = name
+                # Same name but for accents or full stops: use the spelling already in the table
+                known = spellings.get(match.title_key(name))
+                row[f"Author_{n}"] = known.most_common(1)[0][0] if known else name
                 code = codes.get(match.title_key(name), {})
                 row[f"Author_{n}_Gender"] = next(iter(code)) if len(code) == 1 else ""
             if len(names) > len(SLOTS):

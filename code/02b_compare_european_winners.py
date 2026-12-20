@@ -18,7 +18,8 @@ folder = Path("data/01_winner_pages/european") / sys.argv[1]
 out = Path("data/02_apply_rules") / f"comparison_{sys.argv[1]}"
 out.mkdir(parents=True, exist_ok=True)
 FILES = {"bsa_sage": ["bsa_sage_current.html", "bsa_sage_archive.html"], "esr_best": ["esr_best_article.html", "news_esr_2026.html", "news_esr_2018.html"],
-         "sase_ser": ["sase_ser_best_article.html"], "bjs_prize": ["bjs_prize.html", "bjs_news.html", "news_bjs_2020.html"]}
+         "sase_ser": ["sase_ser_best_article.html"], "bjs_prize": ["bjs_prize.html", "bjs_news.html", "news_bjs_2020.html"],
+         "eas_publication": ["eas_publication_prize.html"]}
 HEADING = re.compile(r"^(?:The )?(20\d\d)(?: (?:Winners?|Co-Winners?|Prize|Nominees).*)?$", re.I)
 
 
@@ -32,6 +33,10 @@ def lines(name):
     soup = BeautifulSoup((folder / name).read_bytes(), "html.parser")
     for tag in soup(["script", "style", "nav", "header", "footer"]):
         tag.decompose()
+    if name.startswith("eas_"):  # this site splits words and years over several tags
+        for tag in soup(["span", "a"]):
+            tag.unwrap()
+        soup.smooth()
     # News pages cover one prize year, given in the file name.
     year = name[-9:-5] if name.startswith("news_") else ""
     for text in soup.get_text("\n").split("\n"):

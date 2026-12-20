@@ -1,7 +1,7 @@
 """Step 2c. Build the list of prize-winning articles from the web pages and the decision log.
 
 Usage, from the project root:  python3 code/02c_build_winner_list.py YYYY-MM-DD
-Run 03c and 03d first. Reads their two extracted_winners.csv files and
+Run 01c and 01d first. Reads their two extracted_winners.csv files and
 data/02_apply_rules/decisions.csv. articles.csv is read only at the end, to
 report how the new list compares with it; it is never changed.
 

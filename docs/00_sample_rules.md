@@ -22,6 +22,7 @@ Prize-winning journal articles published in English, for prizes announced by Dec
 | Socio-Economic Review Best Article Prize | `sase_ser_best_article` |
 | British Journal of Sociology (BJS) Prize | `bjs_prize` |
 | BSA Climate Change Study Group Article Prize (2012-2018) | `bsa_climate_article` |
+| European Academy of Sociology (EAS) Distinguished Publication Prize, articles only | `eas_publication_prize` |
 
 The American Sociological Association (ASA) prizes are listed in `data/awards.csv`.
 
@@ -42,7 +43,7 @@ The American Sociological Association (ASA) prizes are listed in `data/awards.cs
 | ASA Robert K. Merton Award | Books |
 | ASA Junior Theorist Award | Excluded by Lydia Camp, December 19, 2026 |
 
-## Still open
+## Notes
 
 - **Two ASA prizes added under the rule, confirmed by Lydia Camp:** the Star-Nelkin Paper Award (`skat_star_nelkin`) and the Indigenous Peoples and Native Nations Best Publication Award (`indigenous_best_publication`, article years only).
-- **European Academy of Sociology Prize for Best Article:** the full list of winners has not been obtained.
+- **EAS Distinguished Publication Prize:** added on December 20, 2026 and approved by Lydia Camp. It can go to a book or an article, and only the articles are included. Authors must work at a European institution or study European societies; EAS Fellows and earlier winners are not eligible.

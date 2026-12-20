@@ -278,12 +278,33 @@ def climate(soup, file):
                       (f"({m[2]}) " if m[2] else "") + after, journal.strip(" ,"), file, raw)
 
 
+def eas(soup, file):
+    """Each winner is a year (h1), the authors (h3) and the citation (p). The prize
+    can go to a book: an entry without a volume number is marked as one."""
+    year, authors = "", ""
+    for el in leaves(soup):
+        raw = clean(el.get_text())
+        if el.name == "h1":
+            year = raw if re.fullmatch(YEAR, raw) else ""
+        elif year and el.name == "h3":
+            authors = raw
+        elif year and authors and el.name == "p" and raw:
+            m = re.match(rf"[\"“](?P<t>.+)[\"”]\.? (?P<j>.+?),? (?P<y>{YEAR})\b[.,]* ?(?P<c>.*)", raw)
+            if not m:
+                raise SystemExit(f"{file}: cannot read {year} entry: {raw[:100]}")
+            book = "Vol." not in m["c"]
+            yield row("eas_publication_prize", year, year, "Winner", authors, m["t"], f"({m['y']}) {m['c']}",
+                      "" if book else m["j"], file, f"{authors} {raw}") | {"Type": "book" if book else "article"}
+            authors = ""
+
+
 def main():
     folder = Path("data/01_winner_pages/european") / sys.argv[1]
     rows = []
     for file, read in [("bsa_sage_current.html", bsa), ("bsa_sage_archive.html", bsa),
                        ("esr_best_article.html", esr), ("sase_ser_best_article.html", sase),
-                       ("bjs_prize.html", bjs), ("bsa_climate_article.html", climate)]:
+                       ("bjs_prize.html", bjs), ("bsa_climate_article.html", climate),
+                       ("eas_publication_prize.html", eas)]:
         found = list(read(load(folder / file), file))
         if not found:
             raise SystemExit(f"{file}: no winners read; the page layout has changed")
