@@ -1,8 +1,5 @@
 # Sample Rules
 
-Decisions about single winners are in `data/02_apply_rules/decisions.csv`.
-
-Approved by Lydia Camp on December 19, 2026.
 
 ## Rule
 
@@ -43,7 +40,3 @@ The American Sociological Association (ASA) prizes are listed in `data/awards.cs
 | ASA Robert K. Merton Award | Books |
 | ASA Junior Theorist Award | Excluded by Lydia Camp, December 19, 2026 |
 
-## Notes
-
-- **Two ASA prizes added under the rule, confirmed by Lydia Camp:** the Star-Nelkin Paper Award (`skat_star_nelkin`) and the Indigenous Peoples and Native Nations Best Publication Award (`indigenous_best_publication`, article years only).
-- **EAS Distinguished Publication Prize:** added on December 20, 2026 and approved by Lydia Camp. It can go to a book or an article, and only the articles are included. Authors must work at a European institution or study European societies; EAS Fellows and earlier winners are not eligible.
