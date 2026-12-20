@@ -16,7 +16,7 @@
 | `DOI` | Digital Object Identifier, where available (1,204 of 1,208 articles). Matched automatically through Crossref and OpenAlex. |
 | `Prize_Type` | `Winner`, `Honorable Mention` or `Runner-up`, as read from the prize page by step 1 |
 | `Prize_Rank` | Same as `Prize_Type`; kept so that earlier code still works |
-| `Author_Count` | Number of authors on the article. One article has 85 authors; only the first nine are listed, and it is left out of the gender analysis only (decision R12) |
+| `Author_Count` | Number of authors on the article. |
 | `Primary_Method` | Primary methodological approach (not yet coded; currently blank for all rows) |
 | `Source_Award_Page` | URL or citation for the source used to identify the winner |
 | `Notes` | Short notes written by the scripts: the decisions a row uses (with their ID in `decisions.csv`), a DOI chosen by hand, a publisher record accepted although one detail differs, a journal or year taken from the publisher record, corrections, and author spellings made one |
