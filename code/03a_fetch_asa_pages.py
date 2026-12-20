@@ -6,6 +6,7 @@ time, HTTP status and SHA-256 of each. Pages already saved are not refetched.
 """
 import csv
 import hashlib
+import re
 import sys
 import time
 from datetime import date, datetime, timezone
@@ -14,6 +15,7 @@ from pathlib import Path
 import requests
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; award-page-archiver/1.0)"}
+KEYS = re.compile(rb"AIza[0-9A-Za-z_-]{35}")  # Google keys some sites print in their pages; blanked before saving
 PAUSE = 1.0  # seconds between requests
 
 day = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
@@ -42,8 +44,9 @@ for url in urls:
             r = session.get(url, timeout=60)
             status = str(r.status_code)
             if r.status_code == 200:
-                path.write_bytes(r.content)
-                digest = hashlib.sha256(r.content).hexdigest()
+                page = KEYS.sub(b"KEY-REMOVED", r.content)
+                path.write_bytes(page)
+                digest = hashlib.sha256(page).hexdigest()
                 break
             if r.status_code == 404:
                 break

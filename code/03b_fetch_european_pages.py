@@ -7,6 +7,7 @@ The SASE page is an Internet Archive copy because sase.org was down on 2026-12-1
 """
 import csv
 import hashlib
+import re
 import sys
 import time
 from datetime import date, datetime, timezone
@@ -26,6 +27,7 @@ PAGES = {
     "news_esr_2018.html": "https://www.fafo.no/en/about-fafo/news/topplassering-for-artikkel",
     "news_bjs_2020.html": "https://www.kent.ac.uk/school-of-social-sciences/news/5414/paper-co-authored-by-sspssrs-dr-robert-de-vries-wins-british-journal-of-sociology-prize",
 }
+KEYS = re.compile(rb"AIza[0-9A-Za-z_-]{35}")  # Google keys some sites print in their pages; blanked before saving
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; award-page-archiver/1.0)"}
 
 out = Path("data/03_winner_pages/european") / (sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat())
@@ -47,8 +49,9 @@ for name, url in PAGES.items():
             r = requests.get(url, headers=HEADERS, timeout=90)
             status = str(r.status_code)
             if r.status_code == 200:
-                (out / name).write_bytes(r.content)
-                digest = hashlib.sha256(r.content).hexdigest()
+                page = KEYS.sub(b"KEY-REMOVED", r.content)
+                (out / name).write_bytes(page)
+                digest = hashlib.sha256(page).hexdigest()
                 break
         except requests.RequestException as e:
             status = type(e).__name__
