@@ -28,7 +28,7 @@ Each step reads the files of the step before and writes its own, so every step c
 | 4. Clean names, titles and journals | Same style rules for every row, and one spelling per person | `code/build/04a`; `data/04_clean/` | Done |
 | 5. Code gender | Run genderize.io on every first name, then look up uncertain names by hand; write `data/articles.csv` | `code/build/05a`, `05b`; `data/05_gender/`; [`docs/05_gender_coding.md`](05_gender_coding.md) | Done: 1,675 authors coded |
 | 6. Random check | Draw 160 of the 14,587 cells that can be checked, with a fixed seed, and check each one by hand. 0 or 1 wrong cells means, with 95% confidence, that fewer than 3% of all cells are wrong | `code/build/06a`, `06b` (run on their own, after `run_all.py`); `data/06_random_check/` | Done: 0 of 160 cells wrong, so with 95% confidence fewer than 1.9% of all cells are wrong |
-| 7. Freeze the dataset | Save a final version that no longer changes | no files yet | Not started |
+| 7. Freeze the dataset | Save a final version that no longer changes | git tag `v1.0`; `data/SHA256SUMS.txt` | Done: version 1.0, December 21, 2026 |
 
 After the freeze: 8, code the methods of each article; 9, descriptive results.
 

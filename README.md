@@ -9,6 +9,8 @@ The sociology articles that won a prize, and the prizes they won. Built to study
 
 **Sample:** journal articles in English that won a sociology article prize announced by December 31, 2026, from 1980 on. Student-only and early-career-only prizes are left out. Honorable mentions and runners-up are included and flagged.
 
+**Version:** 1.0, frozen on December 21, 2026 (git tag `v1.0`). A random check of 160 cells found no errors. The fingerprints of both files are in [`data/SHA256SUMS.txt`](data/SHA256SUMS.txt); `shasum -a 256 -c SHA256SUMS.txt`, run in `data/`, confirms you have this version.
+
 ## Rebuild it
 
 With Python 3, from this folder:
