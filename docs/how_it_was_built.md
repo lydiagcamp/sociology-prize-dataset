@@ -24,7 +24,7 @@ Each step reads the files of the step before and writes its own, so every step c
 | 0b. Choose the prizes | List the prizes and record why any are excluded | `data/awards.csv`, `data/00_prizes/`, `docs/00_sample_rules.md` | Done |
 | 1. Collect the winners | Save dated copies of the prize pages and read the winners from them | `code/01a` to `01d`; `data/01_winner_pages/` | Done |
 | 2. Apply the rules | Keep the entries that meet the rules, plus the decisions in the decision log | `code/02a`; `data/02_apply_rules/` | Done |
-| 3. Add the metadata | Find each article's DOI, journal and year in Crossref and OpenAlex, then build the table | `code/03a`, `03b`; `data/03_metadata/` | Done. 4 articles have no DOI |
+| 3. Add the metadata | Find each article's DOI, journal and year in Crossref and OpenAlex, then build the table | `code/03a`, `03b`; `data/03_metadata/` | Done. 5 articles have no DOI |
 | 4. Clean names, titles and journals | Same style rules for every row, and one spelling per person | `code/04a`; `data/04_clean/` | Done |
 | 5. Code gender | Run genderize.io on every first name, then look up uncertain names by hand; write `data/articles.csv` | `code/05a`, `05b`; `data/05_gender/`; [`docs/05_gender_coding.md`](05_gender_coding.md) | Done: 1,675 authors coded |
 | 6. Random check | Draw 160 of the 14,587 cells that can be checked, with a fixed seed, and check each one by hand. 0 or 1 wrong cells means, with 95% confidence, that fewer than 3% of all cells are wrong | `code/06a`, `06b` (run on their own, after `run_all.py`); `data/06_random_check/` | Done: 0 of 160 cells wrong, so with 95% confidence fewer than 1.9% of all cells are wrong |
