@@ -9,8 +9,6 @@ The sociology articles that won a prize, and the prizes they won. Built to study
 
 **Sample:** journal articles in English that won a sociology article prize announced by December 31, 2026, from 1980 on. Student-only and early-career-only prizes are left out. Honorable mentions and runners-up are included and flagged.
 
-**Status:** in progress. The final random check has not been done yet.
-
 ## Rebuild it
 
 With Python 3, from this folder:
