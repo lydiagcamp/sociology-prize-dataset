@@ -1,6 +1,6 @@
 """Build data/articles.csv from the saved prize pages, running every step in order.
 
-Usage, from the project root:  python3 code/run_all.py
+Usage, from the project root:  python3 code/build/run_all.py
 
 It starts from the award pages saved on PAGE_DATE (steps 1a and 1b, which download the
 pages, are not rerun) and uses the saved publisher and genderize.io answers, so it needs
@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 PAGE_DATE = "2026-12-19"
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 STEPS = [
     ("01c_extract_asa_winners", PAGE_DATE),       # step 1: read the saved pages
     ("01d_extract_european_winners", PAGE_DATE),
@@ -26,4 +26,4 @@ STEPS = [
 
 for script, *args in STEPS:
     print(f"\n=== {script} {' '.join(args)}", flush=True)
-    subprocess.run([sys.executable, f"code/{script}.py", *args], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, f"code/build/{script}.py", *args], cwd=ROOT, check=True)

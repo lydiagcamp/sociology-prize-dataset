@@ -1,6 +1,6 @@
 """Step 1b. Save a dated copy of the pages that list European prize winners.
 
-Usage, from the project root:  python3 code/01b_fetch_european_pages.py [YYYY-MM-DD]
+Usage, from the project root:  python3 code/build/01b_fetch_european_pages.py [YYYY-MM-DD]
 Pages go to data/01_winner_pages/european/<date>/, with manifest.csv recording the
 URL, time, HTTP status and SHA-256 of each. Pages already saved are not refetched.
 The SASE page is an Internet Archive copy because sase.org was down on 2026-12-19.

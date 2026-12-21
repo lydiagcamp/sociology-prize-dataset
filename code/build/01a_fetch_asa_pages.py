@@ -1,6 +1,6 @@
 """Step 1a. Save a dated copy of every ASA award page listed in data/awards.csv.
 
-Usage, from the project root:  python3 code/01a_fetch_asa_pages.py [YYYY-MM-DD]
+Usage, from the project root:  python3 code/build/01a_fetch_asa_pages.py [YYYY-MM-DD]
 Pages go to data/01_winner_pages/asa/<date>/, with manifest.csv recording the URL,
 time, HTTP status and SHA-256 of each. Pages already saved are not refetched.
 """

@@ -50,7 +50,7 @@
 | File | Description |
 |---|---|
 | `asa/<date>/`, `european/<date>/` | Dated copies of the prize pages. `manifest.csv` gives each page's address, download time (`Fetched_UTC`), HTTP `Status` and checksum (`SHA256`) |
-| `extracted_asa.csv`, `extracted_european.csv` | Every entry read from the pages (1,552 and 173), with the original wording in `Raw_Text`. The columns are explained at the top of `code/01c_extract_asa_winners.py` |
+| `extracted_asa.csv`, `extracted_european.csv` | Every entry read from the pages (1,552 and 173), with the original wording in `Raw_Text`. The columns are explained at the top of `code/build/01c_extract_asa_winners.py` |
 
 ## `data/02_apply_rules/` (step 2)
 
@@ -105,7 +105,7 @@ Columns of `winner_matches.csv`:
 | `author_name_pairs.csv` | Pairs of similar names, with OpenAlex IDs, ORCIDs, workplaces and the verdict: same person, different people, or not enough known |
 | `author_names.csv` | Each spelling that was replaced (`Listed_As`), the spelling used (`Use`), the reason and the evidence |
 
-Title style: words are capitalised except small words (a, of, the…) that are not at the start of a phrase; a full stop at the end is removed; parts written all in capitals are put in normal case. A suffix (Jr., III) on a prize page is kept. Journals have one spelling each. The full list of rules is at the top of `code/04a_clean_table.py`.
+Title style: words are capitalised except small words (a, of, the…) that are not at the start of a phrase; a full stop at the end is removed; parts written all in capitals are put in normal case. A suffix (Jr., III) on a prize page is kept. Journals have one spelling each. The full list of rules is at the top of `code/build/04a_clean_table.py`.
 
 ## `data/05_gender/` (step 5)
 

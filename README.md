@@ -15,7 +15,7 @@ With Python 3, from this folder:
 
 ```
 pip install -r requirements.txt
-python3 code/run_all.py
+python3 code/build/run_all.py
 ```
 
 This rebuilds `data/articles.csv` from the saved prize pages and the saved answers of Crossref, OpenAlex and genderize.io. It needs no internet and gives the same table every time.

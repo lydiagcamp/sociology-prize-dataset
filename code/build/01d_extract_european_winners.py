@@ -1,6 +1,6 @@
 """Step 1d. Extract every listed winner from the saved European prize pages.
 
-Usage, from the project root:  python3 code/01d_extract_european_winners.py YYYY-MM-DD
+Usage, from the project root:  python3 code/build/01d_extract_european_winners.py YYYY-MM-DD
 Reads data/01_winner_pages/european/<date>/*.html.
 Writes data/01_winner_pages/extracted_european.csv, with the same columns as the
 ASA file from step 1c.

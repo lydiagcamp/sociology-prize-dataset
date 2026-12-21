@@ -1,6 +1,6 @@
 """Step 4a. Clean the titles, author names and journals, so that each has one spelling.
 
-Usage, from the project root, after step 3b:  python3 code/04a_clean_table.py
+Usage, from the project root, after step 3b:  python3 code/build/04a_clean_table.py
 Does not read or change data/articles.csv. The rules, in order:
 
 Titles

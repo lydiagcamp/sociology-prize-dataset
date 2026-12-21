@@ -1,7 +1,7 @@
 """Step 5b. Combine the genderize.io scores with the hand-checked codes, and write the
 final table, data/articles.csv.
 
-Usage, from the project root, after step 5a:  python3 code/05b_apply_hand_codes.py
+Usage, from the project root, after step 5a:  python3 code/build/05b_apply_hand_codes.py
 
 Reads
   data/04_clean/articles_clean.csv   the clean table (step 4a)

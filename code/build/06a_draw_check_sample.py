@@ -1,6 +1,6 @@
 """Step 6a. Draw the random sample of cells for the hand check, and write the checklist.
 
-Usage, from the project root, after step 5b:  python3 code/06a_draw_check_sample.py
+Usage, from the project root, after step 5b:  python3 code/build/06a_draw_check_sample.py
 
 The sample is 160 cells of data/articles.csv, drawn from every filled cell of the columns
 in CHECKS: the prize, year and rank, the title, each author and each author's gender code,
@@ -40,7 +40,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/06_random_check"
 SEED = "2026-12-20"
 SIZE = 160
@@ -206,7 +206,7 @@ h2 {{ font-size: 1.05em; margin: 0; }} h2 span {{ font-weight: normal; color: #7
 .raw {{ background: #f5f5f2; padding: .6em .8em; font-size: .9em; }}
 </style></head><body>
 <h1>Random check: {SIZE} cells of articles.csv</h1>
-<p>Drawn by code/06a_draw_check_sample.py with seed {SEED}, from the {len(every):,} cells that can be checked.
+<p>Drawn by code/build/06a_draw_check_sample.py with seed {SEED}, from the {len(every):,} cells that can be checked.
 For each cell, write yes or no in the OK column of checklist.csv; when it is wrong, say what is right in Notes.</p>
 {"".join(cards)}
 </body></html>

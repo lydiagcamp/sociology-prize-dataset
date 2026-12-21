@@ -1,7 +1,7 @@
 """Step 6b. Count the wrong cells in the hand check, and give the highest error rate that the
 check still allows, with 95% confidence.
 
-Usage, from the project root, after the checklist is filled in:  python3 code/06b_count_errors.py
+Usage, from the project root, after the checklist is filled in:  python3 code/build/06b_count_errors.py
 
 Reads
   data/06_random_check/checklist.csv   the drawn cells (step 6a), with the OK column filled in:
@@ -21,7 +21,7 @@ from collections import defaultdict
 from math import comb
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "data/06_random_check"
 RIGHT, WRONG = {"yes", "1"}, {"no", "0"}
 

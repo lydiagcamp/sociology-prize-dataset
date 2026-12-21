@@ -1,6 +1,6 @@
 """Step 3a. Find the DOI and publisher details of every article in the winner list.
 
-Usage, from the project root:  python3 code/03a_find_dois.py [how many]
+Usage, from the project root:  python3 code/build/03a_find_dois.py [how many]
 Reads data/02_apply_rules/winner_list.csv (step 2). Every answer it uses is saved in
 data/03_metadata/publisher_answers.jsonl.gz, so the same winner list gives the same
 result without the internet. To ask Crossref and OpenAlex again, move that file and the
@@ -45,7 +45,7 @@ import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "data" / "03_metadata"
 CACHE = OUT_DIR / "cache"
 ANSWERS = OUT_DIR / "publisher_answers.jsonl.gz"  # on GitHub; the cache folder is not

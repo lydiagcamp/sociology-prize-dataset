@@ -1,7 +1,7 @@
 """Step 3b. Build the articles table from nothing but the winner list, the list of prizes
 and the publisher records. Does not read or change data/articles.csv.
 
-Usage, from the project root:  python3 code/03b_build_table.py
+Usage, from the project root:  python3 code/build/03b_build_table.py
 
 One row per entry of the winner list (step 2). The prize columns come from
 data/awards.csv. Year, rank and the article come from the winner list, and the article's

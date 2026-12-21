@@ -1,6 +1,6 @@
 """Step 1c. Extract every listed winner from the saved ASA award pages.
 
-Usage, from the project root:  python3 code/01c_extract_asa_winners.py YYYY-MM-DD
+Usage, from the project root:  python3 code/build/01c_extract_asa_winners.py YYYY-MM-DD
 Reads data/01_winner_pages/asa/<date>/*.html and data/00_prizes/asa_page_headings.csv, the list of
 prize headings on those pages. A heading with an Award_ID is extracted; the
 others are skipped.

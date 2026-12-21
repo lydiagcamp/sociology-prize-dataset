@@ -22,7 +22,7 @@ Needs a genderize.io key in the environment variable GENDERIZE_API_KEY. The scri
 stops after the first ten names if the key does not have enough names left. Without a key,
 saved answers are used, and first names that were never sent are marked as needing review.
 
-Usage, from the project root, after step 4a:  python3 code/05a_genderize_names.py
+Usage, from the project root, after step 4a:  python3 code/build/05a_genderize_names.py
 
 Output: data/05_gender/scores.csv
     First_Name, Gender, Probability, Count, Needs_Review
@@ -40,7 +40,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 ARTICLES_CSV = ROOT / "data" / "04_clean" / "articles_clean.csv"
 GENDER_DIR = ROOT / "data" / "05_gender"
 ANSWERS = GENDER_DIR / "genderize_answers_2026-12-20.json"

@@ -1,6 +1,6 @@
 """Step 2. Build the list of prize-winning articles from the page entries and the decision log.
 
-Usage, from the project root:  python3 code/02a_build_winner_list.py
+Usage, from the project root:  python3 code/build/02a_build_winner_list.py
 Run 01c and 01d first. Reads data/01_winner_pages/extracted_asa.csv,
 extracted_european.csv and data/02_apply_rules/decisions.csv.
 
