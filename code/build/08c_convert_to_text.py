@@ -1,4 +1,4 @@
-"""Step 8b: turn the downloaded articles into plain text and check each one.
+"""Step 8c: turn the downloaded articles into plain text and check each one.
 
     data/08_methods/pdf/*.pdf  -> data/08_methods/text/*.txt   (pdftotext, from poppler)
     data/08_methods/xml/*.xml  -> data/08_methods/text/*.txt   (the article body from Europe PMC)
@@ -14,7 +14,7 @@ Then every text is checked, and the result goes in the repo:
         "title not found" under 60% of the title's words in the first 3,000 words:
                           maybe a different paper
 
-Usage: python3 code/build/08b_convert_to_text.py   (needs pdftotext: brew install poppler)
+Usage: python3 code/build/08c_convert_to_text.py   (needs pdftotext: brew install poppler)
 """
 
 import csv
