@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_718277",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "e2a1f6d08d9e8f4d88a188e5912e249fb02893f21fee5fe2fa35170c8429fce0",
+ "sent_at_utc": "2026-12-27T17:57:35+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394207-6WJMJtqLUf9vtfKfdFH4",
+  "object": "chat.completion",
+  "created": 1798394207,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"ethnography\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I draw on approximately 160 hours of direct in-person observation at conferences, symposia, public meetings, lectures, and facility tours.\"\n    },\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I conducted 20 in-depth interviews (16 total interviewees are included in this count, with several being interviewed twice) lasting between 45 minutes and 2.5 hours with individuals with ﬁrsthand knowledge of the case, including scientists and legal and policy experts\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I rely heavily on documents, including publications in science and law journals, policy papers, gray literature, and unpublished documents produced by organizations.\"\n    },\n    {\n      \"label\": \"descriptive_quantitative\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Additionally, I used Google Scholar to compile global yearly counts of publications mentioning speciﬁc terms, as discussed below.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "Classify research methods of a sociology article (the KEY PAPER).\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and methods of cited papers.\n        *   Judge what authors *did*, not just words used.\n        *   Main method first.\n        *   Use specific labels provided (observational_regression, panel_fixed_effects, difference_in_differences, instrumental_variable, regression_discontinuity, experiment, network_analysis, computational_text_analysis, cluster_or_dimension_analysis, simulation, descriptive_quantitative, qualitative_interviews, ethnography, document_or_content_analysis, other).\n        *   If no empirical results, return empty list (theory paper).\n\n        *   `causal_claim`: 1 if authors claim their findings are causal (word \"cause\"/\"causal\") OR identify/estimate effect/impact using specific designs (experiment, diff-in-diff, IV, RD).\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The specific sentence.\n\n    *   *Abstract/Introduction:* \"The approach is developed via a historical and ethnographic case study of the delta smelt...\" mentions a \"30-year case study\".\n    *   *Data and Method section:*\n        *   \"I follow the delta smelt for over 30 years... I engaged in a dialectical process of reading archival and secondary sources, engaging in observational fieldwork, refining and expanding my analysis of documents, and triangulating... with targeted expert interviews.\"\n        *   \"I rely heavily on documents, including publications in science and law journals, policy papers, gray literature, and unpublished documents produced by organizations.\" -> `document_or_content_analysis`.\n        *   \"I also rely on field observations and interviews conducted between 2015 and 2020.\"\n        *   \"I draw on approximately 160 hours of direct in-person observation at conferences, symposia, public meetings, lectures, and facility tours.\" -> `ethnography`.\n        *   \"I conducted 20 in-depth interviews... lasting between 45 minutes and 2.5 hours...\" -> `qualitative_interviews`.\n        *   \"Additionally, I used Google Scholar to compile global yearly counts of publications mentioning specific terms... Figure 2 uses Google Scholar data to illustrate this shift... Figure 3 shows a spike in publications...\" -> This is quantitative. Is it a regression? No. Is it descriptive? Yes (counts, trends). Since it is used alongside qualitative methods and no regressions are reported, this fits `descriptive_quantitative`. Wait, the rule says: \"never list it [descriptive_quantitative] together with another quantitative method, but it can be listed with qualitative methods.\" This is the only quantitative part.\n\n    *   *Checking if these are used for results in the main text:*\n        *   Documents are used to establish the \"Two Visions of Nature\" and the \"Aligned Visions\" phase.\n        *   Field observations and interviews are used to describe the \"Judicial Subordination\" and \"Contested Visions\" phases.\n        *   Google Scholar counts (descriptive quantitative) are used to show shifts in conceptualization (Figure 2 and 3).\n\n    *   *Method Order:* The authors call it a \"historical and ethnographic case study\". Ethnography, interviews, and document analysis are the core.\n\n    *   *Wait, let's refine the labels:*\n        1.  `ethnography`: \"I draw on approximately 160 hours of direct in-person observation at conferences, symposia, public meetings, lectures, and facility tours.\"\n        2.  `qualitative_interviews`: \"I conducted 20 in-depth interviews... lasting between 45 minutes and 2.5 hours...\"\n        3.  `document_or_content_analysis`: \"I rely heavily on documents, including publications in science and law journals, policy papers, gray literature, and unpublished documents produced by organizations.\"\n        4.  `descriptive_quantitative`: \"Additionally, I used Google Scholar to compile global yearly counts of publications mentioning specific terms...\"\n\n    *   Scanning for \"cause\", \"causal\", \"causation\", \"identify the effect\", \"estimate the impact\".\n    *   Found: \"This is despite warnings from scientists that life on Earth has entered the 'sixth great extinction' and that this time humans are the cause (Kolbert 2014; Besek and York 2019).\" -> This is about others' findings (cited papers), not the author's.\n    *   Found: \"The authors point out that the problem with the legal understanding of extinction is that it is dichotomous...\" -> Not a causal claim about findings.\n    *   Found: \"The transition from alignment to subordination to contestation rested on the making and unmaking of the delta smelt as a boundary object...\" -> This describes a process/relation, but doesn't use the word \"cause\" or \"causal\" to claim the results.\n    *   Found: \"I explain their succession over time as a compliance process.\" -> \"Explain\" is listed as a word that *does not* count as a causal claim unless the design is experimental/IV/etc.\n    *   Scanning for \"effect\" or \"impact\":\n        *   \"This intervention has two main effects.\" (Referring to the theoretical contribution).\n        *   \"their effects have often been exaggerated (Reis, Howard, and Rosenﬁeld 2019).\" (Cited paper).\n    *   Conclusion: No explicit \"causal\" or \"cause\" used for their own findings, and no quasi-experimental design. `causal_claim` = 0.\n\n    *   `methods`:\n        *   `ethnography`: \"I draw on approximately 160 hours of direct in-person observation at conferences, symposia, public meetings, lectures, and facility tours.\"\n        *   `qualitative_interviews`: \"I conducted 20 in-depth interviews (16 total interviewees are included in this count, with several being interviewed twice) lasting between 45 minutes and 2.5 hours with individuals with ﬁrsthand knowledge of the case, including scientists and legal and policy experts...\"\n        *   `document_or_content_analysis`: \"I rely heavily on documents, including publications in science and law journals, policy papers, gray literature, and unpublished documents produced by organizations.\"\n        *   `descriptive_quantitative`: \"Additionally, I used Google Scholar to compile global yearly counts of publications mentioning speciﬁc terms, as discussed below.\"\n\n    *   *Double-check descriptive_quantitative:* The rule says \"never list it together with another quantitative method, but it can be listed with qualitative methods.\" Since there are no other quantitative methods (no regressions), this is allowed.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods of a sociology article (the KEY PAPER).\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and methods of cited papers.\n        *   Judge what authors *did*, not just words used.\n        *   Main method first.\n        *   Use specific labels provided (observational_regression, panel_fixed_effects, difference_in_differences, instrumental_variable, regression_discontinuity, experiment, network_analysis, computational_text_analysis, cluster_or_dimension_analysis, simulation, descriptive_quantitative, qualitative_interviews, ethnography, document_or_content_analysis, other).\n        *   If no empirical results, return empty list (theory paper).\n\n        *   `causal_claim`: 1 if authors claim their findings are causal (word \"cause\"/\"causal\") OR identify/estimate effect/impact using specific designs (experiment, diff-in-diff, IV, RD).\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The specific sentence.\n\n    *   *Abstract/Introduction:* \"The approach is developed via a historical and ethnographic case study of the delta smelt...\" mentions a \"30-year case study\".\n    *   *Data and Method section:*\n        *   \"I follow the delta smelt for over 30 years... I engaged in a dialectical process of reading archival and secondary sources, engaging in observational fieldwork, refining and expanding my analysis of documents, and triangulating... with targeted expert interviews.\"\n        *   \"I rely heavily on documents, including publications in science and law journals, policy papers, gray literature, and unpublished documents produced by organizations.\" -> `document_or_content_analysis`.\n        *   \"I also rely on field observations and interviews conducted between 2015 and 2020.\"\n        *   \"I draw on approximately 160 hours of direct in-person observation at conferences, symposia, public meetings, lectures, and facility tours.\" -> `ethnography`.\n        *   \"I conducted 20 in-depth interviews... lasting between 45 minutes and 2.5 hours...\" -> `qualitative_interviews`.\n        *   \"Additionally, I used Google Scholar to compile global yearly counts of publications mentioning specific terms... Figure 2 uses Google Scholar data to illustrate this shift... Figure 3 shows a spike in publications...\" -> This is quantitative. Is it a regression? No. Is it descriptive? Yes (counts, trends). Since it is used alongside qualitative methods and no regressions are reported, this fits `descriptive_quantitative`. Wait, the rule says: \"never list it [descriptive_quantitative] together with another quantitative method, but it can be listed with qualitative methods.\" This is the only quantitative part.\n\n    *   *Checking if these are used for results in the main text:*\n        *   Documents are used to establish the \"Two Visions of Nature\" and the \"Aligned Visions\" phase.\n        *   Field observations and interviews are used to describe the \"Judicial Subordination\" and \"Contested Visions\" phases.\n        *   Google Scholar counts (descriptive quantitative) are used to show shifts in conceptualization (Figure 2 and 3).\n\n    *   *Method Order:* The authors call it a \"historical and ethnographic case study\". Ethnography, interviews, and document analysis are the core.\n\n    *   *Wait, let's refine the labels:*\n        1.  `ethnography`: \"I draw on approximately 160 hours of direct in-person observation at conferences, symposia, public meetings, lectures, and facility tours.\"\n        2.  `qualitative_interviews`: \"I conducted 20 in-depth interviews... lasting between 45 minutes and 2.5 hours...\"\n        3.  `document_or_content_analysis`: \"I rely heavily on documents, including publications in science and law journals, policy papers, gray literature, and unpublished documents produced by organizations.\"\n        4.  `descriptive_quantitative`: \"Additionally, I used Google Scholar to compile global yearly counts of publications mentioning specific terms...\"\n\n    *   Scanning for \"cause\", \"causal\", \"causation\", \"identify the effect\", \"estimate the impact\".\n    *   Found: \"This is despite warnings from scientists that life on Earth has entered the 'sixth great extinction' and that this time humans are the cause (Kolbert 2014; Besek and York 2019).\" -> This is about others' findings (cited papers), not the author's.\n    *   Found: \"The authors point out that the problem with the legal understanding of extinction is that it is dichotomous...\" -> Not a causal claim about findings.\n    *   Found: \"The transition from alignment to subordination to contestation rested on the making and unmaking of the delta smelt as a boundary object...\" -> This describes a process/relation, but doesn't use the word \"cause\" or \"causal\" to claim the results.\n    *   Found: \"I explain their succession over time as a compliance process.\" -> \"Explain\" is listed as a word that *does not* count as a causal claim unless the design is experimental/IV/etc.\n    *   Scanning for \"effect\" or \"impact\":\n        *   \"This intervention has two main effects.\" (Referring to the theoretical contribution).\n        *   \"their effects have often been exaggerated (Reis, Howard, and Rosenﬁeld 2019).\" (Cited paper).\n    *   Conclusion: No explicit \"causal\" or \"cause\" used for their own findings, and no quasi-experimental design. `causal_claim` = 0.\n\n    *   `methods`:\n        *   `ethnography`: \"I draw on approximately 160 hours of direct in-person observation at conferences, symposia, public meetings, lectures, and facility tours.\"\n        *   `qualitative_interviews`: \"I conducted 20 in-depth interviews (16 total interviewees are included in this count, with several being interviewed twice) lasting between 45 minutes and 2.5 hours with individuals with ﬁrsthand knowledge of the case, including scientists and legal and policy experts...\"\n        *   `document_or_content_analysis`: \"I rely heavily on documents, including publications in science and law journals, policy papers, gray literature, and unpublished documents produced by organizations.\"\n        *   `descriptive_quantitative`: \"Additionally, I used Google Scholar to compile global yearly counts of publications mentioning speciﬁc terms, as discussed below.\"\n\n    *   *Double-check descriptive_quantitative:* The rule says \"never list it together with another quantitative method, but it can be listed with qualitative methods.\" Since there are no other quantitative methods (no regressions), this is allowed.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 37077,
+   "completion_tokens": 1846,
+   "total_tokens": 38923,
+   "cost": 0.00620779,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00620779,
+    "upstream_inference_prompt_cost": 0.00546939,
+    "upstream_inference_completions_cost": 0.0007384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1499,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

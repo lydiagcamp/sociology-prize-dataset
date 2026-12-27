@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_000312240607100204",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "5bc04367559e64052e405073f0f36701ab552746e108b8949f84a795e304db0a",
+ "sent_at_utc": "2026-12-27T17:53:24+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798393969-nnXZsNyeMofhv6gpOeQK",
+  "object": "chat.completion",
+  "created": 1798393969,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"simulation\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To make predictions for a group in which both processes operate simultaneously, I perform simulations, mapping the model\\u2019s behavior as I manipulate parameters of the control regimes.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"The author refers to 'computational experiments', but these are simulations of a mathematical model, not empirical experiments involving human subjects as defined in the rules.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods of the provided sociology article (\"KEY PAPER\") and determine if a causal claim is made.\n\n    *   *Abstract/Introduction:* Mentions \"Computational experiments show how collective action depends on a three-way interaction...\", \"modeling the emergence of norms\", \"set of computational experiments specifies the conditions...\".\n    *   *Section \"Interplay of Formal Rules and Informal Norms\":* Mentions \"elementary mathematical model of a task group\".\n    *   *Section \"Model\":* Presents mathematical equations (Production Function, Reward Function, Utility Function, Inclination to Work, Regulatory Interest Function). It derives \"Propositions\" (1-5) based on these equations.\n    *   *Section \"Two Computational Experiments\":*\n        *   Experiment 1: \"I map the proportion of members working as I finely manipulate the value of the selective incentives (\u0002) and cohesiveness (\u0007), and coarsely manipulate rivalness...\". It uses a \"factorial design\" and \"replications\".\n        *   Experiment 2: \"This experiment maps participation in collective action across the entire range of rivalness (\u0003) and the same broad range of incentive value (\u0002)\".\n    *   *Section \"Sensitivity Analysis\":* Discusses robustness of the simulation results.\n    *   *Conclusion:* Recaps the mathematical proofs and the computational experiments.\n\n    *   *Mathematical Model:* The author creates a mathematical model and proves propositions. However, the rules state: \"Purely mathematical or conceptual arguments... are not methods: return an empty list.\" *But*, the author uses this model to feed into simulations.\n    *   *Simulations:* The author explicitly calls them \"computational experiments\" and \"simulations\".\n    *   *Label Check:*\n        *   `simulation`: \"a computer model that generates its own data, such as an agent-based model, or any analysis the authors themselves call a simulation\".\n        *   This fits perfectly. The author uses a computer model to generate data on participation based on manipulated parameters.\n\n    *   *Causal Claim:*\n        *   Does the author use the word \"cause\" or \"causal\" to describe their own findings?\n            *   Searching for \"cause\": \"the causes of inequality\" (used for topic/other papers), \"causes of variation in effectiveness\" (used for exogenous factors).\n            *   Searching for \"causal\": No instances of \"causal\" used to describe the results.\n        *   Does the author use a \"design\" (experiment, diff-in-diff, IV, RD)?\n            *   The author uses \"computational experiments\". Does this count as an \"experiment\" in the sense of the rules?\n            *   Rule for `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n            *   Computational experiments/simulations are *not* the same as the empirical experiments (survey, lab, field, audit) described in the `experiment` label. The `simulation` label is separate.\n            *   The \"design\" basis for `causal_claim` specifically lists \"experiment, difference-in-differences, an instrumental variable or a regression discontinuity\". In sociology/econometrics contexts, \"experiment\" usually refers to real-world human subjects.\n            *   Let's re-read the \"design\" rule: \"they say they identify, estimate or test the effect or impact of X using an experiment...\".\n            *   The author says: \"Computational experiments show how collective action depends on a three-way interaction...\". \"Depend on\" is not \"cause\".\n            *   The author says: \"my set of computational experiments specifies the conditions under which we should expect it to obtain according to the model.\"\n            *   The author says: \"The effect of cohesiveness... will depend on...\".\n            *   None of these are explicit \"causal\" claims or the specific \"design\" claims (which refer to empirical experimental designs).\n\n    *   *Wait, let me double-check the \"stated\" part:*\n        *   \"The causes of inequality\" -> Topic.\n        *   \"causes of variation in effectiveness\" -> Exogenous factors.\n        *   No \"X causes Y\" for their own results.\n\n    *   *Wait, let me double-check the \"design\" part again:*\n        *   The author calls them \"computational experiments\". Does the prompt consider a simulation an \"experiment\" for the purpose of the `causal_claim`?\n        *   The `METHODS` list separates `experiment` (randomly assign conditions - survey, lab, field, audit) from `simulation` (computer model).\n        *   The `CAUSAL CLAIM` section says \"using an experiment...\". Usually, this refers to the `experiment` method.\n        *   The author's \"experiments\" are simulations.\n        *   Therefore, `causal_claim` should be 0.\n\n    *   Method: `simulation`.\n    *   Quote: \"To make predictions for a group in which both processes operate simultaneously, I perform simulations, mapping the model’s behavior as I manipulate parameters of the control regimes.\"\n    *   Causal Claim: 0.\n\n    *   `methods`: `[{\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"To make predictions for a group in which both processes operate simultaneously, I perform simulations, mapping the model’s behavior as I manipulate parameters of the control regimes.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I miss any other methods?\n        *   Mathematical model? (Excluded by rules: \"Purely mathematical or conceptual arguments... are not methods\").\n        *   Descriptive quantitative? (The results are from simulations, not descriptive stats of a dataset).\n        *   Observational regression? (No).\n    *   Is it a theory paper? (No, it produces results via simulation).\n    *   Causal claim check again: \"Computational experiments show how collective action depends on a three-way interaction...\" -> \"depends on\" is not \"causes\". \"The effect of cohesiveness... will depend on...\" -> \"effect\" is listed as a word that *doesn't* count unless it's one of the four designs. Simulation is not one of the four designs (experiment, diff-in-diff, IV, RD).\n\n    *   Wait, the author says \"Computational experiments show how collective action depends on...\". He calls them \"experiments\". But the `METHODS` definition for `experiment` is \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". A simulation is not a survey, lab, field, or audit experiment. It's a simulation.\n\n    *   Final check on `causal_claim`:\n        *   Stated: No \"cause\" or \"causal\" used for findings.\n        *   Design: No empirical experiment, DiD, IV, or RD.\n        *   Result: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods of the provided sociology article (\"KEY PAPER\") and determine if a causal claim is made.\n\n    *   *Abstract/Introduction:* Mentions \"Computational experiments show how collective action depends on a three-way interaction...\", \"modeling the emergence of norms\", \"set of computational experiments specifies the conditions...\".\n    *   *Section \"Interplay of Formal Rules and Informal Norms\":* Mentions \"elementary mathematical model of a task group\".\n    *   *Section \"Model\":* Presents mathematical equations (Production Function, Reward Function, Utility Function, Inclination to Work, Regulatory Interest Function). It derives \"Propositions\" (1-5) based on these equations.\n    *   *Section \"Two Computational Experiments\":*\n        *   Experiment 1: \"I map the proportion of members working as I finely manipulate the value of the selective incentives (\u0002) and cohesiveness (\u0007), and coarsely manipulate rivalness...\". It uses a \"factorial design\" and \"replications\".\n        *   Experiment 2: \"This experiment maps participation in collective action across the entire range of rivalness (\u0003) and the same broad range of incentive value (\u0002)\".\n    *   *Section \"Sensitivity Analysis\":* Discusses robustness of the simulation results.\n    *   *Conclusion:* Recaps the mathematical proofs and the computational experiments.\n\n    *   *Mathematical Model:* The author creates a mathematical model and proves propositions. However, the rules state: \"Purely mathematical or conceptual arguments... are not methods: return an empty list.\" *But*, the author uses this model to feed into simulations.\n    *   *Simulations:* The author explicitly calls them \"computational experiments\" and \"simulations\".\n    *   *Label Check:*\n        *   `simulation`: \"a computer model that generates its own data, such as an agent-based model, or any analysis the authors themselves call a simulation\".\n        *   This fits perfectly. The author uses a computer model to generate data on participation based on manipulated parameters.\n\n    *   *Causal Claim:*\n        *   Does the author use the word \"cause\" or \"causal\" to describe their own findings?\n            *   Searching for \"cause\": \"the causes of inequality\" (used for topic/other papers), \"causes of variation in effectiveness\" (used for exogenous factors).\n            *   Searching for \"causal\": No instances of \"causal\" used to describe the results.\n        *   Does the author use a \"design\" (experiment, diff-in-diff, IV, RD)?\n            *   The author uses \"computational experiments\". Does this count as an \"experiment\" in the sense of the rules?\n            *   Rule for `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n            *   Computational experiments/simulations are *not* the same as the empirical experiments (survey, lab, field, audit) described in the `experiment` label. The `simulation` label is separate.\n            *   The \"design\" basis for `causal_claim` specifically lists \"experiment, difference-in-differences, an instrumental variable or a regression discontinuity\". In sociology/econometrics contexts, \"experiment\" usually refers to real-world human subjects.\n            *   Let's re-read the \"design\" rule: \"they say they identify, estimate or test the effect or impact of X using an experiment...\".\n            *   The author says: \"Computational experiments show how collective action depends on a three-way interaction...\". \"Depend on\" is not \"cause\".\n            *   The author says: \"my set of computational experiments specifies the conditions under which we should expect it to obtain according to the model.\"\n            *   The author says: \"The effect of cohesiveness... will depend on...\".\n            *   None of these are explicit \"causal\" claims or the specific \"design\" claims (which refer to empirical experimental designs).\n\n    *   *Wait, let me double-check the \"stated\" part:*\n        *   \"The causes of inequality\" -> Topic.\n        *   \"causes of variation in effectiveness\" -> Exogenous factors.\n        *   No \"X causes Y\" for their own results.\n\n    *   *Wait, let me double-check the \"design\" part again:*\n        *   The author calls them \"computational experiments\". Does the prompt consider a simulation an \"experiment\" for the purpose of the `causal_claim`?\n        *   The `METHODS` list separates `experiment` (randomly assign conditions - survey, lab, field, audit) from `simulation` (computer model).\n        *   The `CAUSAL CLAIM` section says \"using an experiment...\". Usually, this refers to the `experiment` method.\n        *   The author's \"experiments\" are simulations.\n        *   Therefore, `causal_claim` should be 0.\n\n    *   Method: `simulation`.\n    *   Quote: \"To make predictions for a group in which both processes operate simultaneously, I perform simulations, mapping the model’s behavior as I manipulate parameters of the control regimes.\"\n    *   Causal Claim: 0.\n\n    *   `methods`: `[{\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"To make predictions for a group in which both processes operate simultaneously, I perform simulations, mapping the model’s behavior as I manipulate parameters of the control regimes.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I miss any other methods?\n        *   Mathematical model? (Excluded by rules: \"Purely mathematical or conceptual arguments... are not methods\").\n        *   Descriptive quantitative? (The results are from simulations, not descriptive stats of a dataset).\n        *   Observational regression? (No).\n    *   Is it a theory paper? (No, it produces results via simulation).\n    *   Causal claim check again: \"Computational experiments show how collective action depends on a three-way interaction...\" -> \"depends on\" is not \"causes\". \"The effect of cohesiveness... will depend on...\" -> \"effect\" is listed as a word that *doesn't* count unless it's one of the four designs. Simulation is not one of the four designs (experiment, diff-in-diff, IV, RD).\n\n    *   Wait, the author says \"Computational experiments show how collective action depends on...\". He calls them \"experiments\". But the `METHODS` definition for `experiment` is \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". A simulation is not a survey, lab, field, or audit experiment. It's a simulation.\n\n    *   Final check on `causal_claim`:\n        *   Stated: No \"cause\" or \"causal\" used for findings.\n        *   Design: No empirical experiment, DiD, IV, or RD.\n        *   Result: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 22870,
+   "completion_tokens": 1692,
+   "total_tokens": 24562,
+   "cost": 0.00401514,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00401514,
+    "upstream_inference_prompt_cost": 0.00333834,
+    "upstream_inference_completions_cost": 0.0006768
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1539,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

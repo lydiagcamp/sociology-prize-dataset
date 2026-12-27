@@ -1,0 +1,171 @@
+{
+ "key": "10.1177_13634607221085485",
+ "promptbook": "v2",
+ "promptbook_sha256": "3e5d29700c14ad25d95739ef50c93ecc171c6077dae09ebd7256189ec595834a",
+ "text_sha256": "9fcd7edf1cf4294c9c50d68168bcf72c0bc2e004e557314d61fadfd3a5206602",
+ "sent_at_utc": "2026-12-27T17:18:54+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "archival_qualitative",
+           "qualitative_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798391887-1OK7nZG4J8eDcw93X5Wq",
+  "object": "chat.completion",
+  "created": 1798391887,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We also ran t-tests to examine differences between those who had histories of bi-/pansexual identity labels and those who did not.\"}, {\"label\": \"qualitative_content_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In this paper, we explore the relationship between bi-/pansexuality and asexuality through quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"T-tests are classified as observational_regression as they are a form of linear regression and the results are inferential.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Quantitative part:*\n        *   Data source: 2018 Asexual Community Survey (ACS).\n        *   Analysis: \"we relied on descriptive statistics that identified proportions\", \"we also ran t-tests to examine differences\", \"T-tests were supported by OLS regressions (not shown)\".\n        *   Rule 1: Ignore results described as \"not shown\". So, OLS regressions are ignored.\n        *   Rule 5: \"descriptive_quantitative: counts, percentages, trends or cross-tabulations are the only quantitative results; never list it together with another quantitative method\".\n        *   Wait, t-tests are used. Are t-tests `observational_regression`? Usually, a t-test is a simple linear regression. However, the prompt defines `observational_regression` as \"any regression on non-experimental data...\". A t-test is a comparison of means.\n        *   Let's look at the results reported: \"47% of asexual-spectrum respondents identified as bisexual/pansexual\", \"asexual-spectrum respondents who once identified as bisexual or pansexual were significantly younger than those who did not\" (based on t-tests).\n        *   T-tests are essentially a form of observational regression (comparing means). But the prompt says `descriptive_quantitative` is for counts, percentages, etc., and *never* list it with another quantitative method.\n        *   If I list `observational_regression` (for t-tests), I cannot list `descriptive_quantitative`.\n        *   Is a t-test `observational_regression`? In many classification schemes, it is. Let's check the labels again. `observational_regression` includes \"any regression on non-experimental data\". A t-test is a specific case of a linear regression.\n        *   However, the paper explicitly says \"we relied on descriptive statistics... We also ran t-tests\".\n        *   Let's re-read the `descriptive_quantitative` definition: \"counts, percentages, trends or cross-tabulations are the only quantitative results\". Since they used t-tests to find \"significant differences\", it's more than just descriptive.\n        *   Therefore, `observational_regression` is the appropriate label for the t-tests.\n\n    *   *Qualitative part:*\n        *   Data source: Reddit and AVEN forum posts.\n        *   Analysis: \"qualitative content analysis of posts collected from online asexual spaces\", \"Following grounded theory techniques... Winer first used initial coding... focused coding...\".\n        *   Label: `qualitative_content_analysis`.\n        *   Quote: \"In this paper, we explore the relationship between bi-/pansexuality and asexuality through quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"\n\n    *   *Main Method:* The paper uses a mixed-methods approach. The quantitative part identifies patterns, and the qualitative part explains them. Both are central. I'll list `observational_regression` first as it provides the initial evidence, or `qualitative_content_analysis`. Actually, the abstract says \"Quantitative data suggests... Qualitative data supports these findings\". I'll list `observational_regression` first.\n\n    *   *Causal Claim:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" using specific designs (experiment, DiD, IV, RD).\n        *   Scanning the text:\n            *   \"the causes of inequality\" (not about their own findings).\n            *   \"identify (a) how prominent... (b) how... compare\" (not causal identification).\n            *   \"T-tests were supported by OLS regressions (not shown) to account for spuriousness.\" (This is a control for confounding, but does it make a causal claim?).\n            *   \"the invisibility of asexuality... appear to make bi-/pansexuality more initially accessible\" (suggestive, but not using the word \"cause\" or a causal design).\n            *   \"this phenomenon appears to stem from lack of knowledge\" (suggestive).\n            *   \"impacted those who would have been categorized\" (suggestive).\n        *   The authors use words like \"suggests\", \"appears to\", \"stem from\", \"impacted\".\n        *   Do they use the word \"cause\" or \"causal\" regarding their own results?\n            *   Searching for \"cause\": No instances of \"cause\" used to describe their own results.\n            *   Searching for \"causal\": No instances.\n        *   Do they use a causal design?\n            *   Experiment? No.\n            *   DiD? No.\n            *   IV? No.\n            *   RD? No.\n        *   Conclusion: `causal_claim` = 0.\n\n    *   Method 1: `observational_regression` (for the t-tests).\n        *   Quote: \"We also ran t-tests to examine differences between those who had histories of bi-/pansexual identity labels and those who did not.\"\n    *   Method 2: `qualitative_content_analysis`.\n        *   Quote: \"In this paper, we explore the relationship between bi-/pansexuality and asexuality through quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"\n\n    *   *Wait, is a t-test really `observational_regression`?*\n        The prompt says `observational_regression` is \"any regression on non-experimental data... including... matching or weighting models\". A t-test is the simplest form of a linear regression (comparing two groups). If I use `descriptive_quantitative`, I can't use any other quantitative method. Since they report p-values (\"significantly younger\", \"significantly more likely\"), it's inferential, not just descriptive. Thus, `observational_regression` is the best fit.\n\n    *   *Wait, did they do ethnography?*\n        \"Winer had already been conducting a cyber-ethnography... and had incidentally found numerous mentions... For the current study, Winer shifted his focus toward a qualitative content analysis\".\n        Rule 1: \"Report every method the key paper itself uses to produce results reported in its main text.\"\n        The results reported in the \"Findings\" section are based on the \"Qualitative content analysis\" of 117 posts. The ethnography was the *source* of the idea/incidental discovery, but the results reported are from the content analysis. So, `ethnography` is not a method used to produce the reported results.\n\n    *   *Check for other methods:*\n        *   `cluster_or_dimension_analysis`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No, they did manual coding (\"initial coding\", \"focused coding\").\n\n    *   `methods`:\n        1. `observational_regression`\n        2. `qualitative_content_analysis`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"T-tests are classified as observational_regression as they are a form of linear regression and the results are inferential.\"\n\n    *   Rule 1: Only methods used for results in main text. (T-tests and Content Analysis).\n    *   Rule 2: Judge what they did. (T-tests = regression).\n    *   Rule 3: Main method first. (Quantitative analysis is presented first and sets the stage).\n    *   Rule 4: List all. (Both listed).\n    *   Rule 5: Use labels. (Used).\n    *   Rule 6: Empirical results present. (Yes).\n    *   Causal claim: No \"cause/causal\" words for their own results, no causal design.\n\n    *Self-Correction on `observational_regression` vs `descriptive_quantitative`:*\n    The paper reports: \"asexual-spectrum respondents who once identified as bisexual or pansexual were significantly younger than those who did not.\" This is a result of a t-test. A t-test is an inferential statistic. `descriptive_quantitative` is for \"counts, percentages, trends or cross-tabulations\" and is only used if they are the *only* quantitative results. Since t-tests are used, `descriptive_quantitative` is excluded. `observational_regression` is the only remaining quantitative label that fits a t-test.\n\n    *Double check for \"causal\" words again:*\n    \"the causes of inequality\" - No.\n    \"the causes of... [something else]\" - No.\n    \"causality\" - No.\n    \"causation\" - No.\n    \"identify the effect\" - No.\n    \"estimate the impact\" - No.\n    \"test the effect\" - No.\n    The word \"impacted\" is used: \"how later-in-life exposure to asexual terminology has impacted those who would have been categorized as bisexual\". This is a suggestion/interpretation, not a formal causal claim using the required keywords or designs.\n\n    *Final check on quotes:*\n    Quantitative: \"We also ran t-tests to examine differences between those who had histories of bi-/pansexual identity labels and those who did not.\"\n    Qualitative: \"In this paper, we explore the relationship between bi-/pansexuality and asexuality through quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Quantitative part:*\n        *   Data source: 2018 Asexual Community Survey (ACS).\n        *   Analysis: \"we relied on descriptive statistics that identified proportions\", \"we also ran t-tests to examine differences\", \"T-tests were supported by OLS regressions (not shown)\".\n        *   Rule 1: Ignore results described as \"not shown\". So, OLS regressions are ignored.\n        *   Rule 5: \"descriptive_quantitative: counts, percentages, trends or cross-tabulations are the only quantitative results; never list it together with another quantitative method\".\n        *   Wait, t-tests are used. Are t-tests `observational_regression`? Usually, a t-test is a simple linear regression. However, the prompt defines `observational_regression` as \"any regression on non-experimental data...\". A t-test is a comparison of means.\n        *   Let's look at the results reported: \"47% of asexual-spectrum respondents identified as bisexual/pansexual\", \"asexual-spectrum respondents who once identified as bisexual or pansexual were significantly younger than those who did not\" (based on t-tests).\n        *   T-tests are essentially a form of observational regression (comparing means). But the prompt says `descriptive_quantitative` is for counts, percentages, etc., and *never* list it with another quantitative method.\n        *   If I list `observational_regression` (for t-tests), I cannot list `descriptive_quantitative`.\n        *   Is a t-test `observational_regression`? In many classification schemes, it is. Let's check the labels again. `observational_regression` includes \"any regression on non-experimental data\". A t-test is a specific case of a linear regression.\n        *   However, the paper explicitly says \"we relied on descriptive statistics... We also ran t-tests\".\n        *   Let's re-read the `descriptive_quantitative` definition: \"counts, percentages, trends or cross-tabulations are the only quantitative results\". Since they used t-tests to find \"significant differences\", it's more than just descriptive.\n        *   Therefore, `observational_regression` is the appropriate label for the t-tests.\n\n    *   *Qualitative part:*\n        *   Data source: Reddit and AVEN forum posts.\n        *   Analysis: \"qualitative content analysis of posts collected from online asexual spaces\", \"Following grounded theory techniques... Winer first used initial coding... focused coding...\".\n        *   Label: `qualitative_content_analysis`.\n        *   Quote: \"In this paper, we explore the relationship between bi-/pansexuality and asexuality through quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"\n\n    *   *Main Method:* The paper uses a mixed-methods approach. The quantitative part identifies patterns, and the qualitative part explains them. Both are central. I'll list `observational_regression` first as it provides the initial evidence, or `qualitative_content_analysis`. Actually, the abstract says \"Quantitative data suggests... Qualitative data supports these findings\". I'll list `observational_regression` first.\n\n    *   *Causal Claim:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" using specific designs (experiment, DiD, IV, RD).\n        *   Scanning the text:\n            *   \"the causes of inequality\" (not about their own findings).\n            *   \"identify (a) how prominent... (b) how... compare\" (not causal identification).\n            *   \"T-tests were supported by OLS regressions (not shown) to account for spuriousness.\" (This is a control for confounding, but does it make a causal claim?).\n            *   \"the invisibility of asexuality... appear to make bi-/pansexuality more initially accessible\" (suggestive, but not using the word \"cause\" or a causal design).\n            *   \"this phenomenon appears to stem from lack of knowledge\" (suggestive).\n            *   \"impacted those who would have been categorized\" (suggestive).\n        *   The authors use words like \"suggests\", \"appears to\", \"stem from\", \"impacted\".\n        *   Do they use the word \"cause\" or \"causal\" regarding their own results?\n            *   Searching for \"cause\": No instances of \"cause\" used to describe their own results.\n            *   Searching for \"causal\": No instances.\n        *   Do they use a causal design?\n            *   Experiment? No.\n            *   DiD? No.\n            *   IV? No.\n            *   RD? No.\n        *   Conclusion: `causal_claim` = 0.\n\n    *   Method 1: `observational_regression` (for the t-tests).\n        *   Quote: \"We also ran t-tests to examine differences between those who had histories of bi-/pansexual identity labels and those who did not.\"\n    *   Method 2: `qualitative_content_analysis`.\n        *   Quote: \"In this paper, we explore the relationship between bi-/pansexuality and asexuality through quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"\n\n    *   *Wait, is a t-test really `observational_regression`?*\n        The prompt says `observational_regression` is \"any regression on non-experimental data... including... matching or weighting models\". A t-test is the simplest form of a linear regression (comparing two groups). If I use `descriptive_quantitative`, I can't use any other quantitative method. Since they report p-values (\"significantly younger\", \"significantly more likely\"), it's inferential, not just descriptive. Thus, `observational_regression` is the best fit.\n\n    *   *Wait, did they do ethnography?*\n        \"Winer had already been conducting a cyber-ethnography... and had incidentally found numerous mentions... For the current study, Winer shifted his focus toward a qualitative content analysis\".\n        Rule 1: \"Report every method the key paper itself uses to produce results reported in its main text.\"\n        The results reported in the \"Findings\" section are based on the \"Qualitative content analysis\" of 117 posts. The ethnography was the *source* of the idea/incidental discovery, but the results reported are from the content analysis. So, `ethnography` is not a method used to produce the reported results.\n\n    *   *Check for other methods:*\n        *   `cluster_or_dimension_analysis`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No, they did manual coding (\"initial coding\", \"focused coding\").\n\n    *   `methods`:\n        1. `observational_regression`\n        2. `qualitative_content_analysis`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"T-tests are classified as observational_regression as they are a form of linear regression and the results are inferential.\"\n\n    *   Rule 1: Only methods used for results in main text. (T-tests and Content Analysis).\n    *   Rule 2: Judge what they did. (T-tests = regression).\n    *   Rule 3: Main method first. (Quantitative analysis is presented first and sets the stage).\n    *   Rule 4: List all. (Both listed).\n    *   Rule 5: Use labels. (Used).\n    *   Rule 6: Empirical results present. (Yes).\n    *   Causal claim: No \"cause/causal\" words for their own results, no causal design.\n\n    *Self-Correction on `observational_regression` vs `descriptive_quantitative`:*\n    The paper reports: \"asexual-spectrum respondents who once identified as bisexual or pansexual were significantly younger than those who did not.\" This is a result of a t-test. A t-test is an inferential statistic. `descriptive_quantitative` is for \"counts, percentages, trends or cross-tabulations\" and is only used if they are the *only* quantitative results. Since t-tests are used, `descriptive_quantitative` is excluded. `observational_regression` is the only remaining quantitative label that fits a t-test.\n\n    *Double check for \"causal\" words again:*\n    \"the causes of inequality\" - No.\n    \"the causes of... [something else]\" - No.\n    \"causality\" - No.\n    \"causation\" - No.\n    \"identify the effect\" - No.\n    \"estimate the impact\" - No.\n    \"test the effect\" - No.\n    The word \"impacted\" is used: \"how later-in-life exposure to asexual terminology has impacted those who would have been categorized as bisexual\". This is a suggestion/interpretation, not a formal causal claim using the required keywords or designs.\n\n    *Final check on quotes:*\n    Quantitative: \"We also ran t-tests to examine differences between those who had histories of bi-/pansexual identity labels and those who did not.\"\n    Qualitative: \"In this paper, we explore the relationship between bi-/pansexuality and asexuality through quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17971,
+   "completion_tokens": 2353,
+   "total_tokens": 20324,
+   "cost": 0.00363685,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00363685,
+    "upstream_inference_prompt_cost": 0.00269565,
+    "upstream_inference_completions_cost": 0.0009412
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2168,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

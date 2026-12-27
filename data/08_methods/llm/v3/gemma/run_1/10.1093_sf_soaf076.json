@@ -1,0 +1,170 @@
+{
+ "key": "10.1093_sf_soaf076",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "c16b0f540b2f2f4efed7527da0f72f05c1b81d61f2061b605fd5c8a1a38fc5da",
+ "sent_at_utc": "2026-12-27T18:12:26+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395125-L2Jp43zELfFzobptXhoX",
+  "object": "chat.completion",
+  "created": 1798395125,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"This research is based on 20 in-depth interviews, supplemented by publicly-available results of relokanti surveys conducted by international teams\"\n    }\n  ],\n  \"causal_claim\": 1,\n  \"causal_basis\": \"stated\",\n  \"causal_quote\": \"Paradoxically, while these stark differences in political views are a central cause of ruptured relationships between relokanti and their relatives remaining in Russia, they also function as a de facto security mechanism for those relatives.\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Abstract:* Mentions \"twenty in-depth interviews alongside secondary data\".\n    *   *Introduction:* Mentions \"Based on 20 in-depth interviews conducted in the Republic of Georgia, supplemented by major surveys of Russian migrants\".\n    *   *Methodology Section:*\n        *   \"This research is based on 20 in-depth interviews...\"\n        *   \"...supplemented by publicly-available results of relokanti surveys conducted by international teams, such as 'Exodus-22', 'Outrush Project,' and the 'Centre for East European and International Studies' (ZOiS).\"\n        *   Recruitment: direct in-person, snowball sampling, flyer distribution.\n        *   Analysis: \"Transcriptions were automated in Word and edited by hand, with analysis and coding performed in NVivo.\"\n    *   *Findings Section:* Presents qualitative data (quotes from Misha, Sergei, Aleksei, Anton, Anna, Oleg, Vladimir, Katarina, Olga, Aleksandr, Katya).\n    *   *Discussion/Conclusion:* Synthesizes findings from the interviews.\n\n    *   *Qualitative Interviews:* The paper explicitly uses 20 in-depth interviews. This fits `qualitative_interviews`.\n    *   *Secondary Data (Surveys):* The author uses \"publicly-available results of relokanti surveys\". However, the author does not perform their own regression or quantitative analysis on this data; they use the *results* (findings) of those surveys to supplement their own qualitative findings (e.g., \"According to the Exodus-22 survey...\", \"Findings from the Outrush Project’s fourth survey wave indicate...\").\n    *   *Rule Check:* \"Ignore methods... of other papers it cites.\" The surveys were conducted by other teams. The author is using the *results* of those surveys as background or supplementary evidence, not as a method they themselves used to produce new results in the main text.\n    *   *Conclusion on Methods:* The primary and only method used by the author to produce the results reported is qualitative interviews.\n\n    *   *Stated Causal Claim:* Look for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"cause\":\n            *   \"the causes of inequality\" (not present)\n            *   \"central cause of ruptured relationships\" (found in Discussion: \"Paradoxically, while these stark differences in political views are a central cause of ruptured relationships between relokanti and their relatives remaining in Russia...\") -> This is a claim about the findings.\n            *   \"the causes of...\" (general)\n        *   Search for \"causal\": Not found in the context of their own findings.\n    *   *Design Causal Claim:* Look for \"identify\", \"estimate\", \"test the effect/impact\" using experiment, DiD, IV, or RD.\n        *   The paper uses interviews. It does not use any of the four specific designs.\n    *   *Evaluation of \"central cause of ruptured relationships\":* The author states that political differences are a \"central cause\" of the ruptured relationships. This is a stated causal claim.\n\n    *   `methods`: `[{\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"This research is based on 20 in-depth interviews, supplemented by publicly-available results of relokanti surveys conducted by international teams\"}]`\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"Paradoxically, while these stark differences in political views are a central cause of ruptured relationships between relokanti and their relatives remaining in Russia, they also function as a de facto security mechanism for those relatives.\"\n\n    *   Did I include the surveys? No, because the author used the *results* of other people's surveys, not the method of surveying themselves.\n    *   Is there any other method? No.\n    *   Is the causal claim valid? Yes, \"central cause\" is a stated causal claim.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Abstract:* Mentions \"twenty in-depth interviews alongside secondary data\".\n    *   *Introduction:* Mentions \"Based on 20 in-depth interviews conducted in the Republic of Georgia, supplemented by major surveys of Russian migrants\".\n    *   *Methodology Section:*\n        *   \"This research is based on 20 in-depth interviews...\"\n        *   \"...supplemented by publicly-available results of relokanti surveys conducted by international teams, such as 'Exodus-22', 'Outrush Project,' and the 'Centre for East European and International Studies' (ZOiS).\"\n        *   Recruitment: direct in-person, snowball sampling, flyer distribution.\n        *   Analysis: \"Transcriptions were automated in Word and edited by hand, with analysis and coding performed in NVivo.\"\n    *   *Findings Section:* Presents qualitative data (quotes from Misha, Sergei, Aleksei, Anton, Anna, Oleg, Vladimir, Katarina, Olga, Aleksandr, Katya).\n    *   *Discussion/Conclusion:* Synthesizes findings from the interviews.\n\n    *   *Qualitative Interviews:* The paper explicitly uses 20 in-depth interviews. This fits `qualitative_interviews`.\n    *   *Secondary Data (Surveys):* The author uses \"publicly-available results of relokanti surveys\". However, the author does not perform their own regression or quantitative analysis on this data; they use the *results* (findings) of those surveys to supplement their own qualitative findings (e.g., \"According to the Exodus-22 survey...\", \"Findings from the Outrush Project’s fourth survey wave indicate...\").\n    *   *Rule Check:* \"Ignore methods... of other papers it cites.\" The surveys were conducted by other teams. The author is using the *results* of those surveys as background or supplementary evidence, not as a method they themselves used to produce new results in the main text.\n    *   *Conclusion on Methods:* The primary and only method used by the author to produce the results reported is qualitative interviews.\n\n    *   *Stated Causal Claim:* Look for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"cause\":\n            *   \"the causes of inequality\" (not present)\n            *   \"central cause of ruptured relationships\" (found in Discussion: \"Paradoxically, while these stark differences in political views are a central cause of ruptured relationships between relokanti and their relatives remaining in Russia...\") -> This is a claim about the findings.\n            *   \"the causes of...\" (general)\n        *   Search for \"causal\": Not found in the context of their own findings.\n    *   *Design Causal Claim:* Look for \"identify\", \"estimate\", \"test the effect/impact\" using experiment, DiD, IV, or RD.\n        *   The paper uses interviews. It does not use any of the four specific designs.\n    *   *Evaluation of \"central cause of ruptured relationships\":* The author states that political differences are a \"central cause\" of the ruptured relationships. This is a stated causal claim.\n\n    *   `methods`: `[{\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"This research is based on 20 in-depth interviews, supplemented by publicly-available results of relokanti surveys conducted by international teams\"}]`\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"Paradoxically, while these stark differences in political views are a central cause of ruptured relationships between relokanti and their relatives remaining in Russia, they also function as a de facto security mechanism for those relatives.\"\n\n    *   Did I include the surveys? No, because the author used the *results* of other people's surveys, not the method of surveying themselves.\n    *   Is there any other method? No.\n    *   Is the causal claim valid? Yes, \"central cause\" is a stated causal claim.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 20611,
+   "completion_tokens": 1072,
+   "total_tokens": 21683,
+   "cost": 0.00342829,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00342829,
+    "upstream_inference_prompt_cost": 0.00299949,
+    "upstream_inference_completions_cost": 0.0004288
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 909,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

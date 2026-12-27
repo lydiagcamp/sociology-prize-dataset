@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0003122412447793",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "04e9c89e97c24c8d15eda15de7a2546f55489c86e6747a22f08d980696bd9b2a",
+ "sent_at_utc": "2026-12-27T17:55:50+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394086-h1XXhmZZOU3vuaQu7q0O",
+  "object": "chat.completion",
+  "created": 1798394086,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"other\",\n    \"other_name\": \"decomposition analysis\",\n    \"other_kind\": \"quantitative\",\n    \"quote\": \"I use data to compute components of the decomposition model (shown in Equations 5 and 6) and apply these to the decomposition to better understand its implications.\"\n  },\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Table 4 shows basic regressions of group poverty concentration on segregation, group poverty rates, and their interaction.\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"The author combines a mathematical decomposition model with OLS regressions.\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers' methods.\n        *   Judge based on what authors *did*, not just words used.\n        *   Main method first.\n        *   List multiple methods if applicable.\n        *   Use specific labels (observational_regression, panel_fixed_effects, difference_in_differences, instrumental_variable, regression_discontinuity, experiment, network_analysis, computational_text_analysis, cluster_or_dimension_analysis, simulation, descriptive_quantitative, qualitative_interviews, ethnography, document_or_content_analysis, other).\n        *   Empty list if no empirical results (theory paper).\n\n        *   `causal_claim`: 1 if \"stated\" (uses \"cause\" or \"causal\" for own findings) or \"design\" (uses specific designs: experiment, diff-in-diff, IV, RD).\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n\n    *   *Abstract:* Mentions a \"formal decomposition model\". Mentions applying the model to data.\n    *   *Background:* Discusses Massey and Wilson's theories. Mentions Massey's simulations (but these are cited, not the author's own).\n    *   *A Formal Model...:* The author develops a mathematical decomposition model (Equations 1-6). This is conceptual/mathematical.\n    *   *Approach and Data:* Uses 2000 Census tract data.\n    *   *The Decomposition Model Versus the Massey Model:*\n        *   Computes components of the decomposition model (means, standard deviations).\n        *   Table 1: Metropolitan means and standard deviations. This is descriptive.\n        *   Table 2: Calculates changes in poverty concentrations based on the model (simulated changes based on a mathematical formula).\n        *   Table 3: Metropolitan average contact (descriptive).\n    *   *Implications...:* Uses the model to predict levels of concentrated poverty (Figures 1 and 2). This is essentially applying a mathematical formula to data.\n    *   *Lack of Segregation-Poverty Status Interaction in Basic Regressions:*\n        *   \"I first confirm that the interaction fails to hold using 2000 Census data... Table 4 shows basic regressions of group poverty concentration on segregation, group poverty rates, and their interaction.\" -> **observational_regression**.\n        *   \"I estimate six regressions with the decomposition predictions... as the dependent variables... Table 5 shows coefficients...\" -> **observational_regression**.\n        *   \"I then estimated regressions in which the predicted poverty concentration scores were regressed on the basic regression model... Table 6 shows the models...\" -> **observational_regression**.\n\n    *   *Method 1: observational_regression.* The author runs several OLS regressions (Tables 4, 5, and 6) to test interactions and the effects of various components.\n    *   *Method 2: descriptive_quantitative.* The author reports means, standard deviations, and average contact (Table 1, Table 3). However, the rules say: \"never list it together with another quantitative method\". Since observational_regression is used, I cannot list descriptive_quantitative.\n    *   *Method 3: simulation?* The author uses a \"decomposition model\" to predict values and calculate changes (Table 2, Figures 1 & 2). Is this a \"simulation\"? The rules define simulation as \"a computer model that generates its own data... or any analysis the authors themselves call a simulation\". The author calls it a \"formal decomposition model\" and a \"mathematical relationship\". He does *not* call it a simulation (he contrasts it with Massey's simulations). It's a mathematical formula applied to empirical data. This doesn't fit the \"simulation\" label (which usually implies agent-based or synthetic data generation) or \"observational_regression\" (though the results are later used in regressions). Wait, the calculations in Table 2 and Figures 1 & 2 are predictions based on a formula. Is that a method? It's more of a mathematical application. However, the regressions are clearly the primary empirical tool for testing the hypotheses.\n    *   *Wait, is the \"formal decomposition model\" a method?* It's a mathematical derivation. The rules say \"Purely mathematical or conceptual arguments... are not methods\". The *application* of this model to data to produce results (Table 2, Figures 1 & 2) is empirical. But does it fit a label? It's not a regression, not an experiment, etc. It's a \"decomposition analysis\". This would fall under \"other\".\n    *   *Comparing \"other\" (decomposition) vs \"observational_regression\":* The regressions are used to \"confirm\" results and \"investigate\" the missing interaction. The decomposition is the core contribution.\n    *   *Let's re-read the rules for \"other\":* \"a method that produces results but fits no label above\". The decomposition model produces the results in Table 2 and Figures 1 & 2.\n    *   *Let's re-read the rules for \"observational_regression\":* \"any regression on non-experimental data...\". Tables 4, 5, and 6 are clearly this.\n\n    *   *Main method:* The author's primary contribution is the \"decomposition model\". He applies it to data to show the relative importance of factors. Then he uses regressions to explain why previous regression studies failed.\n    *   *Order:* Decomposition analysis first, then observational regression.\n\n    *   *Search for \"cause\" or \"causal\":*\n        *   \"Massey’s theory emphasizes two forms of segregation... as key causes of poverty concentration.\" (Referring to Massey, not own findings).\n        *   \"Two perspectives on the causes of concentrated poverty...\" (General topic).\n        *   \"The missing interaction Massey expected... can be found with proper accounting for the factors in the expanded model.\" (Not using \"cause\").\n        *   \"The decomposition model... reveals that to better account for concentrated poverty...\" (Not using \"cause\").\n        *   \"This analysis demonstrates that this interaction was not found in past work because...\" (Explaining a result, not claiming a causal effect of X on Y).\n    *   *Search for \"design\" (experiment, diff-in-diff, IV, RD):*\n        *   The author uses OLS regressions on census data. This is not one of the four causal designs.\n    *   *Conclusion on Causal Claim:* The author is analyzing *correlations* and *mathematical decompositions* of census data. He discusses Massey's \"causes\" but doesn't claim his own results are causal. He uses words like \"contribute\", \"affect\", \"influence\", \"predict\", but the rules say: \"It is 0 when the authors: use only other words that suggest causality, such as effect, impact, influence... without one of the four designs above\".\n    *   *Result:* `causal_claim`: 0.\n\n    *   *Method 1:* `other`. Name: \"decomposition analysis\". Quote: \"This article develops a formal decomposition model that expands Massey’s model of how segregation, group poverty rates, and other spatial conditions combine to form concentrated poverty.\" (Or \"I use data to compute components of the decomposition model... and apply these to the decomposition to better understand its implications.\")\n    *   *Method 2:* `observational_regression`. Quote: \"Table 4 shows basic regressions of group poverty concentration on segregation, group poverty rates, and their interaction.\"\n\n    *   *Self-Correction on \"simulation\":* The author explicitly says \"rather than demonstrate this through a formal demographic model, he [Massey] illustrated how it worked in a hypothetical city represented as a simulation.\" This implies the author's model is *not* a simulation.\n    *   *Self-Correction on \"descriptive_quantitative\":* Since regressions are used, I must omit this.\n    *   *Check for other methods:* No interviews, no ethnography, no text analysis, no network analysis.\n\n    *   `methods`:\n        1.  `label`: \"other\", `other_name`: \"decomposition analysis\", `other_kind`: \"quantitative\", `quote`: \"I use data to compute components of the decomposition model (shown in Equations 5 and 6) and apply these to the decomposition to better understand its implications.\"\n        2.  `label`: \"observational_regression\", `other_name`: \"\", `other_kind`: \"\", `quote`: \"Table 4 shows basic regressions of group poverty concentration on segregation, group poverty rates, and their interaction.\"\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"The author uses a mathematical decomposition model to analyze data and OLS regressions to test the results.\"\n\n    *   Wait, looking at the quote for \"other\": \"This article develops a formal decomposition model that expands Massey’s model... Applying the model to data reveals that racial segregation and income segregation within race contribute importantly to poverty concentration...\" - this is a good quote.\n    *   Let's double-check the \"causal\" part. Does he say \"X causes Y\"?\n        *   \"racial segregation and income segregation within race contribute importantly to poverty concentration\" -> \"contribute\" is listed as a word that does *not* count as a causal claim unless it's one of the designs.\n        *   \"The results indicate that we must add a third spatial pattern to understand poverty concentration\" -> not causal.\n        *   \"racial segregation in U.S. cities is a key lynchpin of highly concentrated poverty\" -> not causal.\n        *   \"Decreasing racial segregation... would significantly reduce poverty concentration\" -> this is a policy implication/prediction, not a claim that the *finding* is causal in the sense of the rules.\n\n    *   Final check on methods:\n        *   Decomposition analysis (Quantitative) -> Other.\n        *   OLS Regressions -> observational_regression.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers' methods.\n        *   Judge based on what authors *did*, not just words used.\n        *   Main method first.\n        *   List multiple methods if applicable.\n        *   Use specific labels (observational_regression, panel_fixed_effects, difference_in_differences, instrumental_variable, regression_discontinuity, experiment, network_analysis, computational_text_analysis, cluster_or_dimension_analysis, simulation, descriptive_quantitative, qualitative_interviews, ethnography, document_or_content_analysis, other).\n        *   Empty list if no empirical results (theory paper).\n\n        *   `causal_claim`: 1 if \"stated\" (uses \"cause\" or \"causal\" for own findings) or \"design\" (uses specific designs: experiment, diff-in-diff, IV, RD).\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n\n    *   *Abstract:* Mentions a \"formal decomposition model\". Mentions applying the model to data.\n    *   *Background:* Discusses Massey and Wilson's theories. Mentions Massey's simulations (but these are cited, not the author's own).\n    *   *A Formal Model...:* The author develops a mathematical decomposition model (Equations 1-6). This is conceptual/mathematical.\n    *   *Approach and Data:* Uses 2000 Census tract data.\n    *   *The Decomposition Model Versus the Massey Model:*\n        *   Computes components of the decomposition model (means, standard deviations).\n        *   Table 1: Metropolitan means and standard deviations. This is descriptive.\n        *   Table 2: Calculates changes in poverty concentrations based on the model (simulated changes based on a mathematical formula).\n        *   Table 3: Metropolitan average contact (descriptive).\n    *   *Implications...:* Uses the model to predict levels of concentrated poverty (Figures 1 and 2). This is essentially applying a mathematical formula to data.\n    *   *Lack of Segregation-Poverty Status Interaction in Basic Regressions:*\n        *   \"I first confirm that the interaction fails to hold using 2000 Census data... Table 4 shows basic regressions of group poverty concentration on segregation, group poverty rates, and their interaction.\" -> **observational_regression**.\n        *   \"I estimate six regressions with the decomposition predictions... as the dependent variables... Table 5 shows coefficients...\" -> **observational_regression**.\n        *   \"I then estimated regressions in which the predicted poverty concentration scores were regressed on the basic regression model... Table 6 shows the models...\" -> **observational_regression**.\n\n    *   *Method 1: observational_regression.* The author runs several OLS regressions (Tables 4, 5, and 6) to test interactions and the effects of various components.\n    *   *Method 2: descriptive_quantitative.* The author reports means, standard deviations, and average contact (Table 1, Table 3). However, the rules say: \"never list it together with another quantitative method\". Since observational_regression is used, I cannot list descriptive_quantitative.\n    *   *Method 3: simulation?* The author uses a \"decomposition model\" to predict values and calculate changes (Table 2, Figures 1 & 2). Is this a \"simulation\"? The rules define simulation as \"a computer model that generates its own data... or any analysis the authors themselves call a simulation\". The author calls it a \"formal decomposition model\" and a \"mathematical relationship\". He does *not* call it a simulation (he contrasts it with Massey's simulations). It's a mathematical formula applied to empirical data. This doesn't fit the \"simulation\" label (which usually implies agent-based or synthetic data generation) or \"observational_regression\" (though the results are later used in regressions). Wait, the calculations in Table 2 and Figures 1 & 2 are predictions based on a formula. Is that a method? It's more of a mathematical application. However, the regressions are clearly the primary empirical tool for testing the hypotheses.\n    *   *Wait, is the \"formal decomposition model\" a method?* It's a mathematical derivation. The rules say \"Purely mathematical or conceptual arguments... are not methods\". The *application* of this model to data to produce results (Table 2, Figures 1 & 2) is empirical. But does it fit a label? It's not a regression, not an experiment, etc. It's a \"decomposition analysis\". This would fall under \"other\".\n    *   *Comparing \"other\" (decomposition) vs \"observational_regression\":* The regressions are used to \"confirm\" results and \"investigate\" the missing interaction. The decomposition is the core contribution.\n    *   *Let's re-read the rules for \"other\":* \"a method that produces results but fits no label above\". The decomposition model produces the results in Table 2 and Figures 1 & 2.\n    *   *Let's re-read the rules for \"observational_regression\":* \"any regression on non-experimental data...\". Tables 4, 5, and 6 are clearly this.\n\n    *   *Main method:* The author's primary contribution is the \"decomposition model\". He applies it to data to show the relative importance of factors. Then he uses regressions to explain why previous regression studies failed.\n    *   *Order:* Decomposition analysis first, then observational regression.\n\n    *   *Search for \"cause\" or \"causal\":*\n        *   \"Massey’s theory emphasizes two forms of segregation... as key causes of poverty concentration.\" (Referring to Massey, not own findings).\n        *   \"Two perspectives on the causes of concentrated poverty...\" (General topic).\n        *   \"The missing interaction Massey expected... can be found with proper accounting for the factors in the expanded model.\" (Not using \"cause\").\n        *   \"The decomposition model... reveals that to better account for concentrated poverty...\" (Not using \"cause\").\n        *   \"This analysis demonstrates that this interaction was not found in past work because...\" (Explaining a result, not claiming a causal effect of X on Y).\n    *   *Search for \"design\" (experiment, diff-in-diff, IV, RD):*\n        *   The author uses OLS regressions on census data. This is not one of the four causal designs.\n    *   *Conclusion on Causal Claim:* The author is analyzing *correlations* and *mathematical decompositions* of census data. He discusses Massey's \"causes\" but doesn't claim his own results are causal. He uses words like \"contribute\", \"affect\", \"influence\", \"predict\", but the rules say: \"It is 0 when the authors: use only other words that suggest causality, such as effect, impact, influence... without one of the four designs above\".\n    *   *Result:* `causal_claim`: 0.\n\n    *   *Method 1:* `other`. Name: \"decomposition analysis\". Quote: \"This article develops a formal decomposition model that expands Massey’s model of how segregation, group poverty rates, and other spatial conditions combine to form concentrated poverty.\" (Or \"I use data to compute components of the decomposition model... and apply these to the decomposition to better understand its implications.\")\n    *   *Method 2:* `observational_regression`. Quote: \"Table 4 shows basic regressions of group poverty concentration on segregation, group poverty rates, and their interaction.\"\n\n    *   *Self-Correction on \"simulation\":* The author explicitly says \"rather than demonstrate this through a formal demographic model, he [Massey] illustrated how it worked in a hypothetical city represented as a simulation.\" This implies the author's model is *not* a simulation.\n    *   *Self-Correction on \"descriptive_quantitative\":* Since regressions are used, I must omit this.\n    *   *Check for other methods:* No interviews, no ethnography, no text analysis, no network analysis.\n\n    *   `methods`:\n        1.  `label`: \"other\", `other_name`: \"decomposition analysis\", `other_kind`: \"quantitative\", `quote`: \"I use data to compute components of the decomposition model (shown in Equations 5 and 6) and apply these to the decomposition to better understand its implications.\"\n        2.  `label`: \"observational_regression\", `other_name`: \"\", `other_kind`: \"\", `quote`: \"Table 4 shows basic regressions of group poverty concentration on segregation, group poverty rates, and their interaction.\"\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"The author uses a mathematical decomposition model to analyze data and OLS regressions to test the results.\"\n\n    *   Wait, looking at the quote for \"other\": \"This article develops a formal decomposition model that expands Massey’s model... Applying the model to data reveals that racial segregation and income segregation within race contribute importantly to poverty concentration...\" - this is a good quote.\n    *   Let's double-check the \"causal\" part. Does he say \"X causes Y\"?\n        *   \"racial segregation and income segregation within race contribute importantly to poverty concentration\" -> \"contribute\" is listed as a word that does *not* count as a causal claim unless it's one of the designs.\n        *   \"The results indicate that we must add a third spatial pattern to understand poverty concentration\" -> not causal.\n        *   \"racial segregation in U.S. cities is a key lynchpin of highly concentrated poverty\" -> not causal.\n        *   \"Decreasing racial segregation... would significantly reduce poverty concentration\" -> this is a policy implication/prediction, not a claim that the *finding* is causal in the sense of the rules.\n\n    *   Final check on methods:\n        *   Decomposition analysis (Quantitative) -> Other.\n        *   OLS Regressions -> observational_regression.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 20966,
+   "completion_tokens": 2430,
+   "total_tokens": 23396,
+   "cost": 0.00402474,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00402474,
+    "upstream_inference_prompt_cost": 0.00305274,
+    "upstream_inference_completions_cost": 0.000972
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2244,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

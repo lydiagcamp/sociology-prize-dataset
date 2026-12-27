@@ -1,0 +1,170 @@
+{
+ "key": "10.3390_socsci13030168",
+ "promptbook": "v3_reworded_a",
+ "promptbook_sha256": "6b08df93845aa253dc38aea21820e69ce2c72e2af341694b3d93dd57a1a60241",
+ "text_sha256": "0fb24585e16fa90929f0e3dd5d37778442de9ae64cd5dd0025a9b809d5fed6e6",
+ "sent_at_utc": "2026-12-27T18:03:18+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394553-5z19JPuy8QhdZ6wJeIyg",
+  "object": "chat.completion",
+  "created": 1798394553,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"other\",\n    \"other_name\": \"body mapping\",\n    \"other_kind\": \"qualitative\",\n    \"quote\": \"This study uses body mapping as a qualitative and interdisciplinary visual social science method to understand the lived experiences of people with hidradenitis suppurativa (HS).\"\n  },\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Qualitative interviews were completed from 2021 to 2022 and included instructions to complete a digital or paper body map before the interview.\"\n  },\n  {\n    \"label\": \"descriptive_quantitative\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"The subset of interview participants who completed a body map (n = 31) consisted of cisgender women (90%) from the United States (87%).\"\n  }\n], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"The quantitative survey mentioned in the text is excluded because its results were published in a previous paper.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to identify the research methods used in the provided sociology article (the KEY PAPER), determine if a causal claim is made, and identify the basis for that claim.\n\n    *   *Abstract:* Mentions \"body mapping\" (participatory research process where participants illustrate a drawing of their body) and \"in-depth interviews.\"\n    *   *Introduction:* Confirms the use of \"body mapping as a qualitative and interdisciplinary visual social science method.\"\n    *   *Materials and Methods:*\n        *   Mentions a \"quantitative survey\" but explicitly states: \"The survey analysis and results can be found in our first study publication (Ingraham et al. 2022).\" -> *Rule 1: Do not record methods used by other papers it cites.*\n        *   Mentions \"Qualitative interviews were completed from 2021 to 2022.\"\n        *   Mentions \"body map illustration\" (participants chose a silhouette and illustrated it).\n        *   Mentions \"in-depth interviews\" where participants shared their body maps.\n    *   *Qualitative Analysis:*\n        *   \"This analysis draws from participants’ body mapping discussions from the in-depth interviews and the research team’s analysis of the body maps themselves.\"\n        *   \"Interviews and body maps were analyzed with the same codebook created with inductive and deductive codes.\"\n    *   *Interview Analysis:* \"In-depth interviews were transcribed verbatim... Coding combined deductive codes... and inductive in vivo coding.\"\n    *   *Body Map Analysis:* \"Body maps were analyzed by the first and second authors using visual sociology and body map analysis techniques... analysis of colors, shapes, or objects drawn in the body map.\"\n\n    *   *Qualitative Interviews:* The paper explicitly uses in-depth interviews. (Label: `qualitative_interviews`).\n    *   *Body Mapping:* This is a visual method. Does it fit `document_or_content_analysis`? No, that's for *existing* documents. Does it fit `ethnography`? No. Is it a separate method? The prompt says \"Choose only from the labels below. When none of them fits a method, use other and give its name.\"\n    *   *Wait, let's re-evaluate `document_or_content_analysis`:* \"existing documents, historical records, texts, images or media are read and interpreted by the researchers themselves, without quantitative analysis; coding their own interviews or field notes does not count.\" The body maps were created *for* the study, not existing documents.\n    *   *Is Body Mapping a form of interview?* The authors say \"participants... shared their body map during in-depth interviews.\" However, they also perform a separate \"Body Map Analysis\" (Section 2.3) using \"visual sociology and body map analysis techniques.\"\n    *   *Labeling Body Mapping:* Since it's a specific visual method not listed, I should use `other` with the name \"body mapping\".\n    *   *Wait, is it just `qualitative_interviews`?* The authors treat the body maps as a distinct data source (\"The body map drawings yielded rich visual data\").\n    *   *Let's check the labels again:*\n        *   `qualitative_interviews`: Yes.\n        *   `other`: \"body mapping\" (visual qualitative method).\n\n    *   *Causal Claim:* I need to look for \"cause\", \"causal\", \"causality\", \"causation\" or specific designs (experiment, diff-in-diff, IV, RD).\n    *   *Scanning for \"cause\":*\n        *   \"HS that caused such great pain\" (Quote from a participant, Denise). -> *Rule: Only what the authors claim about their own findings.*\n        *   \"no known cause or cure\" (General fact about HS).\n        *   \"what caused my pain\" (Quote from participant).\n        *   \"learned what caused my pain\" (Quote from participant).\n    *   *Scanning for \"causal\":* No instances found in the context of the authors' findings.\n    *   *Scanning for \"effect\" or \"impact\":*\n        *   \"understand the lived experiences of people with HS\"\n        *   \"disease’s impact on embodied, lived experience\"\n        *   \"how it shapes their lives and relationships\"\n        *   \"impacts on daily life\"\n    *   *Design check:* No experiment, no diff-in-diff, no IV, no RD.\n    *   *Conclusion on Causal Claim:* `causal_claim` = 0.\n\n    *   Method 1: `qualitative_interviews`. Quote: \"Qualitative interviews were completed from 2021 to 2022 and included instructions to complete a digital or paper body map before the interview.\"\n    *   Method 2: `other` (body mapping). Quote: \"This study uses body mapping as a qualitative and interdisciplinary visual social science method to understand the lived experiences of people with hidradenitis suppurativa (HS).\"\n\n    *   *Wait, is body mapping just a tool for the interview?* The authors say: \"Interviews and body maps were analyzed with the same codebook... The body map drawings yielded rich visual data and the mapping process helped participants express their HS experiences in unique ways that cannot always be captured with textual data alone.\" This suggests it's a distinct method of data collection and analysis.\n\n    *   *Check for other methods:*\n        *   Quantitative survey? Mentioned, but results are in a previous paper. (Exclude).\n        *   Descriptive quantitative? Table 1 shows demographics (counts/percentages). However, the rule says: \"it is never recorded together with another quantitative method, but it can be recorded with qualitative ones.\" But is it the *only* quantitative result? Yes, the survey results are elsewhere. Table 1 is just participant demographics. Usually, demographics aren't considered the \"method\" of the paper unless the paper is purely descriptive. The core of this paper is qualitative. I will include `descriptive_quantitative` because Table 1 provides counts and percentages of the sample.\n        *   *Wait*, let's re-read `descriptive_quantitative`: \"the paper's only quantitative results are counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution, and no regression results are reported\". Table 1 fits this.\n\n    *   *Refining the list:*\n        1. `qualitative_interviews` (Most important/central).\n        2. `other` (body mapping).\n        3. `descriptive_quantitative` (Demographics table).\n\n    *   *Wait, is body mapping a form of content analysis?* \"existing documents... are read and interpreted... coding their own interviews or field notes does not count.\" Body maps are created by participants for the study, similar to interview transcripts. So `document_or_content_analysis` is likely incorrect. `other` is safer.\n\n    *   *Causal Claim check again:*\n        *   \"HS that caused such great pain\" (Participant quote).\n        *   \"no known cause or cure\" (Medical fact).\n        *   \"what caused my pain\" (Participant quote).\n        *   No author-led causal claims.\n\n    *   `methods`:\n        *   `qualitative_interviews`: \"Qualitative interviews were completed from 2021 to 2022 and included instructions to complete a digital or paper body map before the interview.\"\n        *   `other` (body mapping): \"This study uses body mapping as a qualitative and interdisciplinary visual social science method to understand the lived experiences of people with hidradenitis suppurativa (HS).\"\n        *   `descriptive_quantitative`: \"The subset of interview participants who completed a body map (n = 31) consisted of cisgender women (90%) from the United States (87%).\" (This refers to the results in Table 1).\n\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n\n    *   *Self-Correction on `descriptive_quantitative`:* Often, simple demographic tables are not counted as a \"method\" if the paper is primarily qualitative. However, the rule says \"it can be recorded with qualitative ones.\" Let's look at the results section. Section 3.1 is entirely descriptive quantitative. I'll include it.\n\n    *   *Ordering:* Interviews and Body Mapping are the core. I'll put `qualitative_interviews` first, then `other` (body mapping), then `descriptive_quantitative`.\n\n    *   *Wait, is Body Mapping more important?* The title is \"Using Body Maps to Understand...\". The abstract says \"this study aimed to understand the lived experiences of people with HS through body mapping.\" I'll put `other` (body mapping) first.\n\n    *   *Final check on `other_kind`:* Body mapping is qualitative.\n\n    *   *Final check on quotes:*\n        *   Body mapping: \"This study uses body mapping as a qualitative and interdisciplinary visual social science method to understand the lived experiences of people with hidradenitis suppurativa (HS).\"\n        *   Interviews: \"Qualitative interviews were completed from 2021 to 2022 and included instructions to complete a digital or paper body map before the interview.\"\n        *   Descriptive: \"The subset of interview participants who completed a body map (n = 31) consisted of cisgender women (90%) from the United States (87%).\"\n\n    *   *Causal claim check one last time:*\n        \"HS that caused such great pain\" -> Denise (Participant).\n        \"no known cause or cure\" -> General background.\n        \"what caused my pain\" -> Denise (Participant).\n        No author claims.\n\n    *   *Note:* The survey is mentioned but results are in another paper. I will not include it.\n\n    *   *Wait, is \"body mapping\" just a type of interview?* The authors say \"Interviews and body maps were analyzed with the same codebook... The body map drawings yielded rich visual data... that cannot always be captured with textual data alone.\" This confirms they are treated as two distinct (though related) data sources/methods.\n\n    *   *One more look at `document_or_content_analysis`:* \"existing documents... are read and interpreted... coding their own interviews or field notes does not count.\" Since the body maps are generated by the participants *for* the study, they are like \"field notes\" or \"interview data\" rather than \"existing documents.\" So `other` is correct.\n\n    *   *Final Method List:*\n        1. `other` (body mapping)\n        2. `qualitative_interviews`\n        3. `descriptive_quantitative`\n\n    *   *Wait, is `descriptive_quantitative` really a method here?* The results in 3.1 are just a demographic table. In many sociology contexts, this is just \"describing the sample,\" not a \"research method.\" However, the prompt says \"the paper's only quantitative results are counts, percentages... and no regression results are reported.\" This is exactly what Table 1 is. I will include it to be safe.\n\n    *   *Wait, let's re-read the `descriptive_quantitative` rule:* \"it is never recorded together with another quantitative method, but it can be recorded with qualitative ones.\" This implies it's a valid method to record.\n\n    *   *Double check causal claim:*\n        \"The restrictions that HS places on the lives of participants... demonstrate the loss they feel\" -> Not a causal claim in the technical sense (no \"cause\" or \"causal\" word, no design).\n        \"HS is a chronic... condition that impacts an estimated 1–4% of the population\" -> Fact.\n        \"HS that caused such great pain\" -> Participant quote.\n        Conclusion: `causal_claim` = 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to identify the research methods used in the provided sociology article (the KEY PAPER), determine if a causal claim is made, and identify the basis for that claim.\n\n    *   *Abstract:* Mentions \"body mapping\" (participatory research process where participants illustrate a drawing of their body) and \"in-depth interviews.\"\n    *   *Introduction:* Confirms the use of \"body mapping as a qualitative and interdisciplinary visual social science method.\"\n    *   *Materials and Methods:*\n        *   Mentions a \"quantitative survey\" but explicitly states: \"The survey analysis and results can be found in our first study publication (Ingraham et al. 2022).\" -> *Rule 1: Do not record methods used by other papers it cites.*\n        *   Mentions \"Qualitative interviews were completed from 2021 to 2022.\"\n        *   Mentions \"body map illustration\" (participants chose a silhouette and illustrated it).\n        *   Mentions \"in-depth interviews\" where participants shared their body maps.\n    *   *Qualitative Analysis:*\n        *   \"This analysis draws from participants’ body mapping discussions from the in-depth interviews and the research team’s analysis of the body maps themselves.\"\n        *   \"Interviews and body maps were analyzed with the same codebook created with inductive and deductive codes.\"\n    *   *Interview Analysis:* \"In-depth interviews were transcribed verbatim... Coding combined deductive codes... and inductive in vivo coding.\"\n    *   *Body Map Analysis:* \"Body maps were analyzed by the first and second authors using visual sociology and body map analysis techniques... analysis of colors, shapes, or objects drawn in the body map.\"\n\n    *   *Qualitative Interviews:* The paper explicitly uses in-depth interviews. (Label: `qualitative_interviews`).\n    *   *Body Mapping:* This is a visual method. Does it fit `document_or_content_analysis`? No, that's for *existing* documents. Does it fit `ethnography`? No. Is it a separate method? The prompt says \"Choose only from the labels below. When none of them fits a method, use other and give its name.\"\n    *   *Wait, let's re-evaluate `document_or_content_analysis`:* \"existing documents, historical records, texts, images or media are read and interpreted by the researchers themselves, without quantitative analysis; coding their own interviews or field notes does not count.\" The body maps were created *for* the study, not existing documents.\n    *   *Is Body Mapping a form of interview?* The authors say \"participants... shared their body map during in-depth interviews.\" However, they also perform a separate \"Body Map Analysis\" (Section 2.3) using \"visual sociology and body map analysis techniques.\"\n    *   *Labeling Body Mapping:* Since it's a specific visual method not listed, I should use `other` with the name \"body mapping\".\n    *   *Wait, is it just `qualitative_interviews`?* The authors treat the body maps as a distinct data source (\"The body map drawings yielded rich visual data\").\n    *   *Let's check the labels again:*\n        *   `qualitative_interviews`: Yes.\n        *   `other`: \"body mapping\" (visual qualitative method).\n\n    *   *Causal Claim:* I need to look for \"cause\", \"causal\", \"causality\", \"causation\" or specific designs (experiment, diff-in-diff, IV, RD).\n    *   *Scanning for \"cause\":*\n        *   \"HS that caused such great pain\" (Quote from a participant, Denise). -> *Rule: Only what the authors claim about their own findings.*\n        *   \"no known cause or cure\" (General fact about HS).\n        *   \"what caused my pain\" (Quote from participant).\n        *   \"learned what caused my pain\" (Quote from participant).\n    *   *Scanning for \"causal\":* No instances found in the context of the authors' findings.\n    *   *Scanning for \"effect\" or \"impact\":*\n        *   \"understand the lived experiences of people with HS\"\n        *   \"disease’s impact on embodied, lived experience\"\n        *   \"how it shapes their lives and relationships\"\n        *   \"impacts on daily life\"\n    *   *Design check:* No experiment, no diff-in-diff, no IV, no RD.\n    *   *Conclusion on Causal Claim:* `causal_claim` = 0.\n\n    *   Method 1: `qualitative_interviews`. Quote: \"Qualitative interviews were completed from 2021 to 2022 and included instructions to complete a digital or paper body map before the interview.\"\n    *   Method 2: `other` (body mapping). Quote: \"This study uses body mapping as a qualitative and interdisciplinary visual social science method to understand the lived experiences of people with hidradenitis suppurativa (HS).\"\n\n    *   *Wait, is body mapping just a tool for the interview?* The authors say: \"Interviews and body maps were analyzed with the same codebook... The body map drawings yielded rich visual data and the mapping process helped participants express their HS experiences in unique ways that cannot always be captured with textual data alone.\" This suggests it's a distinct method of data collection and analysis.\n\n    *   *Check for other methods:*\n        *   Quantitative survey? Mentioned, but results are in a previous paper. (Exclude).\n        *   Descriptive quantitative? Table 1 shows demographics (counts/percentages). However, the rule says: \"it is never recorded together with another quantitative method, but it can be recorded with qualitative ones.\" But is it the *only* quantitative result? Yes, the survey results are elsewhere. Table 1 is just participant demographics. Usually, demographics aren't considered the \"method\" of the paper unless the paper is purely descriptive. The core of this paper is qualitative. I will include `descriptive_quantitative` because Table 1 provides counts and percentages of the sample.\n        *   *Wait*, let's re-read `descriptive_quantitative`: \"the paper's only quantitative results are counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution, and no regression results are reported\". Table 1 fits this.\n\n    *   *Refining the list:*\n        1. `qualitative_interviews` (Most important/central).\n        2. `other` (body mapping).\n        3. `descriptive_quantitative` (Demographics table).\n\n    *   *Wait, is body mapping a form of content analysis?* \"existing documents... are read and interpreted... coding their own interviews or field notes does not count.\" Body maps are created by participants for the study, similar to interview transcripts. So `document_or_content_analysis` is likely incorrect. `other` is safer.\n\n    *   *Causal Claim check again:*\n        *   \"HS that caused such great pain\" (Participant quote).\n        *   \"no known cause or cure\" (Medical fact).\n        *   \"what caused my pain\" (Participant quote).\n        *   No author-led causal claims.\n\n    *   `methods`:\n        *   `qualitative_interviews`: \"Qualitative interviews were completed from 2021 to 2022 and included instructions to complete a digital or paper body map before the interview.\"\n        *   `other` (body mapping): \"This study uses body mapping as a qualitative and interdisciplinary visual social science method to understand the lived experiences of people with hidradenitis suppurativa (HS).\"\n        *   `descriptive_quantitative`: \"The subset of interview participants who completed a body map (n = 31) consisted of cisgender women (90%) from the United States (87%).\" (This refers to the results in Table 1).\n\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n\n    *   *Self-Correction on `descriptive_quantitative`:* Often, simple demographic tables are not counted as a \"method\" if the paper is primarily qualitative. However, the rule says \"it can be recorded with qualitative ones.\" Let's look at the results section. Section 3.1 is entirely descriptive quantitative. I'll include it.\n\n    *   *Ordering:* Interviews and Body Mapping are the core. I'll put `qualitative_interviews` first, then `other` (body mapping), then `descriptive_quantitative`.\n\n    *   *Wait, is Body Mapping more important?* The title is \"Using Body Maps to Understand...\". The abstract says \"this study aimed to understand the lived experiences of people with HS through body mapping.\" I'll put `other` (body mapping) first.\n\n    *   *Final check on `other_kind`:* Body mapping is qualitative.\n\n    *   *Final check on quotes:*\n        *   Body mapping: \"This study uses body mapping as a qualitative and interdisciplinary visual social science method to understand the lived experiences of people with hidradenitis suppurativa (HS).\"\n        *   Interviews: \"Qualitative interviews were completed from 2021 to 2022 and included instructions to complete a digital or paper body map before the interview.\"\n        *   Descriptive: \"The subset of interview participants who completed a body map (n = 31) consisted of cisgender women (90%) from the United States (87%).\"\n\n    *   *Causal claim check one last time:*\n        \"HS that caused such great pain\" -> Denise (Participant).\n        \"no known cause or cure\" -> General background.\n        \"what caused my pain\" -> Denise (Participant).\n        No author claims.\n\n    *   *Note:* The survey is mentioned but results are in another paper. I will not include it.\n\n    *   *Wait, is \"body mapping\" just a type of interview?* The authors say \"Interviews and body maps were analyzed with the same codebook... The body map drawings yielded rich visual data... that cannot always be captured with textual data alone.\" This confirms they are treated as two distinct (though related) data sources/methods.\n\n    *   *One more look at `document_or_content_analysis`:* \"existing documents... are read and interpreted... coding their own interviews or field notes does not count.\" Since the body maps are generated by the participants *for* the study, they are like \"field notes\" or \"interview data\" rather than \"existing documents.\" So `other` is correct.\n\n    *   *Final Method List:*\n        1. `other` (body mapping)\n        2. `qualitative_interviews`\n        3. `descriptive_quantitative`\n\n    *   *Wait, is `descriptive_quantitative` really a method here?* The results in 3.1 are just a demographic table. In many sociology contexts, this is just \"describing the sample,\" not a \"research method.\" However, the prompt says \"the paper's only quantitative results are counts, percentages... and no regression results are reported.\" This is exactly what Table 1 is. I will include it to be safe.\n\n    *   *Wait, let's re-read the `descriptive_quantitative` rule:* \"it is never recorded together with another quantitative method, but it can be recorded with qualitative ones.\" This implies it's a valid method to record.\n\n    *   *Double check causal claim:*\n        \"The restrictions that HS places on the lives of participants... demonstrate the loss they feel\" -> Not a causal claim in the technical sense (no \"cause\" or \"causal\" word, no design).\n        \"HS is a chronic... condition that impacts an estimated 1–4% of the population\" -> Fact.\n        \"HS that caused such great pain\" -> Participant quote.\n        Conclusion: `causal_claim` = 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17136,
+   "completion_tokens": 2910,
+   "total_tokens": 20046,
+   "cost": 0.00363072,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00363072,
+    "upstream_inference_prompt_cost": 0.00246672,
+    "upstream_inference_completions_cost": 0.001164
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2633,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_1749975508100669",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "2251ecc32d679cbc046914ed163cd44e5f40b966201398dff06b0d318a5bb241",
+ "sent_at_utc": "2026-12-27T18:04:00+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394615-ttRv4G94ljzof8anosXh",
+  "object": "chat.completion",
+  "created": 1798394615,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Through a discourse analysis of publicity materials and media coverage, I reconstruct the symbolic frameworks that guide the construction of the event and the interpretation of competitors’ performances.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers' methods.\n        *   Judge by action, not just words.\n        *   Main method first.\n        *   List all methods, even related ones.\n        *   Use specific labels from the provided list.\n        *   If no empirical results, return an empty list (theory paper).\n        *   `causal_claim`: 1 if \"cause/causal\" is used for own findings OR a specific design (experiment, DiD, IV, RD) is used to identify effect/impact.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   Return JSON.\n\n    *   *Abstract:* \"Through a discourse analysis of publicity materials and media coverage, I reconstruct the symbolic frameworks...\"\n    *   *Introduction:* Mentions the \"production perspective\" (which would use statistical methods) but rejects it in favor of a \"performance perspective.\"\n    *   *Case and Method section:*\n        *   Case: Van Cliburn International Piano Competition.\n        *   Data source 1: \"published materials and public statements from the Cliburn Foundation, including advertising brochures, competition programme books, film documentaries, press releases, documents posted on the official website, and speeches delivered at public ceremonies.\"\n        *   Data source 2: \"media coverage of the Cliburn in newspapers, special interest publications, on the radio, and on the internet from 1977 to 2005 (n = 342).\"\n        *   Analysis: \"I analyse two aspects of this discourse... the cultural construction of the event... the cultural construction of the competitors.\"\n    *   *Analysis Sections:* The author reads through these documents and media reports, identifying themes, metaphors (Olympics, festival, job interview), and narrative levels (mundane vs. mythical). This is a qualitative interpretation of texts.\n\n    *   The author uses \"discourse analysis.\"\n    *   Looking at the labels:\n        *   `document_or_content_analysis`: \"the researchers themselves read and interpret existing documents, historical records, texts, images or media, without quantitative analysis.\"\n    *   This fits perfectly. The author is interpreting brochures, press releases, and newspaper articles.\n    *   Is there any quantitative analysis? No regressions, no t-tests, no counts used to produce results (except maybe the 'n=342' which is just a description of the sample size, not a result).\n    *   Is there ethnography? No. (Note 2 says the author does ethnography *elsewhere*, but \"These are bracketed out of the present study\").\n    *   Are there interviews? No. (Note 2 says interviews are *elsewhere*).\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   Search for \"identify the effect of\", \"estimate the impact of\", \"test the effect of\" combined with experiment, DiD, IV, or RD.\n    *   Scanning text:\n        *   \"the causes of inequality\" (not used here, but checking for similar phrases).\n        *   \"the production perspective... would provide evidence through statistical methods... A regression model would predict...\" (This is describing what *others* would do, not what the author did).\n        *   \"the causes of...\" (Checking...).\n        *   \"the results will always be arbitrary\" (Not a causal claim about findings).\n        *   \"the proliferation of competitions\" as a \"possible cause\" (Referring to Horowitz's book, not the author's finding).\n        *   \"the last Cliburn competition in which a female majority will be cause for comment\" (Idiomatic use of 'cause', not a causal claim).\n    *   The author is doing descriptive/interpretive discourse analysis. There are no claims of causal impact or the use of causal designs.\n\n    *   `methods`: `[{\"label\": \"document_or_content_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Through a discourse analysis of publicity materials and media coverage, I reconstruct the symbolic frameworks that guide the construction of the event and the interpretation of competitors’ performances.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I include the \"n=342\" as descriptive quantitative? No, because it's just the sample size, not a result.\n    *   Did I include interviews/ethnography? No, the author explicitly says they are bracketed out of this study.\n    *   Is \"discourse analysis\" the same as \"document or content analysis\"? Yes, in this context, it's the interpretation of texts/media without quantitative coding.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers' methods.\n        *   Judge by action, not just words.\n        *   Main method first.\n        *   List all methods, even related ones.\n        *   Use specific labels from the provided list.\n        *   If no empirical results, return an empty list (theory paper).\n        *   `causal_claim`: 1 if \"cause/causal\" is used for own findings OR a specific design (experiment, DiD, IV, RD) is used to identify effect/impact.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   Return JSON.\n\n    *   *Abstract:* \"Through a discourse analysis of publicity materials and media coverage, I reconstruct the symbolic frameworks...\"\n    *   *Introduction:* Mentions the \"production perspective\" (which would use statistical methods) but rejects it in favor of a \"performance perspective.\"\n    *   *Case and Method section:*\n        *   Case: Van Cliburn International Piano Competition.\n        *   Data source 1: \"published materials and public statements from the Cliburn Foundation, including advertising brochures, competition programme books, film documentaries, press releases, documents posted on the official website, and speeches delivered at public ceremonies.\"\n        *   Data source 2: \"media coverage of the Cliburn in newspapers, special interest publications, on the radio, and on the internet from 1977 to 2005 (n = 342).\"\n        *   Analysis: \"I analyse two aspects of this discourse... the cultural construction of the event... the cultural construction of the competitors.\"\n    *   *Analysis Sections:* The author reads through these documents and media reports, identifying themes, metaphors (Olympics, festival, job interview), and narrative levels (mundane vs. mythical). This is a qualitative interpretation of texts.\n\n    *   The author uses \"discourse analysis.\"\n    *   Looking at the labels:\n        *   `document_or_content_analysis`: \"the researchers themselves read and interpret existing documents, historical records, texts, images or media, without quantitative analysis.\"\n    *   This fits perfectly. The author is interpreting brochures, press releases, and newspaper articles.\n    *   Is there any quantitative analysis? No regressions, no t-tests, no counts used to produce results (except maybe the 'n=342' which is just a description of the sample size, not a result).\n    *   Is there ethnography? No. (Note 2 says the author does ethnography *elsewhere*, but \"These are bracketed out of the present study\").\n    *   Are there interviews? No. (Note 2 says interviews are *elsewhere*).\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   Search for \"identify the effect of\", \"estimate the impact of\", \"test the effect of\" combined with experiment, DiD, IV, or RD.\n    *   Scanning text:\n        *   \"the causes of inequality\" (not used here, but checking for similar phrases).\n        *   \"the production perspective... would provide evidence through statistical methods... A regression model would predict...\" (This is describing what *others* would do, not what the author did).\n        *   \"the causes of...\" (Checking...).\n        *   \"the results will always be arbitrary\" (Not a causal claim about findings).\n        *   \"the proliferation of competitions\" as a \"possible cause\" (Referring to Horowitz's book, not the author's finding).\n        *   \"the last Cliburn competition in which a female majority will be cause for comment\" (Idiomatic use of 'cause', not a causal claim).\n    *   The author is doing descriptive/interpretive discourse analysis. There are no claims of causal impact or the use of causal designs.\n\n    *   `methods`: `[{\"label\": \"document_or_content_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Through a discourse analysis of publicity materials and media coverage, I reconstruct the symbolic frameworks that guide the construction of the event and the interpretation of competitors’ performances.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I include the \"n=342\" as descriptive quantitative? No, because it's just the sample size, not a result.\n    *   Did I include interviews/ethnography? No, the author explicitly says they are bracketed out of this study.\n    *   Is \"discourse analysis\" the same as \"document or content analysis\"? Yes, in this context, it's the interpretation of texts/media without quantitative coding.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17778,
+   "completion_tokens": 1222,
+   "total_tokens": 19000,
+   "cost": 0.00306334,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00306334,
+    "upstream_inference_prompt_cost": 0.00257454,
+    "upstream_inference_completions_cost": 0.0004888
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1099,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

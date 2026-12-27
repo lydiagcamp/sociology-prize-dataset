@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_000312240406900301",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "7611b5e922bbdfc5ef38dfba09bdb637011c5445202537311e05e3ffb1b09fc4",
+ "sent_at_utc": "2026-12-27T18:02:12+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394497-uJ4eu4R4zhRTuGWaiom8",
+  "object": "chat.completion",
+  "created": 1798394497,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"we were granted interviews at three law firms and at two corporations in a large Midwestern City.\"\n  },\n  {\n    \"label\": \"cluster_or_dimension_analysis\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster based on having ties to the same client corporations and banks\"\n  },\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"To model this data structure, we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not just the words used.\n        *   List all methods.\n        *   Use specific labels from the provided list.\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if authors claim their findings are causal.\n        *   `causal_basis`: \"design\" (experiment, diff-in-diff, IV, RD) or \"stated\" (use of \"cause\" or \"causal\" regarding their own findings).\n        *   Exclude: \"cause\" used for other papers, theory, or saying findings are *not* causal.\n        *   Exclude: Words like \"effect\", \"impact\", \"influence\", \"leads to\", \"shapes\", \"explains\" unless the design is one of the four listed.\n\n    *   *Fieldwork/Interviews:*\n        *   \"we were granted interviews at three law firms and at two corporations in a large Midwestern City.\"\n        *   \"Interview items were open-ended, tape recorded, and transcribed.\"\n        *   \"To analyze the data, we first organized the distribution of responses into variables relevant to the study of pricing. This task centered on a content analysis and frequency count of each interviewee’s response data.\"\n        *   The authors use these interviews to \"flesh out the mechanisms\" and provide \"case-based evidence for the plausibility of our argument.\"\n        *   Method: `qualitative_interviews`.\n        *   Method: `document_or_content_analysis`? The text says \"This task centered on a content analysis and frequency count of each interviewee’s response data.\" However, the rule for `document_or_content_analysis` says \"not the coding of their own interviews or field notes.\" So, this is part of the qualitative interview process, not a separate `document_or_content_analysis` method.\n\n    *   *Quantitative Analysis:*\n        *   \"We test our arguments with a separate longitudinal dataset on the pricing of legal services by law firms...\"\n        *   \"To model this data structure, we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n        *   This is a regression on non-experimental data. It's not an experiment, RD, IV, or Diff-in-Diff. It's not panel fixed effects (it's \"random effects pooled cross-sectional time series\").\n        *   Method: `observational_regression`.\n        *   Wait, they also used a cluster algorithm: \"we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster based on having ties to the same client corporations and banks\".\n        *   Method: `cluster_or_dimension_analysis`.\n\n    *   *Other Quantitative:*\n        *   \"Table 1 provides an overview of the mega-firms... in terms of their employment size, salaries, location, and size of clients’ in-house legal department.\"\n        *   Table 1 contains means and F-statistics.\n        *   However, the rule for `descriptive_quantitative` says \"never list it together with another quantitative method\". Since they have regressions, I cannot list `descriptive_quantitative`.\n\n    *   *Summary of Methods:*\n        1.  `qualitative_interviews` (Interviews with partners, associates, and executives).\n        2.  `cluster_or_dimension_analysis` (Hierarchical cluster algorithm for status).\n        3.  `observational_regression` (Seemingly unrelated random effects pooled cross-sectional time series regression).\n\n    *   *Design check:* Did they use an experiment, diff-in-diff, IV, or RD? No.\n    *   *Stated check:* Do they use the word \"cause\" or \"causal\" to describe their own findings?\n        *   Searching for \"cause\":\n            *   \"...causing the firm’s share price to drop\" (referring to Zuckerman 1999 - other paper).\n            *   \"...the causes of inequality\" (general topic/theory - excluded).\n            *   \"...low law-firm prices might be a cause rather than a consequence of embedded ties\" (discussing a potential alternative explanation/threat to validity, not claiming their finding is causal).\n            *   \"...the causes of inequality\" (not in text, just checking).\n        *   Searching for \"causal\":\n            *   No instances of \"causal\" or \"causality\" used to describe their own results.\n    *   *Other words:* They use \"affect\", \"influence\", \"impact\", \"leads to\".\n        *   \"embeddedness can significantly increase and decrease prices\"\n        *   \"embedded ties... had a significant and negative impact on partner prices\"\n        *   \"board memberships increase prices\"\n        *   \"status is positively related to prices\"\n        *   According to the rules, these words (\"impact\", \"affect\", \"increase\", \"related to\") do *not* count as causal claims unless the design is one of the four specific ones.\n\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n\n    *   Method 1: `qualitative_interviews`. Quote: \"we were granted interviews at three law firms and at two corporations in a large Midwestern City.\"\n    *   Method 2: `cluster_or_dimension_analysis`. Quote: \"we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster based on having ties to the same client corporations and banks\"\n    *   Method 3: `observational_regression`. Quote: \"To model this data structure, we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n\n    *   Check Rule 1: Results in main text? Yes (Table 2, Table 3, and interview quotes).\n    *   Check Rule 2: Go by what was done.\n    *   Check Rule 4: List all methods.\n    *   Check Rule 5: Labels correct.\n    *   Check Causal Claim rules: No \"cause/causal\" for their own results, no specific design.\n\n    *Self-Correction on `document_or_content_analysis`:* The authors say \"This task centered on a content analysis and frequency count of each interviewee’s response data.\" But the label definition says \"not the coding of their own interviews or field notes.\" So I must exclude it.\n\n    *Self-Correction on `descriptive_quantitative`:* Table 1 is descriptive, but they have regressions, so I exclude it per the \"never list it together with another quantitative method\" rule.\n\n    *Self-Correction on `panel_fixed_effects`:* They use \"random effects pooled cross-sectional time series regression\". This is not fixed effects. It falls under `observational_regression`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not just the words used.\n        *   List all methods.\n        *   Use specific labels from the provided list.\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if authors claim their findings are causal.\n        *   `causal_basis`: \"design\" (experiment, diff-in-diff, IV, RD) or \"stated\" (use of \"cause\" or \"causal\" regarding their own findings).\n        *   Exclude: \"cause\" used for other papers, theory, or saying findings are *not* causal.\n        *   Exclude: Words like \"effect\", \"impact\", \"influence\", \"leads to\", \"shapes\", \"explains\" unless the design is one of the four listed.\n\n    *   *Fieldwork/Interviews:*\n        *   \"we were granted interviews at three law firms and at two corporations in a large Midwestern City.\"\n        *   \"Interview items were open-ended, tape recorded, and transcribed.\"\n        *   \"To analyze the data, we first organized the distribution of responses into variables relevant to the study of pricing. This task centered on a content analysis and frequency count of each interviewee’s response data.\"\n        *   The authors use these interviews to \"flesh out the mechanisms\" and provide \"case-based evidence for the plausibility of our argument.\"\n        *   Method: `qualitative_interviews`.\n        *   Method: `document_or_content_analysis`? The text says \"This task centered on a content analysis and frequency count of each interviewee’s response data.\" However, the rule for `document_or_content_analysis` says \"not the coding of their own interviews or field notes.\" So, this is part of the qualitative interview process, not a separate `document_or_content_analysis` method.\n\n    *   *Quantitative Analysis:*\n        *   \"We test our arguments with a separate longitudinal dataset on the pricing of legal services by law firms...\"\n        *   \"To model this data structure, we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n        *   This is a regression on non-experimental data. It's not an experiment, RD, IV, or Diff-in-Diff. It's not panel fixed effects (it's \"random effects pooled cross-sectional time series\").\n        *   Method: `observational_regression`.\n        *   Wait, they also used a cluster algorithm: \"we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster based on having ties to the same client corporations and banks\".\n        *   Method: `cluster_or_dimension_analysis`.\n\n    *   *Other Quantitative:*\n        *   \"Table 1 provides an overview of the mega-firms... in terms of their employment size, salaries, location, and size of clients’ in-house legal department.\"\n        *   Table 1 contains means and F-statistics.\n        *   However, the rule for `descriptive_quantitative` says \"never list it together with another quantitative method\". Since they have regressions, I cannot list `descriptive_quantitative`.\n\n    *   *Summary of Methods:*\n        1.  `qualitative_interviews` (Interviews with partners, associates, and executives).\n        2.  `cluster_or_dimension_analysis` (Hierarchical cluster algorithm for status).\n        3.  `observational_regression` (Seemingly unrelated random effects pooled cross-sectional time series regression).\n\n    *   *Design check:* Did they use an experiment, diff-in-diff, IV, or RD? No.\n    *   *Stated check:* Do they use the word \"cause\" or \"causal\" to describe their own findings?\n        *   Searching for \"cause\":\n            *   \"...causing the firm’s share price to drop\" (referring to Zuckerman 1999 - other paper).\n            *   \"...the causes of inequality\" (general topic/theory - excluded).\n            *   \"...low law-firm prices might be a cause rather than a consequence of embedded ties\" (discussing a potential alternative explanation/threat to validity, not claiming their finding is causal).\n            *   \"...the causes of inequality\" (not in text, just checking).\n        *   Searching for \"causal\":\n            *   No instances of \"causal\" or \"causality\" used to describe their own results.\n    *   *Other words:* They use \"affect\", \"influence\", \"impact\", \"leads to\".\n        *   \"embeddedness can significantly increase and decrease prices\"\n        *   \"embedded ties... had a significant and negative impact on partner prices\"\n        *   \"board memberships increase prices\"\n        *   \"status is positively related to prices\"\n        *   According to the rules, these words (\"impact\", \"affect\", \"increase\", \"related to\") do *not* count as causal claims unless the design is one of the four specific ones.\n\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n\n    *   Method 1: `qualitative_interviews`. Quote: \"we were granted interviews at three law firms and at two corporations in a large Midwestern City.\"\n    *   Method 2: `cluster_or_dimension_analysis`. Quote: \"we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster based on having ties to the same client corporations and banks\"\n    *   Method 3: `observational_regression`. Quote: \"To model this data structure, we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n\n    *   Check Rule 1: Results in main text? Yes (Table 2, Table 3, and interview quotes).\n    *   Check Rule 2: Go by what was done.\n    *   Check Rule 4: List all methods.\n    *   Check Rule 5: Labels correct.\n    *   Check Causal Claim rules: No \"cause/causal\" for their own results, no specific design.\n\n    *Self-Correction on `document_or_content_analysis`:* The authors say \"This task centered on a content analysis and frequency count of each interviewee’s response data.\" But the label definition says \"not the coding of their own interviews or field notes.\" So I must exclude it.\n\n    *Self-Correction on `descriptive_quantitative`:* Table 1 is descriptive, but they have regressions, so I exclude it per the \"never list it together with another quantitative method\" rule.\n\n    *Self-Correction on `panel_fixed_effects`:* They use \"random effects pooled cross-sectional time series regression\". This is not fixed effects. It falls under `observational_regression`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 26031,
+   "completion_tokens": 1839,
+   "total_tokens": 27870,
+   "cost": 0.00453657,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00453657,
+    "upstream_inference_prompt_cost": 0.00380097,
+    "upstream_inference_completions_cost": 0.0007356
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1600,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

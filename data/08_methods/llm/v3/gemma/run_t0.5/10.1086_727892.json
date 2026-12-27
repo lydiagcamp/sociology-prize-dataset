@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_727892",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "dac2c2c42d2453898916dc5f653d1b1819b20f5dcb9f020ea69aa9246d265e00",
+ "sent_at_utc": "2026-12-27T17:52:34+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798393919-tvlxXvZKyFqAalXvxjev",
+  "object": "chat.completion",
+  "created": 1798393919,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The first model uses a linear specification with person fixed-effects.\"\n    },\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"In the second model, we employ a linear specification with random effects.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"The authors use a quasi-experimental framing and person fixed effects, but do not use the specific designs (experiment, DiD, IV, RD) or explicit 'causal' language required to set causal_claim to 1.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Data Source:* Relationship Dynamics and Social Life (RDSL) study (weekly panel data from 375 women in Flint, MI) merged with police records of homicides.\n    *   *Analytical Approach:*\n        *   Model 1: Linear specification with person fixed-effects (FE) to predict pregnancy probability.\n        *   Model 2: Linear specification with random effects (RE) to predict pregnancy probability.\n        *   Model 3: Logistic regression with random effects (RE) to predict pregnancy probability.\n        *   Model 4: Logistic regression without random effects to predict pregnancy probability.\n        *   Behavioral analysis: Linear regression with person fixed-effects (FE) to predict probability of having sex and contraceptive use (any, LARCs, SACs, condoms).\n        *   Specific disruption analysis: Linear fixed effects models restricted to recent users of specific methods.\n        *   Psychosocial analysis: Linear regressions with fixed effects for desires (pregnancy, sex, contraception) and linear probability models with fixed effects for reasons for non-use (\"just because\", \"forgot\", etc.).\n    *   *Method Summary:* The core method is regression using panel data with person fixed effects.\n\n    *   `observational_regression`: General regressions on non-experimental data.\n    *   `panel_fixed_effects`: Regression with fixed effects for units observed repeatedly over time. (The paper explicitly uses \"person fixed-effects\" and \"linear specification with person fixed-effects\").\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No (the RDSL had a randomized experiment mentioned in the data section, but it was to check for panel conditioning bias, not to produce the main results of this paper).\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `descriptive_quantitative`: The paper reports counts/percentages (Table 1, 2), but since it reports regressions, `descriptive_quantitative` should *not* be listed.\n\n    *   *Main Method:* `panel_fixed_effects`.\n    *   *Other Methods:* The paper also uses random effects and logistic regressions. These fall under `observational_regression` (since they are not FE, DiD, IV, or RD).\n\n    *   *Causal Claim?*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" using an experiment, DiD, IV, or RD.\n    *   *Findings:*\n        *   \"Combining the RDSL with geocoded homicide data enables us to take a rigorous person fixed effects approach... In other words, we identify weeks when women were exposed to a nearby homicide and compare their reproductive outcomes...\"\n        *   \"This quasi-experimental approach offers us the distinct advantage of netting out the effects of race...\"\n        *   \"Our approach elucidates the pathways by which neighborhood homicides affect young women’s short-term pregnancy risk while overcoming the endogeneity of homicide exposure...\"\n        *   \"we investigate the effects of recent nearby homicides... on her probability of becoming pregnant...\"\n        *   \"the significant effect of homicide exposure in the first model, which is estimated with person fixed-effects, implies that this effect is not simply attributable to differences between women... but rather to meaningful changes in the same woman’s risk...\"\n        *   \"The results... indicate that... homicides... have a significant, positive effect on her probability of pregnancy...\"\n        *   *Wait*, does the author use the word \"cause\" or \"causal\" to describe their own results?\n            *   \"most studies employing rigorous causal inference designs find...\" (referring to other papers).\n            *   \"more causal research is needed to affirm this possibility\" (referring to future research).\n            *   I don't see the authors saying \"X causes Y\" or \"our findings are causal\".\n        *   *Does the design count?*\n            *   The rules say: \"they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n            *   The authors use `panel_fixed_effects`. Is that one of the four? No.\n            *   They call it a \"quasi-experimental approach\", but that's not one of the four listed designs (experiment, DiD, IV, RD).\n            *   They use the word \"effect\" and \"impact\" frequently, but the rules state: \"It is 0 when the authors: use only other words that suggest causality, such as effect, impact, influence... without one of the four designs above.\"\n    *   *Conclusion on Causal Claim:* `causal_claim` = 0.\n\n    *   `methods`:\n        1.  `panel_fixed_effects`: \"The first model uses a linear specification with person fixed-effects.\"\n        2.  `observational_regression`: \"In the second model, we employ a linear specification with random effects.\" (Random effects is a type of observational regression not covered by the specific FE, DiD, IV, RD labels).\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"The authors use a quasi-experimental framing with fixed effects, but the specific designs required for a 'design' causal claim (DiD, IV, RD, experiment) are not used.\"\n\n    *   Check if `observational_regression` and `panel_fixed_effects` can coexist. Rule 4: \"If the paper uses two or more methods, list them all, even when they are related\".\n    *   Check if `descriptive_quantitative` should be there. Rule: \"never list it together with another quantitative method\". So, no.\n    *   Check `causal_claim` again. Did I miss \"cause\"?\n        *   \"the causes of inequality\" (general topic) - No.\n        *   \"most studies employing rigorous causal inference designs\" (other papers) - No.\n        *   \"more causal research is needed\" (future/general) - No.\n        *   No stated causal claim for their own results. No design claim based on the 4 specific labels.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Data Source:* Relationship Dynamics and Social Life (RDSL) study (weekly panel data from 375 women in Flint, MI) merged with police records of homicides.\n    *   *Analytical Approach:*\n        *   Model 1: Linear specification with person fixed-effects (FE) to predict pregnancy probability.\n        *   Model 2: Linear specification with random effects (RE) to predict pregnancy probability.\n        *   Model 3: Logistic regression with random effects (RE) to predict pregnancy probability.\n        *   Model 4: Logistic regression without random effects to predict pregnancy probability.\n        *   Behavioral analysis: Linear regression with person fixed-effects (FE) to predict probability of having sex and contraceptive use (any, LARCs, SACs, condoms).\n        *   Specific disruption analysis: Linear fixed effects models restricted to recent users of specific methods.\n        *   Psychosocial analysis: Linear regressions with fixed effects for desires (pregnancy, sex, contraception) and linear probability models with fixed effects for reasons for non-use (\"just because\", \"forgot\", etc.).\n    *   *Method Summary:* The core method is regression using panel data with person fixed effects.\n\n    *   `observational_regression`: General regressions on non-experimental data.\n    *   `panel_fixed_effects`: Regression with fixed effects for units observed repeatedly over time. (The paper explicitly uses \"person fixed-effects\" and \"linear specification with person fixed-effects\").\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No (the RDSL had a randomized experiment mentioned in the data section, but it was to check for panel conditioning bias, not to produce the main results of this paper).\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `descriptive_quantitative`: The paper reports counts/percentages (Table 1, 2), but since it reports regressions, `descriptive_quantitative` should *not* be listed.\n\n    *   *Main Method:* `panel_fixed_effects`.\n    *   *Other Methods:* The paper also uses random effects and logistic regressions. These fall under `observational_regression` (since they are not FE, DiD, IV, or RD).\n\n    *   *Causal Claim?*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" using an experiment, DiD, IV, or RD.\n    *   *Findings:*\n        *   \"Combining the RDSL with geocoded homicide data enables us to take a rigorous person fixed effects approach... In other words, we identify weeks when women were exposed to a nearby homicide and compare their reproductive outcomes...\"\n        *   \"This quasi-experimental approach offers us the distinct advantage of netting out the effects of race...\"\n        *   \"Our approach elucidates the pathways by which neighborhood homicides affect young women’s short-term pregnancy risk while overcoming the endogeneity of homicide exposure...\"\n        *   \"we investigate the effects of recent nearby homicides... on her probability of becoming pregnant...\"\n        *   \"the significant effect of homicide exposure in the first model, which is estimated with person fixed-effects, implies that this effect is not simply attributable to differences between women... but rather to meaningful changes in the same woman’s risk...\"\n        *   \"The results... indicate that... homicides... have a significant, positive effect on her probability of pregnancy...\"\n        *   *Wait*, does the author use the word \"cause\" or \"causal\" to describe their own results?\n            *   \"most studies employing rigorous causal inference designs find...\" (referring to other papers).\n            *   \"more causal research is needed to affirm this possibility\" (referring to future research).\n            *   I don't see the authors saying \"X causes Y\" or \"our findings are causal\".\n        *   *Does the design count?*\n            *   The rules say: \"they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n            *   The authors use `panel_fixed_effects`. Is that one of the four? No.\n            *   They call it a \"quasi-experimental approach\", but that's not one of the four listed designs (experiment, DiD, IV, RD).\n            *   They use the word \"effect\" and \"impact\" frequently, but the rules state: \"It is 0 when the authors: use only other words that suggest causality, such as effect, impact, influence... without one of the four designs above.\"\n    *   *Conclusion on Causal Claim:* `causal_claim` = 0.\n\n    *   `methods`:\n        1.  `panel_fixed_effects`: \"The first model uses a linear specification with person fixed-effects.\"\n        2.  `observational_regression`: \"In the second model, we employ a linear specification with random effects.\" (Random effects is a type of observational regression not covered by the specific FE, DiD, IV, RD labels).\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"The authors use a quasi-experimental framing with fixed effects, but the specific designs required for a 'design' causal claim (DiD, IV, RD, experiment) are not used.\"\n\n    *   Check if `observational_regression` and `panel_fixed_effects` can coexist. Rule 4: \"If the paper uses two or more methods, list them all, even when they are related\".\n    *   Check if `descriptive_quantitative` should be there. Rule: \"never list it together with another quantitative method\". So, no.\n    *   Check `causal_claim` again. Did I miss \"cause\"?\n        *   \"the causes of inequality\" (general topic) - No.\n        *   \"most studies employing rigorous causal inference designs\" (other papers) - No.\n        *   \"more causal research is needed\" (future/general) - No.\n        *   No stated causal claim for their own results. No design claim based on the 4 specific labels.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 30563,
+   "completion_tokens": 1666,
+   "total_tokens": 32229,
+   "cost": 0.00515869,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00515869,
+    "upstream_inference_prompt_cost": 0.00449229,
+    "upstream_inference_completions_cost": 0.0006664
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1463,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

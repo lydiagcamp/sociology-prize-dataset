@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_506418",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "bb0b3b6582b7efde5c79c8820918631e978ad3d268bc90358554e3f36d486e8c",
+ "sent_at_utc": "2026-12-27T18:06:24+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394752-YLw2WrLmHe0ycwJ1z860",
+  "object": "chat.completion",
+  "created": 1798394752,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"I regress %black on two grid-based indicators, average employment and average exposure, controlling for median family income, median family income squared, the percentage of housing units in a tract that are owner occupied, the percentage of housing units built before 1960, the percentage of housing units that are vacant, the median property value of owner-occupied housing, median gross rent, and a set of spatial trend variables that take into account the distance and compass direction from the central business district to each census tract.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods of the provided sociology article (\"KEY PAPER\") and determine if a causal claim is made.\n\n    *   *Abstract:* The author demonstrates how GIS can be used to test spatial proximity hypotheses, overcome methodological problems with spatially incomparable data, and measure ecological context.\n    *   *Introduction:* Mentions testing spatial proximity hypotheses, merging spatially incomparable data sets, and measuring ecological context.\n    *   *Reconceptualizing Spatial Relationships:* Discusses the difference between discrete and continuous representations of space.\n    *   *Spatial Proximity Hypotheses...:* Defines the problem and the need for new techniques.\n    *   *The Modifiable Areal Unit Problem (MAUP):* Discusses scale and zoning problems.\n    *   *Environmental Inequality Hypotheses:* Lists four hypotheses to be tested.\n    *   *Measuring Pollution Proximity in Detroit:*\n        *   Uses 1990 U.S. census data and EPA 1990 TRI data.\n        *   Calculates \"average minimum distance\" and \"average exposure\" using GIS.\n        *   Performs correlation analysis: \"In order to test the black proximity and income proximity hypotheses, %black and median household income are correlated with average exposure, average minimum distance, and total emissions (table 1).\"\n        *   Specifies using Kendall correlation coefficients.\n    *   *Is it Jobs or Pollution?:*\n        *   Uses 1990 census, TRI, and Michigan Manufacturers Directory data.\n        *   Performs regression analysis: \"I regress %black on two grid-based indicators, average employment and average exposure, controlling for median family income...\" (Table 2).\n    *   *Using Census Data to Examine Change Over Time:*\n        *   Uses 1980 and 1990 census data.\n        *   Performs regression analysis: \"I regress the tract-level change in %black from one decade to the next (%black1990 – %black1980) on average exposure1980 and a set of control variables...\" (Table 3).\n\n    *   *Method 1: Correlation Analysis.* The author uses Kendall correlation coefficients (Table 1). This falls under `descriptive_quantitative` (counts, percentages, trends, cross-tabulations, t-tests or curves... and the authors report no regression results). *Wait*, the authors *do* report regression results later in the paper. The rule for `descriptive_quantitative` says: \"never list it together with another quantitative method\". Since regressions are used, I cannot list `descriptive_quantitative`.\n    *   *Method 2: Regression Analysis.* The author uses OLS/regression in Table 2 and Table 3.\n        *   Table 2: Regressing `%black` on exposure/employment indicators. This is a regression on non-experimental data. Label: `observational_regression`.\n        *   Table 3: Regressing change in `%black` on exposure and controls. This is also a regression on non-experimental data. Label: `observational_regression`.\n    *   *Is it Panel Fixed Effects?* No, the units aren't observed repeatedly in a way that uses fixed effects models (it's a change score regression).\n    *   *Is it Difference-in-Differences?* No.\n    *   *Is it an Experiment?* No.\n    *   *Is it Network Analysis?* No.\n    *   *Is it Computational Text Analysis?* No.\n    *   *Is it Cluster/Dimension Analysis?* No.\n    *   *Is it Simulation?* No.\n    *   *Is it Qualitative?* No.\n\n    *   *Search for \"cause\" or \"causal\":*\n        *   \"I use Kendall correlation coefficients... because I am not testing causal hypotheses.\" (Explicitly denies causal testing).\n        *   \"the causes of inequality\" (Used for topic, not own findings).\n    *   *Search for Design-based claims:*\n        *   Does the author use an experiment, DiD, IV, or RD? No.\n    *   *Conclusion on Causal Claim:* `causal_claim` = 0.\n\n    *   `methods`: Only `observational_regression`.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: The paper uses correlations and regressions. Since regressions are present, `descriptive_quantitative` is excluded.\n\n    *   *Label:* `observational_regression`\n    *   *Quote:* \"I regress %black on two grid-based indicators, average employment and average exposure, controlling for median family income, median family income squared...\" (or the one from Table 3).\n\n    *   Rule 1: Report every method used to produce results. (Regression used).\n    *   Rule 2: Judge what authors did. (They did observational regressions).\n    *   Rule 3: Main method first. (Regression is the main quantitative analysis).\n    *   Rule 4: List all. (Only one category fits).\n    *   Rule 5: Use labels. (`observational_regression`).\n    *   Rule 6: Empirical results present? Yes.\n\n    *Self-Correction on `descriptive_quantitative`:* The paper reports correlations in Table 1. However, the rules state: \"never list it together with another quantitative method\". Since `observational_regression` is used in Tables 2 and 3, I must omit `descriptive_quantitative`.\n\n    *Causal Claim check again:*\n    \"I use Kendall correlation coefficients rather than Pearson’s correlation coefficients because the data are not distributed normally, and correlation coefficients rather than multiple regression because I am not testing causal hypotheses.\" -> This is a strong indicator that they are *not* claiming causality.\n\n    *JSON Structure:*\n    ```json\n    {\n      \"methods\": [\n        {\n          \"label\": \"observational_regression\",\n          \"other_name\": \"\",\n          \"other_kind\": \"\",\n          \"quote\": \"I regress %black on two grid-based indicators, average employment and average exposure, controlling for median family income, median family income squared, the percentage of housing units in a tract that are owner occupied, the percentage of housing units built before 1960, the percentage of housing units that are vacant, the median property value of owner-occupied housing, median gross rent, and a set of spatial trend variables that take into account the distance and compass direction from the central business district to each census tract.\"\n        }\n      ],\n      \"causal_claim\": 0,\n      \"causal_basis\": \"\",\n      \"causal_quote\": \"\",\n      \"note\": \"\"\n    }\n    ```",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods of the provided sociology article (\"KEY PAPER\") and determine if a causal claim is made.\n\n    *   *Abstract:* The author demonstrates how GIS can be used to test spatial proximity hypotheses, overcome methodological problems with spatially incomparable data, and measure ecological context.\n    *   *Introduction:* Mentions testing spatial proximity hypotheses, merging spatially incomparable data sets, and measuring ecological context.\n    *   *Reconceptualizing Spatial Relationships:* Discusses the difference between discrete and continuous representations of space.\n    *   *Spatial Proximity Hypotheses...:* Defines the problem and the need for new techniques.\n    *   *The Modifiable Areal Unit Problem (MAUP):* Discusses scale and zoning problems.\n    *   *Environmental Inequality Hypotheses:* Lists four hypotheses to be tested.\n    *   *Measuring Pollution Proximity in Detroit:*\n        *   Uses 1990 U.S. census data and EPA 1990 TRI data.\n        *   Calculates \"average minimum distance\" and \"average exposure\" using GIS.\n        *   Performs correlation analysis: \"In order to test the black proximity and income proximity hypotheses, %black and median household income are correlated with average exposure, average minimum distance, and total emissions (table 1).\"\n        *   Specifies using Kendall correlation coefficients.\n    *   *Is it Jobs or Pollution?:*\n        *   Uses 1990 census, TRI, and Michigan Manufacturers Directory data.\n        *   Performs regression analysis: \"I regress %black on two grid-based indicators, average employment and average exposure, controlling for median family income...\" (Table 2).\n    *   *Using Census Data to Examine Change Over Time:*\n        *   Uses 1980 and 1990 census data.\n        *   Performs regression analysis: \"I regress the tract-level change in %black from one decade to the next (%black1990 – %black1980) on average exposure1980 and a set of control variables...\" (Table 3).\n\n    *   *Method 1: Correlation Analysis.* The author uses Kendall correlation coefficients (Table 1). This falls under `descriptive_quantitative` (counts, percentages, trends, cross-tabulations, t-tests or curves... and the authors report no regression results). *Wait*, the authors *do* report regression results later in the paper. The rule for `descriptive_quantitative` says: \"never list it together with another quantitative method\". Since regressions are used, I cannot list `descriptive_quantitative`.\n    *   *Method 2: Regression Analysis.* The author uses OLS/regression in Table 2 and Table 3.\n        *   Table 2: Regressing `%black` on exposure/employment indicators. This is a regression on non-experimental data. Label: `observational_regression`.\n        *   Table 3: Regressing change in `%black` on exposure and controls. This is also a regression on non-experimental data. Label: `observational_regression`.\n    *   *Is it Panel Fixed Effects?* No, the units aren't observed repeatedly in a way that uses fixed effects models (it's a change score regression).\n    *   *Is it Difference-in-Differences?* No.\n    *   *Is it an Experiment?* No.\n    *   *Is it Network Analysis?* No.\n    *   *Is it Computational Text Analysis?* No.\n    *   *Is it Cluster/Dimension Analysis?* No.\n    *   *Is it Simulation?* No.\n    *   *Is it Qualitative?* No.\n\n    *   *Search for \"cause\" or \"causal\":*\n        *   \"I use Kendall correlation coefficients... because I am not testing causal hypotheses.\" (Explicitly denies causal testing).\n        *   \"the causes of inequality\" (Used for topic, not own findings).\n    *   *Search for Design-based claims:*\n        *   Does the author use an experiment, DiD, IV, or RD? No.\n    *   *Conclusion on Causal Claim:* `causal_claim` = 0.\n\n    *   `methods`: Only `observational_regression`.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: The paper uses correlations and regressions. Since regressions are present, `descriptive_quantitative` is excluded.\n\n    *   *Label:* `observational_regression`\n    *   *Quote:* \"I regress %black on two grid-based indicators, average employment and average exposure, controlling for median family income, median family income squared...\" (or the one from Table 3).\n\n    *   Rule 1: Report every method used to produce results. (Regression used).\n    *   Rule 2: Judge what authors did. (They did observational regressions).\n    *   Rule 3: Main method first. (Regression is the main quantitative analysis).\n    *   Rule 4: List all. (Only one category fits).\n    *   Rule 5: Use labels. (`observational_regression`).\n    *   Rule 6: Empirical results present? Yes.\n\n    *Self-Correction on `descriptive_quantitative`:* The paper reports correlations in Table 1. However, the rules state: \"never list it together with another quantitative method\". Since `observational_regression` is used in Tables 2 and 3, I must omit `descriptive_quantitative`.\n\n    *Causal Claim check again:*\n    \"I use Kendall correlation coefficients rather than Pearson’s correlation coefficients because the data are not distributed normally, and correlation coefficients rather than multiple regression because I am not testing causal hypotheses.\" -> This is a strong indicator that they are *not* claiming causality.\n\n    *JSON Structure:*\n    ```json\n    {\n      \"methods\": [\n        {\n          \"label\": \"observational_regression\",\n          \"other_name\": \"\",\n          \"other_kind\": \"\",\n          \"quote\": \"I regress %black on two grid-based indicators, average employment and average exposure, controlling for median family income, median family income squared, the percentage of housing units in a tract that are owner occupied, the percentage of housing units built before 1960, the percentage of housing units that are vacant, the median property value of owner-occupied housing, median gross rent, and a set of spatial trend variables that take into account the distance and compass direction from the central business district to each census tract.\"\n        }\n      ],\n      \"causal_claim\": 0,\n      \"causal_basis\": \"\",\n      \"causal_quote\": \"\",\n      \"note\": \"\"\n    }\n    ```",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 25061,
+   "completion_tokens": 1648,
+   "total_tokens": 26709,
+   "cost": 0.00217195,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 24960,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00217195,
+    "upstream_inference_prompt_cost": 0.00151275,
+    "upstream_inference_completions_cost": 0.0006592
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1486,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

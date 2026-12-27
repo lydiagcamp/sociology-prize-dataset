@@ -1,0 +1,170 @@
+{
+ "key": "10.1007_s13524-019-00788-0",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "a9e56c28205bec79e3f85787c52ce6055e9a4ff5914937ec0510efd22e3032c0",
+ "sent_at_utc": "2026-12-27T18:08:45+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394896-VhZgrl24zZg4eEfGKibP",
+  "object": "chat.completion",
+  "created": 1798394896,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"descriptive_quantitative\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We analyze Mexican census data from 2000 to 2015 to estimate the size and characteristics of the population of U.S.-born minors residing in Mexico.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   No appendices, footnotes, robustness checks, \"not shown\" results, or cited papers.\n        *   Go by what was done, not just the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: document_or_content_analysis, ethnography, qualitative_interviews; Quantitative: descriptive_quantitative, simulation, cluster_or_dimension_analysis, computational_text_analysis, network_analysis, experiment, regression_discontinuity, instrumental_variable, difference_in_differences, panel_fixed_effects, observational_regression; Other: other).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The specific sentence.\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal. Exclude \"effect\", \"impact\", \"influence\", etc., unless the design is one of the four.\n\n    *   *Abstract:* \"We analyze Mexican census data from 2000 to 2015 to estimate the size and characteristics of the population of U.S.-born minors residing in Mexico.\" -> This sounds like descriptive statistics.\n    *   *Introduction:* \"In this research note, we document the size and characteristics... we examine the recency of arrival and the age structure... we describe the geographic distribution... we analyze the household structure...\" -> All descriptive.\n    *   *Data:* Uses 10% samples of 2000 and 2010 Mexican censuses and 2015 Mexico Intercensal Survey.\n    *   *Results:*\n        *   \"Figure 1 shows rapid growth... 258,000... 570,000... 550,000.\" (Counts/Trends)\n        *   \"almost one-half (47 %) of U.S.-born minors in Mexico reported Mexican citizenship\" (Percentages)\n        *   \"In analyses not shown, we examined the proportion of migrants who were in the United States one year prior...\" -> **Rule 1: \"not shown\" does not count.**\n        *   \"The mean age of the population was 6.2 years in 2000, 7 years in 2010, and 8.6 years in 2015.\" (Means/Trends)\n        *   \"the Mexican states with the largest stocks... were Baja California, Chihuahua, and Tamaulipas...\" (Counts/Distribution)\n        *   \"In 2015, 260,000 U.S.-born minors lived in the border region...\" (Counts)\n        *   \"fewer than one in four U.S.-born minors... moved from one state to another.\" (Percentages)\n        *   \"a majority (58 % to 60 %) of U.S.-born minors... lived with two Mexican-born parents...\" (Percentages/Cross-tabulations)\n        *   \"Table 1 Birthplace of parents and relationship to household head...\" (Cross-tabulations)\n    *   *Conclusion:* Summarizes the descriptive findings.\n\n    *   The paper reports counts, percentages, means, and trends.\n    *   There are no regressions, no experiments, no IVs, no diff-in-diffs, no RD, no simulations, no network analysis, no text analysis, no cluster analysis.\n    *   The only quantitative results are descriptive.\n    *   Label: `descriptive_quantitative`.\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   Introduction: \"But prior to asking in-depth questions of cause and consequence, demographic description is necessary to understand the scope of an unprecedented demographic phenomenon.\" -> This is saying they are *not* doing causal analysis yet.\n    *   Introduction: \"Each of these descriptive findings set the stage for future research... including on the causes of migration...\" -> Referring to future research/general topic.\n    *   Conclusion: \"The extent to which the migration of U.S.-born minors reflects the economic motivations of their parents versus the impact of deportation is not known, but it seems clear that the confluence of economic crisis and immigration enforcement drove the migration of U.S.-born minors to Mexico in the second half of the 2000s.\" -> \"Drove\" is a hint at causality, but not the word \"cause\" or \"causal\".\n    *   Check for design: No experiment, diff-in-diff, IV, or RD.\n    *   Result: `causal_claim`: 0.\n\n    *   `methods`: `[{\"label\": \"descriptive_quantitative\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We analyze Mexican census data from 2000 to 2015 to estimate the size and characteristics of the population of U.S.-born minors residing in Mexico.\"}]` (Or a quote from the results section like \"Figure 1 shows rapid growth in the stock of U.S.-born minors living in Mexico between 2000 and 2010.\")\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I miss any regressions? No.\n    *   Did I miss any qualitative work? No.\n    *   Did I miss any causal claims? The authors explicitly state they are providing \"demographic description\" and that \"prior to asking in-depth questions of cause and consequence, demographic description is necessary\". This confirms they are not making causal claims.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   No appendices, footnotes, robustness checks, \"not shown\" results, or cited papers.\n        *   Go by what was done, not just the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: document_or_content_analysis, ethnography, qualitative_interviews; Quantitative: descriptive_quantitative, simulation, cluster_or_dimension_analysis, computational_text_analysis, network_analysis, experiment, regression_discontinuity, instrumental_variable, difference_in_differences, panel_fixed_effects, observational_regression; Other: other).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The specific sentence.\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal. Exclude \"effect\", \"impact\", \"influence\", etc., unless the design is one of the four.\n\n    *   *Abstract:* \"We analyze Mexican census data from 2000 to 2015 to estimate the size and characteristics of the population of U.S.-born minors residing in Mexico.\" -> This sounds like descriptive statistics.\n    *   *Introduction:* \"In this research note, we document the size and characteristics... we examine the recency of arrival and the age structure... we describe the geographic distribution... we analyze the household structure...\" -> All descriptive.\n    *   *Data:* Uses 10% samples of 2000 and 2010 Mexican censuses and 2015 Mexico Intercensal Survey.\n    *   *Results:*\n        *   \"Figure 1 shows rapid growth... 258,000... 570,000... 550,000.\" (Counts/Trends)\n        *   \"almost one-half (47 %) of U.S.-born minors in Mexico reported Mexican citizenship\" (Percentages)\n        *   \"In analyses not shown, we examined the proportion of migrants who were in the United States one year prior...\" -> **Rule 1: \"not shown\" does not count.**\n        *   \"The mean age of the population was 6.2 years in 2000, 7 years in 2010, and 8.6 years in 2015.\" (Means/Trends)\n        *   \"the Mexican states with the largest stocks... were Baja California, Chihuahua, and Tamaulipas...\" (Counts/Distribution)\n        *   \"In 2015, 260,000 U.S.-born minors lived in the border region...\" (Counts)\n        *   \"fewer than one in four U.S.-born minors... moved from one state to another.\" (Percentages)\n        *   \"a majority (58 % to 60 %) of U.S.-born minors... lived with two Mexican-born parents...\" (Percentages/Cross-tabulations)\n        *   \"Table 1 Birthplace of parents and relationship to household head...\" (Cross-tabulations)\n    *   *Conclusion:* Summarizes the descriptive findings.\n\n    *   The paper reports counts, percentages, means, and trends.\n    *   There are no regressions, no experiments, no IVs, no diff-in-diffs, no RD, no simulations, no network analysis, no text analysis, no cluster analysis.\n    *   The only quantitative results are descriptive.\n    *   Label: `descriptive_quantitative`.\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   Introduction: \"But prior to asking in-depth questions of cause and consequence, demographic description is necessary to understand the scope of an unprecedented demographic phenomenon.\" -> This is saying they are *not* doing causal analysis yet.\n    *   Introduction: \"Each of these descriptive findings set the stage for future research... including on the causes of migration...\" -> Referring to future research/general topic.\n    *   Conclusion: \"The extent to which the migration of U.S.-born minors reflects the economic motivations of their parents versus the impact of deportation is not known, but it seems clear that the confluence of economic crisis and immigration enforcement drove the migration of U.S.-born minors to Mexico in the second half of the 2000s.\" -> \"Drove\" is a hint at causality, but not the word \"cause\" or \"causal\".\n    *   Check for design: No experiment, diff-in-diff, IV, or RD.\n    *   Result: `causal_claim`: 0.\n\n    *   `methods`: `[{\"label\": \"descriptive_quantitative\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We analyze Mexican census data from 2000 to 2015 to estimate the size and characteristics of the population of U.S.-born minors residing in Mexico.\"}]` (Or a quote from the results section like \"Figure 1 shows rapid growth in the stock of U.S.-born minors living in Mexico between 2000 and 2010.\")\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I miss any regressions? No.\n    *   Did I miss any qualitative work? No.\n    *   Did I miss any causal claims? The authors explicitly state they are providing \"demographic description\" and that \"prior to asking in-depth questions of cause and consequence, demographic description is necessary\". This confirms they are not making causal claims.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 7665,
+   "completion_tokens": 1470,
+   "total_tokens": 9135,
+   "cost": 0.00163407,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00163407,
+    "upstream_inference_prompt_cost": 0.00104607,
+    "upstream_inference_completions_cost": 0.000588
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1374,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

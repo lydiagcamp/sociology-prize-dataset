@@ -10,8 +10,11 @@ The rest are not in any sample.
 
 Reads   data/articles.csv and data/08_methods/text_check.csv (for the Key)
 Writes  data/08_methods/coding_samples.csv   the 300 articles: Sample, Order, Role, Key, DOI, ...
-        data/08_methods/pilot_codes.csv      an empty coding sheet for the pilot (never overwritten)
-        data/08_methods/to_read/pilot/       a copy of each pilot article, numbered like the sheet (git-ignored)
+        data/08_methods/pilot_codes.csv      empty coding sheet for the 10 pilot articles
+        data/08_methods/held_out_codes.csv   empty coding sheet for the 150 held-out articles, in order
+        data/08_methods/to_read/<sample>/    a copy of the 10 pilot and the first 60 held-out articles, numbered
+                                             like the sheets (git-ignored)
+A coding sheet that already exists is never overwritten.
 
 Usage: python3 code/build/08d_draw_coding_samples.py   (same samples every time)
 """
@@ -26,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/08_methods"
 SEED = "2026-12-27"
 HELD_OUT, TO_CODE, DEVELOPMENT, PILOT = 150, 60, 150, 10
-CODES = ["Method_1", "Method_2", "Method_3", "Method_4", "Other_Name", "Causal_Claim", "Causal_Basis", "Notes"]
+CODES = ["Method_1", "Method_2", "Method_3", "Method_4", "Other_Name", "Other_Kind", "Only_Theory", "Notes"]
 
 
 def file_key(r):
@@ -74,13 +77,14 @@ def main():
                      **{c: r[c] for c in ("DOI", "Title", "Author_1", "Year_Published", "Journal")}})
     write(OUT / "coding_samples.csv", rows)
 
-    copy_to_read([r for r in rows if r["Role"] == "pilot"], OUT / "to_read/pilot")
-    sheet = OUT / "pilot_codes.csv"
-    if sheet.exists():
-        print("pilot_codes.csv already exists and was left alone")
-    else:
-        write(sheet, [{**{c: r[c] for c in ("Order", "Key", "DOI", "Title", "Author_1", "Year_Published")},
-                       **{c: "" for c in CODES}} for r in rows if r["Role"] == "pilot"])
+    for sample, in_sheet, to_copy in (("pilot", ("pilot",), "pilot"), ("held_out", ("code", "reserve"), "code")):
+        copy_to_read([r for r in rows if r["Role"] == to_copy], OUT / "to_read" / sample)
+        sheet = OUT / f"{sample}_codes.csv"
+        if sheet.exists():
+            print(f"{sheet.name} already exists and was left alone")
+            continue
+        write(sheet, [{**{c: r[c] for c in ("Order", "Role", "Key", "DOI", "Title", "Author_1", "Year_Published")},
+                       **{c: "" for c in CODES}} for r in rows if r["Role"] in in_sheet])
     print(f"{len(rows)} articles drawn from {len(order)}")
 
 

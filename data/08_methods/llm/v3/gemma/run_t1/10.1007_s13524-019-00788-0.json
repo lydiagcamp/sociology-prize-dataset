@@ -1,0 +1,170 @@
+{
+ "key": "10.1007_s13524-019-00788-0",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "a9e56c28205bec79e3f85787c52ce6055e9a4ff5914937ec0510efd22e3032c0",
+ "sent_at_utc": "2026-12-27T18:02:59+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394558-Nicz1pgzYhsaxX0rLkzt",
+  "object": "chat.completion",
+  "created": 1798394558,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"descriptive_quantitative\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We generate population estimates of the size of the population of U.S.-born minors from 2000-2015 by age, recency of migration, and state/region of residence in Mexico.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Classify research methods and causal claims of the provided sociology article.\n    *   Key Paper: \"Immigrants in Their Parental Homeland: Half a Million U.S.-born Minors Settle Throughout Mexico\".\n\n    *   Abstract: \"We analyze Mexican census data from 2000 to 2015 to estimate the size and characteristics of the population of U.S.-bom minors residing in Mexico.\"\n    *   Introduction: \"In this research note, we document the size and characteristics... using data from the 2000 and 2010 Mexican censuses and the 2015 Mexico Intercensal Survey.\" \"demographic description is necessary...\"\n    *   Data section: \"We use harmonized data from the 10% samples of the 2000 and 2010 Mexican censuses as well as the 2015 Mexico Intercensal Survey...\" \"We generate population estimates of the size of the population of U.S.-born minors... by age, recency of migration, and state/region of residence in Mexico.\"\n    *   Results section:\n        *   Figure 1: Growth in stock (counts).\n        *   Percentages (e.g., \"almost one-half (47%)\").\n        *   Age structure (means, counts).\n        *   Geographic distribution (counts/distributions).\n        *   Household structure (Table 1: Percentages/cross-tabulations).\n    *   Are there any regressions? No.\n    *   Are there any experiments, Diff-in-Diff, IV, RDD? No.\n    *   Are there any qualitative interviews, ethnography, or document analysis? No.\n    *   Conclusion: The entire paper is based on counts, percentages, and distributions from census data.\n\n    *   *descriptive_quantitative*: \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\".\n    *   This fits perfectly. The authors report population estimates, growth percentages, age means, and cross-tabulations of household types. No regressions are reported in the main text (the \"analyses not shown\" part is explicitly ignored per Rule 1).\n\n    *   Rule: Look for \"cause\" or \"causal\" (stated) or \"identify/estimate/test effect or impact\" using specific designs (design).\n    *   Search for \"cause\":\n        *   \"But prior to asking in-depth questions of cause and consequence, demographic description is necessary...\" (Rule: this is about the topic/question, not their own findings).\n        *   \"Each of these descriptive findings set the stage for future research... including on the causes of migration...\" (Rule: this is about future research/topic).\n        *   \"The extent to which the migration of U.S.-bom minors reflects the economic motivations of their parents versus the impact of deportation is not known, but it seems clear that the confluence of economic crisis and immigration enforcement drove the migration...\" -> \"drove\" is a word suggesting causality, but Rule says \"use only other words that suggest causality... without one of the four designs above\" = 0.\n        *   Check for \"causal\", \"causation\", \"causality\": Not found in relation to their own findings.\n    *   Check for \"design\" (identify/estimate/test effect/impact with Exp, DiD, IV, RDD): No. They used descriptive stats.\n    *   Conclusion: `causal_claim` = 0.\n\n    *   Methods: `descriptive_quantitative`.\n    *   Quote for method: \"We generate population estimates of the size of the population of U.S.-born minors from 2000-2015 by age, recency of migration, and state/region of residence in Mexico.\" (Or something from the Results section).\n    *   Causal Claim: 0.\n    *   Causal Basis: empty.\n    *   Causal Quote: empty.\n    *   Note: empty.\n\n    *   Rule 1: No appendices/footnotes/robustness/not shown results. (The ENADID data was mentioned but the results for it were \"In analyses not shown\").\n    *   Rule 3: Main method first. Only one method here.\n    *   Rule 5: Label is `descriptive_quantitative`.\n    *   Rule 6: It reports empirical results (census data), so it's not a theory paper.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Classify research methods and causal claims of the provided sociology article.\n    *   Key Paper: \"Immigrants in Their Parental Homeland: Half a Million U.S.-born Minors Settle Throughout Mexico\".\n\n    *   Abstract: \"We analyze Mexican census data from 2000 to 2015 to estimate the size and characteristics of the population of U.S.-bom minors residing in Mexico.\"\n    *   Introduction: \"In this research note, we document the size and characteristics... using data from the 2000 and 2010 Mexican censuses and the 2015 Mexico Intercensal Survey.\" \"demographic description is necessary...\"\n    *   Data section: \"We use harmonized data from the 10% samples of the 2000 and 2010 Mexican censuses as well as the 2015 Mexico Intercensal Survey...\" \"We generate population estimates of the size of the population of U.S.-born minors... by age, recency of migration, and state/region of residence in Mexico.\"\n    *   Results section:\n        *   Figure 1: Growth in stock (counts).\n        *   Percentages (e.g., \"almost one-half (47%)\").\n        *   Age structure (means, counts).\n        *   Geographic distribution (counts/distributions).\n        *   Household structure (Table 1: Percentages/cross-tabulations).\n    *   Are there any regressions? No.\n    *   Are there any experiments, Diff-in-Diff, IV, RDD? No.\n    *   Are there any qualitative interviews, ethnography, or document analysis? No.\n    *   Conclusion: The entire paper is based on counts, percentages, and distributions from census data.\n\n    *   *descriptive_quantitative*: \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\".\n    *   This fits perfectly. The authors report population estimates, growth percentages, age means, and cross-tabulations of household types. No regressions are reported in the main text (the \"analyses not shown\" part is explicitly ignored per Rule 1).\n\n    *   Rule: Look for \"cause\" or \"causal\" (stated) or \"identify/estimate/test effect or impact\" using specific designs (design).\n    *   Search for \"cause\":\n        *   \"But prior to asking in-depth questions of cause and consequence, demographic description is necessary...\" (Rule: this is about the topic/question, not their own findings).\n        *   \"Each of these descriptive findings set the stage for future research... including on the causes of migration...\" (Rule: this is about future research/topic).\n        *   \"The extent to which the migration of U.S.-bom minors reflects the economic motivations of their parents versus the impact of deportation is not known, but it seems clear that the confluence of economic crisis and immigration enforcement drove the migration...\" -> \"drove\" is a word suggesting causality, but Rule says \"use only other words that suggest causality... without one of the four designs above\" = 0.\n        *   Check for \"causal\", \"causation\", \"causality\": Not found in relation to their own findings.\n    *   Check for \"design\" (identify/estimate/test effect/impact with Exp, DiD, IV, RDD): No. They used descriptive stats.\n    *   Conclusion: `causal_claim` = 0.\n\n    *   Methods: `descriptive_quantitative`.\n    *   Quote for method: \"We generate population estimates of the size of the population of U.S.-born minors from 2000-2015 by age, recency of migration, and state/region of residence in Mexico.\" (Or something from the Results section).\n    *   Causal Claim: 0.\n    *   Causal Basis: empty.\n    *   Causal Quote: empty.\n    *   Note: empty.\n\n    *   Rule 1: No appendices/footnotes/robustness/not shown results. (The ENADID data was mentioned but the results for it were \"In analyses not shown\").\n    *   Rule 3: Main method first. Only one method here.\n    *   Rule 5: Label is `descriptive_quantitative`.\n    *   Rule 6: It reports empirical results (census data), so it's not a theory paper.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 7616,
+   "completion_tokens": 1094,
+   "total_tokens": 8710,
+   "cost": 0.00148784,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00148784,
+    "upstream_inference_prompt_cost": 0.00105024,
+    "upstream_inference_completions_cost": 0.0004376
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 990,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0891243218794648",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "a40eb6a2ae9d9ef1e89779d287ead392cfc5f8a8b5e3e4297d86b12ecf1a0b0c",
+ "sent_at_utc": "2026-12-27T17:59:33+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394338-icTcQkOYpFSKsOZt6WHq",
+  "object": "chat.completion",
+  "created": 1798394338,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We used a series of descriptive comparisons combined with ordinary least squares regression models to show how disability\\u2019s consequences for income and poverty vary by gender, race, and education, using the statistical program R.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Data Source:* 2015 American Community Survey (ACS).\n    *   *Sample:* Adults 18+ (N ≈ 2.5 million for poverty, N ≈ 2.2 million for income).\n    *   *Outcome Variables:* Total personal income (logged) and poverty status (binary: below 100% of poverty threshold).\n    *   *Predictor Variables:* Disability status, gender, race/ethnicity, education (interacted to create 24 groups).\n    *   *Analytic Models:*\n        *   \"We used a series of descriptive comparisons combined with ordinary least squares regression models...\"\n        *   \"Table 2 presents results from models predicting the probability of income falling below the poverty line.\" (Logit models are mentioned in the table note: \"Results from logit models predicting the probability...\").\n        *   \"Table 3 presents results from regression models estimating total logged personal income.\"\n        *   \"We applied survey-provided sampling weights... and incorporate robust standard errors.\"\n        *   The authors use interaction terms to study additive and multiplicative effects.\n\n    *   *observational_regression:* Yes. They use OLS (for logged income) and Logit (for poverty probability) on non-experimental survey data.\n    *   *panel_fixed_effects:* No. This is cross-sectional data (2015 ACS).\n    *   *difference_in_differences:* No.\n    *   *instrumental_variable:* No.\n    *   *regression_discontinuity:* No.\n    *   *experiment:* No.\n    *   *network_analysis:* No.\n    *   *computational_text_analysis:* No.\n    *   *cluster_or_dimension_analysis:* No.\n    *   *simulation:* No.\n    *   *descriptive_quantitative:* They report descriptive statistics (Table 1), but they *also* report regression results. According to the rules: \"never list it together with another quantitative method\". So, I omit this.\n    *   *qualitative_interviews:* No.\n    *   *ethnography:* No.\n    *   *document_or_content_analysis:* No.\n\n    *   *Causal Claim?*\n        *   Keywords to look for: \"cause\", \"causal\", \"causality\", \"causation\" (stated) OR \"identify\", \"estimate\", \"test the effect/impact\" using a specific design (experiment, DiD, IV, RD).\n        *   Scanning the text:\n            *   \"the effects of disability on economic insecurity\" (common phrasing, not necessarily causal per rules).\n            *   \"the negative effects of disability resulted in hierarchies of disadvantage\" (resulted in - suggests causality, but rules say \"use only other words... without one of the four designs above\" = 0).\n            *   \"disability acts as both a cause and consequence of poverty\" (This is in the Conclusion, but refers to a general theoretical perspective or previous research: \"These perspectives are useful in unpacking how disability acts as both a cause and consequence of poverty... (see Kelley-Moore and Ferraro 2004...\"). It's not claiming *their* findings prove the cause).\n            *   \"how these multiple characteristics lead to overlapping oppressions\" (leads to - not causal per rules).\n            *   \"disability’s effects on poverty were strongest for women...\" (effect - not causal per rules).\n            *   \"identify certain hierarchies of disadvantage\" (identify - used here to mean \"find\" or \"describe\", not in the context of a causal design like IV/RD).\n            *   Check for \"identify the effect of X using [design]\": They use OLS/Logit on survey data. This is `observational_regression`, not one of the four causal designs.\n            *   Check for \"stated\" causal words: Does the author say \"Our results show that disability *causes* poverty\"? No. They say \"associated with\", \"effects of\", \"lead to\".\n            *   Conclusion check: \"Our results indicate that the intersection of these social categories is associated with economic insecurity...\" (associated with = non-causal).\n\n    *   *Verdict on Causal Claim:* `causal_claim`: 0.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"We used a series of descriptive comparisons combined with ordinary least squares regression models to show how disability’s consequences for income and poverty vary by gender, race, and education, using the statistical program R.\"\n    *   Causal Claim: 0.\n\n    *   Rule 1: Report every method. (Only observational regression found).\n    *   Rule 3: Main method first. (Only one).\n    *   Rule 4: List all. (Only one).\n    *   Rule 5: Use labels. (`observational_regression`).\n    *   Rule 6: Empirical results present? Yes.\n    *   Causal Claim: No \"cause/causal\" used for their own results. No specific causal design used.\n\n    *Self-Correction on \"identify\":* The rules say \"they say they identify... the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\" They did not use these designs. They used OLS/Logit.\n\n    *Self-Correction on \"cause\":* The phrase \"disability acts as both a cause and consequence of poverty\" appears in the conclusion, but it is framed as \"These perspectives are useful in unpacking how...\", citing other authors (Kelley-Moore and Ferraro 2004, etc.). It is not a claim about the results of the current study's regression.\n\n    *Self-Correction on \"resulted in\":* \"We found that the negative effects of disability resulted in hierarchies of disadvantage\". \"Resulted in\" is listed under words that suggest causality but don't count unless paired with a design or the specific word \"cause/causal\".\n\n    *Final check on methods:* They use Logit (for poverty) and OLS (for income). Both fall under `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We used a series of descriptive comparisons combined with ordinary least squares regression models to show how disability’s consequences for income and poverty vary by gender, race, and education, using the statistical program R.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Data Source:* 2015 American Community Survey (ACS).\n    *   *Sample:* Adults 18+ (N ≈ 2.5 million for poverty, N ≈ 2.2 million for income).\n    *   *Outcome Variables:* Total personal income (logged) and poverty status (binary: below 100% of poverty threshold).\n    *   *Predictor Variables:* Disability status, gender, race/ethnicity, education (interacted to create 24 groups).\n    *   *Analytic Models:*\n        *   \"We used a series of descriptive comparisons combined with ordinary least squares regression models...\"\n        *   \"Table 2 presents results from models predicting the probability of income falling below the poverty line.\" (Logit models are mentioned in the table note: \"Results from logit models predicting the probability...\").\n        *   \"Table 3 presents results from regression models estimating total logged personal income.\"\n        *   \"We applied survey-provided sampling weights... and incorporate robust standard errors.\"\n        *   The authors use interaction terms to study additive and multiplicative effects.\n\n    *   *observational_regression:* Yes. They use OLS (for logged income) and Logit (for poverty probability) on non-experimental survey data.\n    *   *panel_fixed_effects:* No. This is cross-sectional data (2015 ACS).\n    *   *difference_in_differences:* No.\n    *   *instrumental_variable:* No.\n    *   *regression_discontinuity:* No.\n    *   *experiment:* No.\n    *   *network_analysis:* No.\n    *   *computational_text_analysis:* No.\n    *   *cluster_or_dimension_analysis:* No.\n    *   *simulation:* No.\n    *   *descriptive_quantitative:* They report descriptive statistics (Table 1), but they *also* report regression results. According to the rules: \"never list it together with another quantitative method\". So, I omit this.\n    *   *qualitative_interviews:* No.\n    *   *ethnography:* No.\n    *   *document_or_content_analysis:* No.\n\n    *   *Causal Claim?*\n        *   Keywords to look for: \"cause\", \"causal\", \"causality\", \"causation\" (stated) OR \"identify\", \"estimate\", \"test the effect/impact\" using a specific design (experiment, DiD, IV, RD).\n        *   Scanning the text:\n            *   \"the effects of disability on economic insecurity\" (common phrasing, not necessarily causal per rules).\n            *   \"the negative effects of disability resulted in hierarchies of disadvantage\" (resulted in - suggests causality, but rules say \"use only other words... without one of the four designs above\" = 0).\n            *   \"disability acts as both a cause and consequence of poverty\" (This is in the Conclusion, but refers to a general theoretical perspective or previous research: \"These perspectives are useful in unpacking how disability acts as both a cause and consequence of poverty... (see Kelley-Moore and Ferraro 2004...\"). It's not claiming *their* findings prove the cause).\n            *   \"how these multiple characteristics lead to overlapping oppressions\" (leads to - not causal per rules).\n            *   \"disability’s effects on poverty were strongest for women...\" (effect - not causal per rules).\n            *   \"identify certain hierarchies of disadvantage\" (identify - used here to mean \"find\" or \"describe\", not in the context of a causal design like IV/RD).\n            *   Check for \"identify the effect of X using [design]\": They use OLS/Logit on survey data. This is `observational_regression`, not one of the four causal designs.\n            *   Check for \"stated\" causal words: Does the author say \"Our results show that disability *causes* poverty\"? No. They say \"associated with\", \"effects of\", \"lead to\".\n            *   Conclusion check: \"Our results indicate that the intersection of these social categories is associated with economic insecurity...\" (associated with = non-causal).\n\n    *   *Verdict on Causal Claim:* `causal_claim`: 0.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"We used a series of descriptive comparisons combined with ordinary least squares regression models to show how disability’s consequences for income and poverty vary by gender, race, and education, using the statistical program R.\"\n    *   Causal Claim: 0.\n\n    *   Rule 1: Report every method. (Only observational regression found).\n    *   Rule 3: Main method first. (Only one).\n    *   Rule 4: List all. (Only one).\n    *   Rule 5: Use labels. (`observational_regression`).\n    *   Rule 6: Empirical results present? Yes.\n    *   Causal Claim: No \"cause/causal\" used for their own results. No specific causal design used.\n\n    *Self-Correction on \"identify\":* The rules say \"they say they identify... the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\" They did not use these designs. They used OLS/Logit.\n\n    *Self-Correction on \"cause\":* The phrase \"disability acts as both a cause and consequence of poverty\" appears in the conclusion, but it is framed as \"These perspectives are useful in unpacking how...\", citing other authors (Kelley-Moore and Ferraro 2004, etc.). It is not a claim about the results of the current study's regression.\n\n    *Self-Correction on \"resulted in\":* \"We found that the negative effects of disability resulted in hierarchies of disadvantage\". \"Resulted in\" is listed under words that suggest causality but don't count unless paired with a design or the specific word \"cause/causal\".\n\n    *Final check on methods:* They use Logit (for poverty) and OLS (for income). Both fall under `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We used a series of descriptive comparisons combined with ordinary least squares regression models to show how disability’s consequences for income and poverty vary by gender, race, and education, using the statistical program R.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18574,
+   "completion_tokens": 1614,
+   "total_tokens": 20188,
+   "cost": 0.0017613,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 18560,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0017613,
+    "upstream_inference_prompt_cost": 0.0011157,
+    "upstream_inference_completions_cost": 0.0006456
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1483,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

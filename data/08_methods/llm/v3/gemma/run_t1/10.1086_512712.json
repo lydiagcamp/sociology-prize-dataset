@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_512712",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "c8a99de4e162a0aeabf573608af004471e400f747cf40fb67939c99ce53d03cb",
+ "sent_at_utc": "2026-12-27T18:07:47+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394835-mWs5kHQ5lfTjx5TpNVBB",
+  "object": "chat.completion",
+  "created": 1798394835,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In multivariate analyses, we estimate change in self-rated health over the period 1984\\u20132001 at five-year intervals (with the exception of the final two waves) using growth curve models and the SAS Proc Mixed procedure.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"The authors use hierarchical linear modeling and propensity score adjustments, both of which fall under observational_regression.\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of the provided sociology article.\n\n        *   Report every method used in the main text (ignore appendices, footnotes, robustness checks, results not shown, and cited papers' methods).\n        *   Judge based on actions, not just words.\n        *   Main method first.\n        *   List all methods if multiple are used.\n        *   Use specific labels provided.\n        *   If no empirical results, it's a theory paper (empty list).\n\n        *   `causal_claim`: 1 if authors claim findings are causal.\n        *   `causal_basis`: \"stated\" (uses words like \"cause\", \"causal\") or \"design\" (uses experiment, diff-in-diff, IV, or RDD). Or \"both\".\n        *   `causal_quote`: Quote the sentence.\n\n        *   Quantitative: `observational_regression`, `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`, `experiment`, `network_analysis`, `computational_text_analysis`, `cluster_or_dimension_analysis`, `simulation`, `descriptive_quantitative`.\n        *   Qualitative: `qualitative_interviews`, `ethnography`, `document_or_content_analysis`.\n        *   Other: `other`.\n\n    *   *Sample:* PSID longitudinal data (1984–2001).\n    *   *Analytic Strategy:*\n        *   \"we estimate change in self-rated health... using growth curve models and the SAS Proc Mixed procedure.\"\n        *   \"Growth curve models are hierarchical linear models applied to longitudinal data...\"\n        *   \"In addition... we simultaneously estimate the effects of age, cohort, age by cohort interactions, and three-way interactions...\"\n        *   \"In the second stage of the analysis... used data from the 1968 wave of the PSID to predict inclusion in our analytic sample. From logistic regression models... derived predicted probabilities... including these probabilities, or propensity scores, as a control function...\"\n    *   *Findings:*\n        *   Reports results from \"Hierarchical Linear Models of Self-Rated Health\" (Table 2).\n        *   Reports results from \"Hierarchical Linear Models of Self-Rated Health for Respondents 46 and Older... With Propensity Score\" (Table 3).\n        *   Reports descriptive statistics (Table 1).\n\n    *   *Hierarchical Linear Modeling (HLM) / Growth Curve Modeling:* This is a regression on non-experimental longitudinal data. It's not one of the specific designs (diff-in-diff, IV, RDD, etc.). It fits `observational_regression`.\n    *   *Propensity Score / Logistic Regression:* This is also used to handle selection bias. This is a form of weighting/matching/adjustment, which the prompt explicitly places under `observational_regression`.\n    *   *Descriptive Statistics:* Table 1 contains counts/means/medians. However, the prompt says: \"never list [descriptive_quantitative] together with another quantitative method.\" Since HLM is used, `descriptive_quantitative` is excluded.\n\n    *   Do they use the word \"cause\" or \"causal\" to describe their *own* results?\n        *   Searching for \"cause\", \"causal\", \"causation\":\n            *   \"the causes of inequality\" (General topic - excluded)\n            *   \"causality is very difficult to establish, even in longitudinal studies\" (A caveat about their own work, stating it's *difficult* to establish, not that they *did* establish it).\n            *   \"reverse causality\" (Mentioned several times as a problem they tried to *limit*).\n            *   \"causal effects from observational data\" (Citation).\n            *   \"Causal Inference in Sociological Studies\" (Citation).\n    *   Do they use one of the specific designs (experiment, diff-in-diff, IV, RDD)?\n        *   No. They use HLM and propensity scores. Propensity scores are mentioned in the context of selection bias and control, but the prompt lists \"experiment, difference-in-differences, an instrumental variable or a regression discontinuity\" as the only \"design\" bases. Propensity score adjustment/matching is NOT in that specific list for \"design\" claim (it falls under `observational_regression`).\n\n    *   *Wait, check the quote:* \"causality is very difficult to establish, even in longitudinal studies.\" This is a disclaimer.\n    *   *Check for other claims:* They use \"effect\", \"impact\", \"influence\", but the rules say: \"It is 0 when the authors: use only other words that suggest causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because, without one of the four designs above\".\n    *   They use \"effect\" and \"impact\" frequently, but not the specific keywords \"cause\" or \"causal\" to claim their result *is* causal.\n\n    *   `methods`:\n        *   `observational_regression`: \"In multivariate analyses, we estimate change in self-rated health over the period 1984–2001 at five-year intervals (with the exception of the final two waves) using growth curve models and the SAS Proc Mixed procedure.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n\n    *   Method check: HLM/Growth Curve is definitely `observational_regression`. Propensity scores are part of the same regression-based strategy to correct bias.\n    *   Causal check: No \"cause\" or \"causal\" used to assert their findings are causal. No \"design\" from the list (Exp, DiD, IV, RDD) used.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of the provided sociology article.\n\n        *   Report every method used in the main text (ignore appendices, footnotes, robustness checks, results not shown, and cited papers' methods).\n        *   Judge based on actions, not just words.\n        *   Main method first.\n        *   List all methods if multiple are used.\n        *   Use specific labels provided.\n        *   If no empirical results, it's a theory paper (empty list).\n\n        *   `causal_claim`: 1 if authors claim findings are causal.\n        *   `causal_basis`: \"stated\" (uses words like \"cause\", \"causal\") or \"design\" (uses experiment, diff-in-diff, IV, or RDD). Or \"both\".\n        *   `causal_quote`: Quote the sentence.\n\n        *   Quantitative: `observational_regression`, `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`, `experiment`, `network_analysis`, `computational_text_analysis`, `cluster_or_dimension_analysis`, `simulation`, `descriptive_quantitative`.\n        *   Qualitative: `qualitative_interviews`, `ethnography`, `document_or_content_analysis`.\n        *   Other: `other`.\n\n    *   *Sample:* PSID longitudinal data (1984–2001).\n    *   *Analytic Strategy:*\n        *   \"we estimate change in self-rated health... using growth curve models and the SAS Proc Mixed procedure.\"\n        *   \"Growth curve models are hierarchical linear models applied to longitudinal data...\"\n        *   \"In addition... we simultaneously estimate the effects of age, cohort, age by cohort interactions, and three-way interactions...\"\n        *   \"In the second stage of the analysis... used data from the 1968 wave of the PSID to predict inclusion in our analytic sample. From logistic regression models... derived predicted probabilities... including these probabilities, or propensity scores, as a control function...\"\n    *   *Findings:*\n        *   Reports results from \"Hierarchical Linear Models of Self-Rated Health\" (Table 2).\n        *   Reports results from \"Hierarchical Linear Models of Self-Rated Health for Respondents 46 and Older... With Propensity Score\" (Table 3).\n        *   Reports descriptive statistics (Table 1).\n\n    *   *Hierarchical Linear Modeling (HLM) / Growth Curve Modeling:* This is a regression on non-experimental longitudinal data. It's not one of the specific designs (diff-in-diff, IV, RDD, etc.). It fits `observational_regression`.\n    *   *Propensity Score / Logistic Regression:* This is also used to handle selection bias. This is a form of weighting/matching/adjustment, which the prompt explicitly places under `observational_regression`.\n    *   *Descriptive Statistics:* Table 1 contains counts/means/medians. However, the prompt says: \"never list [descriptive_quantitative] together with another quantitative method.\" Since HLM is used, `descriptive_quantitative` is excluded.\n\n    *   Do they use the word \"cause\" or \"causal\" to describe their *own* results?\n        *   Searching for \"cause\", \"causal\", \"causation\":\n            *   \"the causes of inequality\" (General topic - excluded)\n            *   \"causality is very difficult to establish, even in longitudinal studies\" (A caveat about their own work, stating it's *difficult* to establish, not that they *did* establish it).\n            *   \"reverse causality\" (Mentioned several times as a problem they tried to *limit*).\n            *   \"causal effects from observational data\" (Citation).\n            *   \"Causal Inference in Sociological Studies\" (Citation).\n    *   Do they use one of the specific designs (experiment, diff-in-diff, IV, RDD)?\n        *   No. They use HLM and propensity scores. Propensity scores are mentioned in the context of selection bias and control, but the prompt lists \"experiment, difference-in-differences, an instrumental variable or a regression discontinuity\" as the only \"design\" bases. Propensity score adjustment/matching is NOT in that specific list for \"design\" claim (it falls under `observational_regression`).\n\n    *   *Wait, check the quote:* \"causality is very difficult to establish, even in longitudinal studies.\" This is a disclaimer.\n    *   *Check for other claims:* They use \"effect\", \"impact\", \"influence\", but the rules say: \"It is 0 when the authors: use only other words that suggest causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because, without one of the four designs above\".\n    *   They use \"effect\" and \"impact\" frequently, but not the specific keywords \"cause\" or \"causal\" to claim their result *is* causal.\n\n    *   `methods`:\n        *   `observational_regression`: \"In multivariate analyses, we estimate change in self-rated health over the period 1984–2001 at five-year intervals (with the exception of the final two waves) using growth curve models and the SAS Proc Mixed procedure.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n\n    *   Method check: HLM/Growth Curve is definitely `observational_regression`. Propensity scores are part of the same regression-based strategy to correct bias.\n    *   Causal check: No \"cause\" or \"causal\" used to assert their findings are causal. No \"design\" from the list (Exp, DiD, IV, RDD) used.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 24544,
+   "completion_tokens": 1424,
+   "total_tokens": 25968,
+   "cost": 0.00415904,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00415904,
+    "upstream_inference_prompt_cost": 0.00358944,
+    "upstream_inference_completions_cost": 0.0005696
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1288,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

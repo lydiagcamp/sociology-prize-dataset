@@ -1,0 +1,170 @@
+{
+ "key": "10.1017_s1742058x21000217",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "d85e57493b4b69ee88a4177cda4de8e0062ecfe132f233ed77116d1d68a1b794",
+ "sent_at_utc": "2026-12-27T18:08:18+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394867-alMGABKKIf02CEO5PlfD",
+  "object": "chat.completion",
+  "created": 1798394867,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I draw on in-depth interviews with forty criminal defendants in the Boston, Massachusetts, metropolitan area.\"\n    },\n    {\n      \"label\": \"descriptive_quantitative\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Thirteen (33%) defendants believe that the system and/or its officials treat defendants unequally along race or class lines.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to identify research methods and causal claims in the provided sociology article.\n\n    *   *Abstract:* Mentions \"critical review of interpretive scholarship\" and \"original analysis of interviews with a diverse sample of criminal defendants\".\n    *   *Introduction:* Mentions \"engage with Du Bois’s writings... to develop an overarching theory\" (this is theory building/review). Mentions analyzing \"interviews conducted with a diverse sample of forty criminal defendants\".\n    *   *Section \"Theorizing Criminalized Subjectivity...\":* This section is a theoretical engagement with Du Bois and a review of existing literature.\n    *   *Section \"Examining the Visions of Criminal Defendants\":*\n        *   \"I draw on in-depth interviews with forty criminal defendants in the Boston, Massachusetts, metropolitan area.\"\n        *   \"Interviews were collected between October 2015 and October 2018.\"\n        *   \"Interview responses were analyzed abductively (Timmermans and Tavory, 2012).\"\n        *   \"First, I read each transcript to identify recurring themes. Next, transcripts were coded to differentiate between problems and solutions.\"\n    *   *Results:* Reports percentages (e.g., \"Thirteen (33%) defendants believe...\"). These are descriptive counts from the qualitative sample.\n    *   *Methods used:* Qualitative interviews. (Note: He mentions that the larger study included ethnographic observations of 11 people, but the current paper is \"restricted to the forty respondents who were explicitly asked about their legal visions for change in the interview context.\" Therefore, ethnography is not used *in this paper* to produce reported results).\n\n    *   `qualitative_interviews`: Yes. \"I draw on in-depth interviews with forty criminal defendants in the Boston, Massachusetts, metropolitan area.\"\n    *   `descriptive_quantitative`: The author provides percentages (33%, 20%, etc.). However, the rule says \"never list it together with another quantitative method\". It doesn't forbid listing it with a qualitative method. *Wait*, the rule says: \"descriptive_quantitative: counts, percentages... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method, but it can be listed with qualitative methods\".\n    *   Wait, is the core method qualitative or quantitative? The results are derived from coding interviews. The percentages are just summarizing the findings of the qualitative analysis. Usually, if the primary data collection is interviews and the analysis is coding/thematic, it's `qualitative_interviews`. The descriptive percentages are a way of summarizing qualitative data. Let's check if it fits `descriptive_quantitative`. If the authors *only* did counts/percentages, it would be this. But they did thematic coding and interpretive analysis.\n    *   Actually, the rule for `descriptive_quantitative` says \"counts, percentages... are the only quantitative results... and can be listed with qualitative methods\". Here, counts/percentages are the only quantitative results. So `qualitative_interviews` is definitely there, and `descriptive_quantitative` could be added. But usually, in sociology, reporting percentages of a small qualitative sample (N=40) is considered part of the qualitative reporting or simple descriptive summary. However, the rule is explicit: \"counts, percentages... are the only quantitative results... it can be listed with qualitative methods\".\n    *   Let's re-read: \"descriptive_quantitative: counts, percentages... are the only quantitative results, and the authors report no regression results\". This fits.\n    *   Which one is main? `qualitative_interviews` is the primary method of data collection and analysis.\n\n    *   *Keywords to look for:* \"cause\", \"causal\", \"causality\", \"causation\". Or design indicators (experiment, diff-in-diff, IV, RD).\n    *   *Scanning for \"cause\":*\n        *   \"...the causes of criminalized behaviors...\" (referring to other theories/scholarship).\n        *   \"...a cause and consequence of the lack of social interaction...\" (referring to Du Bois's theory).\n        *   \"...identified racism as a specific cause...\" (referring to a respondent's view).\n        *   \"...identify the causes of criminalized behaviors...\" (referring to early/mid-twentieth century theories).\n    *   *Scanning for \"causal\":*\n        *   \"...the causes of inequality\" (referring to the topic/question - excluded by rules).\n    *   *Scanning for Design:* No experiment, no diff-in-diff, no IV, no RD.\n    *   *Conclusion on Causal Claim:* No stated causal claim about the authors' *own* findings. The mentions of \"cause\" are related to other people's theories, the general topic, or the respondents' beliefs.\n    *   `causal_claim`: 0.\n\n    *   Method 1: `qualitative_interviews`. Quote: \"I draw on in-depth interviews with forty criminal defendants in the Boston, Massachusetts, metropolitan area.\"\n    *   Method 2: `descriptive_quantitative`. Quote: \"Thirteen (33%) defendants believe that the system and/or its officials treat defendants unequally along race or class lines.\"\n    *   Causal Claim: 0.\n\n    *Self-Correction on descriptive_quantitative:* The rule says \"never list it together with another quantitative method\". It doesn't forbid it with qualitative. Is the primary analysis quantitative or qualitative? It's definitely qualitative. The percentages are descriptive of the qualitative sample. I will list both as per the instruction that it *can* be listed with qualitative methods. However, the primary method is the interviews.\n\n    *Refining quotes:*\n    Interview quote: \"I draw on in-depth interviews with forty criminal defendants in the Boston, Massachusetts, metropolitan area.\"\n    Descriptive quote: \"Thirteen (33%) defendants believe that the system and/or its officials treat defendants unequally along race or class lines.\"\n\n    *Check for other methods:*\n    - Document analysis? He does a \"critical review of interpretive scholarship\" and \"critically engages with Du Bois’s theory\". But the rules say \"a newspaper, document or study quoted only as background or as an example is not a method\" and \"Purely mathematical or conceptual arguments... are not methods\". This is a literature review/theoretical engagement, not `document_or_content_analysis` in the sense of using documents as the primary empirical data source to produce results (the results are the theory and the interview analysis).\n    - Ethnography? He mentions 11 people were observed ethnographically in the *larger* study, but specifically says \"this paper is restricted to the forty respondents who were explicitly asked about their legal visions for change in the interview context.\" So, no ethnography in this paper's results.\n\n    *Final check on causal claim:*\n    The author uses words like \"explain\" and \"influence\" (e.g., \"explain how these different visions can be explained by the concepts of the veil and twoness\"). But \"explain\" is explicitly listed as a word that does *not* count as a causal claim unless accompanied by a specific design or the word \"cause/causal\".\n    \"I show how racism is recognized as a central problem... suggesting that criminalization may enable solidarity across racial lines.\" -> \"enable\" is not a causal word per the rules.\n\n    *JSON construction:*\n    Methods: `qualitative_interviews`, `descriptive_quantitative`.\n    Causal claim: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to identify research methods and causal claims in the provided sociology article.\n\n    *   *Abstract:* Mentions \"critical review of interpretive scholarship\" and \"original analysis of interviews with a diverse sample of criminal defendants\".\n    *   *Introduction:* Mentions \"engage with Du Bois’s writings... to develop an overarching theory\" (this is theory building/review). Mentions analyzing \"interviews conducted with a diverse sample of forty criminal defendants\".\n    *   *Section \"Theorizing Criminalized Subjectivity...\":* This section is a theoretical engagement with Du Bois and a review of existing literature.\n    *   *Section \"Examining the Visions of Criminal Defendants\":*\n        *   \"I draw on in-depth interviews with forty criminal defendants in the Boston, Massachusetts, metropolitan area.\"\n        *   \"Interviews were collected between October 2015 and October 2018.\"\n        *   \"Interview responses were analyzed abductively (Timmermans and Tavory, 2012).\"\n        *   \"First, I read each transcript to identify recurring themes. Next, transcripts were coded to differentiate between problems and solutions.\"\n    *   *Results:* Reports percentages (e.g., \"Thirteen (33%) defendants believe...\"). These are descriptive counts from the qualitative sample.\n    *   *Methods used:* Qualitative interviews. (Note: He mentions that the larger study included ethnographic observations of 11 people, but the current paper is \"restricted to the forty respondents who were explicitly asked about their legal visions for change in the interview context.\" Therefore, ethnography is not used *in this paper* to produce reported results).\n\n    *   `qualitative_interviews`: Yes. \"I draw on in-depth interviews with forty criminal defendants in the Boston, Massachusetts, metropolitan area.\"\n    *   `descriptive_quantitative`: The author provides percentages (33%, 20%, etc.). However, the rule says \"never list it together with another quantitative method\". It doesn't forbid listing it with a qualitative method. *Wait*, the rule says: \"descriptive_quantitative: counts, percentages... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method, but it can be listed with qualitative methods\".\n    *   Wait, is the core method qualitative or quantitative? The results are derived from coding interviews. The percentages are just summarizing the findings of the qualitative analysis. Usually, if the primary data collection is interviews and the analysis is coding/thematic, it's `qualitative_interviews`. The descriptive percentages are a way of summarizing qualitative data. Let's check if it fits `descriptive_quantitative`. If the authors *only* did counts/percentages, it would be this. But they did thematic coding and interpretive analysis.\n    *   Actually, the rule for `descriptive_quantitative` says \"counts, percentages... are the only quantitative results... and can be listed with qualitative methods\". Here, counts/percentages are the only quantitative results. So `qualitative_interviews` is definitely there, and `descriptive_quantitative` could be added. But usually, in sociology, reporting percentages of a small qualitative sample (N=40) is considered part of the qualitative reporting or simple descriptive summary. However, the rule is explicit: \"counts, percentages... are the only quantitative results... it can be listed with qualitative methods\".\n    *   Let's re-read: \"descriptive_quantitative: counts, percentages... are the only quantitative results, and the authors report no regression results\". This fits.\n    *   Which one is main? `qualitative_interviews` is the primary method of data collection and analysis.\n\n    *   *Keywords to look for:* \"cause\", \"causal\", \"causality\", \"causation\". Or design indicators (experiment, diff-in-diff, IV, RD).\n    *   *Scanning for \"cause\":*\n        *   \"...the causes of criminalized behaviors...\" (referring to other theories/scholarship).\n        *   \"...a cause and consequence of the lack of social interaction...\" (referring to Du Bois's theory).\n        *   \"...identified racism as a specific cause...\" (referring to a respondent's view).\n        *   \"...identify the causes of criminalized behaviors...\" (referring to early/mid-twentieth century theories).\n    *   *Scanning for \"causal\":*\n        *   \"...the causes of inequality\" (referring to the topic/question - excluded by rules).\n    *   *Scanning for Design:* No experiment, no diff-in-diff, no IV, no RD.\n    *   *Conclusion on Causal Claim:* No stated causal claim about the authors' *own* findings. The mentions of \"cause\" are related to other people's theories, the general topic, or the respondents' beliefs.\n    *   `causal_claim`: 0.\n\n    *   Method 1: `qualitative_interviews`. Quote: \"I draw on in-depth interviews with forty criminal defendants in the Boston, Massachusetts, metropolitan area.\"\n    *   Method 2: `descriptive_quantitative`. Quote: \"Thirteen (33%) defendants believe that the system and/or its officials treat defendants unequally along race or class lines.\"\n    *   Causal Claim: 0.\n\n    *Self-Correction on descriptive_quantitative:* The rule says \"never list it together with another quantitative method\". It doesn't forbid it with qualitative. Is the primary analysis quantitative or qualitative? It's definitely qualitative. The percentages are descriptive of the qualitative sample. I will list both as per the instruction that it *can* be listed with qualitative methods. However, the primary method is the interviews.\n\n    *Refining quotes:*\n    Interview quote: \"I draw on in-depth interviews with forty criminal defendants in the Boston, Massachusetts, metropolitan area.\"\n    Descriptive quote: \"Thirteen (33%) defendants believe that the system and/or its officials treat defendants unequally along race or class lines.\"\n\n    *Check for other methods:*\n    - Document analysis? He does a \"critical review of interpretive scholarship\" and \"critically engages with Du Bois’s theory\". But the rules say \"a newspaper, document or study quoted only as background or as an example is not a method\" and \"Purely mathematical or conceptual arguments... are not methods\". This is a literature review/theoretical engagement, not `document_or_content_analysis` in the sense of using documents as the primary empirical data source to produce results (the results are the theory and the interview analysis).\n    - Ethnography? He mentions 11 people were observed ethnographically in the *larger* study, but specifically says \"this paper is restricted to the forty respondents who were explicitly asked about their legal visions for change in the interview context.\" So, no ethnography in this paper's results.\n\n    *Final check on causal claim:*\n    The author uses words like \"explain\" and \"influence\" (e.g., \"explain how these different visions can be explained by the concepts of the veil and twoness\"). But \"explain\" is explicitly listed as a word that does *not* count as a causal claim unless accompanied by a specific design or the word \"cause/causal\".\n    \"I show how racism is recognized as a central problem... suggesting that criminalization may enable solidarity across racial lines.\" -> \"enable\" is not a causal word per the rules.\n\n    *JSON construction:*\n    Methods: `qualitative_interviews`, `descriptive_quantitative`.\n    Causal claim: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 27568,
+   "completion_tokens": 1812,
+   "total_tokens": 29380,
+   "cost": 0.00476784,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00476784,
+    "upstream_inference_prompt_cost": 0.00404304,
+    "upstream_inference_completions_cost": 0.0007248
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1637,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

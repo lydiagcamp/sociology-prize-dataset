@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0003122414556308",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "8d4d12baa4d4c8ea389f5d30fdf67ec3eecbf5bab247a551f520e39565271c66",
+ "sent_at_utc": "2026-12-27T18:06:17+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394747-JFfPP8pczMPuiLbLEKlt",
+  "object": "chat.completion",
+  "created": 1798394747,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We model multivariate effects with multilevel fixed-effects linear regression models using Stata 13.\"\n    }\n  ],\n  \"causal_claim\": 1,\n  \"causal_basis\": \"stated\",\n  \"causal_quote\": \"We can conclude that the effects of exclusionary discipline on student achievement are probably not attributable to reverse causation or to a spurious relationship, providing additional support for a causal argument.\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used for results in the main text.\n        *   Ignore appendices, footnotes, robustness checks (wait, \"robustness checks\" are usually ignored, but \"placebo regressions\" are often part of the main causal argument in these papers. Let's check the rules: \"Ignore methods that appear only in appendices, footnotes or robustness checks\").\n        *   Main method first.\n        *   Use specific labels provided.\n        *   If no empirical results, it's a theory paper (empty list).\n        *   Causal claim: `stated` (uses \"cause\" or \"causal\") or `design` (experiment, DiD, IV, RD).\n\n    *   *Abstract:* \"Using a large hierarchical and longitudinal dataset consisting of student and school records, we examine the effect of suspension on reading and math achievement.\"\n    *   *Methods Section:*\n        *   \"We model multivariate effects with multilevel fixed-effects linear regression models using Stata 13.\"\n        *   \"The models have a three-level structure where level-1 observations (time points) are nested in level-2 individual students, which are nested in level-3 schools.\"\n        *   \"we employ a conservative fixed-effects strategy at the student and school levels.\"\n        *   \"The level-2 fixed effect is incorporated using Stata’s -fe option, and a level-3 fixed effect is achieved by including dichotomous school indicators.\"\n        *   \"we estimate a quadratic growth curve model to incorporate longitudinal variation.\"\n        *   \"To test the spuriousness of the relationship... we performed a set of placebo regressions.\" (Rule 1 says ignore robustness checks. Placebo regressions are typically robustness checks/tests of causal inference).\n    *   *Results Section:* Tables 3 and 4 show results from \"Mixed-Effects Linear Regression\". Table 5 shows \"Placebo Regressions\".\n\n    *   The paper uses multilevel fixed-effects linear regression.\n    *   Looking at the labels:\n        *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), with or without time fixed effects\".\n        *   The authors use fixed effects for students (observed over 6 semesters) and schools. This fits `panel_fixed_effects`.\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\".\n        *   Since it uses fixed effects for units observed repeatedly over time, `panel_fixed_effects` is the more specific and correct label.\n    *   Is there anything else?\n        *   They mention \"quadratic growth curve model\". This is a form of regression.\n        *   They mention \"placebo regressions\". As noted, these are robustness checks.\n        *   They use descriptive statistics (Table 1, Table 2). However, the rule for `descriptive_quantitative` says: \"never list it together with another quantitative method\". Since they use regression, `descriptive_quantitative` is excluded.\n\n    *   *Stated:* Do they use \"cause\" or \"causal\"?\n        *   \"nor have existing studies employed a fixed-effects strategy to reduce threats to causality.\" (Talking about existing studies/strategy).\n        *   \"To test the spuriousness of the relationship... we performed a set of placebo regressions. This method tests for associations that should not exist if the relationship between two variables is causal in a particular direction...\" (Talking about the method/theory).\n        *   \"providing initial support for a causal relationship between disciplinary context and academic achievement among non-suspended students.\" (Talking about their own findings).\n        *   \"To assess the robustness of our causal argument...\" (Talking about their own argument).\n        *   \"We can conclude that the effects of exclusionary discipline on student achievement are probably not attributable to reverse causation or to a spurious relationship, providing additional support for a causal argument.\" (Talking about their own findings).\n        *   Yes, they use \"causal\" and \"causation\" to describe their own findings/argument.\n    *   *Design:* Do they use experiment, DiD, IV, or RD?\n        *   They use fixed effects. Fixed effects are *not* listed as a \"design\" for the `causal_basis` label (only experiment, DiD, IV, RD).\n    *   *Conclusion:* `causal_claim` = 1. `causal_basis` = \"stated\".\n\n    *   `methods`: `panel_fixed_effects`.\n    *   `quote`: \"We model multivariate effects with multilevel fixed-effects linear regression models using Stata 13.\"\n    *   `causal_claim`: 1.\n    *   `causal_basis`: \"stated\".\n    *   `causal_quote`: \"We can conclude that the effects of exclusionary discipline on student achievement are probably not attributable to reverse causation or to a spurious relationship, providing additional support for a causal argument.\" (Or \"providing initial support for a causal relationship between disciplinary context and academic achievement among non-suspended students.\")\n\n    *   Rule 1: \"Ignore methods that appear only in... robustness checks\". The placebo regressions are robustness checks.\n    *   Rule 5: Labels. `panel_fixed_effects` fits.\n    *   Causal claim: \"stated\" because they use the word \"causal\" to refer to their own findings.\n\n    *   `methods`: `panel_fixed_effects`.\n    *   `causal_claim`: 1.\n    *   `causal_basis`: \"stated\".\n    *   `causal_quote`: \"We can conclude that the effects of exclusionary discipline on student achievement are probably not attributable to reverse causation or to a spurious relationship, providing additional support for a causal argument.\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used for results in the main text.\n        *   Ignore appendices, footnotes, robustness checks (wait, \"robustness checks\" are usually ignored, but \"placebo regressions\" are often part of the main causal argument in these papers. Let's check the rules: \"Ignore methods that appear only in appendices, footnotes or robustness checks\").\n        *   Main method first.\n        *   Use specific labels provided.\n        *   If no empirical results, it's a theory paper (empty list).\n        *   Causal claim: `stated` (uses \"cause\" or \"causal\") or `design` (experiment, DiD, IV, RD).\n\n    *   *Abstract:* \"Using a large hierarchical and longitudinal dataset consisting of student and school records, we examine the effect of suspension on reading and math achievement.\"\n    *   *Methods Section:*\n        *   \"We model multivariate effects with multilevel fixed-effects linear regression models using Stata 13.\"\n        *   \"The models have a three-level structure where level-1 observations (time points) are nested in level-2 individual students, which are nested in level-3 schools.\"\n        *   \"we employ a conservative fixed-effects strategy at the student and school levels.\"\n        *   \"The level-2 fixed effect is incorporated using Stata’s -fe option, and a level-3 fixed effect is achieved by including dichotomous school indicators.\"\n        *   \"we estimate a quadratic growth curve model to incorporate longitudinal variation.\"\n        *   \"To test the spuriousness of the relationship... we performed a set of placebo regressions.\" (Rule 1 says ignore robustness checks. Placebo regressions are typically robustness checks/tests of causal inference).\n    *   *Results Section:* Tables 3 and 4 show results from \"Mixed-Effects Linear Regression\". Table 5 shows \"Placebo Regressions\".\n\n    *   The paper uses multilevel fixed-effects linear regression.\n    *   Looking at the labels:\n        *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), with or without time fixed effects\".\n        *   The authors use fixed effects for students (observed over 6 semesters) and schools. This fits `panel_fixed_effects`.\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\".\n        *   Since it uses fixed effects for units observed repeatedly over time, `panel_fixed_effects` is the more specific and correct label.\n    *   Is there anything else?\n        *   They mention \"quadratic growth curve model\". This is a form of regression.\n        *   They mention \"placebo regressions\". As noted, these are robustness checks.\n        *   They use descriptive statistics (Table 1, Table 2). However, the rule for `descriptive_quantitative` says: \"never list it together with another quantitative method\". Since they use regression, `descriptive_quantitative` is excluded.\n\n    *   *Stated:* Do they use \"cause\" or \"causal\"?\n        *   \"nor have existing studies employed a fixed-effects strategy to reduce threats to causality.\" (Talking about existing studies/strategy).\n        *   \"To test the spuriousness of the relationship... we performed a set of placebo regressions. This method tests for associations that should not exist if the relationship between two variables is causal in a particular direction...\" (Talking about the method/theory).\n        *   \"providing initial support for a causal relationship between disciplinary context and academic achievement among non-suspended students.\" (Talking about their own findings).\n        *   \"To assess the robustness of our causal argument...\" (Talking about their own argument).\n        *   \"We can conclude that the effects of exclusionary discipline on student achievement are probably not attributable to reverse causation or to a spurious relationship, providing additional support for a causal argument.\" (Talking about their own findings).\n        *   Yes, they use \"causal\" and \"causation\" to describe their own findings/argument.\n    *   *Design:* Do they use experiment, DiD, IV, or RD?\n        *   They use fixed effects. Fixed effects are *not* listed as a \"design\" for the `causal_basis` label (only experiment, DiD, IV, RD).\n    *   *Conclusion:* `causal_claim` = 1. `causal_basis` = \"stated\".\n\n    *   `methods`: `panel_fixed_effects`.\n    *   `quote`: \"We model multivariate effects with multilevel fixed-effects linear regression models using Stata 13.\"\n    *   `causal_claim`: 1.\n    *   `causal_basis`: \"stated\".\n    *   `causal_quote`: \"We can conclude that the effects of exclusionary discipline on student achievement are probably not attributable to reverse causation or to a spurious relationship, providing additional support for a causal argument.\" (Or \"providing initial support for a causal relationship between disciplinary context and academic achievement among non-suspended students.\")\n\n    *   Rule 1: \"Ignore methods that appear only in... robustness checks\". The placebo regressions are robustness checks.\n    *   Rule 5: Labels. `panel_fixed_effects` fits.\n    *   Causal claim: \"stated\" because they use the word \"causal\" to refer to their own findings.\n\n    *   `methods`: `panel_fixed_effects`.\n    *   `causal_claim`: 1.\n    *   `causal_basis`: \"stated\".\n    *   `causal_quote`: \"We can conclude that the effects of exclusionary discipline on student achievement are probably not attributable to reverse causation or to a spurious relationship, providing additional support for a causal argument.\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18196,
+   "completion_tokens": 1419,
+   "total_tokens": 19615,
+   "cost": 0.00320484,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00320484,
+    "upstream_inference_prompt_cost": 0.00263724,
+    "upstream_inference_completions_cost": 0.0005676
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1275,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "key": "10.15195_v3.a15",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "db466da5993495898a5c0965d80f5280a731a48158a700dfc1367cad8677ea18",
+ "sent_at_utc": "2026-12-27T18:08:42+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394874-xGjkUI784NxiZuz2UOk1",
+  "object": "chat.completion",
+  "created": 1798394874,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To test this argument, which is grounded in a sociological and social psychological understanding of individuals as members of collectivities who pursue a symbolic politics of status achievement and maintenance, a survey-experiment was conducted with a nationally representative sample.\"\n    },\n    {\n      \"label\": \"cluster_or_dimension_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"First, factor analysis conducted via Stata was used to determine which items from the questionnaire should be included in the next steps of model estimation.\"\n    }\n  ],\n  \"causal_claim\": 1,\n  \"causal_basis\": \"both\",\n  \"causal_quote\": \"The experimental results demonstrate that the framing of military action as a response to threats to the nation and the nation-state activated a sentiment of national superiority that then led to higher levels of support for an air strike in Iran and thus showed that within the context of a seemingly real international conﬂict, there were causal links between an ofﬁcial rhetoric that highlights national threats, national hubris, and attitudes toward military action.\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "*   Goal: Classify research methods and causal claims of a sociology article.\n    *   Key Paper: \"Pulling the Trigger: How Threats to the Nation Increase Support for Military Action via the Generation of Hubris\" by Yuval Feinstein (2016).\n\n    *   *Abstract:* Mentions a \"survey-experiment\" with a nationally representative sample.\n    *   *Introduction:* Mentions a \"survey-experiment\" testing the argument.\n    *   *Methods Section:*\n        *   \"I designed a survey-based experiment...\"\n        *   \"Experimental Design\": Two test groups (nationalist rhetoric vs. internationalist rhetoric) and one control group.\n        *   \"Data and Analytical Approach\":\n            *   Sample: 558 respondents via YouGov.\n            *   \"Factor analysis conducted via Stata was used to determine which items from the questionnaire should be included...\" (This fits `cluster_or_dimension_analysis`).\n            *   \"hypothesis testing was conducted in Stata via structural equation modeling (SEM)...\" (SEM is a form of `observational_regression` according to the rules: \"any regression on non-experimental data that is not one of the designs below, including... structural equation\"). *Wait*, the data is from an experiment. Does SEM on experimental data count as `observational_regression` or `experiment`? The rules say `experiment` is when researchers randomly assign conditions. The SEM is the *analysis* of the experimental data. Usually, if it's an experiment, the primary method is `experiment`. However, the rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\".\n            *   Let's re-read `observational_regression`: \"any regression on non-experimental data\". Since this is experimental data, SEM here is not \"observational regression\". It's the analysis of the experiment.\n            *   Let's check `cluster_or_dimension_analysis`: \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis, including when it is used to build or check a measure; if the groups or dimensions are then used in a regression, list both\". The author used factor analysis to determine items for the scales. This fits.\n            *   The main method is clearly the `experiment`.\n            *   The author also reports t-tests (Figure 1, Figure 4) and Wilcoxon-Mann-Whitney tests (Figure 5). These are descriptive/basic quantitative tests. But `descriptive_quantitative` is only listed if \"the authors report no regression results\". Since SEM (regression-based) is used, `descriptive_quantitative` is excluded.\n\n    *   *Causal Claim Analysis:*\n        *   The author uses an experiment (random assignment).\n        *   Does the author *state* it's causal?\n            *   Conclusion: \"...there were causal links between an ofﬁcial rhetoric that highlights national threats, national hubris, and attitudes toward military action.\" (Explicit use of \"causal links\").\n        *   Does the author use a *design* that implies causality?\n            *   Yes, a survey-experiment. \"Using a controlled experiment, the study showed that increased national hubris affected support for war.\"\n        *   Therefore, `causal_claim` = 1.\n        *   `causal_basis` = \"both\" (stated \"causal links\" and used an experimental design).\n\n    *   Method 1: `experiment`. Quote: \"To test this argument... a survey-experiment was conducted with a nationally representative sample.\"\n    *   Method 2: `cluster_or_dimension_analysis`. Quote: \"First, factor analysis conducted via Stata was used to determine which items from the questionnaire should be included in the next steps of model estimation.\"\n\n    *   `methods`:\n        1.  `label`: \"experiment\", `quote`: \"To test this argument, which is grounded in a sociological and social psychological understanding of individuals as members of collectivities who pursue a symbolic politics of status achievement and maintenance, a survey-experiment was conducted with a nationally representative sample.\"\n        2.  `label`: \"cluster_or_dimension_analysis\", `quote`: \"First, factor analysis conducted via Stata was used to determine which items from the questionnaire should be included in the next steps of model estimation.\"\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"both\"\n    *   `causal_quote`: \"...there were causal links between an ofﬁcial rhetoric that highlights national threats, national hubris, and attitudes toward military action.\"\n\n    *   Rule 1: Report every method. (Experiment and Factor Analysis).\n    *   Rule 2: Judge what authors did. (They did an experiment and factor analysis).\n    *   Rule 3: Main method first. (Experiment).\n    *   Rule 4: List all. (Experiment, Cluster/Dimension).\n    *   Rule 5: Use labels. (experiment, cluster_or_dimension_analysis).\n    *   Rule 6: Empirical results? Yes.\n    *   Causal Claim: \"causal links\" (stated) + experiment (design). Basis = \"both\".\n\n    *Self-Correction on SEM:* The prompt defines `observational_regression` as \"any regression on **non-experimental** data\". Since the data is experimental, the SEM analysis falls under the `experiment` label's results, not `observational_regression`.\n\n    *Self-Correction on Factor Analysis:* The prompt says \"if the groups or dimensions are then used in a regression, list both\". Factor analysis was used to build the scales, which were then used in the SEM (regression). So both `cluster_or_dimension_analysis` and `experiment` (the design) should be listed.\n\n    *Double check causal quote:* \"the experimental results demonstrate that... there were causal links between an ofﬁcial rhetoric that highlights national threats, national hubris, and attitudes toward military action.\" (Perfect).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Classify research methods and causal claims of a sociology article.\n    *   Key Paper: \"Pulling the Trigger: How Threats to the Nation Increase Support for Military Action via the Generation of Hubris\" by Yuval Feinstein (2016).\n\n    *   *Abstract:* Mentions a \"survey-experiment\" with a nationally representative sample.\n    *   *Introduction:* Mentions a \"survey-experiment\" testing the argument.\n    *   *Methods Section:*\n        *   \"I designed a survey-based experiment...\"\n        *   \"Experimental Design\": Two test groups (nationalist rhetoric vs. internationalist rhetoric) and one control group.\n        *   \"Data and Analytical Approach\":\n            *   Sample: 558 respondents via YouGov.\n            *   \"Factor analysis conducted via Stata was used to determine which items from the questionnaire should be included...\" (This fits `cluster_or_dimension_analysis`).\n            *   \"hypothesis testing was conducted in Stata via structural equation modeling (SEM)...\" (SEM is a form of `observational_regression` according to the rules: \"any regression on non-experimental data that is not one of the designs below, including... structural equation\"). *Wait*, the data is from an experiment. Does SEM on experimental data count as `observational_regression` or `experiment`? The rules say `experiment` is when researchers randomly assign conditions. The SEM is the *analysis* of the experimental data. Usually, if it's an experiment, the primary method is `experiment`. However, the rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\".\n            *   Let's re-read `observational_regression`: \"any regression on non-experimental data\". Since this is experimental data, SEM here is not \"observational regression\". It's the analysis of the experiment.\n            *   Let's check `cluster_or_dimension_analysis`: \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis, including when it is used to build or check a measure; if the groups or dimensions are then used in a regression, list both\". The author used factor analysis to determine items for the scales. This fits.\n            *   The main method is clearly the `experiment`.\n            *   The author also reports t-tests (Figure 1, Figure 4) and Wilcoxon-Mann-Whitney tests (Figure 5). These are descriptive/basic quantitative tests. But `descriptive_quantitative` is only listed if \"the authors report no regression results\". Since SEM (regression-based) is used, `descriptive_quantitative` is excluded.\n\n    *   *Causal Claim Analysis:*\n        *   The author uses an experiment (random assignment).\n        *   Does the author *state* it's causal?\n            *   Conclusion: \"...there were causal links between an ofﬁcial rhetoric that highlights national threats, national hubris, and attitudes toward military action.\" (Explicit use of \"causal links\").\n        *   Does the author use a *design* that implies causality?\n            *   Yes, a survey-experiment. \"Using a controlled experiment, the study showed that increased national hubris affected support for war.\"\n        *   Therefore, `causal_claim` = 1.\n        *   `causal_basis` = \"both\" (stated \"causal links\" and used an experimental design).\n\n    *   Method 1: `experiment`. Quote: \"To test this argument... a survey-experiment was conducted with a nationally representative sample.\"\n    *   Method 2: `cluster_or_dimension_analysis`. Quote: \"First, factor analysis conducted via Stata was used to determine which items from the questionnaire should be included in the next steps of model estimation.\"\n\n    *   `methods`:\n        1.  `label`: \"experiment\", `quote`: \"To test this argument, which is grounded in a sociological and social psychological understanding of individuals as members of collectivities who pursue a symbolic politics of status achievement and maintenance, a survey-experiment was conducted with a nationally representative sample.\"\n        2.  `label`: \"cluster_or_dimension_analysis\", `quote`: \"First, factor analysis conducted via Stata was used to determine which items from the questionnaire should be included in the next steps of model estimation.\"\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"both\"\n    *   `causal_quote`: \"...there were causal links between an ofﬁcial rhetoric that highlights national threats, national hubris, and attitudes toward military action.\"\n\n    *   Rule 1: Report every method. (Experiment and Factor Analysis).\n    *   Rule 2: Judge what authors did. (They did an experiment and factor analysis).\n    *   Rule 3: Main method first. (Experiment).\n    *   Rule 4: List all. (Experiment, Cluster/Dimension).\n    *   Rule 5: Use labels. (experiment, cluster_or_dimension_analysis).\n    *   Rule 6: Empirical results? Yes.\n    *   Causal Claim: \"causal links\" (stated) + experiment (design). Basis = \"both\".\n\n    *Self-Correction on SEM:* The prompt defines `observational_regression` as \"any regression on **non-experimental** data\". Since the data is experimental, the SEM analysis falls under the `experiment` label's results, not `observational_regression`.\n\n    *Self-Correction on Factor Analysis:* The prompt says \"if the groups or dimensions are then used in a regression, list both\". Factor analysis was used to build the scales, which were then used in the SEM (regression). So both `cluster_or_dimension_analysis` and `experiment` (the design) should be listed.\n\n    *Double check causal quote:* \"the experimental results demonstrate that... there were causal links between an ofﬁcial rhetoric that highlights national threats, national hubris, and attitudes toward military action.\" (Perfect).",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 12740,
+   "completion_tokens": 1611,
+   "total_tokens": 14351,
+   "cost": 0.00246324,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00246324,
+    "upstream_inference_prompt_cost": 0.00181884,
+    "upstream_inference_completions_cost": 0.0006444
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1324,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "key": "10.1016_j.poetic.2017.11.002",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "367caa50d3dffbf9fc492eaedecb33a09f45fae0c5020b2ba5244e6ac6afc6d9",
+ "sent_at_utc": "2026-12-27T17:52:29+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798393861-7jR4cEW7VQCVAR7GQqD8",
+  "object": "chat.completion",
+  "created": 1798393861,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"computational_text_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Our analysis strategy rests on a co-occurrence approach that relies on terms\\u2019 joint appearance over a particular unit of text to induce topics or categories\"}, {\"label\": \"network_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We conceptualize and analyze this similarity matrix as a weighted network, where an edge between words i and j is weighted by value Sij.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   No appendices, footnotes, robustness checks, or \"not shown\" results.\n        *   No methods from cited papers.\n        *   Go by what was done, not just the words used.\n        *   Start with the main method.\n        *   List all methods.\n        *   Use specific labels provided.\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for causal claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (use of \"cause\", \"causal\", etc. regarding their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"causes of inequality\" (topic), other papers' findings, or words like \"effect\", \"impact\", \"influence\" without the specific designs.\n\n    *   *Abstract:* \"Using co-occurrence methods for identifying semantic structure in texts... describe the structure of the Protestant Bible... locating Biblical verse in sermons... map Dissenter and Conformist uses of the Bible onto its semantic structure... induce a semantic network image of the Bible.\"\n    *   *Section 3 (Data and methods):*\n        *   Data: *The Preacher's Assistant* (index of sermons).\n        *   Method 1: \"In constructing the semantic structure of the Bible, we apply network analytic techniques to the Bible using co-occurrence methods.\"\n        *   Details: Sliding window of five verses, decay function, co-occurrence matrix, cosine similarity, sparsification, Fruchterman-Reingold layout, Louvain community detection.\n        *   Result: Fig 4 (Semantic Structure of the Bible).\n        *   Method 2: \"we project a heat map that captures the distribution of words in the Old and New Testament across the skeletal semantic mapping.\" (This is a descriptive quantitative analysis of the network).\n        *   Method 3: \"we can produce an expectation about how many conformist and dissenter sermons were likely to have used a given theme. We can then compare the observed number to the expected number, using the log-likelihood equation...\"\n        *   Result: Table 1 (Top Topics and Chapters).\n        *   Method 4: \"we constructed a chapter-by-theme matrix... construct a similarity matrix between chapters... plot a network... use a Louvain clustering algorithm to identify groups of chapters.\"\n        *   Result: Fig 6 (Dissenting/Conformist Structure of Topics).\n        *   Method 5: \"we follow the same methodology as the Old/New Testament heat map except we replace the frequency of words... with the cumulated number of times a word appears in a chapter cited either by a dissenter or conformist sermon.\"\n        *   Result: Fig 7 (Heat Map of the Dissenting and Conforming Bible).\n\n    *   *Computational Text Analysis:* The authors use co-occurrence methods, sliding windows, and cosine similarity to analyze the Bible's text. This fits `computational_text_analysis`.\n    *   *Network Analysis:* They explicitly use \"network analytic techniques\", \"semantic network\", \"Louvain community detection\", and \"similarity matrix as a weighted network\". This fits `network_analysis`.\n    *   *Descriptive Quantitative:* They use counts, percentages, and log-likelihood ratios to compare themes/chapters between Dissenters and Conformists (Table 1). However, the rules say \"never list it together with another quantitative method\". Since they use network analysis and computational text analysis, `descriptive_quantitative` should not be listed if it's just part of the general quantitative approach. Wait, the rule says \"never list it together with another quantitative method\". Let's check if the log-likelihood/counts are separate or part of the network/text analysis. The log-likelihood is used to identify top themes, which are then used in the network analysis. The heat maps are also quantitative.\n    *   *Wait, let's re-evaluate:*\n        1.  `computational_text_analysis`: Yes. They use algorithms to measure/classify text (co-occurrence, cosine similarity).\n        2.  `network_analysis`: Yes. They model ties between words/chapters as networks and use community detection.\n        3.  `descriptive_quantitative`: They report counts and log-likelihoods in Table 1. But since they use other quantitative methods (network/text analysis), the rule \"never list it together with another quantitative method\" applies.\n\n    *   *Causal Claim Check:*\n        *   Do they use \"cause\" or \"causal\" regarding their own results?\n        *   Scanning for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"the causes of inequality\" (not present).\n        *   \"the causes of...\" (not present).\n        *   \"causal\" (not present).\n        *   \"cause\" (not present in the context of their findings).\n        *   Do they use one of the four designs (Experiment, DiD, IV, RD)? No.\n        *   They use words like \"reflect\", \"highlighting\", \"reveals\", \"shows\", \"associated with\". These are not causal claims according to the rules.\n        *   Example: \"This heat map then shows how Dissenters and Conformists read the Bible differently...\" (Not causal).\n        *   Example: \"The result is a W by W co-occurrence matrix...\" (Not causal).\n        *   Example: \"We show that it is possible to induce a semantic network image...\" (Not causal).\n\n    *   `methods`:\n        *   `computational_text_analysis`: \"In constructing the semantic structure of the Bible, we apply network analytic techniques to the Bible using co-occurrence methods.\" (Or \"Our analysis strategy rests on a co-occurrence approach that relies on terms’ joint appearance over a particular unit of text to induce topics or categories\").\n        *   `network_analysis`: \"We conceptualize and analyze this similarity matrix as a weighted network, where an edge between words i and j is weighted by value Sij.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n\n    *   *Method 1: Computational Text Analysis.* The authors use a sliding window and co-occurrence matrix to analyze the Bible. Quote: \"Our analysis strategy rests on a co-occurrence approach that relies on terms’ joint appearance over a particular unit of text to induce topics or categories\".\n    *   *Method 2: Network Analysis.* They use Louvain community detection and similarity matrices to create networks of words and chapters. Quote: \"We conceptualize and analyze this similarity matrix as a weighted network, where an edge between words i and j is weighted by value Sij.\"\n    *   *Causal Claim:* No mention of \"cause\" or \"causal\" for their own results. No experimental/quasi-experimental design.\n\n    *   Did I miss any other methods?\n        *   Log-likelihood for themes? That's quantitative, but `descriptive_quantitative` is excluded when other quant methods are present.\n        *   Heat maps? Also quantitative/visualizations of the network/text analysis.\n    *   Is it a theory paper? No, it has empirical results (Figs 4, 5, 6, 7 and Table 1).\n    *   Is it a methodological paper? It proposes a method, but it *applies* it to data and reports results.\n\n    *   `methods`:\n        1.  `computational_text_analysis`\n        2.  `network_analysis`\n    *   `causal_claim`: 0.\n\n    *Self-Correction on `computational_text_analysis` vs `network_analysis`:*\n    The paper is heavily focused on the network. The text analysis (co-occurrence) is the *way* they build the network. Both are distinct enough to be listed. The co-occurrence windowing is a text analysis technique; the community detection and similarity matrix are network analysis techniques.\n\n    *Double check the \"descriptive_quantitative\" rule:* \"never list it together with another quantitative method\".\n    The log-likelihood analysis in Section 6 is definitely descriptive quantitative. But since I have `network_analysis` and `computational_text_analysis`, I must omit `descriptive_quantitative`.\n\n    *Double check causal claims again:*\n    Searching for \"cause\":\n    - \"the causes of inequality\" (not in text)\n    - \"the causes of...\" (not in text)\n    - \"causal\" (not in text)\n    - \"causation\" (not in text)\n    - \"caused\" (not in text)\n    - \"causes\" (not in text)\n    Searching for \"effect\" or \"impact\":\n    - \"the effect or impact of X\" (not in text)\n    - \"identify, estimate or test the effect\" (not in text)\n    The authors use \"reveals\", \"shows\", \"associated with\", \"reflect\". None of these count.\n\n    *Final check on quotes:*\n    - Computational text analysis: \"Our analysis strategy rests on a co-occurrence approach that relies on terms’ joint appearance over a particular unit of text to induce topics or categories\"\n    - Network analysis: \"We conceptualize and analyze this similarity matrix as a weighted network, where an edge between words i and j is weighted by value Sij.\"\n\n    *Wait, is there any other method?*\n    They use \"log-likelihood equation\" to identify themes. This is a statistical test/count. But again, the rule about `descriptive_quantitative`.\n\n    *One more look at the labels:*\n    `computational_text_analysis`: \"uses algorithms to measure or classify text\" -> Yes.\n    `network_analysis`: \"measures or models ties between actors as a network\" -> Yes (words/chapters as actors).\n\n    *Wait, is the log-likelihood part of `observational_regression`?* No.\n    *Is it `cluster_or_dimension_analysis`?*\n    \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis\".\n    They use \"Louvain community detection algorithm\" to identify \"communities of words, or topics\". This is clustering.\n    The rule says: \"if the groups or dimensions are then used in a regression, list both\". They don't use them in a regression.\n    Should I list `cluster_or_dimension_analysis`?\n    Community detection in a network is essentially clustering. However, `network_analysis` usually encompasses community detection. Let's see if `cluster_or_dimension_analysis` is more appropriate.\n    Actually, the Louvain algorithm is a standard network analysis tool. I will stick with `network_analysis` and `computational_text_analysis`.\n\n    *Wait, let's re-read `cluster_or_dimension_analysis`:* \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis\".\n    The authors mention \"Correspondence Analysis (CA)\" in Section 3.1, but they say \"Our co-occurrence method directly solves some problems associated with text analysis... [like CA]\". They *don't* use CA; they use their own co-occurrence/network method.\n    So `cluster_or_dimension_analysis` is not the primary method, but the Louvain algorithm *is* a clustering algorithm. However, in the context of a network, it's `network_analysis`.\n\n    *Final Method Selection:*\n    1. `computational_text_analysis`\n    2. `network_analysis`\n\n    *Wait, one more check on the \"main method\" rule:* \"Begin with the main method if there clearly is one.\"\n    The main method is the co-occurrence network analysis. I'll list `computational_text_analysis` first as it's the data generation step, then `network_analysis`. Or vice versa. The abstract says \"Using co-occurrence methods... we first describe the structure...\".\n\n    *Refining quotes:*\n    Computational text analysis: \"Our analysis strategy rests on a co-occurrence approach that relies on terms’ joint appearance over a particular unit of text to induce topics or categories\"\n    Network analysis: \"We conceptualize and analyze this similarity matrix as a weighted network, where an edge between words i and j is weighted by value Sij.\"\n\n    *Causal claim check one last time:*\n    \"This enables us to observe Dissenting and Conformist semantic network positions, and sheds light on the critical religious issues that distinguished each party.\" -> Not causal.\n    \"The result is a W by W co-occurrence matrix...\" -> Not causal.\n    \"We show that it is possible to induce a semantic network image of the Bible...\" -> Not causal.\n    No \"cause\" or \"causal\" found.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   No appendices, footnotes, robustness checks, or \"not shown\" results.\n        *   No methods from cited papers.\n        *   Go by what was done, not just the words used.\n        *   Start with the main method.\n        *   List all methods.\n        *   Use specific labels provided.\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for causal claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (use of \"cause\", \"causal\", etc. regarding their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"causes of inequality\" (topic), other papers' findings, or words like \"effect\", \"impact\", \"influence\" without the specific designs.\n\n    *   *Abstract:* \"Using co-occurrence methods for identifying semantic structure in texts... describe the structure of the Protestant Bible... locating Biblical verse in sermons... map Dissenter and Conformist uses of the Bible onto its semantic structure... induce a semantic network image of the Bible.\"\n    *   *Section 3 (Data and methods):*\n        *   Data: *The Preacher's Assistant* (index of sermons).\n        *   Method 1: \"In constructing the semantic structure of the Bible, we apply network analytic techniques to the Bible using co-occurrence methods.\"\n        *   Details: Sliding window of five verses, decay function, co-occurrence matrix, cosine similarity, sparsification, Fruchterman-Reingold layout, Louvain community detection.\n        *   Result: Fig 4 (Semantic Structure of the Bible).\n        *   Method 2: \"we project a heat map that captures the distribution of words in the Old and New Testament across the skeletal semantic mapping.\" (This is a descriptive quantitative analysis of the network).\n        *   Method 3: \"we can produce an expectation about how many conformist and dissenter sermons were likely to have used a given theme. We can then compare the observed number to the expected number, using the log-likelihood equation...\"\n        *   Result: Table 1 (Top Topics and Chapters).\n        *   Method 4: \"we constructed a chapter-by-theme matrix... construct a similarity matrix between chapters... plot a network... use a Louvain clustering algorithm to identify groups of chapters.\"\n        *   Result: Fig 6 (Dissenting/Conformist Structure of Topics).\n        *   Method 5: \"we follow the same methodology as the Old/New Testament heat map except we replace the frequency of words... with the cumulated number of times a word appears in a chapter cited either by a dissenter or conformist sermon.\"\n        *   Result: Fig 7 (Heat Map of the Dissenting and Conforming Bible).\n\n    *   *Computational Text Analysis:* The authors use co-occurrence methods, sliding windows, and cosine similarity to analyze the Bible's text. This fits `computational_text_analysis`.\n    *   *Network Analysis:* They explicitly use \"network analytic techniques\", \"semantic network\", \"Louvain community detection\", and \"similarity matrix as a weighted network\". This fits `network_analysis`.\n    *   *Descriptive Quantitative:* They use counts, percentages, and log-likelihood ratios to compare themes/chapters between Dissenters and Conformists (Table 1). However, the rules say \"never list it together with another quantitative method\". Since they use network analysis and computational text analysis, `descriptive_quantitative` should not be listed if it's just part of the general quantitative approach. Wait, the rule says \"never list it together with another quantitative method\". Let's check if the log-likelihood/counts are separate or part of the network/text analysis. The log-likelihood is used to identify top themes, which are then used in the network analysis. The heat maps are also quantitative.\n    *   *Wait, let's re-evaluate:*\n        1.  `computational_text_analysis`: Yes. They use algorithms to measure/classify text (co-occurrence, cosine similarity).\n        2.  `network_analysis`: Yes. They model ties between words/chapters as networks and use community detection.\n        3.  `descriptive_quantitative`: They report counts and log-likelihoods in Table 1. But since they use other quantitative methods (network/text analysis), the rule \"never list it together with another quantitative method\" applies.\n\n    *   *Causal Claim Check:*\n        *   Do they use \"cause\" or \"causal\" regarding their own results?\n        *   Scanning for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"the causes of inequality\" (not present).\n        *   \"the causes of...\" (not present).\n        *   \"causal\" (not present).\n        *   \"cause\" (not present in the context of their findings).\n        *   Do they use one of the four designs (Experiment, DiD, IV, RD)? No.\n        *   They use words like \"reflect\", \"highlighting\", \"reveals\", \"shows\", \"associated with\". These are not causal claims according to the rules.\n        *   Example: \"This heat map then shows how Dissenters and Conformists read the Bible differently...\" (Not causal).\n        *   Example: \"The result is a W by W co-occurrence matrix...\" (Not causal).\n        *   Example: \"We show that it is possible to induce a semantic network image...\" (Not causal).\n\n    *   `methods`:\n        *   `computational_text_analysis`: \"In constructing the semantic structure of the Bible, we apply network analytic techniques to the Bible using co-occurrence methods.\" (Or \"Our analysis strategy rests on a co-occurrence approach that relies on terms’ joint appearance over a particular unit of text to induce topics or categories\").\n        *   `network_analysis`: \"We conceptualize and analyze this similarity matrix as a weighted network, where an edge between words i and j is weighted by value Sij.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n\n    *   *Method 1: Computational Text Analysis.* The authors use a sliding window and co-occurrence matrix to analyze the Bible. Quote: \"Our analysis strategy rests on a co-occurrence approach that relies on terms’ joint appearance over a particular unit of text to induce topics or categories\".\n    *   *Method 2: Network Analysis.* They use Louvain community detection and similarity matrices to create networks of words and chapters. Quote: \"We conceptualize and analyze this similarity matrix as a weighted network, where an edge between words i and j is weighted by value Sij.\"\n    *   *Causal Claim:* No mention of \"cause\" or \"causal\" for their own results. No experimental/quasi-experimental design.\n\n    *   Did I miss any other methods?\n        *   Log-likelihood for themes? That's quantitative, but `descriptive_quantitative` is excluded when other quant methods are present.\n        *   Heat maps? Also quantitative/visualizations of the network/text analysis.\n    *   Is it a theory paper? No, it has empirical results (Figs 4, 5, 6, 7 and Table 1).\n    *   Is it a methodological paper? It proposes a method, but it *applies* it to data and reports results.\n\n    *   `methods`:\n        1.  `computational_text_analysis`\n        2.  `network_analysis`\n    *   `causal_claim`: 0.\n\n    *Self-Correction on `computational_text_analysis` vs `network_analysis`:*\n    The paper is heavily focused on the network. The text analysis (co-occurrence) is the *way* they build the network. Both are distinct enough to be listed. The co-occurrence windowing is a text analysis technique; the community detection and similarity matrix are network analysis techniques.\n\n    *Double check the \"descriptive_quantitative\" rule:* \"never list it together with another quantitative method\".\n    The log-likelihood analysis in Section 6 is definitely descriptive quantitative. But since I have `network_analysis` and `computational_text_analysis`, I must omit `descriptive_quantitative`.\n\n    *Double check causal claims again:*\n    Searching for \"cause\":\n    - \"the causes of inequality\" (not in text)\n    - \"the causes of...\" (not in text)\n    - \"causal\" (not in text)\n    - \"causation\" (not in text)\n    - \"caused\" (not in text)\n    - \"causes\" (not in text)\n    Searching for \"effect\" or \"impact\":\n    - \"the effect or impact of X\" (not in text)\n    - \"identify, estimate or test the effect\" (not in text)\n    The authors use \"reveals\", \"shows\", \"associated with\", \"reflect\". None of these count.\n\n    *Final check on quotes:*\n    - Computational text analysis: \"Our analysis strategy rests on a co-occurrence approach that relies on terms’ joint appearance over a particular unit of text to induce topics or categories\"\n    - Network analysis: \"We conceptualize and analyze this similarity matrix as a weighted network, where an edge between words i and j is weighted by value Sij.\"\n\n    *Wait, is there any other method?*\n    They use \"log-likelihood equation\" to identify themes. This is a statistical test/count. But again, the rule about `descriptive_quantitative`.\n\n    *One more look at the labels:*\n    `computational_text_analysis`: \"uses algorithms to measure or classify text\" -> Yes.\n    `network_analysis`: \"measures or models ties between actors as a network\" -> Yes (words/chapters as actors).\n\n    *Wait, is the log-likelihood part of `observational_regression`?* No.\n    *Is it `cluster_or_dimension_analysis`?*\n    \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis\".\n    They use \"Louvain community detection algorithm\" to identify \"communities of words, or topics\". This is clustering.\n    The rule says: \"if the groups or dimensions are then used in a regression, list both\". They don't use them in a regression.\n    Should I list `cluster_or_dimension_analysis`?\n    Community detection in a network is essentially clustering. However, `network_analysis` usually encompasses community detection. Let's see if `cluster_or_dimension_analysis` is more appropriate.\n    Actually, the Louvain algorithm is a standard network analysis tool. I will stick with `network_analysis` and `computational_text_analysis`.\n\n    *Wait, let's re-read `cluster_or_dimension_analysis`:* \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis\".\n    The authors mention \"Correspondence Analysis (CA)\" in Section 3.1, but they say \"Our co-occurrence method directly solves some problems associated with text analysis... [like CA]\". They *don't* use CA; they use their own co-occurrence/network method.\n    So `cluster_or_dimension_analysis` is not the primary method, but the Louvain algorithm *is* a clustering algorithm. However, in the context of a network, it's `network_analysis`.\n\n    *Final Method Selection:*\n    1. `computational_text_analysis`\n    2. `network_analysis`\n\n    *Wait, one more check on the \"main method\" rule:* \"Begin with the main method if there clearly is one.\"\n    The main method is the co-occurrence network analysis. I'll list `computational_text_analysis` first as it's the data generation step, then `network_analysis`. Or vice versa. The abstract says \"Using co-occurrence methods... we first describe the structure...\".\n\n    *Refining quotes:*\n    Computational text analysis: \"Our analysis strategy rests on a co-occurrence approach that relies on terms’ joint appearance over a particular unit of text to induce topics or categories\"\n    Network analysis: \"We conceptualize and analyze this similarity matrix as a weighted network, where an edge between words i and j is weighted by value Sij.\"\n\n    *Causal claim check one last time:*\n    \"This enables us to observe Dissenting and Conformist semantic network positions, and sheds light on the critical religious issues that distinguished each party.\" -> Not causal.\n    \"The result is a W by W co-occurrence matrix...\" -> Not causal.\n    \"We show that it is possible to induce a semantic network image of the Bible...\" -> Not causal.\n    No \"cause\" or \"causal\" found.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17362,
+   "completion_tokens": 3045,
+   "total_tokens": 20407,
+   "cost": 0.0038223,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0038223,
+    "upstream_inference_prompt_cost": 0.0026043,
+    "upstream_inference_completions_cost": 0.001218
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2898,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

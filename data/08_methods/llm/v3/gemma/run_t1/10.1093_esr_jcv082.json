@@ -1,0 +1,170 @@
+{
+ "key": "10.1093_esr_jcv082",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "bf4ff85174c1181a23106827295ab2fc5612f23a546df6d18296cd9a372bf080",
+ "sent_at_utc": "2026-12-27T18:02:38+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394504-loQRjDIVk6yCRA4Xkp3E",
+  "object": "chat.completion",
+  "created": 1798394504,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"difference_in_differences\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity, allowing either more or less parental freedom of choice during that transition.\"\n  },\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"The multivariate analyses are again based on the design-weighted data.\"\n  }\n],\n\"causal_claim\": 1,\n\"causal_basis\": \"design\",\n\"causal_quote\": \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity, allowing either more or less parental freedom of choice during that transition.\",\n\"note\": \"The author uses a natural experiment comparing two cohorts before and after a policy change with interaction terms in a logit model, which is a difference-in-differences approach.\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report all methods used for results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers.\n        *   Focus on what authors *did*, not just words.\n        *   List main method first.\n        *   Use specific labels (observational_regression, panel_fixed_effects, difference_in_differences, instrumental_variable, regression_discontinuity, experiment, network_analysis, computational_text_analysis, cluster_or_dimension_analysis, simulation, descriptive_quantitative, qualitative_interviews, ethnography, document_or_content_analysis, other).\n        *   Empty list for theory papers (no empirical results).\n\n        *   `causal_claim`: 1 if stated (\"cause\", \"causal\", etc.) or design (experiment, DiD, IV, RD). Otherwise 0.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n\n    *   *Abstract/Introduction:* Mentions a \"quasi-experimental design comparing German and Turkish-origin students\". Discusses a policy change (non-mandatory $\\rightarrow$ mandatory teacher recommendations).\n    *   *Data and Methods:*\n        *   \"The analyses are based on a study conducted in the city of Cologne...\"\n        *   \"The Natural Experiment... To overcome this problem of causal inference, natural experiments can be helpful by taking a single event—like an institutional change—and studying its impact on a specific social process... A change of government in North Rhine-Westphalia and a subsequent alteration to school legislation in 2005 presented such an opportunity for a natural experiment.\"\n        *   \"the first cohort... made the transition... following a non-mandatory teacher recommendation... while the second cohort had to follow a mandatory teacher recommendation.\" (This is a classic Difference-in-Differences or natural experiment setup: comparing groups over time/cohorts relative to a policy change).\n        *   \"The descriptive results are in line with those of previous research...\" (Table 1 shows descriptive stats).\n    *   *Results:*\n        *   \"The multivariate analyses are again based on the design-weighted data... clustered structure of the data is considered by estimating robust standard errors.\"\n        *   \"Logit coefficients and odds ratios for transition to upper secondary track\" (Table 2).\n        *   \"two-way interaction effects between the transition cohorts and the different groups.\"\n        *   \"Model 1\", \"Model 2\", \"Model 3\" are presented as Logit regressions.\n        *   \"Figure 1 illustrates these results by displaying average marginal effects...\"\n        *   \"Table 3 highlights these results by showing actual and predicted probabilities...\"\n\n    *   *Method 1: difference_in_differences*? The author explicitly calls it a \"quasi-experimental design\" and a \"natural experiment\" based on a policy change affecting cohorts. He compares the difference in outcomes between groups (native vs. Turkish) across the policy change (non-mandatory vs. mandatory). This fits the logic of DiD (comparing changes over time between treated and untreated groups, although here the \"treatment\" is the mandatory recommendation applied to all in the second cohort, and he looks at how different groups respond). Wait, looking closely at the labels: \"compares changes over time between treated and untreated groups\". Here, everyone in cohort 2 is \"treated\" compared to cohort 1. The a difference-in-differences approach usually involves a control group that *didn't* get the treatment. In this case, the \"control\" is the first cohort. However, the analysis is essentially a regression with an interaction term between the group and the cohort (policy change).\n    *   *Method 2: observational_regression*? Yes, the author uses Logit regressions (multivariate analyses, logit coefficients, odds ratios). Specifically, Table 2 is a series of logistic regressions.\n    *   *Method 3: descriptive_quantitative*? Table 1 provides descriptive results. However, the rules say: \"never list it together with another quantitative method\". Since there are regressions, I must exclude `descriptive_quantitative`.\n\n    *   *Refining Method Selection:*\n        The author identifies it as a \"natural experiment\" and uses a quasi-experimental design. He uses a regression model with an interaction between the cohort (time/policy change) and the group. In sociology/econometrics, this is the standard way to implement a Difference-in-Differences analysis (comparing the change in the gap between groups over the policy shift).\n        Label: `difference_in_differences`\n        Label: `observational_regression` (The logit model is a regression).\n\n    *   *Checking Causal Claims:*\n        *   Search for \"cause\" or \"causal\": \"To overcome this problem of causal inference, natural experiments can be helpful...\" (talking about the method, not the finding).\n        *   Search for design-based claims: \"the design used offers the possibility to directly investigate the influence of a specific institutional feature on social and on ethnic disparities...\"\n        *   Wait, look for the word \"effect\" or \"impact\" tied to the design.\n        *   \"By using unique data from a quasi-experimental design... I show that institutional settings reducing parents’ leeway... diminish social inequalities...\" (Abstract).\n        *   \"To overcome this problem of causal inference, natural experiments can be helpful... A change of government... presented such an opportunity for a natural experiment.\"\n        *   Does he claim he *identified the effect*? \"The design used offers the possibility to directly investigate the influence of a specific institutional feature...\"\n        *   Looking for a clearer claim: \"The results demonstrate that for the native subgroups in the non-mandatory setting... These advantages are clearly reduced in a mandatory setting...\"\n        *   Let's check for the specific words: \"identify\", \"estimate\", or \"test the effect or impact\" + design.\n        *   \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity...\" (Introduction).\n        *   \"the design used offers the possibility to directly investigate the influence of a specific institutional feature on social and on ethnic disparities at educational transitions.\"\n        *   Does he use \"cause\" for his own findings? No.\n        *   Does he use \"design\" for his own findings? He uses a \"quasi-experimental design\" and a \"natural experiment\" to analyze \"effects\". The rule says: \"they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n        *   He calls it a \"natural experiment\" and \"quasi-experimental design\". a \"Natural experiment\" is usually treated under the `difference_in_differences` or `instrumental_variable` logic. In this specific case, he's comparing cohorts before and after a policy change. This is the definition of a DiD-style natural experiment.\n        *   Sentence: \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity, allowing either more or less parental freedom of choice during that transition.\"\n        *   This fits the `design` criteria.\n\n    *   Main method: `difference_in_differences` (The natural experiment is the core of the paper).\n    *   Secondary method: `observational_regression` (The specific statistical tool used is Logit regression).\n    *   Causal Claim: 1.\n    *   Causal Basis: `design` (He uses a quasi-experimental design/natural experiment to analyze effects).\n    *   Causal Quote: \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity, allowing either more or less parental freedom of choice during that transition.\" (or the one about \"possibility to directly investigate the influence\"). Let's use the one that explicitly links the design to the analysis of effects.\n\n    *   *Wait, is it DiD?*\n        DiD needs:\n        1.  Treatment group and Control group.\n        2.  Pre-treatment and Post-treatment observations.\n        Here, we have:\n        1.  Cohort 1 (Pre-change/Control) and Cohort 2 (Post-change/Treated).\n        2.  Within each cohort, he has Natives and Turks.\n        He is comparing the difference in outcomes between Natives and Turks *before* and *after* the policy change. This is the essence of DiD.\n        Model: $Y = \\beta_0 + \\beta_1(Group) + \\beta_2(Cohort) + \\beta_3(Group \\times Cohort)$.\n        The $\\beta_3$ coefficient (the interaction) is the DiD estimator.\n        Looking at Table 2: \"two-way interaction effects between the transition cohorts and the different groups.\"\n        This is definitely `difference_in_differences` and `observational_regression`.\n\n    *   *Causal Claim Check:*\n        \"To overcome this problem of causal inference, natural experiments can be helpful...\"\n        \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity...\"\n        This constitutes a claim based on `design`.\n\n    *   *Labels check:*\n        - `difference_in_differences`: Yes.\n        - `observational_regression`: Yes (Logit).\n        - `descriptive_quantitative`: No (Regression exists).\n\n    *   *Quote check:*\n        \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity, allowing either more or less parental freedom of choice during that transition.\"\n\n    *   `methods`:\n        1.  `label`: \"difference_in_differences\", `quote`: \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity, allowing either more or less parental freedom of choice during that transition.\"\n        2.  `label`: \"observational_regression\", `quote`: \"The multivariate analyses are again based on the design-weighted data.\" (Or \"Logit coefficients and odds ratios for transition to upper secondary track\"). \"Logit coefficients\" is better. Actually, \"The multivariate analyses are again based on the design-weighted data\" describes the regression process. \"Logit coefficients and odds ratios for transition to upper secondary track\" (from Table 2 heading) is an explicit result of a regression. Let's use \"The multivariate analyses are again based on the design-weighted data.\"\n\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"design\"\n    *   `causal_quote`: \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity, allowing either more or less parental freedom of choice during that transition.\"\n\n    *   Wait, let me double check for the word \"cause\" or \"causal\" used for results.\n        \"To overcome this problem of causal inference, natural experiments can be helpful...\" (Generic).\n        He doesn't say \"X caused Y\" explicitly for his results, but he uses the \"design\" logic.\n\n    *   Is there a better quote for `observational_regression`?\n        \"The multivariate analyses are again based on the design-weighted data.\" (Simple and clear).\n        Or from the Results section: \"To address this question, the social and ethnic origin group variable is interacted with the dummy variable indicating the transition cohort and therefore the institutional setting.\" (This is the regression setup).\n        Let's use: \"The multivariate analyses are again based on the design-weighted data.\"\n\n    *   Double checking \"difference_in_differences\" vs \"observational_regression\". The prompt says \"if the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". This confirms both should be listed.\n\n    *   One last check: Is it a \"regression discontinuity\"? No, it's a cohort-based policy change (time), not a threshold cutoff. Is it an \"experiment\"? No, it's a \"natural experiment\" (quasi-experimental), so it's not random assignment by the researcher.\n\n    *   Causal quote: \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity, allowing either more or less parental freedom of choice during that transition.\"\n    *   This clearly links the \"design\" (quasi-experimental) to the \"effects\" (selectivity). This satisfies the \"design\" causal claim rule.\n\n    *   Actually, the \"design\" rule says: \"they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n    *   He says he uses a \"quasi-experimental design\" (which here is a DiD) to \"analyse the effects\". This is close enough. Let's check if there's a more explicit one.\n    *   \"the design used offers the possibility to directly investigate the influence of a specific institutional feature on social and on ethnic disparities at educational transitions.\"\n    *   The a-priori mention of \"causal inference\" in the \"Natural Experiment\" section: \"To overcome this problem of causal inference, natural experiments can be helpful by taking a single event—like an institutional change—and studying its impact on a specific social process\".\n    *   This phrasing combined with the use of a quasi-experimental design to analyze effects strongly points to a causal claim based on design.\n\n    *   Final method check:\n        1.  `difference_in_differences`\n        2.  `observational_regression` (Logit)\n        Causal: 1, Basis: design.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report all methods used for results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers.\n        *   Focus on what authors *did*, not just words.\n        *   List main method first.\n        *   Use specific labels (observational_regression, panel_fixed_effects, difference_in_differences, instrumental_variable, regression_discontinuity, experiment, network_analysis, computational_text_analysis, cluster_or_dimension_analysis, simulation, descriptive_quantitative, qualitative_interviews, ethnography, document_or_content_analysis, other).\n        *   Empty list for theory papers (no empirical results).\n\n        *   `causal_claim`: 1 if stated (\"cause\", \"causal\", etc.) or design (experiment, DiD, IV, RD). Otherwise 0.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n\n    *   *Abstract/Introduction:* Mentions a \"quasi-experimental design comparing German and Turkish-origin students\". Discusses a policy change (non-mandatory $\\rightarrow$ mandatory teacher recommendations).\n    *   *Data and Methods:*\n        *   \"The analyses are based on a study conducted in the city of Cologne...\"\n        *   \"The Natural Experiment... To overcome this problem of causal inference, natural experiments can be helpful by taking a single event—like an institutional change—and studying its impact on a specific social process... A change of government in North Rhine-Westphalia and a subsequent alteration to school legislation in 2005 presented such an opportunity for a natural experiment.\"\n        *   \"the first cohort... made the transition... following a non-mandatory teacher recommendation... while the second cohort had to follow a mandatory teacher recommendation.\" (This is a classic Difference-in-Differences or natural experiment setup: comparing groups over time/cohorts relative to a policy change).\n        *   \"The descriptive results are in line with those of previous research...\" (Table 1 shows descriptive stats).\n    *   *Results:*\n        *   \"The multivariate analyses are again based on the design-weighted data... clustered structure of the data is considered by estimating robust standard errors.\"\n        *   \"Logit coefficients and odds ratios for transition to upper secondary track\" (Table 2).\n        *   \"two-way interaction effects between the transition cohorts and the different groups.\"\n        *   \"Model 1\", \"Model 2\", \"Model 3\" are presented as Logit regressions.\n        *   \"Figure 1 illustrates these results by displaying average marginal effects...\"\n        *   \"Table 3 highlights these results by showing actual and predicted probabilities...\"\n\n    *   *Method 1: difference_in_differences*? The author explicitly calls it a \"quasi-experimental design\" and a \"natural experiment\" based on a policy change affecting cohorts. He compares the difference in outcomes between groups (native vs. Turkish) across the policy change (non-mandatory vs. mandatory). This fits the logic of DiD (comparing changes over time between treated and untreated groups, although here the \"treatment\" is the mandatory recommendation applied to all in the second cohort, and he looks at how different groups respond). Wait, looking closely at the labels: \"compares changes over time between treated and untreated groups\". Here, everyone in cohort 2 is \"treated\" compared to cohort 1. The a difference-in-differences approach usually involves a control group that *didn't* get the treatment. In this case, the \"control\" is the first cohort. However, the analysis is essentially a regression with an interaction term between the group and the cohort (policy change).\n    *   *Method 2: observational_regression*? Yes, the author uses Logit regressions (multivariate analyses, logit coefficients, odds ratios). Specifically, Table 2 is a series of logistic regressions.\n    *   *Method 3: descriptive_quantitative*? Table 1 provides descriptive results. However, the rules say: \"never list it together with another quantitative method\". Since there are regressions, I must exclude `descriptive_quantitative`.\n\n    *   *Refining Method Selection:*\n        The author identifies it as a \"natural experiment\" and uses a quasi-experimental design. He uses a regression model with an interaction between the cohort (time/policy change) and the group. In sociology/econometrics, this is the standard way to implement a Difference-in-Differences analysis (comparing the change in the gap between groups over the policy shift).\n        Label: `difference_in_differences`\n        Label: `observational_regression` (The logit model is a regression).\n\n    *   *Checking Causal Claims:*\n        *   Search for \"cause\" or \"causal\": \"To overcome this problem of causal inference, natural experiments can be helpful...\" (talking about the method, not the finding).\n        *   Search for design-based claims: \"the design used offers the possibility to directly investigate the influence of a specific institutional feature on social and on ethnic disparities...\"\n        *   Wait, look for the word \"effect\" or \"impact\" tied to the design.\n        *   \"By using unique data from a quasi-experimental design... I show that institutional settings reducing parents’ leeway... diminish social inequalities...\" (Abstract).\n        *   \"To overcome this problem of causal inference, natural experiments can be helpful... A change of government... presented such an opportunity for a natural experiment.\"\n        *   Does he claim he *identified the effect*? \"The design used offers the possibility to directly investigate the influence of a specific institutional feature...\"\n        *   Looking for a clearer claim: \"The results demonstrate that for the native subgroups in the non-mandatory setting... These advantages are clearly reduced in a mandatory setting...\"\n        *   Let's check for the specific words: \"identify\", \"estimate\", or \"test the effect or impact\" + design.\n        *   \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity...\" (Introduction).\n        *   \"the design used offers the possibility to directly investigate the influence of a specific institutional feature on social and on ethnic disparities at educational transitions.\"\n        *   Does he use \"cause\" for his own findings? No.\n        *   Does he use \"design\" for his own findings? He uses a \"quasi-experimental design\" and a \"natural experiment\" to analyze \"effects\". The rule says: \"they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n        *   He calls it a \"natural experiment\" and \"quasi-experimental design\". a \"Natural experiment\" is usually treated under the `difference_in_differences` or `instrumental_variable` logic. In this specific case, he's comparing cohorts before and after a policy change. This is the definition of a DiD-style natural experiment.\n        *   Sentence: \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity, allowing either more or less parental freedom of choice during that transition.\"\n        *   This fits the `design` criteria.\n\n    *   Main method: `difference_in_differences` (The natural experiment is the core of the paper).\n    *   Secondary method: `observational_regression` (The specific statistical tool used is Logit regression).\n    *   Causal Claim: 1.\n    *   Causal Basis: `design` (He uses a quasi-experimental design/natural experiment to analyze effects).\n    *   Causal Quote: \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity, allowing either more or less parental freedom of choice during that transition.\" (or the one about \"possibility to directly investigate the influence\"). Let's use the one that explicitly links the design to the analysis of effects.\n\n    *   *Wait, is it DiD?*\n        DiD needs:\n        1.  Treatment group and Control group.\n        2.  Pre-treatment and Post-treatment observations.\n        Here, we have:\n        1.  Cohort 1 (Pre-change/Control) and Cohort 2 (Post-change/Treated).\n        2.  Within each cohort, he has Natives and Turks.\n        He is comparing the difference in outcomes between Natives and Turks *before* and *after* the policy change. This is the essence of DiD.\n        Model: $Y = \\beta_0 + \\beta_1(Group) + \\beta_2(Cohort) + \\beta_3(Group \\times Cohort)$.\n        The $\\beta_3$ coefficient (the interaction) is the DiD estimator.\n        Looking at Table 2: \"two-way interaction effects between the transition cohorts and the different groups.\"\n        This is definitely `difference_in_differences` and `observational_regression`.\n\n    *   *Causal Claim Check:*\n        \"To overcome this problem of causal inference, natural experiments can be helpful...\"\n        \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity...\"\n        This constitutes a claim based on `design`.\n\n    *   *Labels check:*\n        - `difference_in_differences`: Yes.\n        - `observational_regression`: Yes (Logit).\n        - `descriptive_quantitative`: No (Regression exists).\n\n    *   *Quote check:*\n        \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity, allowing either more or less parental freedom of choice during that transition.\"\n\n    *   `methods`:\n        1.  `label`: \"difference_in_differences\", `quote`: \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity, allowing either more or less parental freedom of choice during that transition.\"\n        2.  `label`: \"observational_regression\", `quote`: \"The multivariate analyses are again based on the design-weighted data.\" (Or \"Logit coefficients and odds ratios for transition to upper secondary track\"). \"Logit coefficients\" is better. Actually, \"The multivariate analyses are again based on the design-weighted data\" describes the regression process. \"Logit coefficients and odds ratios for transition to upper secondary track\" (from Table 2 heading) is an explicit result of a regression. Let's use \"The multivariate analyses are again based on the design-weighted data.\"\n\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"design\"\n    *   `causal_quote`: \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity, allowing either more or less parental freedom of choice during that transition.\"\n\n    *   Wait, let me double check for the word \"cause\" or \"causal\" used for results.\n        \"To overcome this problem of causal inference, natural experiments can be helpful...\" (Generic).\n        He doesn't say \"X caused Y\" explicitly for his results, but he uses the \"design\" logic.\n\n    *   Is there a better quote for `observational_regression`?\n        \"The multivariate analyses are again based on the design-weighted data.\" (Simple and clear).\n        Or from the Results section: \"To address this question, the social and ethnic origin group variable is interacted with the dummy variable indicating the transition cohort and therefore the institutional setting.\" (This is the regression setup).\n        Let's use: \"The multivariate analyses are again based on the design-weighted data.\"\n\n    *   Double checking \"difference_in_differences\" vs \"observational_regression\". The prompt says \"if the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". This confirms both should be listed.\n\n    *   One last check: Is it a \"regression discontinuity\"? No, it's a cohort-based policy change (time), not a threshold cutoff. Is it an \"experiment\"? No, it's a \"natural experiment\" (quasi-experimental), so it's not random assignment by the researcher.\n\n    *   Causal quote: \"Unique data from a quasi-experimental design are used to analyse the effects of two different levels of selectivity, allowing either more or less parental freedom of choice during that transition.\"\n    *   This clearly links the \"design\" (quasi-experimental) to the \"effects\" (selectivity). This satisfies the \"design\" causal claim rule.\n\n    *   Actually, the \"design\" rule says: \"they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n    *   He says he uses a \"quasi-experimental design\" (which here is a DiD) to \"analyse the effects\". This is close enough. Let's check if there's a more explicit one.\n    *   \"the design used offers the possibility to directly investigate the influence of a specific institutional feature on social and on ethnic disparities at educational transitions.\"\n    *   The a-priori mention of \"causal inference\" in the \"Natural Experiment\" section: \"To overcome this problem of causal inference, natural experiments can be helpful by taking a single event—like an institutional change—and studying its impact on a specific social process\".\n    *   This phrasing combined with the use of a quasi-experimental design to analyze effects strongly points to a causal claim based on design.\n\n    *   Final method check:\n        1.  `difference_in_differences`\n        2.  `observational_regression` (Logit)\n        Causal: 1, Basis: design.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 13235,
+   "completion_tokens": 3265,
+   "total_tokens": 16500,
+   "cost": 0.00319909,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00319909,
+    "upstream_inference_prompt_cost": 0.00189309,
+    "upstream_inference_completions_cost": 0.001306
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3026,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

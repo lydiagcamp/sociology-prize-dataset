@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_00031224251325259",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "36ce2f94ac8740b08079a62462c4af26c187a56bf1c7fdcde9740f0753e3b95e",
+ "sent_at_utc": "2026-12-27T17:55:27+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394090-IpGWouDLISz98hbZsF2f",
+  "object": "chat.completion",
+  "created": 1798394090,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"The author explicitly states that the study does not test the causal association between culture and human capital.\"\n}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers.\n        *   Judge by action, not just words.\n        *   Main method first.\n        *   List all methods, even if related.\n        *   Use specific labels (observational_regression, panel_fixed_effects, difference_in_differences, instrumental_variable, regression_discontinuity, experiment, network_analysis, computational_text_analysis, cluster_or_dimension_analysis, simulation, descriptive_quantitative, qualitative_interviews, ethnography, document_or_content_analysis, other).\n        *   If no empirical results, return empty list.\n        *   Causal claim: `causal_claim` (0 or 1), `causal_basis` (stated, design, or both), `causal_quote`.\n        *   `causal_claim = 1` if:\n            *   Stated: Uses \"cause\" or \"causal\" to describe their own findings.\n            *   Design: Says they \"identify\", \"estimate\", or \"test the effect/impact\" using experiment, DiD, IV, or RD.\n        *   `causal_claim = 0` if:\n            *   Uses words like \"effect\", \"impact\", \"influence\" without the specific designs.\n            *   Uses \"cause\" only for topic/theory/hypotheses or other papers.\n\n    *   *Data:* Full-count 1930 and 1940 Census matched via IPUMS MLP.\n    *   *Dependent Variables:* Years of schooling, HS diploma (dummy), Bachelor's degree (dummy).\n    *   *Independent Variables:* Parental schooling (adjusted for selectivity), group dummies, control variables (gender, age, etc.), county fixed effects.\n    *   *Analytic Strategy 1:* OLS and Linear Probability Models (LPM).\n        *   Equation 1: $y_{ij} = \\alpha + \\beta G_j + \\gamma P_{ij} + \\delta(G_j \\times P_{ij}) + X'\\Lambda + C_k$.\n        *   This is a regression on non-experimental data. It uses county fixed effects (geographic), but not unit fixed effects over time (the units are not observed repeatedly; it's a cross-sectional match of parents in 1930 and children in 1940).\n        *   Label: `observational_regression`.\n    *   *Analytic Strategy 2:* Testing community characteristics.\n        *   Equation 2: $y_{ij} = \\alpha + \\beta G_j + \\zeta G_j L_{k,asn} + \\theta G_j L_{k,all} + \\gamma P_{ij} + X'\\Lambda + C_k$.\n        *   This is also `observational_regression`.\n    *   *Analytic Strategy 3:* Mincerian model to calculate race-specific returns to education.\n        *   \"To calculate race-specific returns to education, I estimate a Mincerian model on log-transformed salary...\"\n        *   This is also `observational_regression`.\n    *   *Descriptive Statistics:* Table 1 contains counts, percentages, and means. However, the rules say: \"never list [descriptive_quantitative] together with another quantitative method\". Since regressions are used, `descriptive_quantitative` is excluded.\n    *   *Other methods?* No interviews, no ethnography, no content analysis, no experiments, no IV, no RD, no DiD, no network analysis, no text analysis, no simulation, no cluster analysis.\n\n    *   *Search for \"cause\" or \"causal\":*\n        *   \"This distinct culture is a proximate cause of the paradox...\" (Referring to the hyper-selectivity perspective, not the author's own finding).\n        *   \"The current study does not test the causal association between culture and human capital...\" (Explicitly denying a causal test).\n        *   \"...offer methodologically solid causal evidence that culture has a long-lasting effect\" (Referring to other studies: Cirone and Pepinsky 2022).\n        *   \"...identify the causal effect...\" (Searching for this phrase... not found for their own results).\n    *   *Search for \"identify\", \"estimate\", or \"test the effect/impact\" using specific designs (Experiment, DiD, IV, RD):*\n        *   The author uses OLS/LPM. These are not among the \"design\" list (Experiment, DiD, IV, RD).\n        *   The author says: \"I estimate OLS or linear probability models (LPM).\"\n        *   The author says: \"I test two additional dependent variables...\"\n        *   The author says: \"I test whether the educational performance... varies with characteristics of their local communities.\"\n        *   None of these are the specific causal designs listed.\n    *   *Conclusion on Causal Claim:* The author is very careful. They explicitly state they are *not* testing the causal association. They use the word \"effect\" and \"impact\" in a general sense (e.g., \"the effect size is larger\"), but not in the context of the required designs or \"stated\" causal claims about their own findings.\n\n    *   `methods`: `observational_regression`.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: The author explicitly states they are not testing the causal association.\n\n    *   *Method check:* Is it `panel_fixed_effects`? No. The units (individuals) are not observed repeatedly. The parents are in 1930 and children in 1940. These are different people. County fixed effects are used, but the rule says \"with time fixed effects only (such as year or month), use observational_regression\". County fixed effects are unit fixed effects for the county, but the regression is on individuals. It's a standard observational regression with controls.\n    *   *Causal check:* Did I miss any \"identify the effect\" using a design? No. OLS is not on the list of designs.\n\n    *   Label: `observational_regression`\n    *   Quote: \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers.\n        *   Judge by action, not just words.\n        *   Main method first.\n        *   List all methods, even if related.\n        *   Use specific labels (observational_regression, panel_fixed_effects, difference_in_differences, instrumental_variable, regression_discontinuity, experiment, network_analysis, computational_text_analysis, cluster_or_dimension_analysis, simulation, descriptive_quantitative, qualitative_interviews, ethnography, document_or_content_analysis, other).\n        *   If no empirical results, return empty list.\n        *   Causal claim: `causal_claim` (0 or 1), `causal_basis` (stated, design, or both), `causal_quote`.\n        *   `causal_claim = 1` if:\n            *   Stated: Uses \"cause\" or \"causal\" to describe their own findings.\n            *   Design: Says they \"identify\", \"estimate\", or \"test the effect/impact\" using experiment, DiD, IV, or RD.\n        *   `causal_claim = 0` if:\n            *   Uses words like \"effect\", \"impact\", \"influence\" without the specific designs.\n            *   Uses \"cause\" only for topic/theory/hypotheses or other papers.\n\n    *   *Data:* Full-count 1930 and 1940 Census matched via IPUMS MLP.\n    *   *Dependent Variables:* Years of schooling, HS diploma (dummy), Bachelor's degree (dummy).\n    *   *Independent Variables:* Parental schooling (adjusted for selectivity), group dummies, control variables (gender, age, etc.), county fixed effects.\n    *   *Analytic Strategy 1:* OLS and Linear Probability Models (LPM).\n        *   Equation 1: $y_{ij} = \\alpha + \\beta G_j + \\gamma P_{ij} + \\delta(G_j \\times P_{ij}) + X'\\Lambda + C_k$.\n        *   This is a regression on non-experimental data. It uses county fixed effects (geographic), but not unit fixed effects over time (the units are not observed repeatedly; it's a cross-sectional match of parents in 1930 and children in 1940).\n        *   Label: `observational_regression`.\n    *   *Analytic Strategy 2:* Testing community characteristics.\n        *   Equation 2: $y_{ij} = \\alpha + \\beta G_j + \\zeta G_j L_{k,asn} + \\theta G_j L_{k,all} + \\gamma P_{ij} + X'\\Lambda + C_k$.\n        *   This is also `observational_regression`.\n    *   *Analytic Strategy 3:* Mincerian model to calculate race-specific returns to education.\n        *   \"To calculate race-specific returns to education, I estimate a Mincerian model on log-transformed salary...\"\n        *   This is also `observational_regression`.\n    *   *Descriptive Statistics:* Table 1 contains counts, percentages, and means. However, the rules say: \"never list [descriptive_quantitative] together with another quantitative method\". Since regressions are used, `descriptive_quantitative` is excluded.\n    *   *Other methods?* No interviews, no ethnography, no content analysis, no experiments, no IV, no RD, no DiD, no network analysis, no text analysis, no simulation, no cluster analysis.\n\n    *   *Search for \"cause\" or \"causal\":*\n        *   \"This distinct culture is a proximate cause of the paradox...\" (Referring to the hyper-selectivity perspective, not the author's own finding).\n        *   \"The current study does not test the causal association between culture and human capital...\" (Explicitly denying a causal test).\n        *   \"...offer methodologically solid causal evidence that culture has a long-lasting effect\" (Referring to other studies: Cirone and Pepinsky 2022).\n        *   \"...identify the causal effect...\" (Searching for this phrase... not found for their own results).\n    *   *Search for \"identify\", \"estimate\", or \"test the effect/impact\" using specific designs (Experiment, DiD, IV, RD):*\n        *   The author uses OLS/LPM. These are not among the \"design\" list (Experiment, DiD, IV, RD).\n        *   The author says: \"I estimate OLS or linear probability models (LPM).\"\n        *   The author says: \"I test two additional dependent variables...\"\n        *   The author says: \"I test whether the educational performance... varies with characteristics of their local communities.\"\n        *   None of these are the specific causal designs listed.\n    *   *Conclusion on Causal Claim:* The author is very careful. They explicitly state they are *not* testing the causal association. They use the word \"effect\" and \"impact\" in a general sense (e.g., \"the effect size is larger\"), but not in the context of the required designs or \"stated\" causal claims about their own findings.\n\n    *   `methods`: `observational_regression`.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: The author explicitly states they are not testing the causal association.\n\n    *   *Method check:* Is it `panel_fixed_effects`? No. The units (individuals) are not observed repeatedly. The parents are in 1930 and children in 1940. These are different people. County fixed effects are used, but the rule says \"with time fixed effects only (such as year or month), use observational_regression\". County fixed effects are unit fixed effects for the county, but the regression is on individuals. It's a standard observational regression with controls.\n    *   *Causal check:* Did I miss any \"identify the effect\" using a design? No. OLS is not on the list of designs.\n\n    *   Label: `observational_regression`\n    *   Quote: \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 28459,
+   "completion_tokens": 1556,
+   "total_tokens": 30015,
+   "cost": 0.00233381,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 28416,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00233381,
+    "upstream_inference_prompt_cost": 0.00171141,
+    "upstream_inference_completions_cost": 0.0006224
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1430,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

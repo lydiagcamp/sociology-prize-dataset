@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0197918318801059",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "21e9aaba2b48b9948a2f8272b970df81344e09606b8ff7aef7de760809b91bdf",
+ "sent_at_utc": "2026-12-27T18:03:15+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394573-XFlikXhslxcfRfXTl2Jr",
+  "object": "chat.completion",
+  "created": 1798394573,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Using multilevel models, we find that the context of indigeneity is a significant sorting mechanism of migrants\\u2019 documentation status, net of conventional micro-and macrolevel indicators of economic and social resources.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used in the main text (ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers).\n        *   Judge based on what authors *did*, not just words used.\n        *   Main method first.\n        *   List all methods, even if related.\n        *   Use specific labels provided.\n        *   Empty list if no empirical results (theory paper).\n\n        *   `causal_claim`: 1 if \"stated\" (uses \"cause\" or \"causal\" for their own findings) or \"design\" (uses experiment, diff-in-diff, IV, or RD). Otherwise 0.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: Exact sentence.\n\n    *   *Abstract:* Mentions \"Using multilevel models, we find that migrants from communities in indigenous municipalities... are more likely to migrate undocumented...\"\n    *   *Introduction:* \"We test this claim with the Mexican Migration Project (MMP)... and municipal-level data from the Mexican Census. Using multilevel models, we find that the context of indigeneity is a significant sorting mechanism...\"\n    *   *Data and Methodology:*\n        *   Data: Mexican Migration Project (MMP) and Mexican Census.\n        *   Analytic Strategy: \"We use HLM software... to estimate a series of multilevel models... we predict the odds of undocumented relative to documented migration.\"\n        *   Model 1: \"two-level logistic regression with individuals at the first level and communities at the second.\"\n        *   Model 2: \"three-level multinomial logistic regression with individuals at the first level, households at the second level, and communities at the third level.\"\n        *   Alternative model mentioned: \"single-level Heckman probit selection model... results are substantively similar and available upon request.\" (Rule 1: Ignore results described as \"available upon request\" or \"not shown\").\n    *   *Results:*\n        *   Table 1: Descriptive statistics (means, t-tests).\n        *   Table 2: Average characteristics for communities.\n        *   Table 3: Odds ratios from two-level logistic regression models.\n        *   Table 4: Odds ratios from three-level multinomial regression models.\n    *   *Additional Considerations:* Mentions descriptive statistics for movers (\"A lower share of migrants... migrated undocumented... p < 0.05\").\n\n    *   *Multilevel Models / Logistic Regression:* The authors use two-level and three-level logistic regressions. This fits `observational_regression`.\n    *   *Descriptive Statistics:* Table 1 and Table 2 show means and t-tests. However, the rule for `descriptive_quantitative` says: \"never list it together with another quantitative method\". Since they use regressions, I cannot list `descriptive_quantitative`.\n    *   *Other methods?* No experiments, no IV, no RD, no Diff-in-Diff, no network analysis, no text analysis, no cluster analysis, no simulation.\n\n    *   *Causal Language:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"Though we lack data to identify a causal relationship...\" (This is a disclaimer, not a claim).\n        *   \"First, with data capable of attributing causal effects to place would be invaluable.\" (This is a suggestion for future work).\n        *   \"The causes of inequality\" (Topic, not their finding).\n        *   \"causal relationship\" (Mentioned as something they *lack*).\n    *   *Causal Design:*\n        *   Did they use an experiment? No.\n        *   Diff-in-diff? No.\n        *   IV? No.\n        *   RD? No.\n    *   *Other words:* They use \"associated with\", \"predict\", \"sorting mechanism\", \"impact\", \"influence\". These are explicitly excluded unless the design is one of the four listed.\n    *   *Conclusion on Causal Claim:* `causal_claim` = 0.\n\n    *   `methods`: `observational_regression`.\n    *   `quote`: \"Using multilevel models, we find that the context of indigeneity is a significant sorting mechanism of migrants’ documentation status, net of conventional micro-and macrolevel indicators of economic and social resources.\" (or \"We use HLM software... to estimate a series of multilevel models...\"). Let's use the one from the abstract or intro.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *   Check labels: `observational_regression` is correct for multilevel/logistic regression on non-experimental data.\n    *   Check Rule 1: Did I include the Heckman model? No, because results were \"available upon request\".\n    *   Check Rule 6: Empirical results are reported? Yes.\n    *   Check Causal Claim rules: They explicitly say \"Though we lack data to identify a causal relationship\". This confirms `causal_claim` = 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used in the main text (ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers).\n        *   Judge based on what authors *did*, not just words used.\n        *   Main method first.\n        *   List all methods, even if related.\n        *   Use specific labels provided.\n        *   Empty list if no empirical results (theory paper).\n\n        *   `causal_claim`: 1 if \"stated\" (uses \"cause\" or \"causal\" for their own findings) or \"design\" (uses experiment, diff-in-diff, IV, or RD). Otherwise 0.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: Exact sentence.\n\n    *   *Abstract:* Mentions \"Using multilevel models, we find that migrants from communities in indigenous municipalities... are more likely to migrate undocumented...\"\n    *   *Introduction:* \"We test this claim with the Mexican Migration Project (MMP)... and municipal-level data from the Mexican Census. Using multilevel models, we find that the context of indigeneity is a significant sorting mechanism...\"\n    *   *Data and Methodology:*\n        *   Data: Mexican Migration Project (MMP) and Mexican Census.\n        *   Analytic Strategy: \"We use HLM software... to estimate a series of multilevel models... we predict the odds of undocumented relative to documented migration.\"\n        *   Model 1: \"two-level logistic regression with individuals at the first level and communities at the second.\"\n        *   Model 2: \"three-level multinomial logistic regression with individuals at the first level, households at the second level, and communities at the third level.\"\n        *   Alternative model mentioned: \"single-level Heckman probit selection model... results are substantively similar and available upon request.\" (Rule 1: Ignore results described as \"available upon request\" or \"not shown\").\n    *   *Results:*\n        *   Table 1: Descriptive statistics (means, t-tests).\n        *   Table 2: Average characteristics for communities.\n        *   Table 3: Odds ratios from two-level logistic regression models.\n        *   Table 4: Odds ratios from three-level multinomial regression models.\n    *   *Additional Considerations:* Mentions descriptive statistics for movers (\"A lower share of migrants... migrated undocumented... p < 0.05\").\n\n    *   *Multilevel Models / Logistic Regression:* The authors use two-level and three-level logistic regressions. This fits `observational_regression`.\n    *   *Descriptive Statistics:* Table 1 and Table 2 show means and t-tests. However, the rule for `descriptive_quantitative` says: \"never list it together with another quantitative method\". Since they use regressions, I cannot list `descriptive_quantitative`.\n    *   *Other methods?* No experiments, no IV, no RD, no Diff-in-Diff, no network analysis, no text analysis, no cluster analysis, no simulation.\n\n    *   *Causal Language:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"Though we lack data to identify a causal relationship...\" (This is a disclaimer, not a claim).\n        *   \"First, with data capable of attributing causal effects to place would be invaluable.\" (This is a suggestion for future work).\n        *   \"The causes of inequality\" (Topic, not their finding).\n        *   \"causal relationship\" (Mentioned as something they *lack*).\n    *   *Causal Design:*\n        *   Did they use an experiment? No.\n        *   Diff-in-diff? No.\n        *   IV? No.\n        *   RD? No.\n    *   *Other words:* They use \"associated with\", \"predict\", \"sorting mechanism\", \"impact\", \"influence\". These are explicitly excluded unless the design is one of the four listed.\n    *   *Conclusion on Causal Claim:* `causal_claim` = 0.\n\n    *   `methods`: `observational_regression`.\n    *   `quote`: \"Using multilevel models, we find that the context of indigeneity is a significant sorting mechanism of migrants’ documentation status, net of conventional micro-and macrolevel indicators of economic and social resources.\" (or \"We use HLM software... to estimate a series of multilevel models...\"). Let's use the one from the abstract or intro.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *   Check labels: `observational_regression` is correct for multilevel/logistic regression on non-experimental data.\n    *   Check Rule 1: Did I include the Heckman model? No, because results were \"available upon request\".\n    *   Check Rule 6: Empirical results are reported? Yes.\n    *   Check Causal Claim rules: They explicitly say \"Though we lack data to identify a causal relationship\". This confirms `causal_claim` = 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 30896,
+   "completion_tokens": 1256,
+   "total_tokens": 32152,
+   "cost": 0.00504464,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00504464,
+    "upstream_inference_prompt_cost": 0.00454224,
+    "upstream_inference_completions_cost": 0.0005024
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1153,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

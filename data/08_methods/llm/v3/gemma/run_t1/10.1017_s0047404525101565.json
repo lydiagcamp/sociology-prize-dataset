@@ -1,0 +1,170 @@
+{
+ "key": "10.1017_s0047404525101565",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "fed28cecf70dc6c7301623b74541e9c4d803162a5a3141658d3297b8b8cb6b51",
+ "sent_at_utc": "2026-12-27T18:02:58+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394521-FxNr33V18EKkYQTbVXbq",
+  "object": "chat.completion",
+  "created": 1798394521,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"other\",\n    \"other_name\": \"conversation analysis\",\n    \"other_kind\": \"qualitative\",\n    \"quote\": \"Our methods began with context-sensitive case analysis in the conversation analytic tradition.\"\n  },\n  {\n    \"label\": \"descriptive_quantitative\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Patterns emerging from the case analyses then suggested features to be coded systematically across the database and subjected to statistical measures of frequency and association.\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"The authors use a combination of sequential conversation analysis (qualitative) and Chi-square tests of frequency/association (descriptive quantitative).\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods of a sociology article (the KEY PAPER).\n\n        1.  Report methods used for results in the main text.\n        2.  Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers.\n        3.  Judge by what was done, not just keywords.\n        4.  List the main method first.\n        5.  Use only provided labels; use \"other\" if necessary.\n        6.  Empty list if no empirical results (theory paper).\n\n        *   `observational_regression`\n        *   `panel_fixed_effects`\n        *   `difference_in_differences`\n        *   `instrumental_variable`\n        *   `regression_discontinuity`\n        *   `experiment`\n        *   `network_analysis`\n        *   `computational_text_analysis`\n        *   `cluster_or_dimension_analysis`\n        *   `simulation`\n        *   `descriptive_quantitative` (Note: never list with other quant methods, but can be with qualitative)\n        *   `qualitative_interviews`\n        *   `ethnography`\n        *   `document_or_content_analysis`\n        *   `other`\n\n        *   `causal_claim`: 1 if \"cause\"/\"causal\" used for findings or a design (exp, DiD, IV, RD) is used to identify \"effect/impact\".\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: Exact sentence.\n\n    *   *Objective:* Examine voir dire questioning regarding juror fairness/bias.\n    *   *Data:* Transcripts from four criminal trials (Arizona) and one civil trial (California). Total of 107 fairness/bias questions from 60 sequences.\n    *   *Analysis Phase 1 (Qualitative):* \"Our methods began with context-sensitive case analysis in the conversation analytic tradition. In this phase, each question was examined for its design features, sequential placement, and subsequent uptake.\" -> This sounds like qualitative analysis of transcripts. It's not interviews, ethnography, or document/content analysis in the sense of interpreting external archives without a specific interactional focus, but rather *conversation analysis* (CA). Wait, let's check labels.\n        *   `document_or_content_analysis`: \"the researchers themselves read and interpret existing documents, historical records, texts, images or media, without quantitative analysis\". Transcripts are texts.\n        *   However, the paper describes it as \"conversation analytic tradition\" and \"sequential case analysis\". Is that CA? Yes. Does CA fit a label?\n        *   Looking at the labels: `qualitative_interviews` (No), `ethnography` (No), `document_or_content_analysis` (Maybe). Let's see if there's a better fit.\n        *   Actually, \"document_or_content_analysis\" usually refers to thematic or interpretative analysis of texts. CA is a specific methodology. But let's look at the \"Other\" option. If I use \"other\", I name it \"conversation analysis\". Let's re-read the `document_or_content_analysis` definition: \"the researchers themselves read and interpret existing documents... without quantitative analysis\". The transcripts are documents.\n        *   But wait, the authors *also* do quantitative analysis. They code features and run Chi-square tests.\n    *   *Analysis Phase 2 (Quantitative):* \"Patterns emerging from the case analyses then suggested features to be coded systematically across the database and subjected to statistical measures of frequency and association.\"\n    *   *Results reported:*\n        *   Table 1: Chi-square test for fairness vs bias questions (n=107).\n        *   Table 2: Chi-square test for sequential position (Initial vs Later).\n        *   Table 3: Chi-square test for direct vs indirect bias questions.\n        *   Table 4: Chi-square test for sequential position and reference type.\n        *   Table 5: Chi-square test for juror vs circumstance as subject.\n        *   Table 6: Chi-square test for sequential position and subject.\n        *   Table 7: Chi-square test for \"some\" vs \"any\".\n        *   Table 8: Chi-square test for sequential position and \"some\"/\"any\".\n    *   *Categorizing the Quantitative Method:*\n        *   These are all counts, percentages, and Chi-square tests (measures of association).\n        *   No regressions are used.\n        *   Therefore, this fits `descriptive_quantitative`: \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\".\n    *   *Categorizing the Qualitative Method:*\n        *   The paper uses \"context-sensitive case analysis in the conversation analytic tradition.\"\n        *   They analyze transcribed sequences.\n        *   Since this is a specific method (Conversation Analysis), and it involves interpreting transcripts (documents/texts), does it fit `document_or_content_analysis`? Or `other`?\n        *   `document_or_content_analysis` is defined as reading and interpreting documents. CA is precisely that, applied to talk. However, CA is usually seen as distinct from \"Content Analysis\".\n        *   Let's look at the provided list again.\n        *   Qualitative labels: `qualitative_interviews`, `ethnography`, `document_or_content_analysis`.\n        *   If I use `document_or_content_analysis`, I'm saying CA = reading documents.\n        *   If I use `other`, I can call it \"conversation analysis\".\n        *   Usually, in these classification tasks, CA is treated as a distinct method. However, the prompts for `document_or_content_analysis` say \"read and interpret existing documents... texts... without quantitative analysis\". But the authors *do* quantitative analysis.\n        *   Wait, the rule says \"If the groups or dimensions are then used in a regression, list both\". Here, the qualitative patterns *informed* the coding for the quantitative analysis.\n        *   Actually, the authors say: \"This combination of methods—sequential case analysis plus quantification—has become commonplace...\".\n        *   Let's evaluate `document_or_content_analysis` again. They are interpreting transcripts. Transcripts are texts.\n        *   But wait, is Conversation Analysis \"document analysis\"? CA is an analysis of *interaction* through the medium of transcripts.\n        *   Let's check if CA is listed under \"Other\" commonly in these datasets. It often is.\n        *   Let's compare with `document_or_content_analysis`. \"The researchers themselves read and interpret existing documents... without quantitative analysis\". The \"without quantitative analysis\" part is tricky. The qualitative *phase* was without quantitative analysis, but the paper *as a whole* has it.\n        *   Actually, the prompt says: \"If the paper uses two or more methods, list them all\".\n        *   The qualitative part: \"each question was examined for its design features, sequential placement, and subsequent uptake.\" This is sequential analysis/CA.\n        *   The quantitative part: \"subjected to statistical measures of frequency and association.\" This is `descriptive_quantitative`.\n        *   Is CA `document_or_content_analysis`? Content analysis usually refers to counting themes or interpreting meanings in texts. CA refers to the structural organization of interaction. They are different. I will use `other` for \"conversation analysis\".\n\n    *   *Wait*, let's re-read the `document_or_content_analysis` label: \"the researchers themselves read and interpret existing documents, historical records, texts, images or media, without quantitative analysis\".\n    *   This \"without quantitative analysis\" part might be meant to distinguish it from `computational_text_analysis` or `observational_regression` on coded text.\n    *   But the authors *do* provide quantitative results (Chi-squares).\n    *   If I list `descriptive_quantitative`, I cannot list it together with another quantitative method, but I *can* list it with qualitative methods.\n    *   Is Conversation Analysis a \"qualitative interview\"? No. \"Ethnography\"? No. \"Document/Content analysis\"? It's the closest if we consider transcripts as documents, but CA is distinct. I will go with `other`: \"conversation analysis\".\n\n    *   *Causal Claims check:*\n        *   Keywords search: \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"The contrasting orientation toward problematicity in voir dire is compatible with the courtroom context... it fits the immediate sequential context...\" (No)\n        *   \"the circumstance is in the subject position and is thus treated as the causal factor\" (Here, the author is describing how the *judge* treats the circumstance, not claiming a causal finding of their own).\n        *   \"Would your experience with law enforcement cause you any misgivings...?\" (Quote from a judge, not the authors).\n        *   \"the circumstance as the causal factor that will 'bias you' in (18)\" (Again, describing the grammar of the judge's question).\n        *   \"The causal factor\" - let's look for the authors claiming X causes Y.\n        *   \"demonstrate that these patterns are accountable as efforts to balance two overarching social norms\" (\"Accountable as\" is an explanation, but not necessarily a \"causal claim\" as defined by the rules).\n        *   Rule: \"use only other words that suggest causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because, without one of the four designs above... It is 0\".\n        *   Looking for \"identify\", \"estimate\", \"test the effect/impact\" using Exp, DiD, IV, RD.\n        *   They use Chi-squares and CA. No Exp, DiD, IV, or RD.\n        *   They do not use the word \"cause\" or \"causal\" to describe their own findings.\n        *   Conclusion: `causal_claim`: 0.\n\n    *   *Method 1:* Conversation Analysis.\n        *   Label: `other`.\n        *   Other name: \"conversation analysis\".\n        *   Other kind: \"qualitative\".\n        *   Quote: \"Our methods began with context-sensitive case analysis in the conversation analytic tradition.\"\n    *   *Method 2:* Descriptive Quantitative.\n        *   Label: `descriptive_quantitative`.\n        *   Quote: \"Patterns emerging from the case analyses then suggested features to be coded systematically across the database and subjected to statistical measures of frequency and association.\" (Or better: a reference to the tables/chi-squares). Let's use: \"Patterns emerging from the case analyses then suggested features to be coded systematically across the database and subjected to statistical measures of frequency and association.\"\n\n    *   *Main method first:* The paper explicitly says \"This combination of methods—sequential case analysis plus quantification\". CA is the starting point and the framing. I'll put CA first.\n\n    *   *Wait*, let me double-check the `document_or_content_analysis` label one more time. \"the researchers themselves read and interpret existing documents... texts... without quantitative analysis\". Since they *did* quantitative analysis, maybe I shouldn't use this label for the qualitative part anyway? No, the rule says \"If the paper uses two or more methods, list them all\". The qualitative part was a separate phase. However, CA is so distinct from \"content analysis\" that `other` is safer.\n\n    *   *Checking the \"without quantitative analysis\" part of `document_or_content_analysis` again:* \"the researchers themselves read and interpret existing documents... without quantitative analysis\". This likely means the *method itself* (the way they interpret the document) doesn't use quantitative tools. CA is qualitative. But the paper as a whole uses quantitative tools. This is a common ambiguity. I will stick with `other` for \"conversation analysis\" because \"content analysis\" is a specific, different sociology method.\n\n    *   *Causal check again:*\n        *   \"...the circumstance is in the subject position and is thus treated as the causal factor that will 'bias you' in (18)...\" -> This is the authors interpreting the *judge's* language.\n        *   \"...the judge’s initial bias-targeted question spotlights the circumstance as subject/agent... But after the juror expresses pessimism... the follow-up question... shifting the spotlight from circumstance to juror\" -> No causal claim here.\n        *   No \"causal\" or \"cause\" used for their findings.\n        *   `causal_claim`: 0.\n\n    *   *Method 1:* `other`, \"conversation analysis\", \"qualitative\", \"Our methods began with context-sensitive case analysis in the conversation analytic tradition.\"\n    *   *Method 2:* `descriptive_quantitative`, \"\", \"\", \"Patterns emerging from the case analyses then suggested features to be coded systematically across the database and subjected to statistical measures of frequency and association.\"\n\n    *   *Self-Correction on `descriptive_quantitative`:*\n        Rule: \"never list it together with another quantitative method, but it can be listed with qualitative methods\".\n        Is CA quantitative? No. So this is fine.\n\n    *   *Wait*, one more look at the quantitative analysis. They use Chi-square tests.\n        \"Chi-square tests were run on the main variables of interest, excluding the mixed/unclear category to set a higher bar for significance.\" (Note 5).\n        This is definitely `descriptive_quantitative`.\n\n    *   *Final check on `causal_claim`:*\n        \"demonstrate that these patterns are accountable as efforts to balance two overarching social norms\"\n        \"accountable as\" $\\neq$ \"causes\".\n        `causal_claim`: 0.\n\n    *   *Wait*, one last check on the label `document_or_content_analysis`.\n        CA is often grouped under \"document analysis\" in broad schemes, but \"Content Analysis\" specifically usually means counting or coding themes. The authors *did* code themes for the quant part.\n        Actually, let's look at the first phase: \"each question was examined for its design features, sequential placement, and subsequent uptake.\" This is sequential analysis.\n        I'll stick with `other`: \"conversation analysis\".",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods of a sociology article (the KEY PAPER).\n\n        1.  Report methods used for results in the main text.\n        2.  Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers.\n        3.  Judge by what was done, not just keywords.\n        4.  List the main method first.\n        5.  Use only provided labels; use \"other\" if necessary.\n        6.  Empty list if no empirical results (theory paper).\n\n        *   `observational_regression`\n        *   `panel_fixed_effects`\n        *   `difference_in_differences`\n        *   `instrumental_variable`\n        *   `regression_discontinuity`\n        *   `experiment`\n        *   `network_analysis`\n        *   `computational_text_analysis`\n        *   `cluster_or_dimension_analysis`\n        *   `simulation`\n        *   `descriptive_quantitative` (Note: never list with other quant methods, but can be with qualitative)\n        *   `qualitative_interviews`\n        *   `ethnography`\n        *   `document_or_content_analysis`\n        *   `other`\n\n        *   `causal_claim`: 1 if \"cause\"/\"causal\" used for findings or a design (exp, DiD, IV, RD) is used to identify \"effect/impact\".\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: Exact sentence.\n\n    *   *Objective:* Examine voir dire questioning regarding juror fairness/bias.\n    *   *Data:* Transcripts from four criminal trials (Arizona) and one civil trial (California). Total of 107 fairness/bias questions from 60 sequences.\n    *   *Analysis Phase 1 (Qualitative):* \"Our methods began with context-sensitive case analysis in the conversation analytic tradition. In this phase, each question was examined for its design features, sequential placement, and subsequent uptake.\" -> This sounds like qualitative analysis of transcripts. It's not interviews, ethnography, or document/content analysis in the sense of interpreting external archives without a specific interactional focus, but rather *conversation analysis* (CA). Wait, let's check labels.\n        *   `document_or_content_analysis`: \"the researchers themselves read and interpret existing documents, historical records, texts, images or media, without quantitative analysis\". Transcripts are texts.\n        *   However, the paper describes it as \"conversation analytic tradition\" and \"sequential case analysis\". Is that CA? Yes. Does CA fit a label?\n        *   Looking at the labels: `qualitative_interviews` (No), `ethnography` (No), `document_or_content_analysis` (Maybe). Let's see if there's a better fit.\n        *   Actually, \"document_or_content_analysis\" usually refers to thematic or interpretative analysis of texts. CA is a specific methodology. But let's look at the \"Other\" option. If I use \"other\", I name it \"conversation analysis\". Let's re-read the `document_or_content_analysis` definition: \"the researchers themselves read and interpret existing documents... without quantitative analysis\". The transcripts are documents.\n        *   But wait, the authors *also* do quantitative analysis. They code features and run Chi-square tests.\n    *   *Analysis Phase 2 (Quantitative):* \"Patterns emerging from the case analyses then suggested features to be coded systematically across the database and subjected to statistical measures of frequency and association.\"\n    *   *Results reported:*\n        *   Table 1: Chi-square test for fairness vs bias questions (n=107).\n        *   Table 2: Chi-square test for sequential position (Initial vs Later).\n        *   Table 3: Chi-square test for direct vs indirect bias questions.\n        *   Table 4: Chi-square test for sequential position and reference type.\n        *   Table 5: Chi-square test for juror vs circumstance as subject.\n        *   Table 6: Chi-square test for sequential position and subject.\n        *   Table 7: Chi-square test for \"some\" vs \"any\".\n        *   Table 8: Chi-square test for sequential position and \"some\"/\"any\".\n    *   *Categorizing the Quantitative Method:*\n        *   These are all counts, percentages, and Chi-square tests (measures of association).\n        *   No regressions are used.\n        *   Therefore, this fits `descriptive_quantitative`: \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\".\n    *   *Categorizing the Qualitative Method:*\n        *   The paper uses \"context-sensitive case analysis in the conversation analytic tradition.\"\n        *   They analyze transcribed sequences.\n        *   Since this is a specific method (Conversation Analysis), and it involves interpreting transcripts (documents/texts), does it fit `document_or_content_analysis`? Or `other`?\n        *   `document_or_content_analysis` is defined as reading and interpreting documents. CA is precisely that, applied to talk. However, CA is usually seen as distinct from \"Content Analysis\".\n        *   Let's look at the provided list again.\n        *   Qualitative labels: `qualitative_interviews`, `ethnography`, `document_or_content_analysis`.\n        *   If I use `document_or_content_analysis`, I'm saying CA = reading documents.\n        *   If I use `other`, I can call it \"conversation analysis\".\n        *   Usually, in these classification tasks, CA is treated as a distinct method. However, the prompts for `document_or_content_analysis` say \"read and interpret existing documents... texts... without quantitative analysis\". But the authors *do* quantitative analysis.\n        *   Wait, the rule says \"If the groups or dimensions are then used in a regression, list both\". Here, the qualitative patterns *informed* the coding for the quantitative analysis.\n        *   Actually, the authors say: \"This combination of methods—sequential case analysis plus quantification—has become commonplace...\".\n        *   Let's evaluate `document_or_content_analysis` again. They are interpreting transcripts. Transcripts are texts.\n        *   But wait, is Conversation Analysis \"document analysis\"? CA is an analysis of *interaction* through the medium of transcripts.\n        *   Let's check if CA is listed under \"Other\" commonly in these datasets. It often is.\n        *   Let's compare with `document_or_content_analysis`. \"The researchers themselves read and interpret existing documents... without quantitative analysis\". The \"without quantitative analysis\" part is tricky. The qualitative *phase* was without quantitative analysis, but the paper *as a whole* has it.\n        *   Actually, the prompt says: \"If the paper uses two or more methods, list them all\".\n        *   The qualitative part: \"each question was examined for its design features, sequential placement, and subsequent uptake.\" This is sequential analysis/CA.\n        *   The quantitative part: \"subjected to statistical measures of frequency and association.\" This is `descriptive_quantitative`.\n        *   Is CA `document_or_content_analysis`? Content analysis usually refers to counting themes or interpreting meanings in texts. CA refers to the structural organization of interaction. They are different. I will use `other` for \"conversation analysis\".\n\n    *   *Wait*, let's re-read the `document_or_content_analysis` label: \"the researchers themselves read and interpret existing documents, historical records, texts, images or media, without quantitative analysis\".\n    *   This \"without quantitative analysis\" part might be meant to distinguish it from `computational_text_analysis` or `observational_regression` on coded text.\n    *   But the authors *do* provide quantitative results (Chi-squares).\n    *   If I list `descriptive_quantitative`, I cannot list it together with another quantitative method, but I *can* list it with qualitative methods.\n    *   Is Conversation Analysis a \"qualitative interview\"? No. \"Ethnography\"? No. \"Document/Content analysis\"? It's the closest if we consider transcripts as documents, but CA is distinct. I will go with `other`: \"conversation analysis\".\n\n    *   *Causal Claims check:*\n        *   Keywords search: \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"The contrasting orientation toward problematicity in voir dire is compatible with the courtroom context... it fits the immediate sequential context...\" (No)\n        *   \"the circumstance is in the subject position and is thus treated as the causal factor\" (Here, the author is describing how the *judge* treats the circumstance, not claiming a causal finding of their own).\n        *   \"Would your experience with law enforcement cause you any misgivings...?\" (Quote from a judge, not the authors).\n        *   \"the circumstance as the causal factor that will 'bias you' in (18)\" (Again, describing the grammar of the judge's question).\n        *   \"The causal factor\" - let's look for the authors claiming X causes Y.\n        *   \"demonstrate that these patterns are accountable as efforts to balance two overarching social norms\" (\"Accountable as\" is an explanation, but not necessarily a \"causal claim\" as defined by the rules).\n        *   Rule: \"use only other words that suggest causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because, without one of the four designs above... It is 0\".\n        *   Looking for \"identify\", \"estimate\", \"test the effect/impact\" using Exp, DiD, IV, RD.\n        *   They use Chi-squares and CA. No Exp, DiD, IV, or RD.\n        *   They do not use the word \"cause\" or \"causal\" to describe their own findings.\n        *   Conclusion: `causal_claim`: 0.\n\n    *   *Method 1:* Conversation Analysis.\n        *   Label: `other`.\n        *   Other name: \"conversation analysis\".\n        *   Other kind: \"qualitative\".\n        *   Quote: \"Our methods began with context-sensitive case analysis in the conversation analytic tradition.\"\n    *   *Method 2:* Descriptive Quantitative.\n        *   Label: `descriptive_quantitative`.\n        *   Quote: \"Patterns emerging from the case analyses then suggested features to be coded systematically across the database and subjected to statistical measures of frequency and association.\" (Or better: a reference to the tables/chi-squares). Let's use: \"Patterns emerging from the case analyses then suggested features to be coded systematically across the database and subjected to statistical measures of frequency and association.\"\n\n    *   *Main method first:* The paper explicitly says \"This combination of methods—sequential case analysis plus quantification\". CA is the starting point and the framing. I'll put CA first.\n\n    *   *Wait*, let me double-check the `document_or_content_analysis` label one more time. \"the researchers themselves read and interpret existing documents... texts... without quantitative analysis\". Since they *did* quantitative analysis, maybe I shouldn't use this label for the qualitative part anyway? No, the rule says \"If the paper uses two or more methods, list them all\". The qualitative part was a separate phase. However, CA is so distinct from \"content analysis\" that `other` is safer.\n\n    *   *Checking the \"without quantitative analysis\" part of `document_or_content_analysis` again:* \"the researchers themselves read and interpret existing documents... without quantitative analysis\". This likely means the *method itself* (the way they interpret the document) doesn't use quantitative tools. CA is qualitative. But the paper as a whole uses quantitative tools. This is a common ambiguity. I will stick with `other` for \"conversation analysis\" because \"content analysis\" is a specific, different sociology method.\n\n    *   *Causal check again:*\n        *   \"...the circumstance is in the subject position and is thus treated as the causal factor that will 'bias you' in (18)...\" -> This is the authors interpreting the *judge's* language.\n        *   \"...the judge’s initial bias-targeted question spotlights the circumstance as subject/agent... But after the juror expresses pessimism... the follow-up question... shifting the spotlight from circumstance to juror\" -> No causal claim here.\n        *   No \"causal\" or \"cause\" used for their findings.\n        *   `causal_claim`: 0.\n\n    *   *Method 1:* `other`, \"conversation analysis\", \"qualitative\", \"Our methods began with context-sensitive case analysis in the conversation analytic tradition.\"\n    *   *Method 2:* `descriptive_quantitative`, \"\", \"\", \"Patterns emerging from the case analyses then suggested features to be coded systematically across the database and subjected to statistical measures of frequency and association.\"\n\n    *   *Self-Correction on `descriptive_quantitative`:*\n        Rule: \"never list it together with another quantitative method, but it can be listed with qualitative methods\".\n        Is CA quantitative? No. So this is fine.\n\n    *   *Wait*, one more look at the quantitative analysis. They use Chi-square tests.\n        \"Chi-square tests were run on the main variables of interest, excluding the mixed/unclear category to set a higher bar for significance.\" (Note 5).\n        This is definitely `descriptive_quantitative`.\n\n    *   *Final check on `causal_claim`:*\n        \"demonstrate that these patterns are accountable as efforts to balance two overarching social norms\"\n        \"accountable as\" $\\neq$ \"causes\".\n        `causal_claim`: 0.\n\n    *   *Wait*, one last check on the label `document_or_content_analysis`.\n        CA is often grouped under \"document analysis\" in broad schemes, but \"Content Analysis\" specifically usually means counting or coding themes. The authors *did* code themes for the quant part.\n        Actually, let's look at the first phase: \"each question was examined for its design features, sequential placement, and subsequent uptake.\" This is sequential analysis.\n        I'll stick with `other`: \"conversation analysis\".",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18757,
+   "completion_tokens": 3366,
+   "total_tokens": 22123,
+   "cost": 0.00406779,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00406779,
+    "upstream_inference_prompt_cost": 0.00272139,
+    "upstream_inference_completions_cost": 0.0013464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3176,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

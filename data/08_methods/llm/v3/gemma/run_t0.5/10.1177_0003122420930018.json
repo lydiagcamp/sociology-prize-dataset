@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0003122420930018",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "b01a2c174845206e6c351df97733764058f0c2f4810c01671a2945bbe5a4365b",
+ "sent_at_utc": "2026-12-27T17:50:37+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798393812-sAfKGmAYeoslcSTHXVfW",
+  "object": "chat.completion",
+  "created": 1798393812,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"The authors use employer fixed effects, but since the data is cross-sectional (not observed repeatedly over time), it is classified as observational_regression rather than panel_fixed_effects.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"What Explains Racial/Ethnic Inequality in Job Quality in the Service Sector?\"). I also need to determine if a causal claim is made and the basis for that claim.\n\n    *   *Data Source:* \"The Shift Project\" (survey data from retail/food-service workers, matched employer-employee data).\n    *   *Analytic Approach (Quantitative):*\n        *   Linear probability models (regressions).\n        *   Employer fixed-effects: \"To account for this sorting in our models, we introduce a set of employer fixed-effects that isolate within-firm variation from between-firm variation.\"\n        *   Oaxaca-Blinder decomposition: \"we next conduct an Oaxaca-Blinder decomposition of the racial/ethnic gap.\"\n        *   Descriptive statistics: \"Table 1 presents descriptive statistics...\"\n    *   *Specific Methods check against labels:*\n        *   `observational_regression`: Yes, they use linear probability models to regress job quality on race/ethnicity and other controls.\n        *   `panel_fixed_effects`: The paper uses \"employer fixed-effects\". However, the rule for `panel_fixed_effects` says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". In this paper, the units are workers nested within firms. They are *not* observing the same workers over time (it's cross-sectional survey data from 2017-2019). They are using *entity* fixed effects (firms) to control for between-firm variation. This is a common use of fixed effects in matched employer-employee data, but it's not a *panel* (longitudinal) design. Therefore, it falls under `observational_regression`.\n        *   `difference_in_differences`: No.\n        *   `instrumental_variable`: No.\n        *   `regression_discontinuity`: No.\n        *   `experiment`: No.\n        *   `network_analysis`: No.\n        *   `computational_text_analysis`: No.\n        *   `cluster_or_dimension_analysis`: No.\n        *   `simulation`: No.\n        *   `descriptive_quantitative`: They report descriptive statistics (Table 1), but they also report regressions. The rule says: \"never list it together with another quantitative method\". So, I omit `descriptive_quantitative`.\n\n    *   *Causal Claim Analysis:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for design-based claims: \"identify the effect/impact of X using [experiment, DiD, IV, RD]\".\n        *   Scanning the text:\n            *   \"The unexplained portion of the racial/ethnic gap in canceled shifts is potentially due to normative in-group bias...\" (not a causal claim).\n            *   \"Our results provide novel empirical evidence that firm-level sorting and intra-organizational dynamics help explain labor market inequalities...\" (use of \"explain\" is listed as *not* counting as a causal claim unless the design is specific).\n            *   \"Methodological approaches such as experimental audit studies allow for causal estimation of a discrimination effect, but a non-experimental approach such as ours does not allow a precise sizing of the role of discrimination.\" -> This is an explicit admission that they are *not* making a causal claim.\n            *   \"The persistence of racial/ethnic disparities in job quality after accounting for explanatory variables provides some evidence of direct discrimination.\" (suggestive, but not a causal claim by the rules).\n            *   \"we cannot determine the extent to which discrimination or bias earlier in the life course led to observed levels of human capital.\" (denial of causal link).\n\n    *   *Conclusion on Causal Claim:* `causal_claim`: 0.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"\n    *   Causal Claim: 0.\n\n    *   Did I miss any other methods?\n        *   Oaxaca-Blinder decomposition is a specific type of regression analysis used to partition gaps. It falls under `observational_regression`.\n        *   Employer fixed effects are used. As established, this is not a panel (longitudinal) study, so it's not `panel_fixed_effects`.\n    *   Did I include descriptive quantitative? No, because regressions are present.\n    *   Is it a theory paper? No, it has empirical results.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"What Explains Racial/Ethnic Inequality in Job Quality in the Service Sector?\"). I also need to determine if a causal claim is made and the basis for that claim.\n\n    *   *Data Source:* \"The Shift Project\" (survey data from retail/food-service workers, matched employer-employee data).\n    *   *Analytic Approach (Quantitative):*\n        *   Linear probability models (regressions).\n        *   Employer fixed-effects: \"To account for this sorting in our models, we introduce a set of employer fixed-effects that isolate within-firm variation from between-firm variation.\"\n        *   Oaxaca-Blinder decomposition: \"we next conduct an Oaxaca-Blinder decomposition of the racial/ethnic gap.\"\n        *   Descriptive statistics: \"Table 1 presents descriptive statistics...\"\n    *   *Specific Methods check against labels:*\n        *   `observational_regression`: Yes, they use linear probability models to regress job quality on race/ethnicity and other controls.\n        *   `panel_fixed_effects`: The paper uses \"employer fixed-effects\". However, the rule for `panel_fixed_effects` says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". In this paper, the units are workers nested within firms. They are *not* observing the same workers over time (it's cross-sectional survey data from 2017-2019). They are using *entity* fixed effects (firms) to control for between-firm variation. This is a common use of fixed effects in matched employer-employee data, but it's not a *panel* (longitudinal) design. Therefore, it falls under `observational_regression`.\n        *   `difference_in_differences`: No.\n        *   `instrumental_variable`: No.\n        *   `regression_discontinuity`: No.\n        *   `experiment`: No.\n        *   `network_analysis`: No.\n        *   `computational_text_analysis`: No.\n        *   `cluster_or_dimension_analysis`: No.\n        *   `simulation`: No.\n        *   `descriptive_quantitative`: They report descriptive statistics (Table 1), but they also report regressions. The rule says: \"never list it together with another quantitative method\". So, I omit `descriptive_quantitative`.\n\n    *   *Causal Claim Analysis:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for design-based claims: \"identify the effect/impact of X using [experiment, DiD, IV, RD]\".\n        *   Scanning the text:\n            *   \"The unexplained portion of the racial/ethnic gap in canceled shifts is potentially due to normative in-group bias...\" (not a causal claim).\n            *   \"Our results provide novel empirical evidence that firm-level sorting and intra-organizational dynamics help explain labor market inequalities...\" (use of \"explain\" is listed as *not* counting as a causal claim unless the design is specific).\n            *   \"Methodological approaches such as experimental audit studies allow for causal estimation of a discrimination effect, but a non-experimental approach such as ours does not allow a precise sizing of the role of discrimination.\" -> This is an explicit admission that they are *not* making a causal claim.\n            *   \"The persistence of racial/ethnic disparities in job quality after accounting for explanatory variables provides some evidence of direct discrimination.\" (suggestive, but not a causal claim by the rules).\n            *   \"we cannot determine the extent to which discrimination or bias earlier in the life course led to observed levels of human capital.\" (denial of causal link).\n\n    *   *Conclusion on Causal Claim:* `causal_claim`: 0.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"\n    *   Causal Claim: 0.\n\n    *   Did I miss any other methods?\n        *   Oaxaca-Blinder decomposition is a specific type of regression analysis used to partition gaps. It falls under `observational_regression`.\n        *   Employer fixed effects are used. As established, this is not a panel (longitudinal) study, so it's not `panel_fixed_effects`.\n    *   Did I include descriptive quantitative? No, because regressions are present.\n    *   Is it a theory paper? No, it has empirical results.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 34714,
+   "completion_tokens": 1148,
+   "total_tokens": 35862,
+   "cost": 0.0056663,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0056663,
+    "upstream_inference_prompt_cost": 0.0052071,
+    "upstream_inference_completions_cost": 0.0004592
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1003,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_00031224221110535",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "e9b84dabb8d3f23733215296e4bfaba30f7663d7c982e83c6d283cdec9ef9e53",
+ "sent_at_utc": "2026-12-27T18:00:55+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394430-j03lCYgdwrGWLhK3x9m3",
+  "object": "chat.completion",
+  "created": 1798394430,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"This analysis draws on semi-structured, in-depth interviews with 50 U.S. servicewomen conducted from 2014 to 2019.\"}, {\"label\": \"descriptive_quantitative\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Most of the servicewomen I spoke with (N = 47 out of 50) discussed harassment (sexual, gender, and bureaucratic) during their military careers (see Table 2).\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Task: Classify research methods and causal claims of a sociology article.\n    *   Input: Full text of the \"KEY PAPER\".\n    *   Output: JSON format.\n\n    *   *Abstract:* Mentions \"in-depth interviews with 50 U.S. servicewomen\".\n    *   *Methods Section:*\n        *   \"This analysis draws on semi-structured, in-depth interviews with 50 U.S. servicewomen conducted from 2014 to 2019.\"\n        *   \"I recruited participants using convenience sampling...\"\n        *   \"Using 'constructivist grounded theory' (Charmaz 2000), I analyzed data to understand participants’ meanings about their experiences.\"\n        *   \"Transcripts were hand-coded and searched line-by-line to identify patterns...\"\n    *   *Results:* The paper presents qualitative findings based on these interviews, including some descriptive counts (e.g., \"N = 47 out of 50 discussed harassment\", \"59 percent experienced elevated sexual harassment\").\n    *   *Method check:*\n        *   `qualitative_interviews`: Yes.\n        *   `descriptive_quantitative`: The paper reports percentages and counts (Table 2, Table 3), but these are based on the interview sample. The rules say: \"never list it together with another quantitative method, but it can be listed with qualitative methods.\" However, the *main* method is qualitative interviews. The percentages are just summarizing the interview data. Usually, in these classifications, if the quantitative part is just descriptive summaries of a qualitative sample, it's still primarily `qualitative_interviews`. Let's re-read the `descriptive_quantitative` definition: \"counts, percentages... are the only quantitative results, and the authors report no regression results\". This paper reports no regressions. It reports counts/percentages. So `descriptive_quantitative` *could* be listed alongside `qualitative_interviews`.\n        *   Wait, the rules say: \"descriptive_quantitative: counts, percentages... are the only quantitative results... never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n        *   Let's look at the results again. Table 2 and Table 3 are counts/percentages. This fits `descriptive_quantitative`.\n\n    *   *Causal Claim Search:*\n        *   Keywords: \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" + design (experiment, DiD, IV, RD).\n    *   *Scanning text:*\n        *   \"This article explains why servicemen escalate harassment...\" (Not \"cause\").\n        *   \"I argue that men impose gendered and sexualized meanings... to limit women’s organizational inclusion.\" (Argument/theory).\n        *   \"I demonstrate how the specific ways gender is embedded in an organization shapes patterns of harassment and exclusion.\" (Shapes = not causal per rules).\n        *   \"I outline a feminization process that explains when and why incidents of workplace harassment escalate.\" (Explains = not causal per rules).\n        *   \"pregnancy 'caused a lot of trouble'\" (This is a quote from a participant, Rebecca, not the author's claim about the findings).\n        *   \"I show that in the hyper-masculine military space, associations with femininity are denigrated as a way for servicemen to enact their own masculinity.\" (Show/way = not causal per rules).\n        *   \"The concept of femininity anchors can explain why pregnancy triggers enhanced harassment...\" (Explain = not causal per rules).\n    *   *Verdict on Causal Claim:*\n        *   The author uses words like \"explain\", \"shapes\", \"triggers\", \"leads to\".\n        *   The rules explicitly state: \"It is 0 when the authors: use only other words that suggest causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because, without one of the four designs above\".\n        *   The design is qualitative interviews, not one of the four causal designs.\n        *   No use of \"cause\" or \"causal\" to describe their own findings.\n        *   `causal_claim`: 0.\n\n    *   `methods`:\n        1.  `qualitative_interviews`: \"This analysis draws on semi-structured, in-depth interviews with 50 U.S. servicewomen conducted from 2014 to 2019.\"\n        2.  `descriptive_quantitative`: \"Most of the servicewomen I spoke with (N = 47 out of 50) discussed harassment (sexual, gender, and bureaucratic) during their military careers (see Table 2).\" (This shows counts/percentages as results).\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *   Rule 1: Report every method. (Interviews and descriptive stats).\n    *   Rule 3: Main method first. (Interviews).\n    *   Rule 5: Labels. (`qualitative_interviews`, `descriptive_quantitative`).\n    *   Causal claim rules: \"explain\" and \"shapes\" are explicitly listed as 0.\n\n    *   Method 1: `qualitative_interviews`. Quote: \"This analysis draws on semi-structured, in-depth interviews with 50 U.S. servicewomen conducted from 2014 to 2019.\"\n    *   Method 2: `descriptive_quantitative`. Quote: \"Most of the servicewomen I spoke with (N = 47 out of 50) discussed harassment (sexual, gender, and bureaucratic) during their military careers (see Table 2).\"\n\n    *Self-Correction on `descriptive_quantitative`:* Does the author report quantitative results? Yes, Tables 2 and 3 and percentages in the text. Is it the *only* quantitative result? Yes. Is it listed with a qualitative method? Yes. This fits the definition.\n\n    *Causal claim check again:*\n    \"This article explains why servicemen escalate harassment...\" -> \"explains\" = 0.\n    \"I demonstrate how the specific ways gender is embedded in an organization shapes patterns of harassment and exclusion.\" -> \"shapes\" = 0.\n    \"pregnancy 'caused a lot of trouble'\" -> Participant quote, not author claim.\n    \"I argue that heterosexual dating, engagement, and pregnancy operate as 'femininity anchors' that tether women to emphasized femininity... These 'femininity anchors' weigh down women’s careers and can lead to sexual and nonsexual harassment\" -> \"lead to\" = 0.\n\n    Result: `causal_claim`: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Task: Classify research methods and causal claims of a sociology article.\n    *   Input: Full text of the \"KEY PAPER\".\n    *   Output: JSON format.\n\n    *   *Abstract:* Mentions \"in-depth interviews with 50 U.S. servicewomen\".\n    *   *Methods Section:*\n        *   \"This analysis draws on semi-structured, in-depth interviews with 50 U.S. servicewomen conducted from 2014 to 2019.\"\n        *   \"I recruited participants using convenience sampling...\"\n        *   \"Using 'constructivist grounded theory' (Charmaz 2000), I analyzed data to understand participants’ meanings about their experiences.\"\n        *   \"Transcripts were hand-coded and searched line-by-line to identify patterns...\"\n    *   *Results:* The paper presents qualitative findings based on these interviews, including some descriptive counts (e.g., \"N = 47 out of 50 discussed harassment\", \"59 percent experienced elevated sexual harassment\").\n    *   *Method check:*\n        *   `qualitative_interviews`: Yes.\n        *   `descriptive_quantitative`: The paper reports percentages and counts (Table 2, Table 3), but these are based on the interview sample. The rules say: \"never list it together with another quantitative method, but it can be listed with qualitative methods.\" However, the *main* method is qualitative interviews. The percentages are just summarizing the interview data. Usually, in these classifications, if the quantitative part is just descriptive summaries of a qualitative sample, it's still primarily `qualitative_interviews`. Let's re-read the `descriptive_quantitative` definition: \"counts, percentages... are the only quantitative results, and the authors report no regression results\". This paper reports no regressions. It reports counts/percentages. So `descriptive_quantitative` *could* be listed alongside `qualitative_interviews`.\n        *   Wait, the rules say: \"descriptive_quantitative: counts, percentages... are the only quantitative results... never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n        *   Let's look at the results again. Table 2 and Table 3 are counts/percentages. This fits `descriptive_quantitative`.\n\n    *   *Causal Claim Search:*\n        *   Keywords: \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" + design (experiment, DiD, IV, RD).\n    *   *Scanning text:*\n        *   \"This article explains why servicemen escalate harassment...\" (Not \"cause\").\n        *   \"I argue that men impose gendered and sexualized meanings... to limit women’s organizational inclusion.\" (Argument/theory).\n        *   \"I demonstrate how the specific ways gender is embedded in an organization shapes patterns of harassment and exclusion.\" (Shapes = not causal per rules).\n        *   \"I outline a feminization process that explains when and why incidents of workplace harassment escalate.\" (Explains = not causal per rules).\n        *   \"pregnancy 'caused a lot of trouble'\" (This is a quote from a participant, Rebecca, not the author's claim about the findings).\n        *   \"I show that in the hyper-masculine military space, associations with femininity are denigrated as a way for servicemen to enact their own masculinity.\" (Show/way = not causal per rules).\n        *   \"The concept of femininity anchors can explain why pregnancy triggers enhanced harassment...\" (Explain = not causal per rules).\n    *   *Verdict on Causal Claim:*\n        *   The author uses words like \"explain\", \"shapes\", \"triggers\", \"leads to\".\n        *   The rules explicitly state: \"It is 0 when the authors: use only other words that suggest causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because, without one of the four designs above\".\n        *   The design is qualitative interviews, not one of the four causal designs.\n        *   No use of \"cause\" or \"causal\" to describe their own findings.\n        *   `causal_claim`: 0.\n\n    *   `methods`:\n        1.  `qualitative_interviews`: \"This analysis draws on semi-structured, in-depth interviews with 50 U.S. servicewomen conducted from 2014 to 2019.\"\n        2.  `descriptive_quantitative`: \"Most of the servicewomen I spoke with (N = 47 out of 50) discussed harassment (sexual, gender, and bureaucratic) during their military careers (see Table 2).\" (This shows counts/percentages as results).\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *   Rule 1: Report every method. (Interviews and descriptive stats).\n    *   Rule 3: Main method first. (Interviews).\n    *   Rule 5: Labels. (`qualitative_interviews`, `descriptive_quantitative`).\n    *   Causal claim rules: \"explain\" and \"shapes\" are explicitly listed as 0.\n\n    *   Method 1: `qualitative_interviews`. Quote: \"This analysis draws on semi-structured, in-depth interviews with 50 U.S. servicewomen conducted from 2014 to 2019.\"\n    *   Method 2: `descriptive_quantitative`. Quote: \"Most of the servicewomen I spoke with (N = 47 out of 50) discussed harassment (sexual, gender, and bureaucratic) during their military careers (see Table 2).\"\n\n    *Self-Correction on `descriptive_quantitative`:* Does the author report quantitative results? Yes, Tables 2 and 3 and percentages in the text. Is it the *only* quantitative result? Yes. Is it listed with a qualitative method? Yes. This fits the definition.\n\n    *Causal claim check again:*\n    \"This article explains why servicemen escalate harassment...\" -> \"explains\" = 0.\n    \"I demonstrate how the specific ways gender is embedded in an organization shapes patterns of harassment and exclusion.\" -> \"shapes\" = 0.\n    \"pregnancy 'caused a lot of trouble'\" -> Participant quote, not author claim.\n    \"I argue that heterosexual dating, engagement, and pregnancy operate as 'femininity anchors' that tether women to emphasized femininity... These 'femininity anchors' weigh down women’s careers and can lead to sexual and nonsexual harassment\" -> \"lead to\" = 0.\n\n    Result: `causal_claim`: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 25017,
+   "completion_tokens": 1656,
+   "total_tokens": 26673,
+   "cost": 0.00432279,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00432279,
+    "upstream_inference_prompt_cost": 0.00366039,
+    "upstream_inference_completions_cost": 0.0006624
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1494,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

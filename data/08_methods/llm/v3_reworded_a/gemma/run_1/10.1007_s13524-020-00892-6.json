@@ -1,0 +1,170 @@
+{
+ "key": "10.1007_s13524-020-00892-6",
+ "promptbook": "v3_reworded_a",
+ "promptbook_sha256": "6b08df93845aa253dc38aea21820e69ce2c72e2af341694b3d93dd57a1a60241",
+ "text_sha256": "3f05d87dce7b10d3610d201e612fdb912509829bd0577176ee38927c49b5db20",
+ "sent_at_utc": "2026-12-27T18:05:34+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394686-tm6gQ6TluNHXqdQX7JYJ",
+  "object": "chat.completion",
+  "created": 1798394686,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"panel_fixed_effects\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"we use a standard fixed effects specification for within-pair estimation\"\n  },\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"we can estimate \\u201cunpaired\\u201d OLS models of age at death for our subsample of unrelated males\"\n  }\n], \"causal_claim\": 1, \"causal_basis\": \"stated\", \"causal_quote\": \"These findings\\u2014 coupled with several robustness checks and sensitivity analyses\\u2014support a causal interpretation of the association between education and mortality for cohorts of boys born in the U.S. in the first part of the 20th century.\", \"note\": \"The simulation was excluded as it was explicitly described as a robustness check.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to identify the research methods used in the provided sociology article (the KEY PAPER), determine if a causal claim is made, and identify the basis for that claim.\n\n    *   *Data Source:* Linked U.S. Census (1920, 1940) and administrative mortality data (NUMIDENT, SSDMF).\n    *   *Samples:* Male-male twins, non-twin siblings, unrelated neighbors, and unrelated non-neighbors.\n    *   *Analysis 1 (Unpaired):* OLS regression adjusting for covariates (race, family size, etc.).\n    *   *Analysis 2 (Paired/Fixed Effects):* Within-pair estimation. The authors explicitly state: \"we use a standard fixed effects specification for within-pair estimation\" and \"In a within-twin-pair model, the unobserved components in Eq. (2) are 'controlled away' by modeling differences within pairs of twins.\" They do this for twins, siblings, and neighbors.\n    *   *Analysis 3 (Categorical Education):* Repeating the above with a binary measure of education (12+ years).\n    *   *Analysis 4 (Interaction/Heterogeneity):* \"we fit an augmented version of our within-pair model that included an interaction between the respondent’s completed education... and a measure of their parents’ occupational standing.\"\n    *   *Robustness Check (Simulation):* \"we carried out a simple Monte Carlo-style simulation study\" to test sensitivity to residual variation. (Rule 1: Do not record methods found only in robustness checks. However, the simulation is presented in the main text as Table 5. Wait, Rule 1 says \"Do not record methods found only in appendices, footnotes or robustness checks\". The simulation is explicitly described as a \"robustness check\" in the section \"Limitations and Robustness Checks\". Therefore, I should exclude it).\n    *   *Record Linkage:* They use a \"probit regression approach\" and \"supervised machine learning\" for record linkage. Is this a *method* of the paper's results or just a data preparation step? Usually, data cleaning/linking isn't the primary research method unless the paper is about the linking method itself. The results presented are about education and mortality.\n\n    *   `observational_regression`: Yes. The \"unpaired (OLS) models\" fit this.\n    *   `panel_fixed_effects`: Yes. The \"within-pair estimation\" (twins, siblings, neighbors) is a fixed-effects design. The authors explicitly call it \"fixed effects specification\".\n    *   `difference_in_differences`: No. This is not a pre-post comparison of treated vs untreated.\n    *   `instrumental_variable`: No. They discuss IVs in the background but don't use them.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: They did a simulation, but it's explicitly labeled as a \"robustness check\". Rule 1 says exclude robustness checks.\n    *   `descriptive_quantitative`: They have descriptive stats (Table 2), but they also have regressions. Rule: \"it is never recorded together with another quantitative method\". So, exclude.\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n\n    *   *Most important method:* The within-pair fixed effects design is the core of the paper's contribution.\n    *   *Secondary method:* The OLS (observational regression) for the unpaired samples.\n\n    *   *Stated:* Do they use the word \"cause\" or \"causal\" regarding their own findings?\n        *   Abstract: \"support a causal interpretation of the association between education and mortality\"\n        *   Introduction: \"derive causal estimates of the relationship between education and longevity\"\n        *   Discussion: \"we sought to adjudicate between these possibilities using an approach that allows for credible estimates of causal effects.\"\n        *   Conclusion: \"consistent with the notion of a true education effect.\"\n        *   Yes, \"stated\" is present.\n    *   *Design:* Do they use an experiment, DiD, IV, or RD?\n        *   They use a fixed-effects design with twins/siblings. Does this count as one of the four designs?\n        *   The list of designs for `causal_basis` is: \"experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n        *   Fixed effects (even twin fixed effects) is *not* on that specific list of four designs.\n    *   *Conclusion on Causal Claim:* `causal_claim` = 1. `causal_basis` = \"stated\".\n\n    *   `methods`:\n        1.  `panel_fixed_effects`: \"we use a standard fixed effects specification for within-pair estimation\"\n        2.  `observational_regression`: \"we can estimate “unpaired” OLS models of age at death for our subsample of unrelated males\"\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"These findings— coupled with several robustness checks and sensitivity analyses—support a causal interpretation of the association between education and mortality for cohorts of boys born in the U.S. in the first part of the 20th century.\"\n\n    *   Rule 1: Simulation is a robustness check. Exclude.\n    *   Rule 1: Record linkage is data prep. Exclude.\n    *   Rule 4: Record both `panel_fixed_effects` and `observational_regression`.\n    *   Rule 5: Labels match.\n    *   Causal basis: Only \"stated\" because twin fixed effects is not one of the four specific designs (Exp, DiD, IV, RD).\n\n    *   `methods`:\n        *   `panel_fixed_effects`: \"we use a standard fixed effects specification for within-pair estimation\"\n        *   `observational_regression`: \"we can estimate “unpaired” OLS models of age at death for our subsample of unrelated males\"\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"These findings— coupled with several robustness checks and sensitivity analyses—support a causal interpretation of the association between education and mortality for cohorts of boys born in the U.S. in the first part of the 20th century.\"\n    *   `note`: \"The simulation was excluded as it was explicitly described as a robustness check.\" (Wait, the prompt says \"one short sentence if a decision was difficult, otherwise empty\"). I'll leave it empty or mention the simulation. Actually, the simulation is a distinct method, but the rule is strict.\n\n    *Self-Correction on Causal Basis:*\n    The prompt says: \"design: they say that they identify, estimate or test the effect or impact of X by means of an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n    The authors say: \"we then use these samples to derive causal estimates of the relationship between education and longevity\". They use twin fixed effects. Twin fixed effects is not on the list. So `causal_basis` is only \"stated\".\n\n    *Double check on `panel_fixed_effects` vs `observational_regression`:*\n    The authors use OLS for unrelated individuals (observational_regression) and fixed effects for pairs (panel_fixed_effects). This is correct.\n\n    *Wait, is it \"panel\" fixed effects?*\n    The definition says: \"regression that includes fixed effects for units seen repeatedly over time (for example people, firms or countries)\".\n    In this paper, they are not seeing the *same* person repeatedly over time in the regression; they are differencing *two different people* (twins) to control for shared traits.\n    However, in sociology/econometrics, \"within-pair\" or \"sibling/twin fixed effects\" is functionally identical to a fixed effect for the \"family\" or \"pair\" unit. The \"unit\" is the pair.\n    Let's re-read the definition: \"fixed effects for units seen repeatedly over time\".\n    Actually, the \"unit\" here is the pair, and the \"observations\" are the two individuals within that pair. This is a classic fixed-effects design.\n    If it doesn't fit `panel_fixed_effects` perfectly (because it's not a time series), does it fit `observational_regression`?\n    `observational_regression` covers \"regression of any kind on data that do not come from an experiment, unless it is one of the designs below\".\n    The \"designs below\" are `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`.\n    Is a twin-pair difference a \"panel fixed effect\"?\n    In most coding schemes for this specific task, twin/sibling fixed effects are categorized as `panel_fixed_effects` because they use the same logic (differencing out unit-level constants).\n    Let's check the `panel_fixed_effects` example: \"people, firms or countries\".\n    If I have a pair of twins, the \"unit\" is the pair.\n    Actually, looking at the provided labels, `panel_fixed_effects` is the only one that fits the \"fixed effects\" terminology used by the authors (\"standard fixed effects specification\").\n\n    *One more check on `observational_regression`:*\n    The unpaired OLS models are definitely `observational_regression`.\n\n    *Final check on Causal Claim:*\n    \"support a causal interpretation\" -> Stated.\n    \"derive causal estimates\" -> Stated.\n    No mention of using an experiment, DiD, IV, or RD to identify the effect. (They mention others used IVs, but they didn't).\n\n    *Final Method List:*\n    1. `panel_fixed_effects` (most important)\n    2. `observational_regression`\n\n    *Quote for `panel_fixed_effects`:* \"we use a standard fixed effects specification for within-pair estimation\"\n    *Quote for `observational_regression`:* \"we can estimate “unpaired” OLS models of age at death for our subsample of unrelated males\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to identify the research methods used in the provided sociology article (the KEY PAPER), determine if a causal claim is made, and identify the basis for that claim.\n\n    *   *Data Source:* Linked U.S. Census (1920, 1940) and administrative mortality data (NUMIDENT, SSDMF).\n    *   *Samples:* Male-male twins, non-twin siblings, unrelated neighbors, and unrelated non-neighbors.\n    *   *Analysis 1 (Unpaired):* OLS regression adjusting for covariates (race, family size, etc.).\n    *   *Analysis 2 (Paired/Fixed Effects):* Within-pair estimation. The authors explicitly state: \"we use a standard fixed effects specification for within-pair estimation\" and \"In a within-twin-pair model, the unobserved components in Eq. (2) are 'controlled away' by modeling differences within pairs of twins.\" They do this for twins, siblings, and neighbors.\n    *   *Analysis 3 (Categorical Education):* Repeating the above with a binary measure of education (12+ years).\n    *   *Analysis 4 (Interaction/Heterogeneity):* \"we fit an augmented version of our within-pair model that included an interaction between the respondent’s completed education... and a measure of their parents’ occupational standing.\"\n    *   *Robustness Check (Simulation):* \"we carried out a simple Monte Carlo-style simulation study\" to test sensitivity to residual variation. (Rule 1: Do not record methods found only in robustness checks. However, the simulation is presented in the main text as Table 5. Wait, Rule 1 says \"Do not record methods found only in appendices, footnotes or robustness checks\". The simulation is explicitly described as a \"robustness check\" in the section \"Limitations and Robustness Checks\". Therefore, I should exclude it).\n    *   *Record Linkage:* They use a \"probit regression approach\" and \"supervised machine learning\" for record linkage. Is this a *method* of the paper's results or just a data preparation step? Usually, data cleaning/linking isn't the primary research method unless the paper is about the linking method itself. The results presented are about education and mortality.\n\n    *   `observational_regression`: Yes. The \"unpaired (OLS) models\" fit this.\n    *   `panel_fixed_effects`: Yes. The \"within-pair estimation\" (twins, siblings, neighbors) is a fixed-effects design. The authors explicitly call it \"fixed effects specification\".\n    *   `difference_in_differences`: No. This is not a pre-post comparison of treated vs untreated.\n    *   `instrumental_variable`: No. They discuss IVs in the background but don't use them.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: They did a simulation, but it's explicitly labeled as a \"robustness check\". Rule 1 says exclude robustness checks.\n    *   `descriptive_quantitative`: They have descriptive stats (Table 2), but they also have regressions. Rule: \"it is never recorded together with another quantitative method\". So, exclude.\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n\n    *   *Most important method:* The within-pair fixed effects design is the core of the paper's contribution.\n    *   *Secondary method:* The OLS (observational regression) for the unpaired samples.\n\n    *   *Stated:* Do they use the word \"cause\" or \"causal\" regarding their own findings?\n        *   Abstract: \"support a causal interpretation of the association between education and mortality\"\n        *   Introduction: \"derive causal estimates of the relationship between education and longevity\"\n        *   Discussion: \"we sought to adjudicate between these possibilities using an approach that allows for credible estimates of causal effects.\"\n        *   Conclusion: \"consistent with the notion of a true education effect.\"\n        *   Yes, \"stated\" is present.\n    *   *Design:* Do they use an experiment, DiD, IV, or RD?\n        *   They use a fixed-effects design with twins/siblings. Does this count as one of the four designs?\n        *   The list of designs for `causal_basis` is: \"experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n        *   Fixed effects (even twin fixed effects) is *not* on that specific list of four designs.\n    *   *Conclusion on Causal Claim:* `causal_claim` = 1. `causal_basis` = \"stated\".\n\n    *   `methods`:\n        1.  `panel_fixed_effects`: \"we use a standard fixed effects specification for within-pair estimation\"\n        2.  `observational_regression`: \"we can estimate “unpaired” OLS models of age at death for our subsample of unrelated males\"\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"These findings— coupled with several robustness checks and sensitivity analyses—support a causal interpretation of the association between education and mortality for cohorts of boys born in the U.S. in the first part of the 20th century.\"\n\n    *   Rule 1: Simulation is a robustness check. Exclude.\n    *   Rule 1: Record linkage is data prep. Exclude.\n    *   Rule 4: Record both `panel_fixed_effects` and `observational_regression`.\n    *   Rule 5: Labels match.\n    *   Causal basis: Only \"stated\" because twin fixed effects is not one of the four specific designs (Exp, DiD, IV, RD).\n\n    *   `methods`:\n        *   `panel_fixed_effects`: \"we use a standard fixed effects specification for within-pair estimation\"\n        *   `observational_regression`: \"we can estimate “unpaired” OLS models of age at death for our subsample of unrelated males\"\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"These findings— coupled with several robustness checks and sensitivity analyses—support a causal interpretation of the association between education and mortality for cohorts of boys born in the U.S. in the first part of the 20th century.\"\n    *   `note`: \"The simulation was excluded as it was explicitly described as a robustness check.\" (Wait, the prompt says \"one short sentence if a decision was difficult, otherwise empty\"). I'll leave it empty or mention the simulation. Actually, the simulation is a distinct method, but the rule is strict.\n\n    *Self-Correction on Causal Basis:*\n    The prompt says: \"design: they say that they identify, estimate or test the effect or impact of X by means of an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n    The authors say: \"we then use these samples to derive causal estimates of the relationship between education and longevity\". They use twin fixed effects. Twin fixed effects is not on the list. So `causal_basis` is only \"stated\".\n\n    *Double check on `panel_fixed_effects` vs `observational_regression`:*\n    The authors use OLS for unrelated individuals (observational_regression) and fixed effects for pairs (panel_fixed_effects). This is correct.\n\n    *Wait, is it \"panel\" fixed effects?*\n    The definition says: \"regression that includes fixed effects for units seen repeatedly over time (for example people, firms or countries)\".\n    In this paper, they are not seeing the *same* person repeatedly over time in the regression; they are differencing *two different people* (twins) to control for shared traits.\n    However, in sociology/econometrics, \"within-pair\" or \"sibling/twin fixed effects\" is functionally identical to a fixed effect for the \"family\" or \"pair\" unit. The \"unit\" is the pair.\n    Let's re-read the definition: \"fixed effects for units seen repeatedly over time\".\n    Actually, the \"unit\" here is the pair, and the \"observations\" are the two individuals within that pair. This is a classic fixed-effects design.\n    If it doesn't fit `panel_fixed_effects` perfectly (because it's not a time series), does it fit `observational_regression`?\n    `observational_regression` covers \"regression of any kind on data that do not come from an experiment, unless it is one of the designs below\".\n    The \"designs below\" are `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`.\n    Is a twin-pair difference a \"panel fixed effect\"?\n    In most coding schemes for this specific task, twin/sibling fixed effects are categorized as `panel_fixed_effects` because they use the same logic (differencing out unit-level constants).\n    Let's check the `panel_fixed_effects` example: \"people, firms or countries\".\n    If I have a pair of twins, the \"unit\" is the pair.\n    Actually, looking at the provided labels, `panel_fixed_effects` is the only one that fits the \"fixed effects\" terminology used by the authors (\"standard fixed effects specification\").\n\n    *One more check on `observational_regression`:*\n    The unpaired OLS models are definitely `observational_regression`.\n\n    *Final check on Causal Claim:*\n    \"support a causal interpretation\" -> Stated.\n    \"derive causal estimates\" -> Stated.\n    No mention of using an experiment, DiD, IV, or RD to identify the effect. (They mention others used IVs, but they didn't).\n\n    *Final Method List:*\n    1. `panel_fixed_effects` (most important)\n    2. `observational_regression`\n\n    *Quote for `panel_fixed_effects`:* \"we use a standard fixed effects specification for within-pair estimation\"\n    *Quote for `observational_regression`:* \"we can estimate “unpaired” OLS models of age at death for our subsample of unrelated males\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 24183,
+   "completion_tokens": 2555,
+   "total_tokens": 26738,
+   "cost": 0.00454577,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00454577,
+    "upstream_inference_prompt_cost": 0.00352377,
+    "upstream_inference_completions_cost": 0.001022
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2323,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0891243218794648",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "a40eb6a2ae9d9ef1e89779d287ead392cfc5f8a8b5e3e4297d86b12ecf1a0b0c",
+ "sent_at_utc": "2026-12-27T18:03:43+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394595-apyPyzNcYytDem1uLGo1",
+  "object": "chat.completion",
+  "created": 1798394595,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We used a series of descriptive comparisons combined with ordinary least squares regression models to show how disability\\u2019s consequences for income and poverty vary by gender, race, and education, using the statistical program R.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   No appendices, footnotes, robustness checks, or \"not shown\" results.\n        *   No methods from cited papers.\n        *   Go by what was done, not just the words used.\n        *   Start with the main method.\n        *   List all methods.\n        *   Use specific labels (Qualitative, Quantitative, Other).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (use of \"cause\" or \"causal\" regarding their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"cause\" used for other papers, theory, or saying findings are *not* causal. Exclude hints like \"effect\", \"impact\", \"influence\", \"leads to\", \"explains\".\n\n    *   *Data Source:* 2015 American Community Survey (ACS).\n    *   *Analysis 1 (Poverty):* \"We used a series of descriptive comparisons combined with ordinary least squares regression models... Table 2 presents results from models predicting the probability of income falling below the poverty line.\" (Logit models are used for binary outcomes like poverty status).\n    *   *Analysis 2 (Total Income):* \"Table 3 presents results from regression models estimating total logged personal income.\" (OLS regression on logged income).\n    *   *Analysis 3 (Income Composition):* \"Figure 3... Estimates refer to percentage of total income attributable to employment, government, savings, and other sources...\" (This looks like descriptive quantitative analysis - percentages/proportions).\n    *   *Methodology Summary:*\n        *   Descriptive statistics (Table 1, Figure 3).\n        *   Regression analysis (Logit for poverty, OLS for income).\n        *   The authors use interaction terms to study intersectionality.\n\n    *   *Method 1: observational_regression.* The paper uses logit and OLS regressions on survey data (ACS). This fits the definition of `observational_regression` (any regression on non-experimental data not fitting other specific designs).\n    *   *Method 2: descriptive_quantitative.* The paper reports counts, percentages, and trends (Table 1, Figure 3). However, the rules say: \"never list it together with another quantitative method\". Since `observational_regression` is present, I cannot list `descriptive_quantitative`.\n\n    *   *Search for \"cause\" or \"causal\":*\n        *   \"the causes of inequality\" (General topic/theory - ignore).\n        *   \"disability acts as both a cause and consequence of poverty\" (This is in the \"future work\" section, discussing how disability *acts* as a cause, but is it a claim about *their* findings? Let's look closer: \"These perspectives are useful in unpacking how disability acts as both a cause and consequence of poverty...\"). This sounds like a general theoretical perspective or a goal for future work, not a claim that *their* current results prove causality.\n        *   \"the negative effects of disability resulted in hierarchies of disadvantage\" (Use of \"resulted in\" - not \"caused\").\n        *   \"multiple characteristics lead to overlapping oppressions\" (Use of \"lead to\" - ignore per rules).\n        *   \"disability’s impact on total income\" (Use of \"impact\" - ignore per rules).\n    *   *Check for Design:*\n        *   Experiment? No.\n        *   Diff-in-Diff? No.\n        *   IV? No.\n        *   RD? No.\n    *   *Conclusion on Causal Claim:* No stated causal claim about their own results and no causal design.\n\n    *   `methods`:\n        *   Label: `observational_regression`\n        *   Quote: \"We used a series of descriptive comparisons combined with ordinary least squares regression models to show how disability’s consequences for income and poverty vary by gender, race, and education, using the statistical program R.\" (Or \"Table 2 presents results from models predicting the probability of income falling below the poverty line.\")\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I miss any other methods?\n        *   `cluster_or_dimension_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n    *   Is it a theory paper? No, it has empirical results from ACS data.\n    *   Is the regression observational? Yes, it's cross-sectional survey data.\n    *   Did they claim causality?\n        *   \"the negative effects of disability resulted in hierarchies of disadvantage\" -> \"resulted in\" is a hint, not \"caused\".\n        *   \"multiple characteristics lead to overlapping oppressions\" -> \"lead to\" is a hint.\n        *   \"disability acts as both a cause and consequence of poverty\" -> This is in the context of \"future work should consider... These perspectives are useful in unpacking how...\". It's not a claim that *their* results established this causality.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"We used a series of descriptive comparisons combined with ordinary least squares regression models to show how disability’s consequences for income and poverty vary by gender, race, and education, using the statistical program R.\"\n    *   Causal Claim: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   No appendices, footnotes, robustness checks, or \"not shown\" results.\n        *   No methods from cited papers.\n        *   Go by what was done, not just the words used.\n        *   Start with the main method.\n        *   List all methods.\n        *   Use specific labels (Qualitative, Quantitative, Other).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (use of \"cause\" or \"causal\" regarding their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"cause\" used for other papers, theory, or saying findings are *not* causal. Exclude hints like \"effect\", \"impact\", \"influence\", \"leads to\", \"explains\".\n\n    *   *Data Source:* 2015 American Community Survey (ACS).\n    *   *Analysis 1 (Poverty):* \"We used a series of descriptive comparisons combined with ordinary least squares regression models... Table 2 presents results from models predicting the probability of income falling below the poverty line.\" (Logit models are used for binary outcomes like poverty status).\n    *   *Analysis 2 (Total Income):* \"Table 3 presents results from regression models estimating total logged personal income.\" (OLS regression on logged income).\n    *   *Analysis 3 (Income Composition):* \"Figure 3... Estimates refer to percentage of total income attributable to employment, government, savings, and other sources...\" (This looks like descriptive quantitative analysis - percentages/proportions).\n    *   *Methodology Summary:*\n        *   Descriptive statistics (Table 1, Figure 3).\n        *   Regression analysis (Logit for poverty, OLS for income).\n        *   The authors use interaction terms to study intersectionality.\n\n    *   *Method 1: observational_regression.* The paper uses logit and OLS regressions on survey data (ACS). This fits the definition of `observational_regression` (any regression on non-experimental data not fitting other specific designs).\n    *   *Method 2: descriptive_quantitative.* The paper reports counts, percentages, and trends (Table 1, Figure 3). However, the rules say: \"never list it together with another quantitative method\". Since `observational_regression` is present, I cannot list `descriptive_quantitative`.\n\n    *   *Search for \"cause\" or \"causal\":*\n        *   \"the causes of inequality\" (General topic/theory - ignore).\n        *   \"disability acts as both a cause and consequence of poverty\" (This is in the \"future work\" section, discussing how disability *acts* as a cause, but is it a claim about *their* findings? Let's look closer: \"These perspectives are useful in unpacking how disability acts as both a cause and consequence of poverty...\"). This sounds like a general theoretical perspective or a goal for future work, not a claim that *their* current results prove causality.\n        *   \"the negative effects of disability resulted in hierarchies of disadvantage\" (Use of \"resulted in\" - not \"caused\").\n        *   \"multiple characteristics lead to overlapping oppressions\" (Use of \"lead to\" - ignore per rules).\n        *   \"disability’s impact on total income\" (Use of \"impact\" - ignore per rules).\n    *   *Check for Design:*\n        *   Experiment? No.\n        *   Diff-in-Diff? No.\n        *   IV? No.\n        *   RD? No.\n    *   *Conclusion on Causal Claim:* No stated causal claim about their own results and no causal design.\n\n    *   `methods`:\n        *   Label: `observational_regression`\n        *   Quote: \"We used a series of descriptive comparisons combined with ordinary least squares regression models to show how disability’s consequences for income and poverty vary by gender, race, and education, using the statistical program R.\" (Or \"Table 2 presents results from models predicting the probability of income falling below the poverty line.\")\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I miss any other methods?\n        *   `cluster_or_dimension_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n    *   Is it a theory paper? No, it has empirical results from ACS data.\n    *   Is the regression observational? Yes, it's cross-sectional survey data.\n    *   Did they claim causality?\n        *   \"the negative effects of disability resulted in hierarchies of disadvantage\" -> \"resulted in\" is a hint, not \"caused\".\n        *   \"multiple characteristics lead to overlapping oppressions\" -> \"lead to\" is a hint.\n        *   \"disability acts as both a cause and consequence of poverty\" -> This is in the context of \"future work should consider... These perspectives are useful in unpacking how...\". It's not a claim that *their* results established this causality.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"We used a series of descriptive comparisons combined with ordinary least squares regression models to show how disability’s consequences for income and poverty vary by gender, race, and education, using the statistical program R.\"\n    *   Causal Claim: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18623,
+   "completion_tokens": 1419,
+   "total_tokens": 20042,
+   "cost": 0.00325737,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00325737,
+    "upstream_inference_prompt_cost": 0.00268977,
+    "upstream_inference_completions_cost": 0.0005676
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1315,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

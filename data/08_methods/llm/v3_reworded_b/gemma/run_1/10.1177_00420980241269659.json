@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_00420980241269659",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "e1e0bd5ab67dc78883f8e472188924ca65f9a2cb9f0a1189db084bd837f9ec02",
+ "sent_at_utc": "2026-12-27T18:14:09+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395173-UtiYR1lBqJRJxNhgm0gH",
+  "object": "chat.completion",
+  "created": 1798395173,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"descriptive_quantitative\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"To find rates of informality at the city level and across occupations in Sierra Leone, statistical software was used to run various cross-tabulations with data compiled in the 2014 Sierra Leone Labor Force Survey conducted by Statistics Sierra Leone (2014).\"\n  },\n  {\n    \"label\": \"ethnography\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"The impetus for this work, and the foundation of many of its insights, draws upon ethnographic/participant observation fieldwork undertaken with informal workers in both Freetown and Mexico City sporadically between 2015 and 2023.\"\n  },\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"I have arranged an interview with a diamond mining middleman.\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used by the key paper and reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not just the words used.\n        *   Start with the main method.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal.\n        *   Exclude: Words like \"effect\", \"impact\", \"influence\", \"leads to\", \"shapes\", \"explains\" unless the design is one of the four specific ones.\n\n    *   *Abstract:* Mentions \"comparative analysis of the urban labour regimes of Freetown... and Mexico City\". Argues that location in the global capitalist system \"determines\" the nature of informal economies.\n    *   *Introduction:* \"This article is a comparative case study of two cities.\"\n    *   *Methodology:*\n        *   \"The impetus for this work... draws upon ethnographic/participant observation fieldwork undertaken with informal workers in both Freetown and Mexico City sporadically between 2015 and 2023.\" -> This sounds like `ethnography`.\n        *   \"However, the bulk of the comparison in this article draws upon statistical data from municipal, national and international governmental institutions.\"\n        *   \"This investigation draws heavily on quantitative labour and economic data compiled by the ILO... WIEGO, the World Bank, the Mexican and Mexico City governments and the Sierra Leonean government.\"\n        *   \"The fruit of this labour is available via the four tables created for and included in this investigation; the conclusions in this article are drawn from the empirical evidence offered by these comparisons.\"\n        *   \"To find rates of informality at the city level and across occupations in Sierra Leone, statistical software was used to run various cross-tabulations with data compiled in the 2014 Sierra Leone Labor Force Survey...\" -> This is `descriptive_quantitative`.\n        *   \"To disaggregate data according to economic sectors, data was cross-tabulated according to economic sector definitions...\" -> Still `descriptive_quantitative`.\n    *   *Results (Tables):*\n        *   Table 1: Demographic comparison (counts/percentages).\n        *   Table 2: Economic comparison (percentages, GDP).\n        *   Table 3: Sector and job-type share (percentages).\n        *   Table 4: Informality rate by sector (percentages).\n    *   *Conclusion:* Mentions interviews (\"I have arranged an interview with a diamond mining middleman\", \"approaches me... agrees to an interview\"). These are used as illustrative vignettes in the conclusion, but are they reported as results? The author says \"The impetus for this work... draws upon ethnographic/participant observation fieldwork... sporadically between 2015 and 2023.\" The conclusion provides specific examples of these interviews.\n\n    *   *Method 1: Descriptive Quantitative.* The author explicitly states they used statistical software for cross-tabulations and presents four tables of percentages and counts. No regressions are reported.\n    *   *Method 2: Ethnography.* The author mentions \"ethnographic/participant observation fieldwork\" and provides descriptive accounts of their time in the cities in the conclusion.\n    *   *Method 3: Qualitative Interviews.* The author describes specific interviews in the conclusion (\"I have arranged an interview with a diamond mining middleman\", \"agrees to an interview\").\n\n    *Wait, let's re-evaluate the \"Ethnography\" vs \"Qualitative Interviews\" vs \"Descriptive Quantitative\".*\n    The author says: \"the bulk of the comparison in this article draws upon statistical data... the conclusions in this article are drawn from the empirical evidence offered by these comparisons [the tables].\"\n    The ethnographic work and interviews are mentioned as the \"impetus\" and used as illustrative examples in the conclusion.\n    Does the ethnography/interviewing produce \"results\" in the main text?\n    The conclusion contains narrative descriptions of interviews and observations. These are results of the qualitative work.\n    The tables are results of the quantitative work.\n\n    *Check labels:*\n    - `descriptive_quantitative`: \"counts, percentages, trends, cross-tabulations... are the only quantitative results, and the authors report no regression results\". This fits perfectly.\n    - `ethnography`: \"observation or participation in a setting over time\". The author mentions \"ethnographic/participant observation fieldwork... between 2015 and 2023\".\n    - `qualitative_interviews`: \"open-ended or semi-structured interviews\". The author describes interviews in the conclusion.\n\n    *   The author uses words like \"determines\", \"shaped by\", \"source of variance\".\n    *   Does the author use the word \"cause\" or \"causal\" regarding their own findings?\n        *   Searching for \"cause\":\n            *   \"the causes of inequality\" (general topic - excluded)\n            *   \"the causes of urban and labour regime variance\" (not found, but \"explain\" is used)\n            *   Searching the text for \"cause\", \"causal\", \"causality\", \"causation\"...\n            *   \"the causes of inequality\" (not in text, I'm scanning)\n            *   Scanning... \"the causes of...\" -> No instances of \"cause\" or \"causal\" used to describe the findings.\n    *   Does the author use a causal design?\n        *   Experiment? No.\n        *   Diff-in-Diff? No.\n        *   IV? No.\n        *   RD? No.\n    *   The author uses \"determines\" (\"the nature of their informal economies... is determined by\"), \"shaped by\", \"explains\". According to the rules: \"use none of the four designs above and only words that hint at causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because\" -> `causal_claim` = 0.\n\n    *   `descriptive_quantitative`: \"To find rates of informality at the city level and across occupations in Sierra Leone, statistical software was used to run various cross-tabulations with data compiled in the 2014 Sierra Leone Labor Force Survey conducted by Statistics Sierra Leone (2014).\"\n    *   `ethnography`: \"The impetus for this work, and the foundation of many of its insights, draws upon ethnographic/participant observation fieldwork undertaken with informal workers in both Freetown and Mexico City sporadically between 2015 and 2023.\"\n    *   `qualitative_interviews`: \"I have arranged an interview with a diamond mining middleman.\" (or \"After some small talk, he agrees to an interview.\")\n\n    *Self-Correction on Ethnography/Interviews:*\n    The rules say: \"A method counts if the key paper itself uses it and reports its results in the main text.\"\n    The author reports the results of the quantitative analysis in Tables 1-4.\n    The author reports the results of the ethnography/interviews as narrative descriptions in the \"Conclusion\" section (the vignettes about the diamond middleman and the tour guide). These are empirical results (observations/interview data).\n\n    *Wait, is it `descriptive_quantitative` or `observational_regression`?*\n    The author says \"statistical software was used to run various cross-tabulations\". No regressions are mentioned. So `descriptive_quantitative`.\n\n    *Wait, the rules say:* \"never list [descriptive_quantitative] together with another quantitative method, but it can be listed with qualitative methods\".\n    Since there are no other quantitative methods, this is fine.\n\n    *Causal Claim check again:*\n    - \"the nature of their informal economies... is determined by\" -> \"determined\" is not \"cause/causal\".\n    - \"the type of capital which predominates in an urban economy is central in determining the nature of informal work\" -> \"determining\" is not \"cause/causal\".\n    - \"the nature of the informal economy is determined by the forces of global capital\" -> \"determined\" is not \"cause/causal\".\n    - \"the urban informal labour regimes in Mexico City and Freetown, is largely determined by the dominance of financial capital and extractive capital\" -> \"determined\" is not \"cause/causal\".\n    - No \"cause\" or \"causal\" words found in the text referring to the author's own results.\n    - No causal design.\n    - Result: `causal_claim`: 0.\n\n    *   `methods`:\n        1.  `descriptive_quantitative`: \"To find rates of informality at the city level and across occupations in Sierra Leone, statistical software was used to run various cross-tabulations with data compiled in the 2014 Sierra Leone Labor Force Survey conducted by Statistics Sierra Leone (2014).\"\n        2.  `ethnography`: \"The impetus for this work, and the foundation of many of its insights, draws upon ethnographic/participant observation fieldwork undertaken with informal workers in both Freetown and Mexico City sporadically between 2015 and 2023.\"\n        3.  `qualitative_interviews`: \"I have arranged an interview with a diamond mining middleman.\"\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n\n    *Double check on \"Ethnography\" vs \"Qualitative Interviews\":*\n    The author mentions \"ethnographic/participant observation fieldwork\" and then describes specific interviews. Both are reported.\n\n    *One more check on \"Causal\":*\n    Does the author use \"cause\" in the context of their own findings?\n    Scanning...\n    \"the causes of inequality\" - No.\n    \"the causes of urban and labour regime variance\" - No.\n    \"the causes of...\" - No.\n    The word \"cause\" does not appear in the text at all, except perhaps in the references or as part of other words.\n    Let's search for \"caus\".\n    No results for \"causal\", \"causation\", \"causality\".\n    The author uses \"determines\", \"shaped by\", \"explains\". These are explicitly listed as words that *do not* count as a stated causal claim unless the design is one of the four.\n\n    *Final Method check:*\n    Is there `document_or_content_analysis`?\n    The author uses data from the ILO, World Bank, etc.\n    \"This investigation draws heavily on quantitative labour and economic data compiled by the ILO... the World Bank, the Mexican and Mexico City governments and the Sierra Leonean government.\"\n    This is the source of the data for the `descriptive_quantitative` analysis.\n    Does the author *read and interpret existing documents... without quantitative analysis*?\n    The author discusses the \"exclusion paradigm\" and \"World-System literature\", but that's theoretical background/literature review, not a method used to produce the results of the paper. The results are the comparisons of the two cities based on the tables and the fieldwork.\n    The \"comparative analysis\" is the overall approach, but the specific methods are the quantitative data analysis and the qualitative fieldwork.\n\n    *Wait, is the \"comparative analysis\" a method?*\n    The rules say \"Go by what was done, not by which words are used.\"\n    The \"comparative analysis\" was done *via* cross-tabulations of data and ethnographic observation.\n    So `descriptive_quantitative`, `ethnography`, and `qualitative_interviews` are the correct labels.\n\n    *One last look at the \"Ethnography\" quote:*\n    \"The impetus for this work, and the foundation of many of its insights, draws upon ethnographic/participant observation fieldwork undertaken with informal workers in both Freetown and Mexico City sporadically between 2015 and 2023.\"\n    This is a clear statement of the method.\n\n    *One last look at the \"Qualitative Interviews\" quote:*\n    \"I have arranged an interview with a diamond mining middleman.\"\n    This shows the use of interviews.\n\n    *One last look at the \"Descriptive Quantitative\" quote:*\n    \"To find rates of informality at the city level and across occupations in Sierra Leone, statistical software was used to run various cross-tabulations with data compiled in the 2014 Sierra Leone Labor Force Survey conducted by Statistics Sierra Leone (2014).\"\n    This is a clear statement of the method.\n\n    *Wait, is the \"comparative case study\" a method?*\n    It's the overall design, but the specific methods are the ones listed.\n\n    *Check for any other methods:*\n    - `cluster_or_dimension_analysis`? No.\n    - `computational_text_analysis`? No.\n    - `network_analysis`? No.\n    - `experiment`? No.\n    - `regression_discontinuity`? No.\n    - `instrumental_variable`? No.\n    - `difference_in_differences`? No.\n    - `panel_fixed_effects`? No.\n    - `observational_regression`? No.\n\n    *Final check on causal claim:*\n    The author says: \"the nature of the informal economy is determined by the forces of global capital\".\n    Rule: \"use none of the four designs above and only words that hint at causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because\" -> set causal_claim to 0.\n    \"Determined by\" is similar to \"shaped by\" or \"explains\".\n\n    *Wait, the author says:* \"In showing that the nature of the informal economy is determined by the forces of global capital, this work challenges...\"\n    Still not \"cause\" or \"causal\".\n\n    *Wait, the author says:* \"the type of capital which predominates in an urban economy is central in determining the nature of informal work\".\n    Still not \"cause\" or \"causal\".\n\n    *Conclusion:*\n    Methods: `descriptive_quantitative`, `ethnography`, `qualitative_interviews`.\n    Causal Claim: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used by the key paper and reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not just the words used.\n        *   Start with the main method.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal.\n        *   Exclude: Words like \"effect\", \"impact\", \"influence\", \"leads to\", \"shapes\", \"explains\" unless the design is one of the four specific ones.\n\n    *   *Abstract:* Mentions \"comparative analysis of the urban labour regimes of Freetown... and Mexico City\". Argues that location in the global capitalist system \"determines\" the nature of informal economies.\n    *   *Introduction:* \"This article is a comparative case study of two cities.\"\n    *   *Methodology:*\n        *   \"The impetus for this work... draws upon ethnographic/participant observation fieldwork undertaken with informal workers in both Freetown and Mexico City sporadically between 2015 and 2023.\" -> This sounds like `ethnography`.\n        *   \"However, the bulk of the comparison in this article draws upon statistical data from municipal, national and international governmental institutions.\"\n        *   \"This investigation draws heavily on quantitative labour and economic data compiled by the ILO... WIEGO, the World Bank, the Mexican and Mexico City governments and the Sierra Leonean government.\"\n        *   \"The fruit of this labour is available via the four tables created for and included in this investigation; the conclusions in this article are drawn from the empirical evidence offered by these comparisons.\"\n        *   \"To find rates of informality at the city level and across occupations in Sierra Leone, statistical software was used to run various cross-tabulations with data compiled in the 2014 Sierra Leone Labor Force Survey...\" -> This is `descriptive_quantitative`.\n        *   \"To disaggregate data according to economic sectors, data was cross-tabulated according to economic sector definitions...\" -> Still `descriptive_quantitative`.\n    *   *Results (Tables):*\n        *   Table 1: Demographic comparison (counts/percentages).\n        *   Table 2: Economic comparison (percentages, GDP).\n        *   Table 3: Sector and job-type share (percentages).\n        *   Table 4: Informality rate by sector (percentages).\n    *   *Conclusion:* Mentions interviews (\"I have arranged an interview with a diamond mining middleman\", \"approaches me... agrees to an interview\"). These are used as illustrative vignettes in the conclusion, but are they reported as results? The author says \"The impetus for this work... draws upon ethnographic/participant observation fieldwork... sporadically between 2015 and 2023.\" The conclusion provides specific examples of these interviews.\n\n    *   *Method 1: Descriptive Quantitative.* The author explicitly states they used statistical software for cross-tabulations and presents four tables of percentages and counts. No regressions are reported.\n    *   *Method 2: Ethnography.* The author mentions \"ethnographic/participant observation fieldwork\" and provides descriptive accounts of their time in the cities in the conclusion.\n    *   *Method 3: Qualitative Interviews.* The author describes specific interviews in the conclusion (\"I have arranged an interview with a diamond mining middleman\", \"agrees to an interview\").\n\n    *Wait, let's re-evaluate the \"Ethnography\" vs \"Qualitative Interviews\" vs \"Descriptive Quantitative\".*\n    The author says: \"the bulk of the comparison in this article draws upon statistical data... the conclusions in this article are drawn from the empirical evidence offered by these comparisons [the tables].\"\n    The ethnographic work and interviews are mentioned as the \"impetus\" and used as illustrative examples in the conclusion.\n    Does the ethnography/interviewing produce \"results\" in the main text?\n    The conclusion contains narrative descriptions of interviews and observations. These are results of the qualitative work.\n    The tables are results of the quantitative work.\n\n    *Check labels:*\n    - `descriptive_quantitative`: \"counts, percentages, trends, cross-tabulations... are the only quantitative results, and the authors report no regression results\". This fits perfectly.\n    - `ethnography`: \"observation or participation in a setting over time\". The author mentions \"ethnographic/participant observation fieldwork... between 2015 and 2023\".\n    - `qualitative_interviews`: \"open-ended or semi-structured interviews\". The author describes interviews in the conclusion.\n\n    *   The author uses words like \"determines\", \"shaped by\", \"source of variance\".\n    *   Does the author use the word \"cause\" or \"causal\" regarding their own findings?\n        *   Searching for \"cause\":\n            *   \"the causes of inequality\" (general topic - excluded)\n            *   \"the causes of urban and labour regime variance\" (not found, but \"explain\" is used)\n            *   Searching the text for \"cause\", \"causal\", \"causality\", \"causation\"...\n            *   \"the causes of inequality\" (not in text, I'm scanning)\n            *   Scanning... \"the causes of...\" -> No instances of \"cause\" or \"causal\" used to describe the findings.\n    *   Does the author use a causal design?\n        *   Experiment? No.\n        *   Diff-in-Diff? No.\n        *   IV? No.\n        *   RD? No.\n    *   The author uses \"determines\" (\"the nature of their informal economies... is determined by\"), \"shaped by\", \"explains\". According to the rules: \"use none of the four designs above and only words that hint at causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because\" -> `causal_claim` = 0.\n\n    *   `descriptive_quantitative`: \"To find rates of informality at the city level and across occupations in Sierra Leone, statistical software was used to run various cross-tabulations with data compiled in the 2014 Sierra Leone Labor Force Survey conducted by Statistics Sierra Leone (2014).\"\n    *   `ethnography`: \"The impetus for this work, and the foundation of many of its insights, draws upon ethnographic/participant observation fieldwork undertaken with informal workers in both Freetown and Mexico City sporadically between 2015 and 2023.\"\n    *   `qualitative_interviews`: \"I have arranged an interview with a diamond mining middleman.\" (or \"After some small talk, he agrees to an interview.\")\n\n    *Self-Correction on Ethnography/Interviews:*\n    The rules say: \"A method counts if the key paper itself uses it and reports its results in the main text.\"\n    The author reports the results of the quantitative analysis in Tables 1-4.\n    The author reports the results of the ethnography/interviews as narrative descriptions in the \"Conclusion\" section (the vignettes about the diamond middleman and the tour guide). These are empirical results (observations/interview data).\n\n    *Wait, is it `descriptive_quantitative` or `observational_regression`?*\n    The author says \"statistical software was used to run various cross-tabulations\". No regressions are mentioned. So `descriptive_quantitative`.\n\n    *Wait, the rules say:* \"never list [descriptive_quantitative] together with another quantitative method, but it can be listed with qualitative methods\".\n    Since there are no other quantitative methods, this is fine.\n\n    *Causal Claim check again:*\n    - \"the nature of their informal economies... is determined by\" -> \"determined\" is not \"cause/causal\".\n    - \"the type of capital which predominates in an urban economy is central in determining the nature of informal work\" -> \"determining\" is not \"cause/causal\".\n    - \"the nature of the informal economy is determined by the forces of global capital\" -> \"determined\" is not \"cause/causal\".\n    - \"the urban informal labour regimes in Mexico City and Freetown, is largely determined by the dominance of financial capital and extractive capital\" -> \"determined\" is not \"cause/causal\".\n    - No \"cause\" or \"causal\" words found in the text referring to the author's own results.\n    - No causal design.\n    - Result: `causal_claim`: 0.\n\n    *   `methods`:\n        1.  `descriptive_quantitative`: \"To find rates of informality at the city level and across occupations in Sierra Leone, statistical software was used to run various cross-tabulations with data compiled in the 2014 Sierra Leone Labor Force Survey conducted by Statistics Sierra Leone (2014).\"\n        2.  `ethnography`: \"The impetus for this work, and the foundation of many of its insights, draws upon ethnographic/participant observation fieldwork undertaken with informal workers in both Freetown and Mexico City sporadically between 2015 and 2023.\"\n        3.  `qualitative_interviews`: \"I have arranged an interview with a diamond mining middleman.\"\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n\n    *Double check on \"Ethnography\" vs \"Qualitative Interviews\":*\n    The author mentions \"ethnographic/participant observation fieldwork\" and then describes specific interviews. Both are reported.\n\n    *One more check on \"Causal\":*\n    Does the author use \"cause\" in the context of their own findings?\n    Scanning...\n    \"the causes of inequality\" - No.\n    \"the causes of urban and labour regime variance\" - No.\n    \"the causes of...\" - No.\n    The word \"cause\" does not appear in the text at all, except perhaps in the references or as part of other words.\n    Let's search for \"caus\".\n    No results for \"causal\", \"causation\", \"causality\".\n    The author uses \"determines\", \"shaped by\", \"explains\". These are explicitly listed as words that *do not* count as a stated causal claim unless the design is one of the four.\n\n    *Final Method check:*\n    Is there `document_or_content_analysis`?\n    The author uses data from the ILO, World Bank, etc.\n    \"This investigation draws heavily on quantitative labour and economic data compiled by the ILO... the World Bank, the Mexican and Mexico City governments and the Sierra Leonean government.\"\n    This is the source of the data for the `descriptive_quantitative` analysis.\n    Does the author *read and interpret existing documents... without quantitative analysis*?\n    The author discusses the \"exclusion paradigm\" and \"World-System literature\", but that's theoretical background/literature review, not a method used to produce the results of the paper. The results are the comparisons of the two cities based on the tables and the fieldwork.\n    The \"comparative analysis\" is the overall approach, but the specific methods are the quantitative data analysis and the qualitative fieldwork.\n\n    *Wait, is the \"comparative analysis\" a method?*\n    The rules say \"Go by what was done, not by which words are used.\"\n    The \"comparative analysis\" was done *via* cross-tabulations of data and ethnographic observation.\n    So `descriptive_quantitative`, `ethnography`, and `qualitative_interviews` are the correct labels.\n\n    *One last look at the \"Ethnography\" quote:*\n    \"The impetus for this work, and the foundation of many of its insights, draws upon ethnographic/participant observation fieldwork undertaken with informal workers in both Freetown and Mexico City sporadically between 2015 and 2023.\"\n    This is a clear statement of the method.\n\n    *One last look at the \"Qualitative Interviews\" quote:*\n    \"I have arranged an interview with a diamond mining middleman.\"\n    This shows the use of interviews.\n\n    *One last look at the \"Descriptive Quantitative\" quote:*\n    \"To find rates of informality at the city level and across occupations in Sierra Leone, statistical software was used to run various cross-tabulations with data compiled in the 2014 Sierra Leone Labor Force Survey conducted by Statistics Sierra Leone (2014).\"\n    This is a clear statement of the method.\n\n    *Wait, is the \"comparative case study\" a method?*\n    It's the overall design, but the specific methods are the ones listed.\n\n    *Check for any other methods:*\n    - `cluster_or_dimension_analysis`? No.\n    - `computational_text_analysis`? No.\n    - `network_analysis`? No.\n    - `experiment`? No.\n    - `regression_discontinuity`? No.\n    - `instrumental_variable`? No.\n    - `difference_in_differences`? No.\n    - `panel_fixed_effects`? No.\n    - `observational_regression`? No.\n\n    *Final check on causal claim:*\n    The author says: \"the nature of the informal economy is determined by the forces of global capital\".\n    Rule: \"use none of the four designs above and only words that hint at causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because\" -> set causal_claim to 0.\n    \"Determined by\" is similar to \"shaped by\" or \"explains\".\n\n    *Wait, the author says:* \"In showing that the nature of the informal economy is determined by the forces of global capital, this work challenges...\"\n    Still not \"cause\" or \"causal\".\n\n    *Wait, the author says:* \"the type of capital which predominates in an urban economy is central in determining the nature of informal work\".\n    Still not \"cause\" or \"causal\".\n\n    *Conclusion:*\n    Methods: `descriptive_quantitative`, `ethnography`, `qualitative_interviews`.\n    Causal Claim: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 19393,
+   "completion_tokens": 3618,
+   "total_tokens": 23011,
+   "cost": 0.00425247,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00425247,
+    "upstream_inference_prompt_cost": 0.00280527,
+    "upstream_inference_completions_cost": 0.0014472
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3348,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

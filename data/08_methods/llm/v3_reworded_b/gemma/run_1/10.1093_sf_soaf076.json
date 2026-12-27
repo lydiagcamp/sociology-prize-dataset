@@ -1,0 +1,170 @@
+{
+ "key": "10.1093_sf_soaf076",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "c16b0f540b2f2f4efed7527da0f72f05c1b81d61f2061b605fd5c8a1a38fc5da",
+ "sent_at_utc": "2026-12-27T18:17:48+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395445-hEViB6URM7J6SCcFXRWY",
+  "object": "chat.completion",
+  "created": 1798395445,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"This research is based on 20 in-depth interviews, supplemented by publicly-available results of relokanti surveys conducted by international teams, such as “Exodus-22”, “Outrush Project,” and the “Centre for East European and International Studies” (ZOiS).\"\n    }\n  ],\n  \"causal_claim\": 1,\n  \"causal_basis\": \"stated\",\n  \"causal_quote\": \"Paradoxically, while these stark differences in political views are a central cause of ruptured relationships between relokanti and their relatives remaining in Russia, they also function as a de facto security mechanism for those relatives.\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used by the key paper and reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not just the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\", \"causal\", \"causality\", \"causation\").\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal.\n        *   Exclude: Words like \"effect\", \"impact\", \"influence\", \"leads to\", \"shapes\", \"explains\" unless the design is one of the four listed.\n\n    *   *Abstract:* \"Drawing upon twenty in-depth interviews alongside secondary data...\"\n    *   *Introduction:* \"Based on 20 in-depth interviews conducted in the Republic of Georgia, supplemented by major surveys of Russian migrants...\"\n    *   *Methodology - Data collection:* \"This research is based on 20 in-depth interviews, supplemented by publicly-available results of relokanti surveys conducted by international teams, such as 'Exodus-22', 'Outrush Project,' and the 'Centre for East European and International Studies' (ZOiS).\"\n    *   *Methodology - Data collection:* \"Interviews were conducted with relokanti residing in Batumi and Tbilisi... analysis and coding performed in NVivo.\"\n    *   *Findings:* The paper presents quotes from interviewees (Misha, Sergei, Aleksei, Anton, Anna, Oleg, Vladimir, Katarina, Olga, Aleksandr, Katya, Varlam).\n    *   *Secondary Data:* The author mentions surveys (Exodus-22, ZOiS, Outrush Project) to provide context or supplement findings (e.g., \"According to the Exodus-22 survey, Georgia tends to be much less friendly...\"). However, the author does not perform their own quantitative analysis on this data; they report results from other teams.\n\n    *   *Qualitative Interviews:* Yes. The author conducted 20 in-depth interviews, coded them in NVivo, and reports the results via quotes and thematic analysis.\n    *   *Secondary Data/Surveys:* The author uses results from other surveys. Rule 1 says: \"It does not count if it... belongs to another paper that is cited.\" The author is quoting results from Exodus-22, ZOiS, etc., to supplement the interview findings. This is not a method the *author* performed.\n    *   *Document/Content Analysis:* No.\n    *   *Ethnography:* No.\n    *   *Quantitative methods:* No regressions, no experiments, no simulations.\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   \"their findings are not causal\" -> Not a claim.\n    *   \"the causes of inequality\" (general) -> Not a claim.\n    *   Looking through the text:\n        *   \"the effects of extraterritorial spillover of authoritarianism\" (Effect is not a causal word per rules).\n        *   \"the causes of... [something]\"?\n        *   \"causal inferences\" (mentioned in the context of Ahmadov and Sasse's study: \"they rightly caution against broad causal inferences\"). This is about another paper.\n        *   \"central cause of ruptured relationships\" (Found in Discussion: \"Paradoxically, while these stark differences in political views are a central cause of ruptured relationships between relokanti and their relatives remaining in Russia...\").\n    *   Wait, let's check the \"stated\" rule: \"the authors use the word cause or causal (or causes, caused, causality, causation) to say that X causes Y or that their own findings are causal\".\n    *   Sentence: \"Paradoxically, while these stark differences in political views are a central cause of ruptured relationships between relokanti and their relatives remaining in Russia, they also function as a de facto security mechanism for those relatives.\"\n    *   Does this count? Yes, the author is stating that \"stark differences in political views\" are a \"central cause\" of \"ruptured relationships\" based on their findings.\n\n    *   `methods`: `qualitative_interviews`. Quote: \"This research is based on 20 in-depth interviews, supplemented by publicly-available results of relokanti surveys conducted by international teams...\" (or \"Drawing upon twenty in-depth interviews alongside secondary data...\").\n    *   `causal_claim`: 1.\n    *   `causal_basis`: \"stated\".\n    *   `causal_quote`: \"Paradoxically, while these stark differences in political views are a central cause of ruptured relationships between relokanti and their relatives remaining in Russia, they also function as a de facto security mechanism for those relatives.\"\n\n    *   Method: `qualitative_interviews`.\n    *   Causal claim: The author uses the word \"cause\" to explain the relationship between political views and ruptured relationships.\n    *   Check for other methods: No other methods performed by the author. The surveys are cited.\n    *   Check for other causal claims: No experiments, IV, RD, or Diff-in-Diff.\n\n    *   `methods`: `[{\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"This research is based on 20 in-depth interviews, supplemented by publicly-available results of relokanti surveys conducted by international teams, such as “Exodus-22”, “Outrush Project,” and the “Centre for East European and International Studies” (ZOiS).\"}]`\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"Paradoxically, while these stark differences in political views are a central cause of ruptured relationships between relokanti and their relatives remaining in Russia, they also function as a de facto security mechanism for those relatives.\"\n    *   `note`: \"\"\n\n    *Self-Correction on Quote for Method:* The prompt asks for a short sentence. \"This research is based on 20 in-depth interviews...\" is perfect.\n\n    *Double check on \"cause\" usage:*\n    \"their findings are not causal\" -> No.\n    \"the causes of inequality\" -> No.\n    \"central cause of ruptured relationships\" -> Yes. This is a claim about the findings (the relationships between the interviewees and their families).\n\n    *Wait, let me re-read the \"stated\" rule carefully:* \"the authors use the word cause or causal (or causes, caused, causality, causation) to say that X causes Y or that their own findings are causal, whatever method they use.\"\n    X = stark differences in political views.\n    Y = ruptured relationships.\n    The author says X is a \"central cause\" of Y. This fits.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used by the key paper and reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not just the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\", \"causal\", \"causality\", \"causation\").\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal.\n        *   Exclude: Words like \"effect\", \"impact\", \"influence\", \"leads to\", \"shapes\", \"explains\" unless the design is one of the four listed.\n\n    *   *Abstract:* \"Drawing upon twenty in-depth interviews alongside secondary data...\"\n    *   *Introduction:* \"Based on 20 in-depth interviews conducted in the Republic of Georgia, supplemented by major surveys of Russian migrants...\"\n    *   *Methodology - Data collection:* \"This research is based on 20 in-depth interviews, supplemented by publicly-available results of relokanti surveys conducted by international teams, such as 'Exodus-22', 'Outrush Project,' and the 'Centre for East European and International Studies' (ZOiS).\"\n    *   *Methodology - Data collection:* \"Interviews were conducted with relokanti residing in Batumi and Tbilisi... analysis and coding performed in NVivo.\"\n    *   *Findings:* The paper presents quotes from interviewees (Misha, Sergei, Aleksei, Anton, Anna, Oleg, Vladimir, Katarina, Olga, Aleksandr, Katya, Varlam).\n    *   *Secondary Data:* The author mentions surveys (Exodus-22, ZOiS, Outrush Project) to provide context or supplement findings (e.g., \"According to the Exodus-22 survey, Georgia tends to be much less friendly...\"). However, the author does not perform their own quantitative analysis on this data; they report results from other teams.\n\n    *   *Qualitative Interviews:* Yes. The author conducted 20 in-depth interviews, coded them in NVivo, and reports the results via quotes and thematic analysis.\n    *   *Secondary Data/Surveys:* The author uses results from other surveys. Rule 1 says: \"It does not count if it... belongs to another paper that is cited.\" The author is quoting results from Exodus-22, ZOiS, etc., to supplement the interview findings. This is not a method the *author* performed.\n    *   *Document/Content Analysis:* No.\n    *   *Ethnography:* No.\n    *   *Quantitative methods:* No regressions, no experiments, no simulations.\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   \"their findings are not causal\" -> Not a claim.\n    *   \"the causes of inequality\" (general) -> Not a claim.\n    *   Looking through the text:\n        *   \"the effects of extraterritorial spillover of authoritarianism\" (Effect is not a causal word per rules).\n        *   \"the causes of... [something]\"?\n        *   \"causal inferences\" (mentioned in the context of Ahmadov and Sasse's study: \"they rightly caution against broad causal inferences\"). This is about another paper.\n        *   \"central cause of ruptured relationships\" (Found in Discussion: \"Paradoxically, while these stark differences in political views are a central cause of ruptured relationships between relokanti and their relatives remaining in Russia...\").\n    *   Wait, let's check the \"stated\" rule: \"the authors use the word cause or causal (or causes, caused, causality, causation) to say that X causes Y or that their own findings are causal\".\n    *   Sentence: \"Paradoxically, while these stark differences in political views are a central cause of ruptured relationships between relokanti and their relatives remaining in Russia, they also function as a de facto security mechanism for those relatives.\"\n    *   Does this count? Yes, the author is stating that \"stark differences in political views\" are a \"central cause\" of \"ruptured relationships\" based on their findings.\n\n    *   `methods`: `qualitative_interviews`. Quote: \"This research is based on 20 in-depth interviews, supplemented by publicly-available results of relokanti surveys conducted by international teams...\" (or \"Drawing upon twenty in-depth interviews alongside secondary data...\").\n    *   `causal_claim`: 1.\n    *   `causal_basis`: \"stated\".\n    *   `causal_quote`: \"Paradoxically, while these stark differences in political views are a central cause of ruptured relationships between relokanti and their relatives remaining in Russia, they also function as a de facto security mechanism for those relatives.\"\n\n    *   Method: `qualitative_interviews`.\n    *   Causal claim: The author uses the word \"cause\" to explain the relationship between political views and ruptured relationships.\n    *   Check for other methods: No other methods performed by the author. The surveys are cited.\n    *   Check for other causal claims: No experiments, IV, RD, or Diff-in-Diff.\n\n    *   `methods`: `[{\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"This research is based on 20 in-depth interviews, supplemented by publicly-available results of relokanti surveys conducted by international teams, such as “Exodus-22”, “Outrush Project,” and the “Centre for East European and International Studies” (ZOiS).\"}]`\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"Paradoxically, while these stark differences in political views are a central cause of ruptured relationships between relokanti and their relatives remaining in Russia, they also function as a de facto security mechanism for those relatives.\"\n    *   `note`: \"\"\n\n    *Self-Correction on Quote for Method:* The prompt asks for a short sentence. \"This research is based on 20 in-depth interviews...\" is perfect.\n\n    *Double check on \"cause\" usage:*\n    \"their findings are not causal\" -> No.\n    \"the causes of inequality\" -> No.\n    \"central cause of ruptured relationships\" -> Yes. This is a claim about the findings (the relationships between the interviewees and their families).\n\n    *Wait, let me re-read the \"stated\" rule carefully:* \"the authors use the word cause or causal (or causes, caused, causality, causation) to say that X causes Y or that their own findings are causal, whatever method they use.\"\n    X = stark differences in political views.\n    Y = ruptured relationships.\n    The author says X is a \"central cause\" of Y. This fits.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 20660,
+   "completion_tokens": 1934,
+   "total_tokens": 22594,
+   "cost": 0.0038726,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0038726,
+    "upstream_inference_prompt_cost": 0.003099,
+    "upstream_inference_completions_cost": 0.0007736
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1741,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

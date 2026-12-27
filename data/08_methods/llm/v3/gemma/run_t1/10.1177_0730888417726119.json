@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0730888417726119",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "7d83b3d83004dc66c902c9772916a4556d34a2ff3a3f17bcb64664f9ea1fddb3",
+ "sent_at_utc": "2026-12-27T17:58:47+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394297-Eft6Qvkur2nzSgeZtVhn",
+  "object": "chat.completion",
+  "created": 1798394297,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"ethnography\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"This study draws on 19 months of participant-observation research conducted at AllDone between February 2012 and August 2013.\"\n  },\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"After leaving the field as a full-time employee, I continued to gather data by conducting informal interviews with informants across the organization and examining public sources.\"\n  },\n  {\n    \"label\": \"document_or_content_analysis\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"In addition, I reviewed thousands of documents and e-mails during and after my tenure with the company.\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and identify any causal claims in the provided sociology article.\n\n    *   *Abstract:* Mentions \"19 months of participant-observation research at a software firm.\"\n    *   *Introduction:* Mentions \"I draw on 19 months of participant-observation research at a San Francisco-based tech start-up called AllDone.\"\n    *   *Research Setting:* Confirms \"data gathered during 19 months of participant-observation research conducted at AllDone between February 2012 and August 2013.\" Mention of \"reviewing my fieldnotes.\"\n    *   *Phase I, II, III:* Describes the findings based on observations, fieldnotes, and emails.\n    *   *Appendix B (Methodology):* Explicitly details the process: \"unpaid internship,\" \"full-time role for 1 year,\" \"director of customer support and operations manager,\" \"interacted frequently with leaders and team members,\" \"traveled to the Philippines... and to Las Vegas,\" \"reviewed thousands of documents and e-mails,\" \"recorded extensive jottings,\" \"turned jottings into full fieldnotes,\" \"conducting informal interviews with informants.\"\n\n    *   *Participant-observation / Ethnography:* The paper is clearly based on participant observation in a specific organizational setting over 19 months. This fits the label `ethnography`.\n    *   *Interviews:* The author mentions \"conducting informal interviews with informants across the organization\" in Appendix B. This fits `qualitative_interviews`.\n    *   *Documents:* The author mentions \"reviewed thousands of documents and e-mails.\" While this sounds like content analysis, the rules for `document_or_content_analysis` say \"the researchers themselves read and interpret existing documents... without quantitative analysis.\" This fits.\n\n    *   Wait, looking at the rules: \"Report every method the key paper itself uses to produce results reported in its main text.\"\n    *   The main method is ethnography.\n    *   The author also uses interviews and documents.\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   Search for \"identify effect\", \"estimate effect\", \"test effect\", \"impact\" combined with an experiment/DiD/IV/RDD.\n    *   *Scanning text:*\n        *   \"The effects of technology on work are thus inseparable from the social settings...\" (general theoretical statement, not a claim about findings).\n        *   \"...how the internal dynamism of firms can drive ongoing innovation...\" (suggests causality, but is it a *causal claim* by the rules?).\n        *   \"...the internal dynamism of firms can drive ongoing innovation in human–machine assemblages rather than progressive automation.\" (This is a finding/conclusion).\n        *   \"...will contribute to labor’s enduring relevance in the digital age.\" (Predictive/Suggestive).\n        *   Looking for the word \"cause\": No mentions of the author claiming their *own* results are causal.\n        *   Looking for design-based claims: No experiments, DiD, IV, or RDD were used.\n        *   Conclusion: No stated causal claim and no causal design. `causal_claim` = 0.\n\n    *   Method 1: `ethnography`. Quote: \"This study draws on 19 months of participant-observation research conducted at AllDone between February 2012 and August 2013.\"\n    *   Method 2: `qualitative_interviews`. Quote: \"After leaving the field as a full-time employee, I continued to gather data by conducting informal interviews with informants across the organization...\"\n    *   Method 3: `document_or_content_analysis`. Quote: \"In addition, I reviewed thousands of documents and e-mails during and after my tenure with the company.\"\n\n    *   `methods`:\n        *   `ethnography`: Quote found.\n        *   `qualitative_interviews`: Quote found.\n        *   `document_or_content_analysis`: Quote found.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: The author uses participant observation (ethnography), interviews, and document review.\n\n    *Self-Correction on \"document_or_content_analysis\":* The rules say \"not the coding of their own interviews or field notes.\" The author reviewed *existing* documents and emails of the company, which fits.\n\n    *Check for any quantitative results:* The author mentions \"50 times as many stories,\" \"40 cents per acquisition,\" \"increase in request volume.\" However, these are descriptive counts or percentages used to illustrate the cases. There are no regressions or statistical tests (other than one mention of an engineer's test that was \"not statistically significant,\" but that was the *company's* test, not the author's research method). So no `descriptive_quantitative` as a primary method, but the main approach is purely qualitative. Actually, the author reports \"counts, percentages\" (e.g., \"400% increase,\" \"50 times as many\"). Does this trigger `descriptive_quantitative`?\n    Rule: \"counts, percentages... are the only quantitative results... never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n    The author provides various numbers (company growth metrics, etc.). Let's see if these are \"results\" of the research or just descriptive context of the firm.\n    \"The experimental survey team was wildly successful, yielding hundreds of incoming links—50 times as many stories as had the PR firm...\"\n    \"By June 2013, more than 250,000 sellers had signed up...\"\n    These are more like descriptive stats of the field site. However, since they are reported results of the observations/analysis, `descriptive_quantitative` could be listed. But usually, in an ethnography, these are considered part of the qualitative description. Let's look at the prompt: \"counts, percentages, trends... are the only quantitative results...\". Here, they aren't the *only* results (the main results are thematic/qualitative). So I will stick to the qualitative labels.\n\n    *Final check on Causal Claim:*\n    \"The results suggest how the dynamism of the organizations... will contribute to labor’s enduring relevance\" -> \"contribute\" is not \"cause\".\n    \"The internal dynamism of firms can drive ongoing innovation\" -> \"drive\" is not \"cause\".\n    No \"causal\" or \"cause\" used to describe findings. No specific causal design.\n    Causal claim = 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and identify any causal claims in the provided sociology article.\n\n    *   *Abstract:* Mentions \"19 months of participant-observation research at a software firm.\"\n    *   *Introduction:* Mentions \"I draw on 19 months of participant-observation research at a San Francisco-based tech start-up called AllDone.\"\n    *   *Research Setting:* Confirms \"data gathered during 19 months of participant-observation research conducted at AllDone between February 2012 and August 2013.\" Mention of \"reviewing my fieldnotes.\"\n    *   *Phase I, II, III:* Describes the findings based on observations, fieldnotes, and emails.\n    *   *Appendix B (Methodology):* Explicitly details the process: \"unpaid internship,\" \"full-time role for 1 year,\" \"director of customer support and operations manager,\" \"interacted frequently with leaders and team members,\" \"traveled to the Philippines... and to Las Vegas,\" \"reviewed thousands of documents and e-mails,\" \"recorded extensive jottings,\" \"turned jottings into full fieldnotes,\" \"conducting informal interviews with informants.\"\n\n    *   *Participant-observation / Ethnography:* The paper is clearly based on participant observation in a specific organizational setting over 19 months. This fits the label `ethnography`.\n    *   *Interviews:* The author mentions \"conducting informal interviews with informants across the organization\" in Appendix B. This fits `qualitative_interviews`.\n    *   *Documents:* The author mentions \"reviewed thousands of documents and e-mails.\" While this sounds like content analysis, the rules for `document_or_content_analysis` say \"the researchers themselves read and interpret existing documents... without quantitative analysis.\" This fits.\n\n    *   Wait, looking at the rules: \"Report every method the key paper itself uses to produce results reported in its main text.\"\n    *   The main method is ethnography.\n    *   The author also uses interviews and documents.\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   Search for \"identify effect\", \"estimate effect\", \"test effect\", \"impact\" combined with an experiment/DiD/IV/RDD.\n    *   *Scanning text:*\n        *   \"The effects of technology on work are thus inseparable from the social settings...\" (general theoretical statement, not a claim about findings).\n        *   \"...how the internal dynamism of firms can drive ongoing innovation...\" (suggests causality, but is it a *causal claim* by the rules?).\n        *   \"...the internal dynamism of firms can drive ongoing innovation in human–machine assemblages rather than progressive automation.\" (This is a finding/conclusion).\n        *   \"...will contribute to labor’s enduring relevance in the digital age.\" (Predictive/Suggestive).\n        *   Looking for the word \"cause\": No mentions of the author claiming their *own* results are causal.\n        *   Looking for design-based claims: No experiments, DiD, IV, or RDD were used.\n        *   Conclusion: No stated causal claim and no causal design. `causal_claim` = 0.\n\n    *   Method 1: `ethnography`. Quote: \"This study draws on 19 months of participant-observation research conducted at AllDone between February 2012 and August 2013.\"\n    *   Method 2: `qualitative_interviews`. Quote: \"After leaving the field as a full-time employee, I continued to gather data by conducting informal interviews with informants across the organization...\"\n    *   Method 3: `document_or_content_analysis`. Quote: \"In addition, I reviewed thousands of documents and e-mails during and after my tenure with the company.\"\n\n    *   `methods`:\n        *   `ethnography`: Quote found.\n        *   `qualitative_interviews`: Quote found.\n        *   `document_or_content_analysis`: Quote found.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: The author uses participant observation (ethnography), interviews, and document review.\n\n    *Self-Correction on \"document_or_content_analysis\":* The rules say \"not the coding of their own interviews or field notes.\" The author reviewed *existing* documents and emails of the company, which fits.\n\n    *Check for any quantitative results:* The author mentions \"50 times as many stories,\" \"40 cents per acquisition,\" \"increase in request volume.\" However, these are descriptive counts or percentages used to illustrate the cases. There are no regressions or statistical tests (other than one mention of an engineer's test that was \"not statistically significant,\" but that was the *company's* test, not the author's research method). So no `descriptive_quantitative` as a primary method, but the main approach is purely qualitative. Actually, the author reports \"counts, percentages\" (e.g., \"400% increase,\" \"50 times as many\"). Does this trigger `descriptive_quantitative`?\n    Rule: \"counts, percentages... are the only quantitative results... never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n    The author provides various numbers (company growth metrics, etc.). Let's see if these are \"results\" of the research or just descriptive context of the firm.\n    \"The experimental survey team was wildly successful, yielding hundreds of incoming links—50 times as many stories as had the PR firm...\"\n    \"By June 2013, more than 250,000 sellers had signed up...\"\n    These are more like descriptive stats of the field site. However, since they are reported results of the observations/analysis, `descriptive_quantitative` could be listed. But usually, in an ethnography, these are considered part of the qualitative description. Let's look at the prompt: \"counts, percentages, trends... are the only quantitative results...\". Here, they aren't the *only* results (the main results are thematic/qualitative). So I will stick to the qualitative labels.\n\n    *Final check on Causal Claim:*\n    \"The results suggest how the dynamism of the organizations... will contribute to labor’s enduring relevance\" -> \"contribute\" is not \"cause\".\n    \"The internal dynamism of firms can drive ongoing innovation\" -> \"drive\" is not \"cause\".\n    No \"causal\" or \"cause\" used to describe findings. No specific causal design.\n    Causal claim = 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 28060,
+   "completion_tokens": 1696,
+   "total_tokens": 29756,
+   "cost": 0.00236452,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 28032,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00236452,
+    "upstream_inference_prompt_cost": 0.00168612,
+    "upstream_inference_completions_cost": 0.0006784
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1454,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

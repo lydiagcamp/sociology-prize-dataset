@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_684201",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "7c51c7092dfc849a0c93e4eeaa416554a72e579739338235f3f29bec8e45248e",
+ "sent_at_utc": "2026-12-27T18:23:25+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395757-d0G03X8o0cEDaM5UrtUp",
+  "object": "chat.completion",
+  "created": 1798395757,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"document_or_content_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"The authors use historical materials to show how \\u201cgeneticization\\u201d played a crucial role in binding together autism as a biosocial community and how evidence from genetics research later made an important contribution to the diagnostic expansion of autism.\"}, {\"label\": \"descriptive_quantitative\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Table 1 tracks the association between autism and 13 strategically selected genetic mutations.\"}, {\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"As one of the PMSF leaders told us (personal interview, New York, 2011): \\u201cYou know, this autism connection has just changed our lives, totally changed our lives.\\u201d\"}], \"causal_claim\": 1, \"causal_basis\": \"stated\", \"causal_quote\": \"the proximate cause for the increase is clearly diagnostic change.\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used by the key paper and reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not the words used.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\", \"causal\", etc. to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: Cause/causal used for other papers, theory, or saying findings are *not* causal. Words like \"effect\", \"impact\", \"influence\" are not enough unless the design is one of the four.\n\n    *   *Abstract/Intro:* \"The authors use historical materials to show how 'geneticization' played a crucial role...\" -> This sounds like document/content analysis.\n    *   *Abstract/Intro:* \"...draw on quantitative and qualitative analyses of autism rates over time in several rare conditions...\" -> Quantitative analysis of rates.\n    *   *Section \"AUTISM, GENETICS, AND LOOPING\":* \"The plausibility of this interpretation will be bolstered by a historical narrative and a few detailed case studies...\" -> Qualitative analysis.\n    *   *Section \"AUTISM AND GENOMICALLY DESIGNATED CONDITIONS\":*\n        *   \"Figure 2 reports keyword rates in a population of papers generated by a Web of Science search string.\" -> This is quantitative analysis of text/keywords. Is it `computational_text_analysis`? The rules say \"uses algorithms to measure or classify text\". Counting keywords via a search string is a basic form of this, but often falls under `descriptive_quantitative` if it's just counts/percentages. However, `computational_text_analysis` is more specific to text. Let's look closer.\n        *   \"Figure 3 also reports the same search string for title terms...\" -> More counts.\n        *   \"Table 1 tracks the association between autism and 13 strategically selected genetic mutations.\" -> This table reports \"Mean ASD Rate (%)\" and \"No. of Studies\" across three time periods (Pre-1990, 1991-2000, 2001-12). This is `descriptive_quantitative` (percentages, trends).\n    *   *Section \"Phelan-McDermid Syndrome\", \"Williams Syndrome\", \"XYY Syndrome\":* These are \"detailed case studies\" and \"qualitative analysis\". They involve reading literature and interpreting the history of these conditions. This is `document_or_content_analysis`.\n    *   *Interviews:* \"personal interview with Katy Phelan, New York, March 2011\" and \"personal interview, New York, 2011\". These are `qualitative_interviews`.\n\n    *   *Method 1: Document/Content Analysis.* The authors read historical materials, medical literature, and DSM versions to construct a narrative.\n        *   Quote: \"The authors use historical materials to show how 'geneticization' played a crucial role in binding together autism as a biosocial community...\" or \"We provide a qualitative analysis of three strategically selected cases...\"\n    *   *Method 2: Descriptive Quantitative.* They report mean ASD rates, number of studies, and keyword counts/percentages over time.\n        *   Quote: \"Table 1 tracks the association between autism and 13 strategically selected genetic mutations.\" or \"Figure 2 reports keyword rates in a population of papers generated by a Web of Science search string.\"\n    *   *Method 3: Qualitative Interviews.* They quote personal interviews with Katy Phelan and a PMSF leader.\n        *   Quote: \"personal interview with Katy Phelan, New York, March 2011\" (Wait, the rule says \"one short sentence copied exactly\"). Let's find a sentence where they *use* the interview. \"As one of the PMSF leaders told us (personal interview, New York, 2011): 'You know, this autism connection has just changed our lives, totally changed our lives.'\"\n\n    *   *Check for other quantitative methods:* No regressions, no experiments, no IV, no RD, no Diff-in-Diff. Just counts and percentages. So `descriptive_quantitative` is correct.\n    *   *Check for computational text analysis:* They used a search string to get a population of papers and then counted keywords. This is essentially descriptive quantitative analysis of a corpus. Usually, `computational_text_analysis` involves more complex algorithms (NLP, topic modeling, etc.). Simple keyword counting is often just `descriptive_quantitative`. I will stick with `descriptive_quantitative`.\n\n    *   Do they use \"cause\" or \"causal\" for their *own* findings?\n    *   Search for \"cause\":\n        *   \"...looping processes cause classifications, practices, and the 'kinds of people' who are classified to recursively change one another over time...\" -> This is referring to Hacking's framework/others' findings (\"Hacking and others... have documented the way...\").\n        *   \"...examine changes over time in the medical problems and traits that these mutations are understood to cause.\" -> Referring to how mutations are *understood* to cause traits, not the authors' own causal claim about their results.\n        *   \"...the same genetic mutations confer dramatically different risks of ASD diagnoses for their bearers over time.\" -> \"Confer risk\" is not \"cause\".\n        *   \"...the proximate cause for the increase is clearly diagnostic change.\" -> This is a claim about their findings (the increase in ASD rates in FXS).\n        *   \"...the same genetic mutations confer dramatically different risks of ASD diagnoses for their bearers over time.\" (Again, risk).\n        *   \"...the proximate cause for the increase is clearly diagnostic change.\" -> This is a strong claim. Let's check if it's about their own results. Yes, they are analyzing the increase in ASD rates in FXS and attributing it to diagnostic change.\n    *   Search for \"causal\":\n        *   No instances of \"causal\" used to describe their own results.\n    *   Check for design: No experiment, diff-in-diff, IV, or RD.\n    *   So, `causal_claim` = 1, `causal_basis` = \"stated\".\n    *   Quote: \"the proximate cause for the increase is clearly diagnostic change.\"\n\n    *   `methods`:\n        1.  `document_or_content_analysis`: \"The authors use historical materials to show how 'geneticization' played a crucial role in binding together autism as a biosocial community...\"\n        2.  `descriptive_quantitative`: \"Table 1 tracks the association between autism and 13 strategically selected genetic mutations.\"\n        3.  `qualitative_interviews`: \"As one of the PMSF leaders told us (personal interview, New York, 2011): 'You know, this autism connection has just changed our lives, totally changed our lives.'\"\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"the proximate cause for the increase is clearly diagnostic change.\"\n\n    *   Wait, is \"the proximate cause for the increase is clearly diagnostic change\" definitely a claim about their *own* findings?\n    *   Context: \"As the rates of autism/ASD in FXS patients increased over the last 30 years from 0% to approximately 60% and upward of 83.6%, the genetic heterogeneity of autism increased correspondingly. ... the proximate cause for the increase is clearly diagnostic change.\"\n    *   Yes, they are interpreting the trend they just described (which they derived from the literature they analyzed).\n\n    *   One more check on `computational_text_analysis`. They used Web of Science search strings to count papers. Is that \"using algorithms to measure or classify text\"? A search string is a basic algorithm. However, the results are reported as \"keyword rates\" and \"number of papers\". This is descriptive. I'll stick to `descriptive_quantitative`.\n\n    *   One more check on `document_or_content_analysis`. They read the DSM, historical papers, and case studies. This fits perfectly.\n\n    *   One more check on `qualitative_interviews`. They have personal interviews. This fits.\n\n    *   Wait, the quote for `document_or_content_analysis` should be a sentence from the paper. \"The authors use historical materials to show how 'geneticization' played a crucial role in binding together autism as a biosocial community and how evidence from genetics research later made an important contribution to the diagnostic expansion of autism.\" (From the abstract).\n\n    *   Wait, the quote for `descriptive_quantitative`. \"Table 1 tracks the association between autism and 13 strategically selected genetic mutations.\" (This is a good one).\n\n    *   Wait, the quote for `qualitative_interviews`. \"As one of the PMSF leaders told us (personal interview, New York, 2011): 'You know, this autism connection has just changed our lives, totally changed our lives.'\"\n\n    *   Causal claim check: \"the proximate cause for the increase is clearly diagnostic change.\"\n    *   Is there any other? \"In this article, we present a sociological framework for understanding the findings emanating from the fields of human and medical genetics as neither timeless 'facts' nor social constructions but as mobile elements in a dynamic process.\" (Not causal).\n    *   \"We show how ideas and evidence about genetic etiology affect the classification of disease and difference...\" (\"affect\" is not \"cause\").\n    *   \"Hacking and others... have documented the way looping processes cause classifications... to recursively change one another over time\" (Referring to Hacking).\n\n    *   Final check on methods:\n        *   `document_or_content_analysis` (Yes)\n        *   `descriptive_quantitative` (Yes)\n        *   `qualitative_interviews` (Yes)\n\n    *   Wait, the rule for `descriptive_quantitative`: \"never list it together with another quantitative method\". I have no other quantitative methods.\n    *   The rule for `document_or_content_analysis`: \"the researchers themselves read and interpret existing documents... without quantitative analysis\".\n    *   The rule for `qualitative_interviews`: \"open-ended or semi-structured interviews\".\n\n    *   Is the keyword counting `computational_text_analysis`?\n        \"Figure 2 reports keyword rates in a population of papers generated by a Web of Science search string.\"\n        \"Figure 3 also reports the same search string for title terms...\"\n        This is counting. Counting is `descriptive_quantitative`.\n\n    *   Is the \"historical narrative\" `document_or_content_analysis`?\n        \"The plausibility of this interpretation will be bolstered by a historical narrative and a few detailed case studies...\"\n        Yes.\n\n    *   Is the \"case study\" `document_or_content_analysis`?\n        \"we provide a qualitative analysis of three strategically selected cases out of these 13: Williams syndrome, Phelan- McDermid syndrome, and XYY syndrome.\"\n        Yes, they are analyzing the literature/history of these cases.\n\n    *   Final Method List:\n        1. `document_or_content_analysis`\n        2. `descriptive_quantitative`\n        3. `qualitative_interviews`\n\n    *   Causal Claim:\n        `causal_claim`: 1\n        `causal_basis`: \"stated\"\n        `causal_quote`: \"the proximate cause for the increase is clearly diagnostic change.\"\n\n    *   Wait, let me double check the \"proximate cause\" sentence.\n        \"the proximate cause for the increase is clearly diagnostic change.\"\n        It appears in the section \"FRAGILE X AND THE CONDITIONS OF AUTISM’S GENETIC HETEROGENEITY\".\n        The \"increase\" refers to the increase in ASD rates in FXS patients.\n        The authors are claiming that diagnostic change *caused* this increase.\n        This is a claim about their findings (the trend they identified).\n\n    *   One more check: \"In other words, this is not a story about autism rates rising evenly throughout the population but a dynamic process in which genetic evidence helped to steer autism’s diagnostic criteria toward a set of populations...\" (\"helped to steer\" is not \"cause\").\n\n    *   One more check: \"We show how ideas and evidence about genetic etiology affect the classification of disease and difference...\" (\"affect\" is not \"cause\").\n\n    *   The \"proximate cause\" sentence is the strongest and most direct.\n\n    *   Wait, I should check if they use \"cause\" in the context of their *own* results elsewhere.\n        \"We show how ideas and evidence about genetic etiology affect the classification of disease and difference...\"\n        \"We show that over the last three decades a host of rare genetic mutations... became strongly linked to autism.\"\n        \"the proximate cause for the increase is clearly diagnostic change.\" -> This is the one.\n\n    *   Wait, let me check the \"looping processes cause classifications\" sentence again.\n        \"Hacking and others, as we explain in greater detail in the next section, have documented the way looping processes cause classifications, practices, and the 'kinds of people' who are classified to recursively change one another over time, sometimes quite dramatically.\"\n        This is explicitly attributing the claim to \"Hacking and others\".\n\n    *   So the only one is \"the proximate cause for the increase is clearly diagnostic change.\"\n\n    *   Final check on JSON format.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used by the key paper and reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not the words used.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\", \"causal\", etc. to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: Cause/causal used for other papers, theory, or saying findings are *not* causal. Words like \"effect\", \"impact\", \"influence\" are not enough unless the design is one of the four.\n\n    *   *Abstract/Intro:* \"The authors use historical materials to show how 'geneticization' played a crucial role...\" -> This sounds like document/content analysis.\n    *   *Abstract/Intro:* \"...draw on quantitative and qualitative analyses of autism rates over time in several rare conditions...\" -> Quantitative analysis of rates.\n    *   *Section \"AUTISM, GENETICS, AND LOOPING\":* \"The plausibility of this interpretation will be bolstered by a historical narrative and a few detailed case studies...\" -> Qualitative analysis.\n    *   *Section \"AUTISM AND GENOMICALLY DESIGNATED CONDITIONS\":*\n        *   \"Figure 2 reports keyword rates in a population of papers generated by a Web of Science search string.\" -> This is quantitative analysis of text/keywords. Is it `computational_text_analysis`? The rules say \"uses algorithms to measure or classify text\". Counting keywords via a search string is a basic form of this, but often falls under `descriptive_quantitative` if it's just counts/percentages. However, `computational_text_analysis` is more specific to text. Let's look closer.\n        *   \"Figure 3 also reports the same search string for title terms...\" -> More counts.\n        *   \"Table 1 tracks the association between autism and 13 strategically selected genetic mutations.\" -> This table reports \"Mean ASD Rate (%)\" and \"No. of Studies\" across three time periods (Pre-1990, 1991-2000, 2001-12). This is `descriptive_quantitative` (percentages, trends).\n    *   *Section \"Phelan-McDermid Syndrome\", \"Williams Syndrome\", \"XYY Syndrome\":* These are \"detailed case studies\" and \"qualitative analysis\". They involve reading literature and interpreting the history of these conditions. This is `document_or_content_analysis`.\n    *   *Interviews:* \"personal interview with Katy Phelan, New York, March 2011\" and \"personal interview, New York, 2011\". These are `qualitative_interviews`.\n\n    *   *Method 1: Document/Content Analysis.* The authors read historical materials, medical literature, and DSM versions to construct a narrative.\n        *   Quote: \"The authors use historical materials to show how 'geneticization' played a crucial role in binding together autism as a biosocial community...\" or \"We provide a qualitative analysis of three strategically selected cases...\"\n    *   *Method 2: Descriptive Quantitative.* They report mean ASD rates, number of studies, and keyword counts/percentages over time.\n        *   Quote: \"Table 1 tracks the association between autism and 13 strategically selected genetic mutations.\" or \"Figure 2 reports keyword rates in a population of papers generated by a Web of Science search string.\"\n    *   *Method 3: Qualitative Interviews.* They quote personal interviews with Katy Phelan and a PMSF leader.\n        *   Quote: \"personal interview with Katy Phelan, New York, March 2011\" (Wait, the rule says \"one short sentence copied exactly\"). Let's find a sentence where they *use* the interview. \"As one of the PMSF leaders told us (personal interview, New York, 2011): 'You know, this autism connection has just changed our lives, totally changed our lives.'\"\n\n    *   *Check for other quantitative methods:* No regressions, no experiments, no IV, no RD, no Diff-in-Diff. Just counts and percentages. So `descriptive_quantitative` is correct.\n    *   *Check for computational text analysis:* They used a search string to get a population of papers and then counted keywords. This is essentially descriptive quantitative analysis of a corpus. Usually, `computational_text_analysis` involves more complex algorithms (NLP, topic modeling, etc.). Simple keyword counting is often just `descriptive_quantitative`. I will stick with `descriptive_quantitative`.\n\n    *   Do they use \"cause\" or \"causal\" for their *own* findings?\n    *   Search for \"cause\":\n        *   \"...looping processes cause classifications, practices, and the 'kinds of people' who are classified to recursively change one another over time...\" -> This is referring to Hacking's framework/others' findings (\"Hacking and others... have documented the way...\").\n        *   \"...examine changes over time in the medical problems and traits that these mutations are understood to cause.\" -> Referring to how mutations are *understood* to cause traits, not the authors' own causal claim about their results.\n        *   \"...the same genetic mutations confer dramatically different risks of ASD diagnoses for their bearers over time.\" -> \"Confer risk\" is not \"cause\".\n        *   \"...the proximate cause for the increase is clearly diagnostic change.\" -> This is a claim about their findings (the increase in ASD rates in FXS).\n        *   \"...the same genetic mutations confer dramatically different risks of ASD diagnoses for their bearers over time.\" (Again, risk).\n        *   \"...the proximate cause for the increase is clearly diagnostic change.\" -> This is a strong claim. Let's check if it's about their own results. Yes, they are analyzing the increase in ASD rates in FXS and attributing it to diagnostic change.\n    *   Search for \"causal\":\n        *   No instances of \"causal\" used to describe their own results.\n    *   Check for design: No experiment, diff-in-diff, IV, or RD.\n    *   So, `causal_claim` = 1, `causal_basis` = \"stated\".\n    *   Quote: \"the proximate cause for the increase is clearly diagnostic change.\"\n\n    *   `methods`:\n        1.  `document_or_content_analysis`: \"The authors use historical materials to show how 'geneticization' played a crucial role in binding together autism as a biosocial community...\"\n        2.  `descriptive_quantitative`: \"Table 1 tracks the association between autism and 13 strategically selected genetic mutations.\"\n        3.  `qualitative_interviews`: \"As one of the PMSF leaders told us (personal interview, New York, 2011): 'You know, this autism connection has just changed our lives, totally changed our lives.'\"\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"the proximate cause for the increase is clearly diagnostic change.\"\n\n    *   Wait, is \"the proximate cause for the increase is clearly diagnostic change\" definitely a claim about their *own* findings?\n    *   Context: \"As the rates of autism/ASD in FXS patients increased over the last 30 years from 0% to approximately 60% and upward of 83.6%, the genetic heterogeneity of autism increased correspondingly. ... the proximate cause for the increase is clearly diagnostic change.\"\n    *   Yes, they are interpreting the trend they just described (which they derived from the literature they analyzed).\n\n    *   One more check on `computational_text_analysis`. They used Web of Science search strings to count papers. Is that \"using algorithms to measure or classify text\"? A search string is a basic algorithm. However, the results are reported as \"keyword rates\" and \"number of papers\". This is descriptive. I'll stick to `descriptive_quantitative`.\n\n    *   One more check on `document_or_content_analysis`. They read the DSM, historical papers, and case studies. This fits perfectly.\n\n    *   One more check on `qualitative_interviews`. They have personal interviews. This fits.\n\n    *   Wait, the quote for `document_or_content_analysis` should be a sentence from the paper. \"The authors use historical materials to show how 'geneticization' played a crucial role in binding together autism as a biosocial community and how evidence from genetics research later made an important contribution to the diagnostic expansion of autism.\" (From the abstract).\n\n    *   Wait, the quote for `descriptive_quantitative`. \"Table 1 tracks the association between autism and 13 strategically selected genetic mutations.\" (This is a good one).\n\n    *   Wait, the quote for `qualitative_interviews`. \"As one of the PMSF leaders told us (personal interview, New York, 2011): 'You know, this autism connection has just changed our lives, totally changed our lives.'\"\n\n    *   Causal claim check: \"the proximate cause for the increase is clearly diagnostic change.\"\n    *   Is there any other? \"In this article, we present a sociological framework for understanding the findings emanating from the fields of human and medical genetics as neither timeless 'facts' nor social constructions but as mobile elements in a dynamic process.\" (Not causal).\n    *   \"We show how ideas and evidence about genetic etiology affect the classification of disease and difference...\" (\"affect\" is not \"cause\").\n    *   \"Hacking and others... have documented the way looping processes cause classifications... to recursively change one another over time\" (Referring to Hacking).\n\n    *   Final check on methods:\n        *   `document_or_content_analysis` (Yes)\n        *   `descriptive_quantitative` (Yes)\n        *   `qualitative_interviews` (Yes)\n\n    *   Wait, the rule for `descriptive_quantitative`: \"never list it together with another quantitative method\". I have no other quantitative methods.\n    *   The rule for `document_or_content_analysis`: \"the researchers themselves read and interpret existing documents... without quantitative analysis\".\n    *   The rule for `qualitative_interviews`: \"open-ended or semi-structured interviews\".\n\n    *   Is the keyword counting `computational_text_analysis`?\n        \"Figure 2 reports keyword rates in a population of papers generated by a Web of Science search string.\"\n        \"Figure 3 also reports the same search string for title terms...\"\n        This is counting. Counting is `descriptive_quantitative`.\n\n    *   Is the \"historical narrative\" `document_or_content_analysis`?\n        \"The plausibility of this interpretation will be bolstered by a historical narrative and a few detailed case studies...\"\n        Yes.\n\n    *   Is the \"case study\" `document_or_content_analysis`?\n        \"we provide a qualitative analysis of three strategically selected cases out of these 13: Williams syndrome, Phelan- McDermid syndrome, and XYY syndrome.\"\n        Yes, they are analyzing the literature/history of these cases.\n\n    *   Final Method List:\n        1. `document_or_content_analysis`\n        2. `descriptive_quantitative`\n        3. `qualitative_interviews`\n\n    *   Causal Claim:\n        `causal_claim`: 1\n        `causal_basis`: \"stated\"\n        `causal_quote`: \"the proximate cause for the increase is clearly diagnostic change.\"\n\n    *   Wait, let me double check the \"proximate cause\" sentence.\n        \"the proximate cause for the increase is clearly diagnostic change.\"\n        It appears in the section \"FRAGILE X AND THE CONDITIONS OF AUTISM’S GENETIC HETEROGENEITY\".\n        The \"increase\" refers to the increase in ASD rates in FXS patients.\n        The authors are claiming that diagnostic change *caused* this increase.\n        This is a claim about their findings (the trend they identified).\n\n    *   One more check: \"In other words, this is not a story about autism rates rising evenly throughout the population but a dynamic process in which genetic evidence helped to steer autism’s diagnostic criteria toward a set of populations...\" (\"helped to steer\" is not \"cause\").\n\n    *   One more check: \"We show how ideas and evidence about genetic etiology affect the classification of disease and difference...\" (\"affect\" is not \"cause\").\n\n    *   The \"proximate cause\" sentence is the strongest and most direct.\n\n    *   Wait, I should check if they use \"cause\" in the context of their *own* results elsewhere.\n        \"We show how ideas and evidence about genetic etiology affect the classification of disease and difference...\"\n        \"We show that over the last three decades a host of rare genetic mutations... became strongly linked to autism.\"\n        \"the proximate cause for the increase is clearly diagnostic change.\" -> This is the one.\n\n    *   Wait, let me check the \"looping processes cause classifications\" sentence again.\n        \"Hacking and others, as we explain in greater detail in the next section, have documented the way looping processes cause classifications, practices, and the 'kinds of people' who are classified to recursively change one another over time, sometimes quite dramatically.\"\n        This is explicitly attributing the claim to \"Hacking and others\".\n\n    *   So the only one is \"the proximate cause for the increase is clearly diagnostic change.\"\n\n    *   Final check on JSON format.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 42592,
+   "completion_tokens": 3419,
+   "total_tokens": 46011,
+   "cost": 0.00765272,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00765272,
+    "upstream_inference_prompt_cost": 0.00628512,
+    "upstream_inference_completions_cost": 0.0013676
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3172,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

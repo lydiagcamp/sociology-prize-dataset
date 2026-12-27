@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0003122416643758",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "ea0f58fe2efd0970131cd7bd72652d6558e7fdd439e0656d1f70309c9f27c387",
+ "sent_at_utc": "2026-12-27T18:01:37+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394441-DkwUpiTQAkqz9Mno0lwN",
+  "object": "chat.completion",
+  "created": 1798394441,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"document_or_content_analysis\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"I use primary sources from government, union, and employer archives, extensive secondary sources, and a unique dataset I compiled of ILTP vote shares in the United States and Canada from 1867 to 2009.\"\n  },\n  {\n    \"label\": \"descriptive_quantitative\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Figures 2, 3, and 4 show that urban population, non-farm employment, and union density all tracked each other closely in both countries leading up to the Great Depression.\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used by the key paper and reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"causes of inequality\" (topic), other papers' findings, or non-causal words (effect, impact, influence, etc.) unless the design is one of the four.\n\n    *   *Abstract:* Mentions \"Newly compiled electoral data show that underlying social structures and institutions did not affect labor party support as expected... support was similar in both countries prior to the 1930s, then diverged.\"\n    *   *Case Selection, Data, And Methods:*\n        *   \"I use primary sources from government, union, and employer archives, extensive secondary sources, and a unique dataset I compiled of ILTP vote shares in the United States and Canada from 1867 to 2009.\"\n        *   \"Comparative cases lend plausibility to counterfactual scenarios... Canada serves as a useful comparative case...\"\n        *   \"Figures 2, 3, and 4 show that urban population, non-farm employment, and union density all tracked each other closely...\"\n        *   \"Figure 1 shows that patterns of ILTP support were similar in both countries prior to the 1930s... These patterns did not diverge until the 1930s...\"\n    *   *Analysis:* The author uses archival research (reading documents) and descriptive statistics (vote shares, urban population, union density) presented in figures.\n    *   *Methods Check:*\n        *   `document_or_content_analysis`: Yes. The author uses primary sources from archives (government, union, employer) to interpret the history and political articulation.\n        *   `descriptive_quantitative`: Yes. The author reports vote shares, urban population percentages, non-farm employment, and union density in Figures 1, 2, 3, and 4. There are no regressions.\n    *   *Causal Claim Check:*\n        *   Does the author use \"cause\" or \"causal\" for their own findings?\n        *   Search for \"cause\":\n            *   \"To examine the causes of ILTP divergence...\" (Topic/Question)\n            *   \"...identify factors that, had they been different, could plausibly have led to that alternative outcome.\" (Methodological discussion)\n            *   \"...assess the degree to which those factors did or did not contribute to the outcome in question\" (Methodological discussion)\n            *   \"...identify factors that contributed to the different outcomes and assess their causal significance.\" (This refers to the *goal* of the comparison/method, but does he claim the *findings* are causal?)\n            *   \"The differences that reflection models identify are important, but they cannot by themselves explain this divergence.\"\n            *   \"Parties’ actions in negotiating structural constraints— the process of political articulation— are essential to explaining actual outcomes.\"\n        *   Search for \"causal\":\n            *   \"...assess their causal significance.\" (Referring to the method of using comparative cases).\n        *   Does the author use one of the four designs (Experiment, Diff-in-Diff, IV, RD)? No.\n        *   Does the author explicitly state \"X caused Y\" or \"my findings are causal\"?\n            *   \"ILTP divergence resulted from different ruling party responses...\" (\"resulted from\" is a hint, but not \"caused\").\n            *   \"In the United States, FDR used the crisis to mobilize new constituencies... undermining labor party support.\" (\"undermining\" is a hint).\n            *   \"In Canada, mainstream parties excluded farmer and labor constituencies, leaving room for the Cooperative Commonwealth Federation (CCF) to organize them... The result was ILTP takeoff.\" (\"The result was\" is a hint).\n        *   Wait, let's look closer at \"assess their causal significance.\" The sentence is: \"The success of the comparison hinges on establishing cases’ initial similarity, making it easier to identify factors that contributed to the different outcomes and assess their causal significance.\" This is describing the *logic* of the comparative method, not claiming a specific result is causal.\n        *   Let's check for \"cause\" or \"causal\" again.\n            *   \"To examine the causes of ILTP divergence...\" (Question)\n            *   \"...potentially causal factors are present or absent...\" (General method)\n            *   \"...assess their causal significance.\" (General method)\n        *   The rules say: \"Set it to 0 when the authors: use cause or causal only for... their topic, question, theory or hypothesis ('the causes of inequality'), or to say that their findings are not causal.\"\n        *   The author uses \"causes\" in the context of the research question (\"To examine the causes of ILTP divergence\") and \"causal\" in the context of the general comparative method. He does not say \"My findings show that X caused Y\" or \"This is a causal result.\"\n        *   Therefore, `causal_claim` = 0.\n\n    *   Method 1: `document_or_content_analysis`. Quote: \"I use primary sources from government, union, and employer archives, extensive secondary sources...\"\n    *   Method 2: `descriptive_quantitative`. Quote: \"Figures 2, 3, and 4 show that urban population, non-farm employment, and union density all tracked each other closely in both countries leading up to the Great Depression.\" (Or Figure 1 quote).\n\n    *   `methods`:\n        1.  `document_or_content_analysis`: \"I use primary sources from government, union, and employer archives, extensive secondary sources, and a unique dataset I compiled of ILTP vote shares in the United States and Canada from 1867 to 2009.\" (Wait, the dataset part is quantitative. Let's split).\n        2.  `descriptive_quantitative`: \"Figures 2, 3, and 4 show that urban population, non-farm employment, and union density all tracked each other closely in both countries leading up to the Great Depression.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n\n    *   Is there any regression? No.\n    *   Is there any experiment? No.\n    *   Is there any IV, RD, or Diff-in-Diff? No.\n    *   Is there any \"stated\" causal claim?\n        *   \"ILTP divergence resulted from different ruling party responses...\" -> \"resulted from\" is listed as a word that hints at causality but doesn't count unless the design is correct or the word \"cause/causal\" is used.\n        *   \"The result was ILTP takeoff.\" -> Hint.\n        *   \"undermining labor party support\" -> Hint.\n        *   \"assess their causal significance\" -> This is about the *method* of comparative case analysis, not a claim about the *results*.\n    *   Conclusion: `causal_claim` is 0.\n\n    *   `document_or_content_analysis`: \"I use primary sources from government, union, and employer archives, extensive secondary sources, and a unique dataset I compiled of ILTP vote shares in the United States and Canada from 1867 to 2009.\" (This sentence covers both, but the archival part is definitely document analysis).\n    *   `descriptive_quantitative`: \"Figures 2, 3, and 4 show that urban population, non-farm employment, and union density all tracked each other closely in both countries leading up to the Great Depression.\"\n\n    *   Wait, the prompt says \"Begin with the main method if there clearly is one.\" The paper is primarily a historical comparative analysis using archives and some data. The data (Figure 1) is the starting point for the argument. The archival work provides the \"how\" and \"why\". Both are central. I'll list `document_or_content_analysis` first as it's the core of the \"articulation\" argument.\n\n    *   One more check on \"causal\":\n        \"By positing counterfactual scenarios where potentially causal factors are present or absent, scholars can assess the degree to which those factors did or did not contribute to the outcome in question\" -> This is a general statement about scholars/methodology.\n        \"The success of the comparison hinges on establishing cases’ initial similarity, making it easier to identify factors that contributed to the different outcomes and assess their causal significance.\" -> Again, general methodological statement.\n\n    *   Final check on methods:\n        - `document_or_content_analysis`: Yes.\n        - `descriptive_quantitative`: Yes.\n        - Any others? No.\n\n    *   JSON structure:\n        `methods`: [\n          {\"label\": \"document_or_content_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"I use primary sources from government, union, and employer archives, extensive secondary sources, and a unique dataset I compiled of ILTP vote shares in the United States and Canada from 1867 to 2009.\"},\n          {\"label\": \"descriptive_quantitative\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Figures 2, 3, and 4 show that urban population, non-farm employment, and union density all tracked each other closely in both countries leading up to the Great Depression.\"}\n        ]\n        `causal_claim`: 0\n        `causal_basis`: \"\"\n        `causal_quote`: \"\"\n        `note`: \"\"\n\n    *   Wait, the quote for `document_or_content_analysis` also mentions the dataset. Maybe a better quote for document analysis is: \"I use primary sources from government, union, and employer archives, extensive secondary sources...\"\n    *   Actually, the sentence \"I use primary sources from government, union, and employer archives, extensive secondary sources, and a unique dataset I compiled of ILTP vote shares in the United States and Canada from 1867 to 2009\" is the most direct statement of methods.\n\n    *   Let's double check the \"causal\" rule: \"use cause or causal only for... their topic, question, theory or hypothesis ('the causes of inequality'), or to say that their findings are not causal\".\n    *   \"To examine the causes of ILTP divergence...\" -> Topic/Question.\n    *   \"...assess their causal significance.\" -> This is part of the \"Methodologically, it offers a means of...\" section. It's describing the *potential* of the method, not claiming the *result* is causal.\n\n    *   Final check on `descriptive_quantitative`: \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\".\n    *   The author reports vote shares (percentages), urban population (percentages), and union density (percentages) over time (trends). No regressions. This fits perfectly.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used by the key paper and reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"causes of inequality\" (topic), other papers' findings, or non-causal words (effect, impact, influence, etc.) unless the design is one of the four.\n\n    *   *Abstract:* Mentions \"Newly compiled electoral data show that underlying social structures and institutions did not affect labor party support as expected... support was similar in both countries prior to the 1930s, then diverged.\"\n    *   *Case Selection, Data, And Methods:*\n        *   \"I use primary sources from government, union, and employer archives, extensive secondary sources, and a unique dataset I compiled of ILTP vote shares in the United States and Canada from 1867 to 2009.\"\n        *   \"Comparative cases lend plausibility to counterfactual scenarios... Canada serves as a useful comparative case...\"\n        *   \"Figures 2, 3, and 4 show that urban population, non-farm employment, and union density all tracked each other closely...\"\n        *   \"Figure 1 shows that patterns of ILTP support were similar in both countries prior to the 1930s... These patterns did not diverge until the 1930s...\"\n    *   *Analysis:* The author uses archival research (reading documents) and descriptive statistics (vote shares, urban population, union density) presented in figures.\n    *   *Methods Check:*\n        *   `document_or_content_analysis`: Yes. The author uses primary sources from archives (government, union, employer) to interpret the history and political articulation.\n        *   `descriptive_quantitative`: Yes. The author reports vote shares, urban population percentages, non-farm employment, and union density in Figures 1, 2, 3, and 4. There are no regressions.\n    *   *Causal Claim Check:*\n        *   Does the author use \"cause\" or \"causal\" for their own findings?\n        *   Search for \"cause\":\n            *   \"To examine the causes of ILTP divergence...\" (Topic/Question)\n            *   \"...identify factors that, had they been different, could plausibly have led to that alternative outcome.\" (Methodological discussion)\n            *   \"...assess the degree to which those factors did or did not contribute to the outcome in question\" (Methodological discussion)\n            *   \"...identify factors that contributed to the different outcomes and assess their causal significance.\" (This refers to the *goal* of the comparison/method, but does he claim the *findings* are causal?)\n            *   \"The differences that reflection models identify are important, but they cannot by themselves explain this divergence.\"\n            *   \"Parties’ actions in negotiating structural constraints— the process of political articulation— are essential to explaining actual outcomes.\"\n        *   Search for \"causal\":\n            *   \"...assess their causal significance.\" (Referring to the method of using comparative cases).\n        *   Does the author use one of the four designs (Experiment, Diff-in-Diff, IV, RD)? No.\n        *   Does the author explicitly state \"X caused Y\" or \"my findings are causal\"?\n            *   \"ILTP divergence resulted from different ruling party responses...\" (\"resulted from\" is a hint, but not \"caused\").\n            *   \"In the United States, FDR used the crisis to mobilize new constituencies... undermining labor party support.\" (\"undermining\" is a hint).\n            *   \"In Canada, mainstream parties excluded farmer and labor constituencies, leaving room for the Cooperative Commonwealth Federation (CCF) to organize them... The result was ILTP takeoff.\" (\"The result was\" is a hint).\n        *   Wait, let's look closer at \"assess their causal significance.\" The sentence is: \"The success of the comparison hinges on establishing cases’ initial similarity, making it easier to identify factors that contributed to the different outcomes and assess their causal significance.\" This is describing the *logic* of the comparative method, not claiming a specific result is causal.\n        *   Let's check for \"cause\" or \"causal\" again.\n            *   \"To examine the causes of ILTP divergence...\" (Question)\n            *   \"...potentially causal factors are present or absent...\" (General method)\n            *   \"...assess their causal significance.\" (General method)\n        *   The rules say: \"Set it to 0 when the authors: use cause or causal only for... their topic, question, theory or hypothesis ('the causes of inequality'), or to say that their findings are not causal.\"\n        *   The author uses \"causes\" in the context of the research question (\"To examine the causes of ILTP divergence\") and \"causal\" in the context of the general comparative method. He does not say \"My findings show that X caused Y\" or \"This is a causal result.\"\n        *   Therefore, `causal_claim` = 0.\n\n    *   Method 1: `document_or_content_analysis`. Quote: \"I use primary sources from government, union, and employer archives, extensive secondary sources...\"\n    *   Method 2: `descriptive_quantitative`. Quote: \"Figures 2, 3, and 4 show that urban population, non-farm employment, and union density all tracked each other closely in both countries leading up to the Great Depression.\" (Or Figure 1 quote).\n\n    *   `methods`:\n        1.  `document_or_content_analysis`: \"I use primary sources from government, union, and employer archives, extensive secondary sources, and a unique dataset I compiled of ILTP vote shares in the United States and Canada from 1867 to 2009.\" (Wait, the dataset part is quantitative. Let's split).\n        2.  `descriptive_quantitative`: \"Figures 2, 3, and 4 show that urban population, non-farm employment, and union density all tracked each other closely in both countries leading up to the Great Depression.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n\n    *   Is there any regression? No.\n    *   Is there any experiment? No.\n    *   Is there any IV, RD, or Diff-in-Diff? No.\n    *   Is there any \"stated\" causal claim?\n        *   \"ILTP divergence resulted from different ruling party responses...\" -> \"resulted from\" is listed as a word that hints at causality but doesn't count unless the design is correct or the word \"cause/causal\" is used.\n        *   \"The result was ILTP takeoff.\" -> Hint.\n        *   \"undermining labor party support\" -> Hint.\n        *   \"assess their causal significance\" -> This is about the *method* of comparative case analysis, not a claim about the *results*.\n    *   Conclusion: `causal_claim` is 0.\n\n    *   `document_or_content_analysis`: \"I use primary sources from government, union, and employer archives, extensive secondary sources, and a unique dataset I compiled of ILTP vote shares in the United States and Canada from 1867 to 2009.\" (This sentence covers both, but the archival part is definitely document analysis).\n    *   `descriptive_quantitative`: \"Figures 2, 3, and 4 show that urban population, non-farm employment, and union density all tracked each other closely in both countries leading up to the Great Depression.\"\n\n    *   Wait, the prompt says \"Begin with the main method if there clearly is one.\" The paper is primarily a historical comparative analysis using archives and some data. The data (Figure 1) is the starting point for the argument. The archival work provides the \"how\" and \"why\". Both are central. I'll list `document_or_content_analysis` first as it's the core of the \"articulation\" argument.\n\n    *   One more check on \"causal\":\n        \"By positing counterfactual scenarios where potentially causal factors are present or absent, scholars can assess the degree to which those factors did or did not contribute to the outcome in question\" -> This is a general statement about scholars/methodology.\n        \"The success of the comparison hinges on establishing cases’ initial similarity, making it easier to identify factors that contributed to the different outcomes and assess their causal significance.\" -> Again, general methodological statement.\n\n    *   Final check on methods:\n        - `document_or_content_analysis`: Yes.\n        - `descriptive_quantitative`: Yes.\n        - Any others? No.\n\n    *   JSON structure:\n        `methods`: [\n          {\"label\": \"document_or_content_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"I use primary sources from government, union, and employer archives, extensive secondary sources, and a unique dataset I compiled of ILTP vote shares in the United States and Canada from 1867 to 2009.\"},\n          {\"label\": \"descriptive_quantitative\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Figures 2, 3, and 4 show that urban population, non-farm employment, and union density all tracked each other closely in both countries leading up to the Great Depression.\"}\n        ]\n        `causal_claim`: 0\n        `causal_basis`: \"\"\n        `causal_quote`: \"\"\n        `note`: \"\"\n\n    *   Wait, the quote for `document_or_content_analysis` also mentions the dataset. Maybe a better quote for document analysis is: \"I use primary sources from government, union, and employer archives, extensive secondary sources...\"\n    *   Actually, the sentence \"I use primary sources from government, union, and employer archives, extensive secondary sources, and a unique dataset I compiled of ILTP vote shares in the United States and Canada from 1867 to 2009\" is the most direct statement of methods.\n\n    *   Let's double check the \"causal\" rule: \"use cause or causal only for... their topic, question, theory or hypothesis ('the causes of inequality'), or to say that their findings are not causal\".\n    *   \"To examine the causes of ILTP divergence...\" -> Topic/Question.\n    *   \"...assess their causal significance.\" -> This is part of the \"Methodologically, it offers a means of...\" section. It's describing the *potential* of the method, not claiming the *result* is causal.\n\n    *   Final check on `descriptive_quantitative`: \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\".\n    *   The author reports vote shares (percentages), urban population (percentages), and union density (percentages) over time (trends). No regressions. This fits perfectly.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 27938,
+   "completion_tokens": 2893,
+   "total_tokens": 30831,
+   "cost": 0.00524422,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00524422,
+    "upstream_inference_prompt_cost": 0.00408702,
+    "upstream_inference_completions_cost": 0.0011572
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2685,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

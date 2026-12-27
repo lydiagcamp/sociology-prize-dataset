@@ -1,0 +1,170 @@
+{
+ "key": "10.3390_socsci13030168",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "0fb24585e16fa90929f0e3dd5d37778442de9ae64cd5dd0025a9b809d5fed6e6",
+ "sent_at_utc": "2026-12-27T18:02:19+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394501-Plw294iixVxEi7YZDtek",
+  "object": "chat.completion",
+  "created": 1798394501,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Qualitative interviews were completed from 2021 to 2022 and included instructions to complete a digital or paper body map before the interview.\"\n  },\n  {\n    \"label\": \"other\",\n    \"other_name\": \"body mapping\",\n    \"other_kind\": \"qualitative\",\n    \"quote\": \"Body mapping is a participatory research process where participants illustrate a drawing of their body with images, symbols, and words that represent their embodied experience.\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"The survey mentioned was used for recruitment and results were published in a previous paper, so it is not listed.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to identify the research methods used in the provided sociology article (\"KEY PAPER\"), check for causal claims, and return the results in a specific JSON format.\n\n    *   *Title:* \"It’s Like Having an Uncontrolled Situation\": Using Body Maps to Understand the Embodied Experiences of People with Hidradenitis Suppurativa...\n    *   *Abstract/Introduction:* Mention of \"body mapping\" as a participatory research process. Mention of \"in-depth interviews\".\n    *   *Materials and Methods (Section 2):*\n        *   \"The HS Body Mapping Study involved three components: a quantitative survey, a body map illustration, and an in-depth interview.\"\n        *   *Crucial detail on survey:* \"A total of 401 individuals began the survey... The survey analysis and results can be found in our first study publication (Ingraham et al. 2022).\" -> Rule 1: Ignore methods of other papers it cites. The survey results are *not* reported in this paper's main text (they are in a previous publication).\n        *   *Body Mapping:* \"Participants... illustrated a body map about their HS experience.\"\n        *   *Interviews:* \"then shared their body map during in-depth interviews.\"\n    *   *Analysis (Section 2.1-2.3):*\n        *   Interview analysis: \"In-depth interviews were transcribed verbatim... Coding combined deductive codes... and inductive in vivo coding...\" -> This is clearly `qualitative_interviews`.\n        *   Body Map analysis: \"Body maps were analyzed by the first and second authors using visual sociology and body map analysis techniques (Cross et al. 2006). These include analysis of colors, shapes, or objects...\" -> This involves the researchers reading/interpreting images and texts produced by participants.\n    *   *Method Labeling:*\n        *   Interviews -> `qualitative_interviews`.\n        *   Body Maps -> The authors describe it as \"visual sociology\" and \"participatory research\". Does it fit `document_or_content_analysis`? \"the researchers themselves read and interpret existing documents, historical records, texts, images or media, without quantitative analysis\". The body maps are images created by participants. This fits. Or is it `other`?\n        *   Wait, is body mapping usually considered part of the interview process or a separate method? The paper treats them as two distinct analyses (2.2 Interview Analysis, 2.3 Body Map Analysis).\n        *   Let's check `document_or_content_analysis` again: \"not the coding of their own interviews or field notes\". The body maps are not interviews or field notes; they are visual artifacts.\n        *   Actually, looking at the labels: `qualitative_interviews` covers the talking part. Body mapping is the visual part.\n        *   Does it fit `document_or_content_analysis`? The authors read and interpret the images/symbols. Yes.\n        *   However, is there a better label? `other`?\n        *   Let's re-read: `document_or_content_analysis` refers to \"existing documents\". Body maps are created specifically for the study. Often, this is called \"visual analysis\" or \"visual methods\".\n        *   If I use `other`, I name it \"body mapping\" or \"visual analysis\".\n        *   Wait, the instructions say: \"document_or_content_analysis: the researchers themselves read and interpret existing documents, historical records, texts, images or media, without quantitative analysis\". Are the maps \"existing documents\"? No, they were generated.\n        *   Let's look at `qualitative_interviews`. The interviews *included* talking through the body map.\n        *   Let's check if \"body mapping\" is typically categorized as content analysis. Often yes, but the restriction \"existing documents\" usually implies archival or pre-existing data.\n        *   Let's consider `other` name: \"body mapping\".\n        *   Wait, the paper says \"Interviews and body maps were analyzed with the same codebook\". This is a thematic analysis of qualitative data.\n        *   I'll list `qualitative_interviews` and `other` (body mapping).\n\n    *   *Wait, let's reconsider `document_or_content_analysis`.* The rule says \"texts, images or media\". Body maps are images. But it says \"existing\".\n    *   Let's look at `qualitative_interviews` again. \"open-ended or semi-structured interviews or focus groups\".\n    *   The body mapping process is a \"participatory research process\".\n    *   I will use `qualitative_interviews` for the interviews and `other` (name: \"body mapping\") for the visual analysis, because body mapping is a specific participatory method where participants create the data.\n\n    *   Searching for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   \"HS that caused such great pain\" (Quote from a participant). Not a claim by the authors.\n    *   \"no known cause or cure\" (About the disease). Not a claim about their findings.\n    *   \"learned what caused my pain\" (Quote from a participant). Not a claim by the authors.\n    *   Searching for \"identify\", \"estimate\", \"test the effect\", \"impact of X\" in conjunction with experiment, DiD, IV, or RD.\n    *   The authors use \"impact\" and \"influence\" often: \"how it shapes their lives\", \"impacts on daily life\", \"HS's influence on lived experiences\".\n    *   However, none of the required causal designs (Experiment, DiD, IV, RD) are used.\n    *   The authors are doing descriptive qualitative research (\"understand the lived experiences\").\n    *   Result: `causal_claim`: 0.\n\n    *   Method 1: `qualitative_interviews`. Quote: \"Qualitative interviews were completed from 2021 to 2022 and included instructions to complete a digital or paper body map before the interview.\"\n    *   Method 2: `other`. Name: \"body mapping\". Quote: \"Body mapping is a participatory research process where participants illustrate a drawing of their body with images, symbols, and words that represent their embodied experience.\"\n\n    *Self-Correction on \"document_or_content_analysis\":* If I follow the rules strictly, \"existing documents\" usually means they weren't created for the study. Body maps were created for the study. Thus, `other` is safer.\n\n    *Wait, let's double check if the survey results are reported.*\n    \"A total of 401 individuals began the survey... The survey analysis and results can be found in our first study publication (Ingraham et al. 2022).\"\n    The current paper reports demographics of the subset from that survey, but no regression or descriptive stats *from the survey itself* as results of this study. It reports results from the body maps and interviews. Therefore, the survey is background/recruitment, not a method used *to produce results reported in this main text*.\n\n    *Check for any other methods:*\n    \"Interviews and body maps were analyzed with the same codebook created with inductive and deductive codes.\" -> Thematic analysis/Coding is the technique used within the qualitative methods.\n\n    *Final Check on Causal Claims:*\n    The phrase \"impact of negative emotions on quality of life\" appears in a citation (Ingraham et al. 2022), not as a claim of the current paper.\n    Current paper claims: \"The body map drawings yielded rich visual data...\" \"introduces body mapping as a relevant qualitative method...\"\n    No causal claims.\n\n    *   `methods`:\n        1.  `qualitative_interviews`\n        2.  `other` (\"body mapping\")\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"The quantitative survey mentioned was used for recruitment and results were published in a previous paper, so it is excluded.\"\n\n    *Wait, is body mapping just a form of qualitative interview?*\n    The authors treat them as distinct analyses: \"The HS Body Mapping Study involved three components: a quantitative survey, a body map illustration, and an in-depth interview.\" and \"2.2 Interview Analysis\" vs \"2.3 Body Map Analysis\".\n    So listing both is correct.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to identify the research methods used in the provided sociology article (\"KEY PAPER\"), check for causal claims, and return the results in a specific JSON format.\n\n    *   *Title:* \"It’s Like Having an Uncontrolled Situation\": Using Body Maps to Understand the Embodied Experiences of People with Hidradenitis Suppurativa...\n    *   *Abstract/Introduction:* Mention of \"body mapping\" as a participatory research process. Mention of \"in-depth interviews\".\n    *   *Materials and Methods (Section 2):*\n        *   \"The HS Body Mapping Study involved three components: a quantitative survey, a body map illustration, and an in-depth interview.\"\n        *   *Crucial detail on survey:* \"A total of 401 individuals began the survey... The survey analysis and results can be found in our first study publication (Ingraham et al. 2022).\" -> Rule 1: Ignore methods of other papers it cites. The survey results are *not* reported in this paper's main text (they are in a previous publication).\n        *   *Body Mapping:* \"Participants... illustrated a body map about their HS experience.\"\n        *   *Interviews:* \"then shared their body map during in-depth interviews.\"\n    *   *Analysis (Section 2.1-2.3):*\n        *   Interview analysis: \"In-depth interviews were transcribed verbatim... Coding combined deductive codes... and inductive in vivo coding...\" -> This is clearly `qualitative_interviews`.\n        *   Body Map analysis: \"Body maps were analyzed by the first and second authors using visual sociology and body map analysis techniques (Cross et al. 2006). These include analysis of colors, shapes, or objects...\" -> This involves the researchers reading/interpreting images and texts produced by participants.\n    *   *Method Labeling:*\n        *   Interviews -> `qualitative_interviews`.\n        *   Body Maps -> The authors describe it as \"visual sociology\" and \"participatory research\". Does it fit `document_or_content_analysis`? \"the researchers themselves read and interpret existing documents, historical records, texts, images or media, without quantitative analysis\". The body maps are images created by participants. This fits. Or is it `other`?\n        *   Wait, is body mapping usually considered part of the interview process or a separate method? The paper treats them as two distinct analyses (2.2 Interview Analysis, 2.3 Body Map Analysis).\n        *   Let's check `document_or_content_analysis` again: \"not the coding of their own interviews or field notes\". The body maps are not interviews or field notes; they are visual artifacts.\n        *   Actually, looking at the labels: `qualitative_interviews` covers the talking part. Body mapping is the visual part.\n        *   Does it fit `document_or_content_analysis`? The authors read and interpret the images/symbols. Yes.\n        *   However, is there a better label? `other`?\n        *   Let's re-read: `document_or_content_analysis` refers to \"existing documents\". Body maps are created specifically for the study. Often, this is called \"visual analysis\" or \"visual methods\".\n        *   If I use `other`, I name it \"body mapping\" or \"visual analysis\".\n        *   Wait, the instructions say: \"document_or_content_analysis: the researchers themselves read and interpret existing documents, historical records, texts, images or media, without quantitative analysis\". Are the maps \"existing documents\"? No, they were generated.\n        *   Let's look at `qualitative_interviews`. The interviews *included* talking through the body map.\n        *   Let's check if \"body mapping\" is typically categorized as content analysis. Often yes, but the restriction \"existing documents\" usually implies archival or pre-existing data.\n        *   Let's consider `other` name: \"body mapping\".\n        *   Wait, the paper says \"Interviews and body maps were analyzed with the same codebook\". This is a thematic analysis of qualitative data.\n        *   I'll list `qualitative_interviews` and `other` (body mapping).\n\n    *   *Wait, let's reconsider `document_or_content_analysis`.* The rule says \"texts, images or media\". Body maps are images. But it says \"existing\".\n    *   Let's look at `qualitative_interviews` again. \"open-ended or semi-structured interviews or focus groups\".\n    *   The body mapping process is a \"participatory research process\".\n    *   I will use `qualitative_interviews` for the interviews and `other` (name: \"body mapping\") for the visual analysis, because body mapping is a specific participatory method where participants create the data.\n\n    *   Searching for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   \"HS that caused such great pain\" (Quote from a participant). Not a claim by the authors.\n    *   \"no known cause or cure\" (About the disease). Not a claim about their findings.\n    *   \"learned what caused my pain\" (Quote from a participant). Not a claim by the authors.\n    *   Searching for \"identify\", \"estimate\", \"test the effect\", \"impact of X\" in conjunction with experiment, DiD, IV, or RD.\n    *   The authors use \"impact\" and \"influence\" often: \"how it shapes their lives\", \"impacts on daily life\", \"HS's influence on lived experiences\".\n    *   However, none of the required causal designs (Experiment, DiD, IV, RD) are used.\n    *   The authors are doing descriptive qualitative research (\"understand the lived experiences\").\n    *   Result: `causal_claim`: 0.\n\n    *   Method 1: `qualitative_interviews`. Quote: \"Qualitative interviews were completed from 2021 to 2022 and included instructions to complete a digital or paper body map before the interview.\"\n    *   Method 2: `other`. Name: \"body mapping\". Quote: \"Body mapping is a participatory research process where participants illustrate a drawing of their body with images, symbols, and words that represent their embodied experience.\"\n\n    *Self-Correction on \"document_or_content_analysis\":* If I follow the rules strictly, \"existing documents\" usually means they weren't created for the study. Body maps were created for the study. Thus, `other` is safer.\n\n    *Wait, let's double check if the survey results are reported.*\n    \"A total of 401 individuals began the survey... The survey analysis and results can be found in our first study publication (Ingraham et al. 2022).\"\n    The current paper reports demographics of the subset from that survey, but no regression or descriptive stats *from the survey itself* as results of this study. It reports results from the body maps and interviews. Therefore, the survey is background/recruitment, not a method used *to produce results reported in this main text*.\n\n    *Check for any other methods:*\n    \"Interviews and body maps were analyzed with the same codebook created with inductive and deductive codes.\" -> Thematic analysis/Coding is the technique used within the qualitative methods.\n\n    *Final Check on Causal Claims:*\n    The phrase \"impact of negative emotions on quality of life\" appears in a citation (Ingraham et al. 2022), not as a claim of the current paper.\n    Current paper claims: \"The body map drawings yielded rich visual data...\" \"introduces body mapping as a relevant qualitative method...\"\n    No causal claims.\n\n    *   `methods`:\n        1.  `qualitative_interviews`\n        2.  `other` (\"body mapping\")\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"The quantitative survey mentioned was used for recruitment and results were published in a previous paper, so it is excluded.\"\n\n    *Wait, is body mapping just a form of qualitative interview?*\n    The authors treat them as distinct analyses: \"The HS Body Mapping Study involved three components: a quantitative survey, a body map illustration, and an in-depth interview.\" and \"2.2 Interview Analysis\" vs \"2.3 Body Map Analysis\".\n    So listing both is correct.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17061,
+   "completion_tokens": 2064,
+   "total_tokens": 19125,
+   "cost": 0.00329259,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00329259,
+    "upstream_inference_prompt_cost": 0.00246699,
+    "upstream_inference_completions_cost": 0.0008256
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1859,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

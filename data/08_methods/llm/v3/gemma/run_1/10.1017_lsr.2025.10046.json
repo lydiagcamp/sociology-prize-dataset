@@ -1,0 +1,170 @@
+{
+ "key": "10.1017_lsr.2025.10046",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "c1cdb803a671ba9811bd340022b6cc819970ed9ef719ce89a27def558f37c795",
+ "sent_at_utc": "2026-12-27T17:53:14+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798393945-IVmP6BJRtNOrQkFiWuSS",
+  "object": "chat.completion",
+  "created": 1798393945,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I pooled the individual-level data and fit three logistic regression models predicting criminalization, minimization, and estrangement, respectively.\"\n    },\n    {\n      \"label\": \"difference_in_differences\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I transformed the data into a state-year panel and conduct difference-in-differences analyses, using the first day Attorney General Raoul\\u2019s took office \\u2013 January 1, 2019 \\u2013 as the treatment.\"\n    },\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Each of these models includes state-and year-fixed effects to account for time-invariant unobservable variables across states and state-invariant unobservable variables across time, respectively.\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I analyze qualitative denial descriptions from 2015 and 2016 in Florida to reveal the social processes underlying the logistic regression results.\"\n    }\n  ],\n  \"causal_claim\": 1,\n  \"causal_basis\": \"both\",\n  \"causal_quote\": \"While it is reassuring that the evidence from cross-sectional, qualitative, and causal analyses all point in the same direction, future research could help bolster or refine the conclusions.\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Quantitative Methods:*\n        *   \"I pooled the individual-level data and fit three logistic regression models predicting criminalization, minimization, and estrangement, respectively.\" -> `observational_regression`.\n        *   \"I additionally fit a multinomial logistic regression model comparing police and non-police denial categories...\" -> `observational_regression`.\n        *   \"I transformed the data into a state-year panel and conduct difference-in-differences analyses...\" -> `difference_in_differences`.\n        *   \"Each of these models includes state-and year-fixed effects...\" -> `panel_fixed_effects`.\n        *   \"Figure 2 presents a descriptive analysis of possible claim outcomes.\" / \"Figure 3... without any statistical controls...\" -> `descriptive_quantitative` (Wait, the rules say: \"never list it together with another quantitative method\"). Since there are regressions, I ignore `descriptive_quantitative`.\n\n    *   *Qualitative Methods:*\n        *   \"I analyze qualitative denial descriptions from 2015 and 2016 in Florida... I coded the summaries by hand for themes to help explain the quantitative findings.\" -> `document_or_content_analysis` (The author is reading and interpreting existing administrative records/documents).\n\n    *   *Other Methods:* None identified.\n\n    *   *Main Method:* The bulk of the paper relies on the pooled logistic regressions and the administrative data analysis. However, the DiD is presented as a way to \"isolate the role of police determinations.\" Usually, the primary analysis (the pooled regressions) comes first and covers the main findings.\n\n    *   *Causal Claim:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" using DiD, IV, RD, or Experiment.\n        *   Found: \"I then test the extent to which these processes affect victims’ access to public benefits...\" (Not necessarily causal).\n        *   Found: \"I transformed the data into a state-year panel and conduct difference-in-differences analyses... these results illustrate the effect of Attorney General Raoul’s administration...\"\n        *   Found: \"While it is reassuring that the evidence from cross-sectional, qualitative, and causal analyses all point in the same direction...\" -> The author explicitly calls the DiD analysis \"causal\".\n        *   Found: \"I model the effect of Raoul entering office on the overall approval rate...\"\n        *   The use of `difference_in_differences` to \"model the effect\" and the explicit mention of \"causal analyses\" makes this a `design` basis.\n\n    *   *Methods List:*\n        1.  `observational_regression`: \"I pooled the individual-level data and fit three logistic regression models predicting criminalization, minimization, and estrangement, respectively.\"\n        2.  `difference_in_differences`: \"I transformed the data into a state-year panel and conduct difference-in-differences analyses, using the first day Attorney General Raoul’s took office – January 1, 2019 – as the treatment.\"\n        3.  `panel_fixed_effects`: \"Each of these models includes state-and year-fixed effects to account for time-invariant unobservable variables across states and state-invariant unobservable variables across time, respectively.\"\n        4.  `document_or_content_analysis`: \"I analyze qualitative denial descriptions from 2015 and 2016 in Florida to reveal the social processes underlying the logistic regression results.\"\n\n    *   *Causal Claim:*\n        *   `causal_claim`: 1\n        *   `causal_basis`: \"design\" (The author uses DiD to estimate the effect of a policy change).\n        *   `causal_quote`: \"While it is reassuring that the evidence from cross-sectional, qualitative, and causal analyses all point in the same direction, future research could help bolster or refine the conclusions.\" (This is the most explicit statement). Or \"I model the effect of Raoul entering office on the overall approval rate...\"\n\n    *   *Refining the Causal Basis:* The author uses the word \"causal\" to describe the DiD analysis. This fits both \"stated\" (using the word causal) and \"design\" (using DiD to estimate an effect).\n    *   *Causal Quote:* \"While it is reassuring that the evidence from cross-sectional, qualitative, and causal analyses all point in the same direction, future research could help bolster or refine the conclusions.\"\n\n    *   `observational_regression`: Yes.\n    *   `difference_in_differences`: Yes.\n    *   `panel_fixed_effects`: Yes.\n    *   `document_or_content_analysis`: Yes.\n    *   `causal_claim`: 1.\n    *   `causal_basis`: \"both\" (stated \"causal analyses\" and used DiD design).\n\n    *   *Wait, check `panel_fixed_effects` vs `observational_regression` again.*\n        The DiD models use state and year fixed effects. The pooled logistic regressions use a dummy for state and a control for year.\n        Rule for `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), with or without time fixed effects\".\n        The DiD uses a state-year panel. This is definitely `panel_fixed_effects`.\n        The pooled logistic regression is `observational_regression`.\n\n    *   *Check `document_or_content_analysis` vs `qualitative_interviews`.*\n        The author says: \"I analyze qualitative denial descriptions from 2015 and 2016 in Florida... These 2–4 sentence paragraphs were inputted by administrators\". This is reading existing documents. Correct.\n\n    *   *Check `descriptive_quantitative`.*\n        The author reports counts and percentages (Figure 2, 3, 7). But since they also do regressions, I must not list `descriptive_quantitative`. Correct.\n\n    *   *Causal Basis check:*\n        \"stated\": \"they use the word cause or causal... to say that their own findings are causal\".\n        Quote: \"...evidence from cross-sectional, qualitative, and causal analyses all point in the same direction...\" -> This is a stated claim.\n        \"design\": \"they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences...\".\n        Quote: \"I model the effect of Raoul entering office on the overall approval rate...\" using DiD. -> This is a design claim.\n        Result: `both`.\n\n    *   *Main method:* The pooled logistic regressions are the primary way the author tests the three theorized mechanisms across 18 states. The DiD is a specific case study for Illinois. So `observational_regression` goes first.\n\n    *   *Quote for `observational_regression`:* \"I pooled the individual-level data and fit three logistic regression models predicting criminalization, minimization, and estrangement, respectively.\"\n    *   *Quote for `difference_in_differences`:* \"I transformed the data into a state-year panel and conduct difference-in-differences analyses, using the first day Attorney General Raoul’s took office – January 1, 2019 – as the treatment.\"\n    *   *Quote for `panel_fixed_effects`:* \"Each of these models includes state-and year-fixed effects to account for time-invariant unobservable variables across states and state-invariant unobservable variables across time, respectively.\"\n    *   *Quote for `document_or_content_analysis`:* \"I analyze qualitative denial descriptions from 2015 and 2016 in Florida to reveal the social processes underlying the logistic regression results.\"\n\n    *   *Causal Quote:* \"While it is reassuring that the evidence from cross-sectional, qualitative, and causal analyses all point in the same direction, future research could help bolster or refine the conclusions.\"\n\n    *   *Note:* The author uses a mix of pooled logistic regression and a panel DiD.\n\n    *   `methods`: List of 4.\n    *   `causal_claim`: 1.\n    *   `causal_basis`: \"both\".\n    *   `causal_quote`: \"While it is reassuring that the evidence from cross-sectional, qualitative, and causal analyses all point in the same direction, future research could help bolster or refine the conclusions.\"\n\n    *Self-Correction on `panel_fixed_effects`:* The rule says \"regression with fixed effects for units observed repeatedly over time\". The DiD is exactly that. The pooled logistic regression uses a \"dummy control variable for the victim's state\", which is essentially a fixed effect, but the DiD is the one explicitly described as a panel with state and year fixed effects. I will list both.\n\n    *Wait, one more check on `document_or_content_analysis`:* \"the researchers themselves read and interpret existing documents... without quantitative analysis\". The author codes them by hand for themes. This fits.\n\n    *Final check on `causal_basis`:*\n    Stated: \"causal analyses\"\n    Design: \"conduct difference-in-differences analyses... I model the effect of Raoul entering office\"\n    Basis: \"both\".",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Quantitative Methods:*\n        *   \"I pooled the individual-level data and fit three logistic regression models predicting criminalization, minimization, and estrangement, respectively.\" -> `observational_regression`.\n        *   \"I additionally fit a multinomial logistic regression model comparing police and non-police denial categories...\" -> `observational_regression`.\n        *   \"I transformed the data into a state-year panel and conduct difference-in-differences analyses...\" -> `difference_in_differences`.\n        *   \"Each of these models includes state-and year-fixed effects...\" -> `panel_fixed_effects`.\n        *   \"Figure 2 presents a descriptive analysis of possible claim outcomes.\" / \"Figure 3... without any statistical controls...\" -> `descriptive_quantitative` (Wait, the rules say: \"never list it together with another quantitative method\"). Since there are regressions, I ignore `descriptive_quantitative`.\n\n    *   *Qualitative Methods:*\n        *   \"I analyze qualitative denial descriptions from 2015 and 2016 in Florida... I coded the summaries by hand for themes to help explain the quantitative findings.\" -> `document_or_content_analysis` (The author is reading and interpreting existing administrative records/documents).\n\n    *   *Other Methods:* None identified.\n\n    *   *Main Method:* The bulk of the paper relies on the pooled logistic regressions and the administrative data analysis. However, the DiD is presented as a way to \"isolate the role of police determinations.\" Usually, the primary analysis (the pooled regressions) comes first and covers the main findings.\n\n    *   *Causal Claim:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" using DiD, IV, RD, or Experiment.\n        *   Found: \"I then test the extent to which these processes affect victims’ access to public benefits...\" (Not necessarily causal).\n        *   Found: \"I transformed the data into a state-year panel and conduct difference-in-differences analyses... these results illustrate the effect of Attorney General Raoul’s administration...\"\n        *   Found: \"While it is reassuring that the evidence from cross-sectional, qualitative, and causal analyses all point in the same direction...\" -> The author explicitly calls the DiD analysis \"causal\".\n        *   Found: \"I model the effect of Raoul entering office on the overall approval rate...\"\n        *   The use of `difference_in_differences` to \"model the effect\" and the explicit mention of \"causal analyses\" makes this a `design` basis.\n\n    *   *Methods List:*\n        1.  `observational_regression`: \"I pooled the individual-level data and fit three logistic regression models predicting criminalization, minimization, and estrangement, respectively.\"\n        2.  `difference_in_differences`: \"I transformed the data into a state-year panel and conduct difference-in-differences analyses, using the first day Attorney General Raoul’s took office – January 1, 2019 – as the treatment.\"\n        3.  `panel_fixed_effects`: \"Each of these models includes state-and year-fixed effects to account for time-invariant unobservable variables across states and state-invariant unobservable variables across time, respectively.\"\n        4.  `document_or_content_analysis`: \"I analyze qualitative denial descriptions from 2015 and 2016 in Florida to reveal the social processes underlying the logistic regression results.\"\n\n    *   *Causal Claim:*\n        *   `causal_claim`: 1\n        *   `causal_basis`: \"design\" (The author uses DiD to estimate the effect of a policy change).\n        *   `causal_quote`: \"While it is reassuring that the evidence from cross-sectional, qualitative, and causal analyses all point in the same direction, future research could help bolster or refine the conclusions.\" (This is the most explicit statement). Or \"I model the effect of Raoul entering office on the overall approval rate...\"\n\n    *   *Refining the Causal Basis:* The author uses the word \"causal\" to describe the DiD analysis. This fits both \"stated\" (using the word causal) and \"design\" (using DiD to estimate an effect).\n    *   *Causal Quote:* \"While it is reassuring that the evidence from cross-sectional, qualitative, and causal analyses all point in the same direction, future research could help bolster or refine the conclusions.\"\n\n    *   `observational_regression`: Yes.\n    *   `difference_in_differences`: Yes.\n    *   `panel_fixed_effects`: Yes.\n    *   `document_or_content_analysis`: Yes.\n    *   `causal_claim`: 1.\n    *   `causal_basis`: \"both\" (stated \"causal analyses\" and used DiD design).\n\n    *   *Wait, check `panel_fixed_effects` vs `observational_regression` again.*\n        The DiD models use state and year fixed effects. The pooled logistic regressions use a dummy for state and a control for year.\n        Rule for `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), with or without time fixed effects\".\n        The DiD uses a state-year panel. This is definitely `panel_fixed_effects`.\n        The pooled logistic regression is `observational_regression`.\n\n    *   *Check `document_or_content_analysis` vs `qualitative_interviews`.*\n        The author says: \"I analyze qualitative denial descriptions from 2015 and 2016 in Florida... These 2–4 sentence paragraphs were inputted by administrators\". This is reading existing documents. Correct.\n\n    *   *Check `descriptive_quantitative`.*\n        The author reports counts and percentages (Figure 2, 3, 7). But since they also do regressions, I must not list `descriptive_quantitative`. Correct.\n\n    *   *Causal Basis check:*\n        \"stated\": \"they use the word cause or causal... to say that their own findings are causal\".\n        Quote: \"...evidence from cross-sectional, qualitative, and causal analyses all point in the same direction...\" -> This is a stated claim.\n        \"design\": \"they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences...\".\n        Quote: \"I model the effect of Raoul entering office on the overall approval rate...\" using DiD. -> This is a design claim.\n        Result: `both`.\n\n    *   *Main method:* The pooled logistic regressions are the primary way the author tests the three theorized mechanisms across 18 states. The DiD is a specific case study for Illinois. So `observational_regression` goes first.\n\n    *   *Quote for `observational_regression`:* \"I pooled the individual-level data and fit three logistic regression models predicting criminalization, minimization, and estrangement, respectively.\"\n    *   *Quote for `difference_in_differences`:* \"I transformed the data into a state-year panel and conduct difference-in-differences analyses, using the first day Attorney General Raoul’s took office – January 1, 2019 – as the treatment.\"\n    *   *Quote for `panel_fixed_effects`:* \"Each of these models includes state-and year-fixed effects to account for time-invariant unobservable variables across states and state-invariant unobservable variables across time, respectively.\"\n    *   *Quote for `document_or_content_analysis`:* \"I analyze qualitative denial descriptions from 2015 and 2016 in Florida to reveal the social processes underlying the logistic regression results.\"\n\n    *   *Causal Quote:* \"While it is reassuring that the evidence from cross-sectional, qualitative, and causal analyses all point in the same direction, future research could help bolster or refine the conclusions.\"\n\n    *   *Note:* The author uses a mix of pooled logistic regression and a panel DiD.\n\n    *   `methods`: List of 4.\n    *   `causal_claim`: 1.\n    *   `causal_basis`: \"both\".\n    *   `causal_quote`: \"While it is reassuring that the evidence from cross-sectional, qualitative, and causal analyses all point in the same direction, future research could help bolster or refine the conclusions.\"\n\n    *Self-Correction on `panel_fixed_effects`:* The rule says \"regression with fixed effects for units observed repeatedly over time\". The DiD is exactly that. The pooled logistic regression uses a \"dummy control variable for the victim's state\", which is essentially a fixed effect, but the DiD is the one explicitly described as a panel with state and year fixed effects. I will list both.\n\n    *Wait, one more check on `document_or_content_analysis`:* \"the researchers themselves read and interpret existing documents... without quantitative analysis\". The author codes them by hand for themes. This fits.\n\n    *Final check on `causal_basis`:*\n    Stated: \"causal analyses\"\n    Design: \"conduct difference-in-differences analyses... I model the effect of Raoul entering office\"\n    Basis: \"both\".",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 27652,
+   "completion_tokens": 2476,
+   "total_tokens": 30128,
+   "cost": 0.00504604,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00504604,
+    "upstream_inference_prompt_cost": 0.00405564,
+    "upstream_inference_completions_cost": 0.0009904
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2076,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

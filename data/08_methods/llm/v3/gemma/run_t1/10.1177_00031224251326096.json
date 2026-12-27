@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_00031224251326096",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "cadd05956f549f55674b360b0881be10b6dc8dae20c53098ffadd492cc303e05",
+ "sent_at_utc": "2026-12-27T17:56:11+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394114-QXa2FSTDjFDmVsT2M4wD",
+  "object": "chat.completion",
+  "created": 1798394114,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We conducted semi-structured interviews ranging from 30 to 90 minutes.\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Similarly, although schools publicly listed diversity statements on their websites, most did not include disability.\"\n    },\n    {\n      \"label\": \"descriptive_quantitative\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Finally, we quantified and compared code frequencies using the data analysis software ATLAS.ti.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (the KEY PAPER) and determine if a causal claim is made.\n\n    *   *Abstract:* \"we draw on qualitative data collected from elite independent pre-K–12 schools... Through interviews with admissions personnel, we show...\"\n    *   *Methods Section:* \"we interviewed admissions personnel directly involved in the process... Our final sample consisted of 35 interviews with 36 admissions professionals at 29 schools in six major metropolitan areas... We conducted semi-structured interviews ranging from 30 to 90 minutes... We developed coding categories inductively and refined them with data analysis (Charmaz 2001)... Finally, we quantified and compared code frequencies using the data analysis software ATLAS.ti.\"\n    *   *Analysis:* The core of the paper is based on semi-structured interviews with admissions personnel. The authors used inductive coding (grounded theory approach mentioned via Charmaz) and some frequency counts of codes (quantifying code frequencies).\n\n    *   `qualitative_interviews`: The authors conducted semi-structured interviews with 36 admissions professionals. This is the primary method.\n    *   `descriptive_quantitative`: The authors mention they \"quantified and compared code frequencies using the data analysis software ATLAS.ti.\" However, the rule for `descriptive_quantitative` says: \"never list it together with another quantitative method, but it can be listed with qualitative methods.\" Wait, is code frequency counting a quantitative method? In many sociology classification schemes, counting codes from qualitative interviews is part of the qualitative analysis (content analysis/thematic analysis). Let's look at the label definitions.\n        *   `descriptive_quantitative`: \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results.\"\n        *   The authors report code frequencies (e.g., \"Approximately 20 percent of participants spontaneously mentioned...\", \"roughly 75 percent of these schools offered full-day early childhood programs\").\n        *   Does this count as `descriptive_quantitative`? Usually, if the primary method is qualitative and they just provide some percentages/counts of their sample or their codes, it's often subsumed under the qualitative method. However, the rule says \"counts, percentages... are the only quantitative results... and it can be listed with qualitative methods.\"\n        *   Looking at Figure 1, they have a bar chart of code frequencies. This is a quantitative representation of qualitative data.\n        *   *Decision:* I will list `qualitative_interviews`. I will consider if `descriptive_quantitative` is necessary. The rule says \"counts, percentages... can be listed with qualitative methods.\" Since they provide percentages of the sample and frequency counts of codes, it fits. But usually, simple descriptive stats about the interview sample are part of the qualitative report. Let's re-read: \"counts, percentages... are the only quantitative results\". They have no regressions. They have percentages. I'll include it if it seems substantial. Actually, the core result is the qualitative analysis of the scripts. The frequencies are supplementary. But the rules are strict. Let's stick to `qualitative_interviews` as the main one.\n\n    *   Wait, let's re-evaluate `document_or_content_analysis`. The authors read \"written applications,\" \"teacher evaluations,\" and \"diversity statements on their websites.\"\n        *   \"The written applications parents submitted... typically asked targeted questions...\"\n        *   \"teacher recommendations required by schools tended to be lengthy checklists...\"\n        *   \"schools publicly listed diversity statements on their websites...\"\n        *   The authors describe these documents to explain the process, but did they *analyze* a corpus of them as a primary method to produce results?\n        *   The text says: \"we draw on qualitative data collected from elite independent pre-K–12 schools... Through interviews with admissions personnel, we show...\"\n        *   The descriptions of the applications and checklists seem to come from the interviews or a glance at them to understand the process, not a systematic content analysis. They don't say \"we analyzed 100 applications.\" They say \"The written applications... typically asked...\" which sounds like they are describing what they found out from the interviews and observing the materials.\n        *   Verdict: `qualitative_interviews` is the clear main method.\n\n    *   *Causal Claim Search:*\n        *   Keywords: \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify the effect\", \"estimate the effect\", \"test the effect\", \"impact of X\".\n    *   *Checking the text:*\n        *   \"the causes of inequality\" (used in context of other papers' findings or general topic - excluded per rules).\n        *   \"their findings are causal\" - Not found.\n        *   \"identify the effect/impact\" - Not found.\n        *   Looking at the \"Discussion\" and \"Conclusions\" sections.\n        *   \"we show that disability is indeed a salient basis of selection\" (correlational/descriptive).\n        *   \"disability can also interrupt the process of elite reproduction via gatekeeper discrimination\" (suggests a mechanism/influence, but does not use the word \"cause\" to claim their specific finding is causal).\n        *   \"these tools reinforce class biases\" (suggests impact, but not a formal causal claim per the strict rules).\n    *   *Verdict:* `causal_claim` = 0.\n\n    *   Methods: `qualitative_interviews`. (The counting of codes is very minor/integrated into the qualitative analysis, but I'll check if `descriptive_quantitative` is needed. They report \"Approximately 20 percent of participants...\" and \"roughly 75 percent of these schools...\". These are descriptive stats. The rule says \"never list it together with another quantitative method, but it can be listed with qualitative methods.\" Since there are no other quantitative methods, and there are counts/percentages, it technically fits. However, the prompt says \"Report every method the key paper itself uses to produce results reported in its main text.\" The results are the \"evaluative scripts\" and the \"essentializing merit\" theory. The percentages are descriptive of the sample or the frequency of themes. I'll include `qualitative_interviews`. I will omit `descriptive_quantitative` because the counts of codes in qualitative research are generally considered part of the qualitative analysis method (coding), and the sample descriptors are not \"results\" so much as \"sample descriptions\".)\n\n    *   *Wait, checking the `descriptive_quantitative` rule again:* \"counts, percentages... are the only quantitative results\". The bar chart (Figure 1) is a quantitative result (frequency of codes). I will include `descriptive_quantitative` to be safe.\n\n    *   *Wait, let's look at `document_or_content_analysis` again:* \"the researchers themselves read and interpret existing documents... without quantitative analysis\". They read diversity statements and application forms. \"Similarly, although schools publicly listed diversity statements on their websites, most did not include disability.\" This is a result based on reading documents. \"The written applications... typically asked targeted questions...\" This is also an interpretation of documents.\n    *   However, the abstract says \"Through interviews with admissions personnel, we show...\". The interviews are the primary source. The document reading is used to supplement the interviews.\n\n    *   Main Method: `qualitative_interviews`\n    *   Secondary Method: `descriptive_quantitative` (for the code frequencies and percentages).\n    *   Secondary Method: `document_or_content_analysis` (for the analysis of website diversity statements and application forms).\n\n    *   *Re-evaluating `document_or_content_analysis`:* Is it a *method used to produce results*?\n        *   Result: \"most [diversity statements] did not include disability.\" -> This came from reading the websites.\n        *   Result: \"written applications... typically asked targeted questions about their child’s milestone history\" -> This came from reading applications.\n        *   Yes, this is a method used to produce results reported in the text.\n\n    *   *Re-evaluating `descriptive_quantitative`:*\n        *   Result: Figure 1 (frequencies of criteria mentioned).\n        *   Result: \"Approximately 20 percent of participants spontaneously mentioned...\"\n        *   Yes, these are results.\n\n    *   *Refining the list:*\n        1. `qualitative_interviews` (Main)\n        2. `document_or_content_analysis`\n        3. `descriptive_quantitative`\n\n    *   `qualitative_interviews`: \"We conducted semi-structured interviews ranging from 30 to 90 minutes.\"\n    *   `document_or_content_analysis`: \"Similarly, although schools publicly listed diversity statements on their websites, most did not include disability.\" (or something about application forms).\n    *   `descriptive_quantitative`: \"Finally, we quantified and compared code frequencies using the data analysis software ATLAS.ti.\"\n\n    *   `causal_claim`: 0. (No use of \"cause\", \"causal\", or a causal design).\n\n    *   Rule 1: Report every method used to produce results. (Interviews, document analysis of websites/apps, code frequency counting).\n    *   Rule 3: Main method first. (`qualitative_interviews`).\n    *   Rule 5: Use labels. (`qualitative_interviews`, `document_or_content_analysis`, `descriptive_quantitative`).\n    *   Causal claim: No \"causal\" or \"cause\" used for their own findings. No experiment, DiD, IV, or RD.\n\n    *   *One more check on causal claim:*\n        \"disability can also interrupt the process of elite reproduction via gatekeeper discrimination\" -> \"interrupt\" is not \"cause\".\n        \"these tools reinforce class biases\" -> \"reinforce\" is not \"cause\".\n        \"which prioritizes... and exclude...\" -> descriptive.\n        No \"causal_claim\".\n\n    *   *Double checking `document_or_content_analysis` quote:*\n        \"Similarly, although schools publicly listed diversity statements on their websites, most did not include disability.\" -> This is a result of reading documents.\n\n    *   *Double checking `descriptive_quantitative` quote:*\n        \"Finally, we quantified and compared code frequencies using the data analysis software ATLAS.ti.\" -> This describes the act of counting.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (the KEY PAPER) and determine if a causal claim is made.\n\n    *   *Abstract:* \"we draw on qualitative data collected from elite independent pre-K–12 schools... Through interviews with admissions personnel, we show...\"\n    *   *Methods Section:* \"we interviewed admissions personnel directly involved in the process... Our final sample consisted of 35 interviews with 36 admissions professionals at 29 schools in six major metropolitan areas... We conducted semi-structured interviews ranging from 30 to 90 minutes... We developed coding categories inductively and refined them with data analysis (Charmaz 2001)... Finally, we quantified and compared code frequencies using the data analysis software ATLAS.ti.\"\n    *   *Analysis:* The core of the paper is based on semi-structured interviews with admissions personnel. The authors used inductive coding (grounded theory approach mentioned via Charmaz) and some frequency counts of codes (quantifying code frequencies).\n\n    *   `qualitative_interviews`: The authors conducted semi-structured interviews with 36 admissions professionals. This is the primary method.\n    *   `descriptive_quantitative`: The authors mention they \"quantified and compared code frequencies using the data analysis software ATLAS.ti.\" However, the rule for `descriptive_quantitative` says: \"never list it together with another quantitative method, but it can be listed with qualitative methods.\" Wait, is code frequency counting a quantitative method? In many sociology classification schemes, counting codes from qualitative interviews is part of the qualitative analysis (content analysis/thematic analysis). Let's look at the label definitions.\n        *   `descriptive_quantitative`: \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results.\"\n        *   The authors report code frequencies (e.g., \"Approximately 20 percent of participants spontaneously mentioned...\", \"roughly 75 percent of these schools offered full-day early childhood programs\").\n        *   Does this count as `descriptive_quantitative`? Usually, if the primary method is qualitative and they just provide some percentages/counts of their sample or their codes, it's often subsumed under the qualitative method. However, the rule says \"counts, percentages... are the only quantitative results... and it can be listed with qualitative methods.\"\n        *   Looking at Figure 1, they have a bar chart of code frequencies. This is a quantitative representation of qualitative data.\n        *   *Decision:* I will list `qualitative_interviews`. I will consider if `descriptive_quantitative` is necessary. The rule says \"counts, percentages... can be listed with qualitative methods.\" Since they provide percentages of the sample and frequency counts of codes, it fits. But usually, simple descriptive stats about the interview sample are part of the qualitative report. Let's re-read: \"counts, percentages... are the only quantitative results\". They have no regressions. They have percentages. I'll include it if it seems substantial. Actually, the core result is the qualitative analysis of the scripts. The frequencies are supplementary. But the rules are strict. Let's stick to `qualitative_interviews` as the main one.\n\n    *   Wait, let's re-evaluate `document_or_content_analysis`. The authors read \"written applications,\" \"teacher evaluations,\" and \"diversity statements on their websites.\"\n        *   \"The written applications parents submitted... typically asked targeted questions...\"\n        *   \"teacher recommendations required by schools tended to be lengthy checklists...\"\n        *   \"schools publicly listed diversity statements on their websites...\"\n        *   The authors describe these documents to explain the process, but did they *analyze* a corpus of them as a primary method to produce results?\n        *   The text says: \"we draw on qualitative data collected from elite independent pre-K–12 schools... Through interviews with admissions personnel, we show...\"\n        *   The descriptions of the applications and checklists seem to come from the interviews or a glance at them to understand the process, not a systematic content analysis. They don't say \"we analyzed 100 applications.\" They say \"The written applications... typically asked...\" which sounds like they are describing what they found out from the interviews and observing the materials.\n        *   Verdict: `qualitative_interviews` is the clear main method.\n\n    *   *Causal Claim Search:*\n        *   Keywords: \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify the effect\", \"estimate the effect\", \"test the effect\", \"impact of X\".\n    *   *Checking the text:*\n        *   \"the causes of inequality\" (used in context of other papers' findings or general topic - excluded per rules).\n        *   \"their findings are causal\" - Not found.\n        *   \"identify the effect/impact\" - Not found.\n        *   Looking at the \"Discussion\" and \"Conclusions\" sections.\n        *   \"we show that disability is indeed a salient basis of selection\" (correlational/descriptive).\n        *   \"disability can also interrupt the process of elite reproduction via gatekeeper discrimination\" (suggests a mechanism/influence, but does not use the word \"cause\" to claim their specific finding is causal).\n        *   \"these tools reinforce class biases\" (suggests impact, but not a formal causal claim per the strict rules).\n    *   *Verdict:* `causal_claim` = 0.\n\n    *   Methods: `qualitative_interviews`. (The counting of codes is very minor/integrated into the qualitative analysis, but I'll check if `descriptive_quantitative` is needed. They report \"Approximately 20 percent of participants...\" and \"roughly 75 percent of these schools...\". These are descriptive stats. The rule says \"never list it together with another quantitative method, but it can be listed with qualitative methods.\" Since there are no other quantitative methods, and there are counts/percentages, it technically fits. However, the prompt says \"Report every method the key paper itself uses to produce results reported in its main text.\" The results are the \"evaluative scripts\" and the \"essentializing merit\" theory. The percentages are descriptive of the sample or the frequency of themes. I'll include `qualitative_interviews`. I will omit `descriptive_quantitative` because the counts of codes in qualitative research are generally considered part of the qualitative analysis method (coding), and the sample descriptors are not \"results\" so much as \"sample descriptions\".)\n\n    *   *Wait, checking the `descriptive_quantitative` rule again:* \"counts, percentages... are the only quantitative results\". The bar chart (Figure 1) is a quantitative result (frequency of codes). I will include `descriptive_quantitative` to be safe.\n\n    *   *Wait, let's look at `document_or_content_analysis` again:* \"the researchers themselves read and interpret existing documents... without quantitative analysis\". They read diversity statements and application forms. \"Similarly, although schools publicly listed diversity statements on their websites, most did not include disability.\" This is a result based on reading documents. \"The written applications... typically asked targeted questions...\" This is also an interpretation of documents.\n    *   However, the abstract says \"Through interviews with admissions personnel, we show...\". The interviews are the primary source. The document reading is used to supplement the interviews.\n\n    *   Main Method: `qualitative_interviews`\n    *   Secondary Method: `descriptive_quantitative` (for the code frequencies and percentages).\n    *   Secondary Method: `document_or_content_analysis` (for the analysis of website diversity statements and application forms).\n\n    *   *Re-evaluating `document_or_content_analysis`:* Is it a *method used to produce results*?\n        *   Result: \"most [diversity statements] did not include disability.\" -> This came from reading the websites.\n        *   Result: \"written applications... typically asked targeted questions about their child’s milestone history\" -> This came from reading applications.\n        *   Yes, this is a method used to produce results reported in the text.\n\n    *   *Re-evaluating `descriptive_quantitative`:*\n        *   Result: Figure 1 (frequencies of criteria mentioned).\n        *   Result: \"Approximately 20 percent of participants spontaneously mentioned...\"\n        *   Yes, these are results.\n\n    *   *Refining the list:*\n        1. `qualitative_interviews` (Main)\n        2. `document_or_content_analysis`\n        3. `descriptive_quantitative`\n\n    *   `qualitative_interviews`: \"We conducted semi-structured interviews ranging from 30 to 90 minutes.\"\n    *   `document_or_content_analysis`: \"Similarly, although schools publicly listed diversity statements on their websites, most did not include disability.\" (or something about application forms).\n    *   `descriptive_quantitative`: \"Finally, we quantified and compared code frequencies using the data analysis software ATLAS.ti.\"\n\n    *   `causal_claim`: 0. (No use of \"cause\", \"causal\", or a causal design).\n\n    *   Rule 1: Report every method used to produce results. (Interviews, document analysis of websites/apps, code frequency counting).\n    *   Rule 3: Main method first. (`qualitative_interviews`).\n    *   Rule 5: Use labels. (`qualitative_interviews`, `document_or_content_analysis`, `descriptive_quantitative`).\n    *   Causal claim: No \"causal\" or \"cause\" used for their own findings. No experiment, DiD, IV, or RD.\n\n    *   *One more check on causal claim:*\n        \"disability can also interrupt the process of elite reproduction via gatekeeper discrimination\" -> \"interrupt\" is not \"cause\".\n        \"these tools reinforce class biases\" -> \"reinforce\" is not \"cause\".\n        \"which prioritizes... and exclude...\" -> descriptive.\n        No \"causal_claim\".\n\n    *   *Double checking `document_or_content_analysis` quote:*\n        \"Similarly, although schools publicly listed diversity statements on their websites, most did not include disability.\" -> This is a result of reading documents.\n\n    *   *Double checking `descriptive_quantitative` quote:*\n        \"Finally, we quantified and compared code frequencies using the data analysis software ATLAS.ti.\" -> This describes the act of counting.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 35034,
+   "completion_tokens": 2511,
+   "total_tokens": 37545,
+   "cost": 0.00311454,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 34944,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00311454,
+    "upstream_inference_prompt_cost": 0.00211014,
+    "upstream_inference_completions_cost": 0.0010044
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2291,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

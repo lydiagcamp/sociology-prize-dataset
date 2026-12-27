@@ -1,0 +1,170 @@
+{
+ "key": "10.2307_2096452",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "60ea7792c9cf636e618744d5782baecc484ebe042bf100a433a4d74226713c30",
+ "sent_at_utc": "2026-12-27T17:57:01+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394182-fbc36LV49hMtj8tXETia",
+  "object": "chat.completion",
+  "created": 1798394182,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"ethnography\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"This article is a theoretically based ethnography of the gender practices of two state institutions.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report only methods used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers' methods.\n        *   Judge by action, not just words.\n        *   Main method first.\n        *   List all methods used.\n        *   Use specific labels provided.\n        *   If no empirical results, return an empty list (theory paper).\n\n        *   `causal_claim`: 1 if \"stated\" (use of \"cause\" or \"causal\" regarding own findings) or \"design\" (experiment, DiD, IV, RD).\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: Exact sentence.\n\n        *   `methods`: List of objects (label, other_name, other_kind, quote).\n        *   `causal_claim`: 0 or 1.\n        *   `causal_basis`: string.\n        *   `causal_quote`: string.\n        *   `note`: string.\n\n    *   *Abstract/Introduction:* \"This article is a theoretically based ethnography of the gender practices of two state institutions.\" \"In my case studies, I depict the dynamics of two institutional gender regimes...\" \"These ethnographic data capture how women's relations to men, children, and welfare programs are constructed...\"\n    *   *Methodology section (Introduction):* \"I conducted ethnographic research in the juvenile justice system of a large California city—in the county probation department and at Alliance, a group home for incarcerated teen mothers.\"\n    *   *Appendix (Methodological discussion):* (Note: The rules say ignore methods that appear *only* in appendices. However, the main text explicitly describes the research as ethnography and provides the results of that ethnography. The appendix just provides more detail on the fieldwork process. The *results* are in the main text).\n    *   *Analysis of the text:* The author describes her observations, interactions, and interpretations of the social dynamics at the Probation Department and Alliance. This is classic ethnography.\n    *   *Are there other methods?*\n        *   Interviews? The author mentions \"initial interactions\" and \"interviews\" in the appendix, but the main text presents the findings as ethnographic observations and descriptions of interactions. The labels include `qualitative_interviews`. Does she report results from interviews? She quotes people (Carol, Marika, the girls). These quotes come from her time in the field. Usually, in ethnography, interviews are part of the ethnographic process. However, if they are semi-structured/open-ended and reported as a distinct method, they should be listed.\n        *   Let's look closer: \"I began my research in the Probation Department by conducting interviews... I decided to work with Carol as her assistant.\" \"At Alliance I conducted initial interviews...\"\n        *   Wait, the rule says \"Report every method the key paper itself uses to produce results reported in its main text.\" The main text is almost entirely an ethnographic account. The interviews mentioned in the appendix were \"initial\" and used to set up the ethnography. The results reported in the main text (the patterns of control and resistance) are derived from her immersion/participation/observation.\n        *   Is there quantitative data? No.\n        *   Is there document analysis? No.\n    *   *Conclusion on Methods:* The primary and only method used to produce the reported results is `ethnography`.\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   Search for \"identify the effect\", \"estimate the effect\", \"test the effect\", \"impact of X\" (specifically in the context of the 4 designs).\n    *   Scanning...\n        *   \"The state's role in mediating gender relations of power.\" (Not a causal claim about her own findings).\n        *   \"The causes of inequality\" (Topic/Question).\n        *   \"unintended outcomes of state gender regimes\" (Not a causal claim).\n        *   \"the state is not a uniform structure that acts to impose a singular set of gender expectations on women.\" (Descriptive/Theoretical claim).\n        *   \"I demonstrate that the state is not a uniform structure...\"\n        *   \"I argue for a more grounded, interactive theory of the state.\"\n        *   \"these patterns were enacted on the terrains of private and public patriarchy.\"\n        *   \"the contours of this pattern were not determined by an abstract patriarchal conspiracy... Instead they were shaped by contrasting images...\" (This sounds like a causal explanation, but does it use the specific words \"cause\" or \"causal\" or one of the 4 designs?)\n        *   \"In this way, the girls' socialization is a negotiated process, the product of institutionally fashioned modes of control and contestation.\" (Again, \"product of\" suggests causality, but the rules are very strict: \"use only other words that suggest causality... without one of the four designs above\" -> `causal_claim` = 0).\n    *   Check for \"effect\" or \"impact\":\n        *   \"unintended effects of state gender regimes\" (referring to other scholars).\n        *   \"the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\" (None of these designs are used).\n    *   Check for \"cause\" or \"causal\" again:\n        *   The word \"causes\" appears in the context of \"the causes of inequality\" (referring to the general field/theory).\n        *   Searching for \"cause\" in the whole text...\n        *   No instances of \"cause\" or \"causal\" used to describe her own findings.\n    *   *Conclusion on Causal Claim:* `causal_claim` = 0.\n\n    *   `methods`: `[{\"label\": \"ethnography\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"This article is a theoretically based ethnography of the gender practices of two state institutions.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Rule 1: Only methods producing results in main text. Ethnography is the only one.\n    *   Rule 2: Judge action. She spent months in the field, observing and participating. This is ethnography.\n    *   Rule 3: Main method first. Only one method.\n    *   Rule 4: List all. Only one.\n    *   Rule 5: Use labels. `ethnography` is a label.\n    *   Rule 6: Empirical results? Yes, ethnographic findings.\n    *   Causal Claim: No \"cause/causal\" for her findings. No design (Exp, DiD, IV, RD). Result: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report only methods used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers' methods.\n        *   Judge by action, not just words.\n        *   Main method first.\n        *   List all methods used.\n        *   Use specific labels provided.\n        *   If no empirical results, return an empty list (theory paper).\n\n        *   `causal_claim`: 1 if \"stated\" (use of \"cause\" or \"causal\" regarding own findings) or \"design\" (experiment, DiD, IV, RD).\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: Exact sentence.\n\n        *   `methods`: List of objects (label, other_name, other_kind, quote).\n        *   `causal_claim`: 0 or 1.\n        *   `causal_basis`: string.\n        *   `causal_quote`: string.\n        *   `note`: string.\n\n    *   *Abstract/Introduction:* \"This article is a theoretically based ethnography of the gender practices of two state institutions.\" \"In my case studies, I depict the dynamics of two institutional gender regimes...\" \"These ethnographic data capture how women's relations to men, children, and welfare programs are constructed...\"\n    *   *Methodology section (Introduction):* \"I conducted ethnographic research in the juvenile justice system of a large California city—in the county probation department and at Alliance, a group home for incarcerated teen mothers.\"\n    *   *Appendix (Methodological discussion):* (Note: The rules say ignore methods that appear *only* in appendices. However, the main text explicitly describes the research as ethnography and provides the results of that ethnography. The appendix just provides more detail on the fieldwork process. The *results* are in the main text).\n    *   *Analysis of the text:* The author describes her observations, interactions, and interpretations of the social dynamics at the Probation Department and Alliance. This is classic ethnography.\n    *   *Are there other methods?*\n        *   Interviews? The author mentions \"initial interactions\" and \"interviews\" in the appendix, but the main text presents the findings as ethnographic observations and descriptions of interactions. The labels include `qualitative_interviews`. Does she report results from interviews? She quotes people (Carol, Marika, the girls). These quotes come from her time in the field. Usually, in ethnography, interviews are part of the ethnographic process. However, if they are semi-structured/open-ended and reported as a distinct method, they should be listed.\n        *   Let's look closer: \"I began my research in the Probation Department by conducting interviews... I decided to work with Carol as her assistant.\" \"At Alliance I conducted initial interviews...\"\n        *   Wait, the rule says \"Report every method the key paper itself uses to produce results reported in its main text.\" The main text is almost entirely an ethnographic account. The interviews mentioned in the appendix were \"initial\" and used to set up the ethnography. The results reported in the main text (the patterns of control and resistance) are derived from her immersion/participation/observation.\n        *   Is there quantitative data? No.\n        *   Is there document analysis? No.\n    *   *Conclusion on Methods:* The primary and only method used to produce the reported results is `ethnography`.\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   Search for \"identify the effect\", \"estimate the effect\", \"test the effect\", \"impact of X\" (specifically in the context of the 4 designs).\n    *   Scanning...\n        *   \"The state's role in mediating gender relations of power.\" (Not a causal claim about her own findings).\n        *   \"The causes of inequality\" (Topic/Question).\n        *   \"unintended outcomes of state gender regimes\" (Not a causal claim).\n        *   \"the state is not a uniform structure that acts to impose a singular set of gender expectations on women.\" (Descriptive/Theoretical claim).\n        *   \"I demonstrate that the state is not a uniform structure...\"\n        *   \"I argue for a more grounded, interactive theory of the state.\"\n        *   \"these patterns were enacted on the terrains of private and public patriarchy.\"\n        *   \"the contours of this pattern were not determined by an abstract patriarchal conspiracy... Instead they were shaped by contrasting images...\" (This sounds like a causal explanation, but does it use the specific words \"cause\" or \"causal\" or one of the 4 designs?)\n        *   \"In this way, the girls' socialization is a negotiated process, the product of institutionally fashioned modes of control and contestation.\" (Again, \"product of\" suggests causality, but the rules are very strict: \"use only other words that suggest causality... without one of the four designs above\" -> `causal_claim` = 0).\n    *   Check for \"effect\" or \"impact\":\n        *   \"unintended effects of state gender regimes\" (referring to other scholars).\n        *   \"the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\" (None of these designs are used).\n    *   Check for \"cause\" or \"causal\" again:\n        *   The word \"causes\" appears in the context of \"the causes of inequality\" (referring to the general field/theory).\n        *   Searching for \"cause\" in the whole text...\n        *   No instances of \"cause\" or \"causal\" used to describe her own findings.\n    *   *Conclusion on Causal Claim:* `causal_claim` = 0.\n\n    *   `methods`: `[{\"label\": \"ethnography\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"This article is a theoretically based ethnography of the gender practices of two state institutions.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Rule 1: Only methods producing results in main text. Ethnography is the only one.\n    *   Rule 2: Judge action. She spent months in the field, observing and participating. This is ethnography.\n    *   Rule 3: Main method first. Only one method.\n    *   Rule 4: List all. Only one.\n    *   Rule 5: Use labels. `ethnography` is a label.\n    *   Rule 6: Empirical results? Yes, ethnographic findings.\n    *   Causal Claim: No \"cause/causal\" for her findings. No design (Exp, DiD, IV, RD). Result: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 21293,
+   "completion_tokens": 1638,
+   "total_tokens": 22931,
+   "cost": 0.00193683,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 21248,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00193683,
+    "upstream_inference_prompt_cost": 0.00128163,
+    "upstream_inference_completions_cost": 0.0006552
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1534,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

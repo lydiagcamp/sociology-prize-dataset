@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_681772",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "8af3ce26151b9cd8fefda9fffd1d1c2221251feab55eb334d215496c90641941",
+ "sent_at_utc": "2026-12-27T18:20:18+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395603-rdMx7pLG6L7LYpnhphwC",
+  "object": "chat.completion",
+  "created": 1798395603,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"For this research, I interviewed twenty-eight individuals in the field of domestic violence health services using a semistructured format.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   No appendices, footnotes, robustness checks, or cited papers.\n        *   Go by what was done, not just the words used.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal.\n        *   Exclude: Words like \"effect\", \"impact\", \"influence\", \"explains\" without the specific designs or the word \"causal\".\n\n    *   The author describes interviewing people: \"For this research, I interviewed twenty-eight individuals in the field of domestic violence health services using a semistructured format.\"\n    *   The author describes the sample: \"my sample consists of nineteen domestic violence medical advocates or medical advocacy program managers, three public health professionals, and six doctors and nurses.\"\n    *   The author reports results from these interviews throughout the text (e.g., quotes from Lynn, Lydia, Isabella, Tamara, Irene, Sarah, Olivia, Anne, Ingrid, Melissa, Alice, Emily).\n    *   Method: `qualitative_interviews`.\n\n    *   Does the author use any other methods?\n        *   The author mentions \"interview data\" multiple times.\n        *   The author mentions \"purposeful sampling\".\n        *   The author discusses literature and theories (medicalization, risk), but this is background/theoretical framework, not a method producing results in the paper.\n        *   No quantitative regressions, experiments, or content analysis of documents (the author reads documents for background, but doesn't report a systematic content analysis as a method for results).\n    *   Conclusion on methods: Only `qualitative_interviews`.\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   Occurrence 1: \"...reroute causal explanations of violence from patriarchy to risk...\" (This is describing the *shift* in explanations, not claiming the author's findings are causal).\n    *   Occurrence 2: \"...'Risk' comes to replace inequality as the causal explanation for domestic violence...\" (Again, describing the discourse/epistemology of the advocates/doctors, not the author's own causal claim about the data).\n    *   Occurrence 3: \"...this high-risk category implies essentializing gender tropes. This women-as-high-risk-group formulation suggests that risk itself is a causal explanation for women’s high rates of victimization.\" (The author is analyzing the *implication* of the \"high-risk\" label used by others, not claiming a causal relationship discovered by the research).\n    *   Occurrence 4: \"...risk discourse does the work of identifying and intervening upon them...\" (Not a causal claim in the sense of the rules).\n    *   Check for designs: No experiment, diff-in-diff, IV, or RD.\n    *   Check for \"stated\" claims about their own findings: The author argues that medicalization *results* in certain things or *produces* certain categories, but does not use the word \"causal\" or \"cause\" to describe the relationship they found between their variables in a way that fits the \"stated\" rule. They are analyzing a discourse.\n    *   Wait, let's re-read carefully: \"I then analyze how these transformations... reroute causal explanations of violence from patriarchy to risk...\" -> This is an analysis of how *others* explain violence.\n    *   \"Risk comes to replace inequality as the causal explanation for domestic violence...\" -> Again, describing the shift in the field's explanation.\n    *   \"This women-as-high-risk-group formulation suggests that risk itself is a causal explanation for women’s high rates of victimization.\" -> Analyzing the logic of the medical model.\n    *   The author does not say \"My findings show that X causes Y\" or \"I identify the causal effect of X on Y\".\n    *   Conclusion on causal claim: `causal_claim`: 0.\n\n    *   Methods: `qualitative_interviews`.\n    *   Quote: \"For this research, I interviewed twenty-eight individuals in the field of domestic violence health services using a semistructured format.\"\n    *   Causal Claim: 0.\n\n    *   Method label: `qualitative_interviews`.\n    *   Quote: \"For this research, I interviewed twenty-eight individuals in the field of domestic violence health services using a semistructured format.\"\n    *   Causal claim: 0.\n    *   Causal basis: \"\".\n    *   Causal quote: \"\".\n    *   Note: \"\".",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   No appendices, footnotes, robustness checks, or cited papers.\n        *   Go by what was done, not just the words used.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal.\n        *   Exclude: Words like \"effect\", \"impact\", \"influence\", \"explains\" without the specific designs or the word \"causal\".\n\n    *   The author describes interviewing people: \"For this research, I interviewed twenty-eight individuals in the field of domestic violence health services using a semistructured format.\"\n    *   The author describes the sample: \"my sample consists of nineteen domestic violence medical advocates or medical advocacy program managers, three public health professionals, and six doctors and nurses.\"\n    *   The author reports results from these interviews throughout the text (e.g., quotes from Lynn, Lydia, Isabella, Tamara, Irene, Sarah, Olivia, Anne, Ingrid, Melissa, Alice, Emily).\n    *   Method: `qualitative_interviews`.\n\n    *   Does the author use any other methods?\n        *   The author mentions \"interview data\" multiple times.\n        *   The author mentions \"purposeful sampling\".\n        *   The author discusses literature and theories (medicalization, risk), but this is background/theoretical framework, not a method producing results in the paper.\n        *   No quantitative regressions, experiments, or content analysis of documents (the author reads documents for background, but doesn't report a systematic content analysis as a method for results).\n    *   Conclusion on methods: Only `qualitative_interviews`.\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   Occurrence 1: \"...reroute causal explanations of violence from patriarchy to risk...\" (This is describing the *shift* in explanations, not claiming the author's findings are causal).\n    *   Occurrence 2: \"...'Risk' comes to replace inequality as the causal explanation for domestic violence...\" (Again, describing the discourse/epistemology of the advocates/doctors, not the author's own causal claim about the data).\n    *   Occurrence 3: \"...this high-risk category implies essentializing gender tropes. This women-as-high-risk-group formulation suggests that risk itself is a causal explanation for women’s high rates of victimization.\" (The author is analyzing the *implication* of the \"high-risk\" label used by others, not claiming a causal relationship discovered by the research).\n    *   Occurrence 4: \"...risk discourse does the work of identifying and intervening upon them...\" (Not a causal claim in the sense of the rules).\n    *   Check for designs: No experiment, diff-in-diff, IV, or RD.\n    *   Check for \"stated\" claims about their own findings: The author argues that medicalization *results* in certain things or *produces* certain categories, but does not use the word \"causal\" or \"cause\" to describe the relationship they found between their variables in a way that fits the \"stated\" rule. They are analyzing a discourse.\n    *   Wait, let's re-read carefully: \"I then analyze how these transformations... reroute causal explanations of violence from patriarchy to risk...\" -> This is an analysis of how *others* explain violence.\n    *   \"Risk comes to replace inequality as the causal explanation for domestic violence...\" -> Again, describing the shift in the field's explanation.\n    *   \"This women-as-high-risk-group formulation suggests that risk itself is a causal explanation for women’s high rates of victimization.\" -> Analyzing the logic of the medical model.\n    *   The author does not say \"My findings show that X causes Y\" or \"I identify the causal effect of X on Y\".\n    *   Conclusion on causal claim: `causal_claim`: 0.\n\n    *   Methods: `qualitative_interviews`.\n    *   Quote: \"For this research, I interviewed twenty-eight individuals in the field of domestic violence health services using a semistructured format.\"\n    *   Causal Claim: 0.\n\n    *   Method label: `qualitative_interviews`.\n    *   Quote: \"For this research, I interviewed twenty-eight individuals in the field of domestic violence health services using a semistructured format.\"\n    *   Causal claim: 0.\n    *   Causal basis: \"\".\n    *   Causal quote: \"\".\n    *   Note: \"\".",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 16658,
+   "completion_tokens": 1314,
+   "total_tokens": 17972,
+   "cost": 0.00292062,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00292062,
+    "upstream_inference_prompt_cost": 0.00239502,
+    "upstream_inference_completions_cost": 0.0005256
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1229,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

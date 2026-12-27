@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_666671",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "2f4e9a047dc8ba17b0ae4b5161f811d9bb10459402e0c325f17105ef716db731",
+ "sent_at_utc": "2026-12-27T18:16:36+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395372-PxJAOFHnZqY9IOKiP8qB",
+  "object": "chat.completion",
+  "created": 1798395372,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"simulation\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We therefore derive the equilibrium outcomes of the model computationally.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not just the words used.\n        *   List all methods.\n        *   Use specific labels (Qualitative, Quantitative, Other).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (use of \"cause\" or \"causal\" regarding their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"causes of inequality\" (topic), other papers' findings, or non-causal words like \"effect\", \"impact\", \"influence\".\n\n    *   Title: \"Struggling over the Boundaries of Belonging: A Formal Model of Nation Building, Ethnic Closure, and Populism\".\n    *   Abstract: \"Modeling historical data on the distribution of these resources in France and the Ottoman Empire from 1500 to 1900 shows that...\"\n    *   Introduction: \"We propose an empirically calibrated, formal model... Basing its assumptions on carefully researched data from France and the Ottoman Empire... we then identify the historical conditions under which nations, ethnic groups, or populism results from these struggles.\"\n    *   Methodology Section (\"A GAME-THEORETIC EXCHANGE MODEL\"):\n        *   The authors use a \"formal model\" combining an \"exchange-theoretic approach\" (Coleman's linear system of action) and a \"game-theoretic model of strategic interaction\".\n        *   They use \"empirically calibrated\" data (historical data on taxation, public goods, etc.).\n        *   They mention: \"We therefore derive the equilibrium outcomes of the model computationally.\"\n        *   They use a C++ program for exchange equilibria and the Python interface of Gambit for subgame perfect equilibria.\n        *   They perform \"sensitivity analysis\" (though the results are in the appendix, the main text reports the results of the model simulations).\n    *   Results Section:\n        *   \"Figure 3 depicts the alliance systems that result in equilibrium for different levels of state centralization (y-axis) and mass mobilization (x-axis).\"\n        *   \"The strategic interaction process results in three types of equilibria: nation building... populism... and... ethnic closure.\"\n        *   They report results for \"strong and weak scenarios\".\n        *   They discuss \"mechanisms\" and \"preference orderings\" (Table 3, Table 4).\n    *   Historical Analogies: They compare the model's retrodictions to the histories of France and the Ottoman Empire.\n\n    *   Is it a theory paper? No, it produces results from a model calibrated with data.\n    *   Is it `simulation`? Yes. The authors create a computer model (C++, Python/Gambit) that generates its own data (equilibrium outcomes) based on input parameters. The text says: \"We therefore derive the equilibrium outcomes of the model computationally.\" and \"Figure 3 depicts the alliance systems that result in equilibrium...\". This fits the definition of `simulation` (\"a computer model that generates its own data... or any analysis the authors themselves call a simulation\").\n    *   Is it `document_or_content_analysis`? They mention \"carefully researched data from France and the Ottoman Empire\" and \"historical research described in online appendix A\". However, the *results* reported in the main text are the outputs of the model, not the results of the document analysis itself. The document analysis was used for *calibration* (input), not as a method producing the main results reported in the text. Wait, the rules say: \"A method counts if the key paper itself uses it and reports its results in the main text.\" The results in the main text are the model's equilibria. The historical data is used to set the parameters.\n    *   Is it `observational_regression`? No.\n    *   Is it `experiment`? No.\n    *   Is it `descriptive_quantitative`? No, they use a formal model/simulation.\n    *   Is it `qualitative_interviews`? No.\n    *   Is it `ethnography`? No.\n\n    *   *Self-Correction on Simulation:* The authors call it a \"formal model\" and \"computational\" derivation of equilibria. This is a simulation of a game-theoretic process.\n\n    *   Check for \"cause\" or \"causal\" regarding their own findings.\n    *   Search for \"cause\":\n        *   \"...the causes of inequality\" (not their finding).\n        *   \"...the causes of the 19th and 20th centuries...\" (general topic).\n        *   \"...the causes of the 19th and 20th centuries have been characterized by...\" (not a claim about their results).\n        *   Looking through the text... I don't see the word \"causal\" or \"cause\" used to describe their own results.\n    *   Check for \"design\":\n        *   Did they use an experiment, diff-in-diff, IV, or RD? No. They used a formal model/simulation.\n    *   Check for \"effect\" or \"impact\":\n        *   \"...assess how they affect which actors ally...\" (Rule: \"use none of the four designs above and only words that hint at causality, such as effect, impact... set causal_claim to 0\").\n        *   \"...the effects of symbolic power...\" (hint).\n        *   \"...the separate effects that increasing state centralization and mass mobilization have...\" (hint).\n    *   Conclusion on Causal Claim: `causal_claim` = 0.\n\n    *   Method: `simulation`.\n    *   Quote: \"We therefore derive the equilibrium outcomes of the model computationally.\" or \"Figure 3 depicts the alliance systems that result in equilibrium for different levels of state centralization (y-axis) and mass mobilization (x-axis).\"\n    *   Causal Claim: 0.\n\n    *   Wait, did they do `document_or_content_analysis`? They say \"Basing its assumptions on carefully researched data from France and the Ottoman Empire\". But the *results* of that research are in the appendix (\"Online appendix A documents this extensive historical research\"). The main text reports the *model results*. Therefore, the document analysis does not count as a method producing results in the main text.\n    *   Is it `simulation`? Yes. \"The model is programmed in the following way... a C++ program calculates exchange equilibria... the program uses the Python interface of the game theory software Gambit\". This is a computational model generating data.\n\n    *   `methods`: `[{\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We therefore derive the equilibrium outcomes of the model computationally.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   \"A method counts if the key paper itself uses it and reports its results in the main text.\"\n    *   The results in the main text are the equilibrium outcomes (Figure 3, Tables 3 & 4).\n    *   These results were produced by the computational model.\n    *   The historical data was used for *calibration* (setting parameters), and the detailed research is in the appendix.\n    *   The simulation label fits perfectly.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not just the words used.\n        *   List all methods.\n        *   Use specific labels (Qualitative, Quantitative, Other).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (use of \"cause\" or \"causal\" regarding their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"causes of inequality\" (topic), other papers' findings, or non-causal words like \"effect\", \"impact\", \"influence\".\n\n    *   Title: \"Struggling over the Boundaries of Belonging: A Formal Model of Nation Building, Ethnic Closure, and Populism\".\n    *   Abstract: \"Modeling historical data on the distribution of these resources in France and the Ottoman Empire from 1500 to 1900 shows that...\"\n    *   Introduction: \"We propose an empirically calibrated, formal model... Basing its assumptions on carefully researched data from France and the Ottoman Empire... we then identify the historical conditions under which nations, ethnic groups, or populism results from these struggles.\"\n    *   Methodology Section (\"A GAME-THEORETIC EXCHANGE MODEL\"):\n        *   The authors use a \"formal model\" combining an \"exchange-theoretic approach\" (Coleman's linear system of action) and a \"game-theoretic model of strategic interaction\".\n        *   They use \"empirically calibrated\" data (historical data on taxation, public goods, etc.).\n        *   They mention: \"We therefore derive the equilibrium outcomes of the model computationally.\"\n        *   They use a C++ program for exchange equilibria and the Python interface of Gambit for subgame perfect equilibria.\n        *   They perform \"sensitivity analysis\" (though the results are in the appendix, the main text reports the results of the model simulations).\n    *   Results Section:\n        *   \"Figure 3 depicts the alliance systems that result in equilibrium for different levels of state centralization (y-axis) and mass mobilization (x-axis).\"\n        *   \"The strategic interaction process results in three types of equilibria: nation building... populism... and... ethnic closure.\"\n        *   They report results for \"strong and weak scenarios\".\n        *   They discuss \"mechanisms\" and \"preference orderings\" (Table 3, Table 4).\n    *   Historical Analogies: They compare the model's retrodictions to the histories of France and the Ottoman Empire.\n\n    *   Is it a theory paper? No, it produces results from a model calibrated with data.\n    *   Is it `simulation`? Yes. The authors create a computer model (C++, Python/Gambit) that generates its own data (equilibrium outcomes) based on input parameters. The text says: \"We therefore derive the equilibrium outcomes of the model computationally.\" and \"Figure 3 depicts the alliance systems that result in equilibrium...\". This fits the definition of `simulation` (\"a computer model that generates its own data... or any analysis the authors themselves call a simulation\").\n    *   Is it `document_or_content_analysis`? They mention \"carefully researched data from France and the Ottoman Empire\" and \"historical research described in online appendix A\". However, the *results* reported in the main text are the outputs of the model, not the results of the document analysis itself. The document analysis was used for *calibration* (input), not as a method producing the main results reported in the text. Wait, the rules say: \"A method counts if the key paper itself uses it and reports its results in the main text.\" The results in the main text are the model's equilibria. The historical data is used to set the parameters.\n    *   Is it `observational_regression`? No.\n    *   Is it `experiment`? No.\n    *   Is it `descriptive_quantitative`? No, they use a formal model/simulation.\n    *   Is it `qualitative_interviews`? No.\n    *   Is it `ethnography`? No.\n\n    *   *Self-Correction on Simulation:* The authors call it a \"formal model\" and \"computational\" derivation of equilibria. This is a simulation of a game-theoretic process.\n\n    *   Check for \"cause\" or \"causal\" regarding their own findings.\n    *   Search for \"cause\":\n        *   \"...the causes of inequality\" (not their finding).\n        *   \"...the causes of the 19th and 20th centuries...\" (general topic).\n        *   \"...the causes of the 19th and 20th centuries have been characterized by...\" (not a claim about their results).\n        *   Looking through the text... I don't see the word \"causal\" or \"cause\" used to describe their own results.\n    *   Check for \"design\":\n        *   Did they use an experiment, diff-in-diff, IV, or RD? No. They used a formal model/simulation.\n    *   Check for \"effect\" or \"impact\":\n        *   \"...assess how they affect which actors ally...\" (Rule: \"use none of the four designs above and only words that hint at causality, such as effect, impact... set causal_claim to 0\").\n        *   \"...the effects of symbolic power...\" (hint).\n        *   \"...the separate effects that increasing state centralization and mass mobilization have...\" (hint).\n    *   Conclusion on Causal Claim: `causal_claim` = 0.\n\n    *   Method: `simulation`.\n    *   Quote: \"We therefore derive the equilibrium outcomes of the model computationally.\" or \"Figure 3 depicts the alliance systems that result in equilibrium for different levels of state centralization (y-axis) and mass mobilization (x-axis).\"\n    *   Causal Claim: 0.\n\n    *   Wait, did they do `document_or_content_analysis`? They say \"Basing its assumptions on carefully researched data from France and the Ottoman Empire\". But the *results* of that research are in the appendix (\"Online appendix A documents this extensive historical research\"). The main text reports the *model results*. Therefore, the document analysis does not count as a method producing results in the main text.\n    *   Is it `simulation`? Yes. \"The model is programmed in the following way... a C++ program calculates exchange equilibria... the program uses the Python interface of the game theory software Gambit\". This is a computational model generating data.\n\n    *   `methods`: `[{\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We therefore derive the equilibrium outcomes of the model computationally.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   \"A method counts if the key paper itself uses it and reports its results in the main text.\"\n    *   The results in the main text are the equilibrium outcomes (Figure 3, Tables 3 & 4).\n    *   These results were produced by the computational model.\n    *   The historical data was used for *calibration* (setting parameters), and the detailed research is in the appendix.\n    *   The simulation label fits perfectly.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 34182,
+   "completion_tokens": 1813,
+   "total_tokens": 35995,
+   "cost": 0.00574882,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00574882,
+    "upstream_inference_prompt_cost": 0.00502362,
+    "upstream_inference_completions_cost": 0.0007252
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1716,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

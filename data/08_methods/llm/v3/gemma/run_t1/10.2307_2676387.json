@@ -1,0 +1,170 @@
+{
+ "key": "10.2307_2676387",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "828713983bc62dfe185390604787bda03ca34f71bd9fca4bc59022e39cfa1a88",
+ "sent_at_utc": "2026-12-27T17:52:52+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798393957-oIzgyRNujIkzYDtC9wkQ",
+  "object": "chat.completion",
+  "created": 1798393957,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"I use OLS regression techniques in the analyses.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods of the provided sociology article and determine if a causal claim is made.\n\n    *   *Title:* Community-Level Socioeconomic Status Effects on Adult Health.\n    *   *Objective:* Examine if community-level SES is associated with health over and above individual and family SES.\n    *   *Data:* Americans' Changing Lives (ACL) study (individual/family data) linked with 1980 Census (community data).\n    *   *Methods used:*\n        *   The author states: \"I use OLS regression techniques in the analyses.\"\n        *   The author mentions: \"Hierarchical linear model techniques... are not used here.\"\n        *   The author mentions using SUDAAN software to adjust standard errors of OLS regression coefficients.\n        *   The author presents results of regressing health measures on community-level SES variables, controlling for demographics and later for individual/family SES.\n        *   This is a regression on non-experimental (observational) data. It is not an experiment, diff-in-diff, IV, or RD.\n        *   Are there fixed effects? No mention of panel data or unit fixed effects.\n        *   Is it just descriptive? No, regressions are reported.\n    *   *Method Label:* `observational_regression`.\n\n    *   *Search for words:* \"cause\", \"causal\", \"causality\", \"causation\".\n    *   *Search for design:* Experiment, Diff-in-Diff, IV, RD.\n    *   *Analysis of claims:*\n        *   \"Do the socioeconomic characteristics of a community affect one's health?\" (Question)\n        *   \"associated with\" (Association, not necessarily causal).\n        *   \"predicts\" (Prediction, not necessarily causal).\n        *   \"I cannot confirm that living in lower SES communities led to worse health, although prior work looking at mortality suggests this causal relationship (Haan et al. 1987, Anderson et al. 1997).\" -> Here, the author explicitly says they *cannot* confirm the causal relationship and refers to other papers' causal findings.\n        *   \"longitudinal studies are clearly needed to determine causation.\" -> Acknowledges that their study does *not* determine causation.\n        *   \"the cross-sectional results represent the cumulative impact of all causal effects over a life-time\" -> Talking about the nature of the results, not claiming their results *are* causal.\n    *   *Decision:* No causal claim is made about their own findings. The author explicitly denies making a causal claim.\n\n    *   `methods`:\n        *   Label: `observational_regression`\n        *   Quote: \"I use OLS regression techniques in the analyses.\"\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I miss any methods?\n        *   Correlations (Table 2) are reported, but the author also does regressions. According to Rule 5/Methods: \"descriptive_quantitative... never list it together with another quantitative method\". Since regressions are used, I omit `descriptive_quantitative`.\n        *   Computational text analysis? No.\n        *   Network analysis? No.\n        *   Experiment? No.\n        *   Simulation? No.\n        *   Causal designs? No.\n        *   Panel data? No, it's cross-sectional (matched census 1980 to ACL 1986).\n    *   Check causal claim again: \"I cannot confirm that living in lower SES communities led to worse health... longitudinal studies are clearly needed to determine causation.\" -> Definitely 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods of the provided sociology article and determine if a causal claim is made.\n\n    *   *Title:* Community-Level Socioeconomic Status Effects on Adult Health.\n    *   *Objective:* Examine if community-level SES is associated with health over and above individual and family SES.\n    *   *Data:* Americans' Changing Lives (ACL) study (individual/family data) linked with 1980 Census (community data).\n    *   *Methods used:*\n        *   The author states: \"I use OLS regression techniques in the analyses.\"\n        *   The author mentions: \"Hierarchical linear model techniques... are not used here.\"\n        *   The author mentions using SUDAAN software to adjust standard errors of OLS regression coefficients.\n        *   The author presents results of regressing health measures on community-level SES variables, controlling for demographics and later for individual/family SES.\n        *   This is a regression on non-experimental (observational) data. It is not an experiment, diff-in-diff, IV, or RD.\n        *   Are there fixed effects? No mention of panel data or unit fixed effects.\n        *   Is it just descriptive? No, regressions are reported.\n    *   *Method Label:* `observational_regression`.\n\n    *   *Search for words:* \"cause\", \"causal\", \"causality\", \"causation\".\n    *   *Search for design:* Experiment, Diff-in-Diff, IV, RD.\n    *   *Analysis of claims:*\n        *   \"Do the socioeconomic characteristics of a community affect one's health?\" (Question)\n        *   \"associated with\" (Association, not necessarily causal).\n        *   \"predicts\" (Prediction, not necessarily causal).\n        *   \"I cannot confirm that living in lower SES communities led to worse health, although prior work looking at mortality suggests this causal relationship (Haan et al. 1987, Anderson et al. 1997).\" -> Here, the author explicitly says they *cannot* confirm the causal relationship and refers to other papers' causal findings.\n        *   \"longitudinal studies are clearly needed to determine causation.\" -> Acknowledges that their study does *not* determine causation.\n        *   \"the cross-sectional results represent the cumulative impact of all causal effects over a life-time\" -> Talking about the nature of the results, not claiming their results *are* causal.\n    *   *Decision:* No causal claim is made about their own findings. The author explicitly denies making a causal claim.\n\n    *   `methods`:\n        *   Label: `observational_regression`\n        *   Quote: \"I use OLS regression techniques in the analyses.\"\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I miss any methods?\n        *   Correlations (Table 2) are reported, but the author also does regressions. According to Rule 5/Methods: \"descriptive_quantitative... never list it together with another quantitative method\". Since regressions are used, I omit `descriptive_quantitative`.\n        *   Computational text analysis? No.\n        *   Network analysis? No.\n        *   Experiment? No.\n        *   Simulation? No.\n        *   Causal designs? No.\n        *   Panel data? No, it's cross-sectional (matched census 1980 to ACL 1986).\n    *   Check causal claim again: \"I cannot confirm that living in lower SES communities led to worse health... longitudinal studies are clearly needed to determine causation.\" -> Definitely 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 19940,
+   "completion_tokens": 889,
+   "total_tokens": 20829,
+   "cost": 0.00325444,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00325444,
+    "upstream_inference_prompt_cost": 0.00289884,
+    "upstream_inference_completions_cost": 0.0003556
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 820,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

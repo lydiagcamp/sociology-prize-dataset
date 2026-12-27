@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_00031224231214000",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "86151008baedf8b16b65df51e53a52d4e89c29de1e389b0bc277727b3d23a892",
+ "sent_at_utc": "2026-12-27T17:56:47+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394170-ObXzJoMxcaDPy5JfmcA0",
+  "object": "chat.completion",
+  "created": 1798394170,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"panel_fixed_effects\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"we use models with country fixed effects in our main tables.\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and identify causal claims in the provided sociology article.\n\n    *   *Abstract:* Mentions \"regression models with country fixed effects for 155 countries from 1960 to 2022.\"\n    *   *Data and Methods Section:*\n        *   \"Our analyses use a country-year panel dataset spanning 1960 to 2022 with data on 155 countries...\"\n        *   \"Dependent Variable: Academic Freedom Index... formed by point estimates drawn from a Bayesian factor analysis model...\" (Wait, the authors *use* this index, but did they *do* the factor analysis? The text says \"released as part of the Varieties of Democracy dataset\". Rule 1 says ignore methods of other papers it cites. The index is a pre-existing measure. However, they say \"The overall Academic Freedom Index... is formed by point estimates drawn from a Bayesian factor analysis model...\". It seems the V-Dem team did the factor analysis, not the authors of this paper. Let's check if the authors did any dimension analysis themselves. They use the index. They don't seem to have constructed the index themselves, but rather used it).\n        *   \"Model\" section: \"Given our data structure (repeated country observations over time), we use panel regression models... we use models with country fixed effects in our main tables.\"\n        *   \"Hausman tests adjudicating between country fixed and random-effects models...\"\n        *   \"We use cluster-robust standard errors... and we lag all independent variables one year...\"\n    *   *Findings Section:* Reports results from \"fixed-effects panel models\" (Table 2).\n    *   *Appendix:* Mentions \"random effects and regional dummies\", \"two-way fixed-effects model\", \"linear variable for time\".\n\n    *   The primary method is regression with fixed effects for units (countries) observed repeatedly over time.\n    *   Label: `panel_fixed_effects`.\n    *   Quote: \"we use models with country fixed effects in our main tables.\"\n\n    *   *Search for \"cause\", \"causal\", \"causality\", \"causation\":*\n        *   \"conceptual and normative work is intertwined with rich case-based empirical studies... these studies cast academic freedom largely as a domestic phenomenon...\" (Not about their own results).\n        *   \"We conceptualize memberships in these organizations not in direct causal terms but as a proxy...\" (Explicitly denying a causal claim for one variable).\n        *   \"The global trajectory of illiberalism affects academic freedom everywhere.\" (Suggestive, but not \"cause\").\n        *   Searching the text for \"causal\" or \"cause\":\n            *   \"the causes of inequality\" (Example of what not to count).\n            *   \"not in direct causal terms\" (Denial).\n            *   No instances of \"X causes Y\" or \"causal effect\" regarding their own results.\n    *   *Search for \"design\" indicators (Experiment, DiD, IV, RD):*\n        *   They use `panel_fixed_effects`. This is not listed as a \"design\" that triggers `causal_claim = 1` unless they use the specific words \"identify\", \"estimate\", or \"test the effect/impact\" *and* use one of those four designs.\n        *   Wait, the rules say: \"design: they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n        *   They use panel fixed effects. Panel fixed effects is *not* on the list of designs (Experiment, DiD, IV, RD).\n        *   Therefore, `causal_claim` is 0.\n\n    *   Methods: `panel_fixed_effects`.\n    *   Causal Claim: 0.\n    *   Causal Basis: \"\".\n    *   Causal Quote: \"\".\n\n    *   Did they do `cluster_or_dimension_analysis`? The Academic Freedom Index was created using Bayesian factor analysis, but the text says it was \"released as part of the Varieties of Democracy dataset\". The authors *use* it. Rule 1: \"Ignore methods... of other papers it cites.\" The V-Dem dataset is an external source.\n    *   Did they do `observational_regression`? They used panel fixed effects. Rule 4 says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\" However, usually, if it's purely panel fixed effects, we just use that. But wait, they also mention \"random effects\" and \"two-way fixed-effects\" in the appendix. Rule 1: \"Ignore methods that appear only in appendices... or robustness checks\". The main results are in Table 2, which are \"Fixed-Effects Panel Models\".\n    *   Is there any other method? They describe trends in Figures 1 and 2. \"Figures 1 and 2 present the world and regional averages...\". This is descriptive. But Rule 5 says: \"descriptive_quantitative... never list it together with another quantitative method\". Since they have panel fixed effects, I cannot list `descriptive_quantitative`.\n\n    *   Methods: `panel_fixed_effects`.\n    *   Causal Claim: 0. (They avoid \"causal\" and don't use the four specific designs).\n\n    *   `methods`: `[{\"label\": \"panel_fixed_effects\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we use models with country fixed effects in our main tables.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and identify causal claims in the provided sociology article.\n\n    *   *Abstract:* Mentions \"regression models with country fixed effects for 155 countries from 1960 to 2022.\"\n    *   *Data and Methods Section:*\n        *   \"Our analyses use a country-year panel dataset spanning 1960 to 2022 with data on 155 countries...\"\n        *   \"Dependent Variable: Academic Freedom Index... formed by point estimates drawn from a Bayesian factor analysis model...\" (Wait, the authors *use* this index, but did they *do* the factor analysis? The text says \"released as part of the Varieties of Democracy dataset\". Rule 1 says ignore methods of other papers it cites. The index is a pre-existing measure. However, they say \"The overall Academic Freedom Index... is formed by point estimates drawn from a Bayesian factor analysis model...\". It seems the V-Dem team did the factor analysis, not the authors of this paper. Let's check if the authors did any dimension analysis themselves. They use the index. They don't seem to have constructed the index themselves, but rather used it).\n        *   \"Model\" section: \"Given our data structure (repeated country observations over time), we use panel regression models... we use models with country fixed effects in our main tables.\"\n        *   \"Hausman tests adjudicating between country fixed and random-effects models...\"\n        *   \"We use cluster-robust standard errors... and we lag all independent variables one year...\"\n    *   *Findings Section:* Reports results from \"fixed-effects panel models\" (Table 2).\n    *   *Appendix:* Mentions \"random effects and regional dummies\", \"two-way fixed-effects model\", \"linear variable for time\".\n\n    *   The primary method is regression with fixed effects for units (countries) observed repeatedly over time.\n    *   Label: `panel_fixed_effects`.\n    *   Quote: \"we use models with country fixed effects in our main tables.\"\n\n    *   *Search for \"cause\", \"causal\", \"causality\", \"causation\":*\n        *   \"conceptual and normative work is intertwined with rich case-based empirical studies... these studies cast academic freedom largely as a domestic phenomenon...\" (Not about their own results).\n        *   \"We conceptualize memberships in these organizations not in direct causal terms but as a proxy...\" (Explicitly denying a causal claim for one variable).\n        *   \"The global trajectory of illiberalism affects academic freedom everywhere.\" (Suggestive, but not \"cause\").\n        *   Searching the text for \"causal\" or \"cause\":\n            *   \"the causes of inequality\" (Example of what not to count).\n            *   \"not in direct causal terms\" (Denial).\n            *   No instances of \"X causes Y\" or \"causal effect\" regarding their own results.\n    *   *Search for \"design\" indicators (Experiment, DiD, IV, RD):*\n        *   They use `panel_fixed_effects`. This is not listed as a \"design\" that triggers `causal_claim = 1` unless they use the specific words \"identify\", \"estimate\", or \"test the effect/impact\" *and* use one of those four designs.\n        *   Wait, the rules say: \"design: they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n        *   They use panel fixed effects. Panel fixed effects is *not* on the list of designs (Experiment, DiD, IV, RD).\n        *   Therefore, `causal_claim` is 0.\n\n    *   Methods: `panel_fixed_effects`.\n    *   Causal Claim: 0.\n    *   Causal Basis: \"\".\n    *   Causal Quote: \"\".\n\n    *   Did they do `cluster_or_dimension_analysis`? The Academic Freedom Index was created using Bayesian factor analysis, but the text says it was \"released as part of the Varieties of Democracy dataset\". The authors *use* it. Rule 1: \"Ignore methods... of other papers it cites.\" The V-Dem dataset is an external source.\n    *   Did they do `observational_regression`? They used panel fixed effects. Rule 4 says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\" However, usually, if it's purely panel fixed effects, we just use that. But wait, they also mention \"random effects\" and \"two-way fixed-effects\" in the appendix. Rule 1: \"Ignore methods that appear only in appendices... or robustness checks\". The main results are in Table 2, which are \"Fixed-Effects Panel Models\".\n    *   Is there any other method? They describe trends in Figures 1 and 2. \"Figures 1 and 2 present the world and regional averages...\". This is descriptive. But Rule 5 says: \"descriptive_quantitative... never list it together with another quantitative method\". Since they have panel fixed effects, I cannot list `descriptive_quantitative`.\n\n    *   Methods: `panel_fixed_effects`.\n    *   Causal Claim: 0. (They avoid \"causal\" and don't use the four specific designs).\n\n    *   `methods`: `[{\"label\": \"panel_fixed_effects\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we use models with country fixed effects in our main tables.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 34833,
+   "completion_tokens": 1372,
+   "total_tokens": 36205,
+   "cost": 0.00264031,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 34816,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00264031,
+    "upstream_inference_prompt_cost": 0.00209151,
+    "upstream_inference_completions_cost": 0.0005488
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1280,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

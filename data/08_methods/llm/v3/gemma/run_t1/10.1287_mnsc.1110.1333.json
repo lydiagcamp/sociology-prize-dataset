@@ -1,0 +1,170 @@
+{
+ "key": "10.1287_mnsc.1110.1333",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "532dc310e8b7190cb4f4b43ec7decfa173730c80a60b5ed95a27b7670e2f9d49",
+ "sent_at_utc": "2026-12-27T18:08:56+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394898-eJjrJiWjscMsY7jEB6F7",
+  "object": "chat.completion",
+  "created": 1798394898,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"for the majority of the analyses we use logit models with robust errors clustered by individual\"\n  },\n  {\n    \"label\": \"panel_fixed_effects\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"we estimate a model with candidate fixed effects (model 4 in Table 3).\"\n  },\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Our interviews indicate that the most important consideration for the staffing firm is to assemble a shortlist of candidates that will maximize the chances of satisfying the client.\"\n  },\n  {\n    \"label\": \"document_or_content_analysis\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"we use the database notes to further examine this issue.\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and identify any causal claims in the provided sociology article.\n\n    *   *Goal:* Examine gender segregation in the hiring pipeline of a staffing firm.\n    *   *Data:* Longitudinal data set of 23,355 candidates, 6,705 projects, 2,331 client firms over nine years.\n    *   *Methods used:*\n        *   \"we use logit models with robust errors clustered by individual; some models include candidate or vacancy fixed effects.\" (Quantitative - Regression)\n        *   \"estimating an ordinary least squares (OLS) model with pay rate (logged) as the dependent variable.\" (Quantitative - Regression)\n        *   \"we estimate a model with candidate fixed effects (model 4 in Table 3). This conditional logit specification completely removes time invariant unobserved heterogeneity...\" (Quantitative - Fixed Effects)\n        *   \"model 5 includes vacancy fixed effects.\" (Quantitative - Regression/Fixed Effects)\n        *   \"estimated a negative binomial regression with number of candidates as the dependent variable.\" (Quantitative - Regression)\n        *   \"We draw on both the database notes and these field observations to improve our understanding of the mechanisms driving the quantitative results.\" (Qualitative - Document/Content analysis or Ethnography? Let's check: \"first author spent two full days at the research site, shadowing placement consultants\" and \"numerous conversations with the staffing firm's managers\". The authors use these to \"improve our understanding\", but are they *results* reported in the main text? The paper quotes an interview in the discussion. The authors mention using \"database notes\" to examine reasons why candidates didn't move forward (Table 4). This looks like document/content analysis.)\n    *   *Specific Method Mapping:*\n        *   `observational_regression`: Logit models, OLS, Negative Binomial regression.\n        *   `panel_fixed_effects`: The authors explicitly use \"candidate fixed effects\" (model 4 in Table 3) to remove \"time invariant unobserved heterogeneity\". This fits the definition of regression with fixed effects for units observed repeatedly over time.\n        *   `document_or_content_analysis`: The authors analyze the database notes to categorize reasons for non-shortlisting (Table 4) and use interviews to understand the mechanism.\n    *   *Main Method:* The core of the paper is the quantitative regression analysis of the hiring pipeline.\n\n    *   *Causal Claim Check:*\n        *   Keywords: \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Designs: experiment, difference-in-differences, IV, regression discontinuity.\n    *   *Search for keywords:*\n        *   \"Regardless of its causes, the hiring process...\" (Topic)\n        *   \"...identify the mechanisms by which men and women are sorted...\" (Mechanism, not necessarily a causal claim of their own results).\n        *   \"...we make no claims about the generalizability of our findings.\"\n        *   \"...which factors play a role at each point.\"\n        *   \"...identify the roots of gender segregation...\"\n        *   \"...these effects are due to women being considered for different projects than men...\" (\"due to\" suggests causality, but does it meet the specific rules?)\n        *   Rule: \"use only other words... such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because, without one of the four designs above\" $\\rightarrow$ `causal_claim = 0`.\n        *   Let's check for \"cause\" or \"causal\" specifically applied to their own results.\n        *   Searching for \"cause\":\n            *   \"Regardless of its causes...\" (general)\n            *   \"causes of such gender sorting\" (referring to previous papers)\n            *   \"the roots of gender segregation\" (metaphor for cause, but not the word \"cause\").\n        *   Searching for \"causal\": No hits.\n        *   Searching for \"causation\": No hits.\n        *   Searching for \"causality\": No hits.\n        *   Check for designs: No experiment, no DiD, no IV, no RD. They use fixed effects (which can be used for causal inference), but the rules specifically list only four designs: experiment, difference-in-differences, instrumental variable, or regression discontinuity.\n    *   *Conclusion on Causal Claim:* No \"stated\" causal claim (using the words cause/causal for their own results) and no \"design\" causal claim (using the four listed designs).\n\n    *   `observational_regression`: OLS and Logit are used throughout. Quote: \"for the majority of the analyses we use logit models with robust errors clustered by individual\"\n    *   `panel_fixed_effects`: Candidate fixed effects are used. Quote: \"we estimate a model with candidate fixed effects (model 4 in Table 3).\"\n    *   `document_or_content_analysis`: Analysis of database notes for non-shortlisting reasons. Quote: \"we use the database notes to further examine this issue.\" (Referring to the reasons candidates did not move from Step 1 to Step 2).\n\n    *   Methods: `observational_regression`, `panel_fixed_effects`, `document_or_content_analysis`.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n\n    *   *Wait, is there ethnography?* \"the first author spent two full days at the research site, shadowing placement consultants.\" However, the results presented are primarily based on the quantitative data and the database notes. The shadowing is mentioned as context/support. Rule 1 says report methods used to *produce results reported in its main text*. The results in Table 4 come from database notes (document analysis). The quotes in the discussion come from interviews/notes. The shadowing didn't produce a separate \"results\" section, it informed the interpretation. I'll stick with `document_or_content_analysis`.\n    *   *Fixed effects check:* The rules say \"panel_fixed_effects: regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The authors have a panel of candidates and vacancies. They use candidate fixed effects. This fits.\n\n    *   `observational_regression`: \"for the majority of the analyses we use logit models with robust errors clustered by individual\"\n    *   `panel_fixed_effects`: \"we estimate a model with candidate fixed effects (model 4 in Table 3).\"\n    *   `document_or_content_analysis`: \"we use the database notes to further examine this issue.\"\n\n    *   `causal_claim`: 0. (They use \"due to\", \"driver\", \"roots\", but not \"cause/causal\" for their findings, and they didn't use the four specific designs).\n\n    *   `methods`: `observational_regression`, `panel_fixed_effects`, `document_or_content_analysis`.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *   Wait, is there `qualitative_interviews`? \"we had numerous conversations with the staffing firm's managers\" and there is a long block quote from an interview. Yes, these conversations/interviews were used to develop the \"anticipatory gender sorting\" theory and interpret the results. Does this count as producing results? The theory is part of the results/discussion. Let's include `qualitative_interviews`. Quote: \"Our interviews indicate that the most important consideration for the staffing firm is to assemble a shortlist of candidates that will maximize the chances of satisfying the client.\"\n\n    *   Revised Methods List:\n        1. `observational_regression`\n        2. `panel_fixed_effects`\n        3. `qualitative_interviews`\n        4. `document_or_content_analysis`\n\n    *   Wait, the rules say \"list the main method first\". The main method is definitely the regression.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and identify any causal claims in the provided sociology article.\n\n    *   *Goal:* Examine gender segregation in the hiring pipeline of a staffing firm.\n    *   *Data:* Longitudinal data set of 23,355 candidates, 6,705 projects, 2,331 client firms over nine years.\n    *   *Methods used:*\n        *   \"we use logit models with robust errors clustered by individual; some models include candidate or vacancy fixed effects.\" (Quantitative - Regression)\n        *   \"estimating an ordinary least squares (OLS) model with pay rate (logged) as the dependent variable.\" (Quantitative - Regression)\n        *   \"we estimate a model with candidate fixed effects (model 4 in Table 3). This conditional logit specification completely removes time invariant unobserved heterogeneity...\" (Quantitative - Fixed Effects)\n        *   \"model 5 includes vacancy fixed effects.\" (Quantitative - Regression/Fixed Effects)\n        *   \"estimated a negative binomial regression with number of candidates as the dependent variable.\" (Quantitative - Regression)\n        *   \"We draw on both the database notes and these field observations to improve our understanding of the mechanisms driving the quantitative results.\" (Qualitative - Document/Content analysis or Ethnography? Let's check: \"first author spent two full days at the research site, shadowing placement consultants\" and \"numerous conversations with the staffing firm's managers\". The authors use these to \"improve our understanding\", but are they *results* reported in the main text? The paper quotes an interview in the discussion. The authors mention using \"database notes\" to examine reasons why candidates didn't move forward (Table 4). This looks like document/content analysis.)\n    *   *Specific Method Mapping:*\n        *   `observational_regression`: Logit models, OLS, Negative Binomial regression.\n        *   `panel_fixed_effects`: The authors explicitly use \"candidate fixed effects\" (model 4 in Table 3) to remove \"time invariant unobserved heterogeneity\". This fits the definition of regression with fixed effects for units observed repeatedly over time.\n        *   `document_or_content_analysis`: The authors analyze the database notes to categorize reasons for non-shortlisting (Table 4) and use interviews to understand the mechanism.\n    *   *Main Method:* The core of the paper is the quantitative regression analysis of the hiring pipeline.\n\n    *   *Causal Claim Check:*\n        *   Keywords: \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Designs: experiment, difference-in-differences, IV, regression discontinuity.\n    *   *Search for keywords:*\n        *   \"Regardless of its causes, the hiring process...\" (Topic)\n        *   \"...identify the mechanisms by which men and women are sorted...\" (Mechanism, not necessarily a causal claim of their own results).\n        *   \"...we make no claims about the generalizability of our findings.\"\n        *   \"...which factors play a role at each point.\"\n        *   \"...identify the roots of gender segregation...\"\n        *   \"...these effects are due to women being considered for different projects than men...\" (\"due to\" suggests causality, but does it meet the specific rules?)\n        *   Rule: \"use only other words... such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because, without one of the four designs above\" $\\rightarrow$ `causal_claim = 0`.\n        *   Let's check for \"cause\" or \"causal\" specifically applied to their own results.\n        *   Searching for \"cause\":\n            *   \"Regardless of its causes...\" (general)\n            *   \"causes of such gender sorting\" (referring to previous papers)\n            *   \"the roots of gender segregation\" (metaphor for cause, but not the word \"cause\").\n        *   Searching for \"causal\": No hits.\n        *   Searching for \"causation\": No hits.\n        *   Searching for \"causality\": No hits.\n        *   Check for designs: No experiment, no DiD, no IV, no RD. They use fixed effects (which can be used for causal inference), but the rules specifically list only four designs: experiment, difference-in-differences, instrumental variable, or regression discontinuity.\n    *   *Conclusion on Causal Claim:* No \"stated\" causal claim (using the words cause/causal for their own results) and no \"design\" causal claim (using the four listed designs).\n\n    *   `observational_regression`: OLS and Logit are used throughout. Quote: \"for the majority of the analyses we use logit models with robust errors clustered by individual\"\n    *   `panel_fixed_effects`: Candidate fixed effects are used. Quote: \"we estimate a model with candidate fixed effects (model 4 in Table 3).\"\n    *   `document_or_content_analysis`: Analysis of database notes for non-shortlisting reasons. Quote: \"we use the database notes to further examine this issue.\" (Referring to the reasons candidates did not move from Step 1 to Step 2).\n\n    *   Methods: `observational_regression`, `panel_fixed_effects`, `document_or_content_analysis`.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n\n    *   *Wait, is there ethnography?* \"the first author spent two full days at the research site, shadowing placement consultants.\" However, the results presented are primarily based on the quantitative data and the database notes. The shadowing is mentioned as context/support. Rule 1 says report methods used to *produce results reported in its main text*. The results in Table 4 come from database notes (document analysis). The quotes in the discussion come from interviews/notes. The shadowing didn't produce a separate \"results\" section, it informed the interpretation. I'll stick with `document_or_content_analysis`.\n    *   *Fixed effects check:* The rules say \"panel_fixed_effects: regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The authors have a panel of candidates and vacancies. They use candidate fixed effects. This fits.\n\n    *   `observational_regression`: \"for the majority of the analyses we use logit models with robust errors clustered by individual\"\n    *   `panel_fixed_effects`: \"we estimate a model with candidate fixed effects (model 4 in Table 3).\"\n    *   `document_or_content_analysis`: \"we use the database notes to further examine this issue.\"\n\n    *   `causal_claim`: 0. (They use \"due to\", \"driver\", \"roots\", but not \"cause/causal\" for their findings, and they didn't use the four specific designs).\n\n    *   `methods`: `observational_regression`, `panel_fixed_effects`, `document_or_content_analysis`.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *   Wait, is there `qualitative_interviews`? \"we had numerous conversations with the staffing firm's managers\" and there is a long block quote from an interview. Yes, these conversations/interviews were used to develop the \"anticipatory gender sorting\" theory and interpret the results. Does this count as producing results? The theory is part of the results/discussion. Let's include `qualitative_interviews`. Quote: \"Our interviews indicate that the most important consideration for the staffing firm is to assemble a shortlist of candidates that will maximize the chances of satisfying the client.\"\n\n    *   Revised Methods List:\n        1. `observational_regression`\n        2. `panel_fixed_effects`\n        3. `qualitative_interviews`\n        4. `document_or_content_analysis`\n\n    *   Wait, the rules say \"list the main method first\". The main method is definitely the regression.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 27047,
+   "completion_tokens": 2054,
+   "total_tokens": 29101,
+   "cost": 0.00478649,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00478649,
+    "upstream_inference_prompt_cost": 0.00396489,
+    "upstream_inference_completions_cost": 0.0008216
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1778,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

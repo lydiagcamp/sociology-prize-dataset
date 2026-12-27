@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_00031224251325259",
+ "promptbook": "v3_reworded_a",
+ "promptbook_sha256": "6b08df93845aa253dc38aea21820e69ce2c72e2af341694b3d93dd57a1a60241",
+ "text_sha256": "36ce2f94ac8740b08079a62462c4af26c187a56bf1c7fdcde9740f0753e3b95e",
+ "sent_at_utc": "2026-12-27T17:55:35+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394095-f7PVAaqWcgxw1aPo5r4G",
+  "object": "chat.completion",
+  "created": 1798394095,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to identify the research methods used in the provided sociology article (the KEY PAPER) and determine if a causal claim is made, along with its basis.\n\n    *   *Data Source:* 1930 and 1940 full-count Censuses (IPUMS Linked Representative Samples).\n    *   *Dependent Variables:* Years of schooling, high school diploma (dummy), bachelor's degree (dummy).\n    *   *Independent Variables:* Parents' years of schooling, selectivity-adjusted parental schooling, group dummies (Chinese, Japanese, Korean, Filipino, Hispanic, White), control variables (gender, age, parents' age, occupation, siblings, family size, etc.), county fixed effects.\n    *   *Analytic Strategy:*\n        *   \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"\n        *   Equation 1: $y_{ij} = \\alpha + \\beta G_j + \\gamma P_{ij} + \\delta (G_j \\times P_{ij}) + X'\\Lambda + C_k$. This is a regression model.\n        *   Equation 2: $y_{ij} = \\alpha + \\beta G_j + \\zeta G_j L_{k,asn} + \\theta G_j L_{k,all} + \\gamma P_{ij} + C_k$. This is also a regression model.\n        *   Mincerian model for race-specific returns to education: \"I estimate a Mincerian model on log-transformed salary...\"\n    *   *Method Identification:*\n        *   The paper uses OLS and LPM regressions on census data. This fits `observational_regression`.\n        *   It uses \"County fixed effects\" ($C_k$). However, the rule for `panel_fixed_effects` says \"regression that includes fixed effects for units seen repeatedly over time (for example people, firms or countries)\". Here, the fixed effects are for *counties* (geographic units), not units seen repeatedly over time in a panel sense (though the data is linked 1930-1940, the regression is on the 1940 outcomes). The rule also says \"if the only fixed effects are for time (for example year or month), use observational_regression\". County fixed effects are not time fixed effects, but they are not \"units seen repeatedly over time\" in the way a panel model usually is (it's a cross-sectional analysis of the 1940 sample with controls for county). Wait, let's re-read: \"regression that includes fixed effects for units seen repeatedly over time\". The units here are individuals. The fixed effects are for counties. This is a standard observational regression with geographic fixed effects. It is *not* a panel fixed effects model (which would be individual fixed effects).\n        *   Does it use `difference_in_differences`? No.\n        *   Does it use `instrumental_variable`? No.\n        *   Does it use `regression_discontinuity`? No.\n        *   Does it use `experiment`? No.\n        *   Does it use `network_analysis`? No.\n        *   Does it use `computational_text_analysis`? No.\n        *   Does it use `cluster_or_dimension_analysis`? No.\n        *   Does it use `simulation`? No.\n        *   Does it use `descriptive_quantitative`? It reports means and percentages (Table 1), but it *also* reports regressions. The rule says `descriptive_quantitative` is \"never recorded together with another quantitative method\". So, I exclude it.\n        *   Does it use `qualitative_interviews`, `ethnography`, or `document_or_content_analysis`? No.\n\n    *   *Causal Claim Analysis:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"This distinct culture is a proximate cause of the paradox but it is rooted in hyper-selected upper-middle-class immigrants.\" (This is referring to the *hyper-selectivity perspective* / other papers, not the author's own findings).\n        *   \"The current study does not test the causal association between culture and human capital...\" (Explicitly denies making a causal claim about the association).\n        *   \"These studies... offer methodologically solid causal evidence that culture has a long-lasting effect\" (Referring to other studies).\n        *   \"I theorize the independent effect of culture without evading the question of the formation of culture.\"\n        *   \"I argue for the rigidity and persistence of culture...\"\n        *   \"The results are largely consistent with the cultural explanation...\"\n        *   Check for \"design\" claims: \"identify\", \"estimate\", or \"test the effect or impact of X by means of an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n        *   The author uses OLS/LPM. These are not the four designs listed.\n        *   The author says: \"The current study does not test the causal association between culture and human capital\".\n        *   Conclusion: `causal_claim` = 0.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"\n    *   Causal Claim: 0.\n    *   Causal Basis: empty.\n    *   Causal Quote: empty.\n\n    *   Rule 1: Results presented in main text? Yes (Tables 2, 3, 4, 5, 6).\n    *   Rule 2: Based on what authors did? Yes, they ran regressions.\n    *   Rule 3: Most important first? Only one method.\n    *   Rule 4: Record every one? Only one fits.\n    *   Rule 5: Labels? `observational_regression` fits.\n    *   Rule 6: Empirical results? Yes.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *Self-Correction on Fixed Effects:* The paper uses \"County fixed effects\". In sociology/economics, this is often just a control for geographic variation. The `panel_fixed_effects` label specifically mentions \"units seen repeatedly over time (for example people, firms or countries)\". Counties are not seen repeatedly over time in this regression; the regression is a cross-section of the 1940 census. Thus, `observational_regression` is the correct label.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to identify the research methods used in the provided sociology article (the KEY PAPER) and determine if a causal claim is made, along with its basis.\n\n    *   *Data Source:* 1930 and 1940 full-count Censuses (IPUMS Linked Representative Samples).\n    *   *Dependent Variables:* Years of schooling, high school diploma (dummy), bachelor's degree (dummy).\n    *   *Independent Variables:* Parents' years of schooling, selectivity-adjusted parental schooling, group dummies (Chinese, Japanese, Korean, Filipino, Hispanic, White), control variables (gender, age, parents' age, occupation, siblings, family size, etc.), county fixed effects.\n    *   *Analytic Strategy:*\n        *   \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"\n        *   Equation 1: $y_{ij} = \\alpha + \\beta G_j + \\gamma P_{ij} + \\delta (G_j \\times P_{ij}) + X'\\Lambda + C_k$. This is a regression model.\n        *   Equation 2: $y_{ij} = \\alpha + \\beta G_j + \\zeta G_j L_{k,asn} + \\theta G_j L_{k,all} + \\gamma P_{ij} + C_k$. This is also a regression model.\n        *   Mincerian model for race-specific returns to education: \"I estimate a Mincerian model on log-transformed salary...\"\n    *   *Method Identification:*\n        *   The paper uses OLS and LPM regressions on census data. This fits `observational_regression`.\n        *   It uses \"County fixed effects\" ($C_k$). However, the rule for `panel_fixed_effects` says \"regression that includes fixed effects for units seen repeatedly over time (for example people, firms or countries)\". Here, the fixed effects are for *counties* (geographic units), not units seen repeatedly over time in a panel sense (though the data is linked 1930-1940, the regression is on the 1940 outcomes). The rule also says \"if the only fixed effects are for time (for example year or month), use observational_regression\". County fixed effects are not time fixed effects, but they are not \"units seen repeatedly over time\" in the way a panel model usually is (it's a cross-sectional analysis of the 1940 sample with controls for county). Wait, let's re-read: \"regression that includes fixed effects for units seen repeatedly over time\". The units here are individuals. The fixed effects are for counties. This is a standard observational regression with geographic fixed effects. It is *not* a panel fixed effects model (which would be individual fixed effects).\n        *   Does it use `difference_in_differences`? No.\n        *   Does it use `instrumental_variable`? No.\n        *   Does it use `regression_discontinuity`? No.\n        *   Does it use `experiment`? No.\n        *   Does it use `network_analysis`? No.\n        *   Does it use `computational_text_analysis`? No.\n        *   Does it use `cluster_or_dimension_analysis`? No.\n        *   Does it use `simulation`? No.\n        *   Does it use `descriptive_quantitative`? It reports means and percentages (Table 1), but it *also* reports regressions. The rule says `descriptive_quantitative` is \"never recorded together with another quantitative method\". So, I exclude it.\n        *   Does it use `qualitative_interviews`, `ethnography`, or `document_or_content_analysis`? No.\n\n    *   *Causal Claim Analysis:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"This distinct culture is a proximate cause of the paradox but it is rooted in hyper-selected upper-middle-class immigrants.\" (This is referring to the *hyper-selectivity perspective* / other papers, not the author's own findings).\n        *   \"The current study does not test the causal association between culture and human capital...\" (Explicitly denies making a causal claim about the association).\n        *   \"These studies... offer methodologically solid causal evidence that culture has a long-lasting effect\" (Referring to other studies).\n        *   \"I theorize the independent effect of culture without evading the question of the formation of culture.\"\n        *   \"I argue for the rigidity and persistence of culture...\"\n        *   \"The results are largely consistent with the cultural explanation...\"\n        *   Check for \"design\" claims: \"identify\", \"estimate\", or \"test the effect or impact of X by means of an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n        *   The author uses OLS/LPM. These are not the four designs listed.\n        *   The author says: \"The current study does not test the causal association between culture and human capital\".\n        *   Conclusion: `causal_claim` = 0.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"\n    *   Causal Claim: 0.\n    *   Causal Basis: empty.\n    *   Causal Quote: empty.\n\n    *   Rule 1: Results presented in main text? Yes (Tables 2, 3, 4, 5, 6).\n    *   Rule 2: Based on what authors did? Yes, they ran regressions.\n    *   Rule 3: Most important first? Only one method.\n    *   Rule 4: Record every one? Only one fits.\n    *   Rule 5: Labels? `observational_regression` fits.\n    *   Rule 6: Empirical results? Yes.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *Self-Correction on Fixed Effects:* The paper uses \"County fixed effects\". In sociology/economics, this is often just a control for geographic variation. The `panel_fixed_effects` label specifically mentions \"units seen repeatedly over time (for example people, firms or countries)\". Counties are not seen repeatedly over time in this regression; the regression is a cross-section of the 1940 census. Thus, `observational_regression` is the correct label.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 28534,
+   "completion_tokens": 1621,
+   "total_tokens": 30155,
+   "cost": 0.00482482,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00482482,
+    "upstream_inference_prompt_cost": 0.00417642,
+    "upstream_inference_completions_cost": 0.0006484
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1514,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

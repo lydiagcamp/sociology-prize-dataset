@@ -1,0 +1,43 @@
+# What happened, step by step
+
+"Agreement" is how often the model (Gemma 4 31B) gave the same answer as my hand codes at that moment.
+These 10 articles are used to improve the prompt, so they do not measure the final accuracy. The 60 held-out articles will.
+
+- [x] 1. Wrote promptbook v1 (2026-12-27)
+- [x] 2. Drew the samples: 60 held-out articles (plus 90 in reserve) and 150 for improving the prompt (2026-12-27)
+- [x] 3. Hand-coded the 10 pilot articles, before seeing any model answer (2026-12-27)
+- [x] 4. Wrote my notes for v2, before running the model (2026-12-27)
+- [x] 5. Ran v1 on the 10 pilot articles and compared it with my codes (2026-12-27)
+      Agreement: all methods 4 of 10, causal claim 5 of 10, type of paper 8 of 9
+- [x] 6. Wrote v2 (stricter causal rule, two new labels) and updated my codes to its new definitions (2026-12-27)
+- [x] 7. Ran v2 on the same 10 articles (2026-12-27)
+      Agreement: all methods 4 of 10, causal claim 9 of 10, type of paper 10 of 10
+- [x] 8. Looked at each disagreement, and corrected my own codes where I had made a mistake (2026-12-27)
+- [x] 9. Wrote v3 (one label for archival and content analysis, clearer rules on background quotes, simulation and t-tests) (2026-12-27)
+- [x] 10. Ran v3 on the same 10 articles, as a check (2026-12-27)
+      Agreement: all methods 7 of 10, causal claim 10 of 10, type of paper 10 of 10
+      Some of my codes were corrected after seeing v2's answers, so this looks better than it would on new articles
+- [x] 11. Round 1: ran the other 140 articles five times (three temperatures, three wordings) and chose 10 to code:
+      8 where the answers disagreed the most and 2 at random (2026-12-27)
+      7 of the 700 answers got stuck and were sent again
+- [x] 11b. Hand-coded the 10 round 1 articles, before seeing any model answer for them (2026-12-27)
+- [x] 11c. Compared v3 with my codes (2026-12-27)
+      Agreement: all methods 4 of 10, causal claim 6 of 10, type of paper 7 of 10
+      8 of the 10 were chosen because they are hard, so this looks worse than it would on ordinary articles
+- [x] 11d. Went through the disagreements and corrected 4 of my codes where the article showed I was wrong (2026-12-27)
+      Simon 2002 (no panel fixed effects), Brands 2016 (an experiment; factor analysis only checks scales),
+      Watts 1999 (simulation and network analysis, not theory), Kozlowski 2019 (no network analysis)
+      My first codes are in round_1_codes.csv, the corrected ones in round_1_v4_codes.csv
+- [x] 11e. Wrote a draft of v4 (no causal claim, an only_theory answer, simpler rule on where a method is described) (2026-12-27)
+- [x] 11f. Read, approved and froze v4 (2026-12-27)
+- [x] 11g. Ran v4 on the same 10 articles, as a check (2026-12-27)
+      Agreement with my corrected codes: all methods 9 of 10, type of paper 9 of 10, only theory 9 of 10
+      v3 agrees with the same corrected codes on 7 of 10. v4 was written from these articles, so this is not its accuracy
+      The one difference: Mauldin 2021, a literature review that the model did not see as only theory
+- [ ] 12. Round 2: 10 more
+- [ ] 13. Round 3: 10 more
+- [ ] 14. Compare models on the 40 hand-coded articles and choose one
+- [ ] 15. Freeze the final promptbook and model
+- [ ] 16. Hand-code the 60 held-out articles
+- [ ] 17. Run the final promptbook on the held-out articles once, and report the accuracy
+- [ ] 18. Run all 1,208 articles and merge with the main dataset

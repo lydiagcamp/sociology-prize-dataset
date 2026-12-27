@@ -1,0 +1,170 @@
+{
+ "key": "10.1080_14754835.2022.2030206",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "cf8fc605571a9b31f613faa0b62cd902936eba23b73311ecb117cac8f1a5362b",
+ "sent_at_utc": "2026-12-27T18:11:47+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395077-Zk6nbUgGXjTpgtNyeMKe",
+  "object": "chat.completion",
+  "created": 1798395077,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"In the summer of 2014, we interviewed 15 human rights defenders, including lawyers, activists, and doctors working at human rights associations in Turkey and the Kurdish region.\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"In addition, we assembled an original archive of published and unpublished documents to trace processes of legal mobilization over three decades, including human rights reports, feminist newsletters, and case-law documents of the ECHR.\"\n    },\n    {\n      \"label\": \"ethnography\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"In order to capture the recent context of rising authoritarianism and state violence since 2015, we conducted follow-up research, including observation of pandemic-era virtual conferences.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "*   Goal: Classify research methods of the \"KEY PAPER\".\n    *   Input: Full text of the sociology article.\n    *   Rules:\n        1.  Report every method used to produce results in the main text. Ignore appendices, footnotes, robustness checks, \"not shown\" results, and methods of cited papers.\n        2.  Judge by what authors did, not just keywords.\n        3.  Main method first.\n        4.  List all methods (even related ones).\n        5.  Use specific labels. If no label fits, use `other` + `other_name` + `other_kind`.\n        6.  If no empirical results, return empty list.\n    *   Causal Claim:\n        *   `causal_claim`: 1 if \"cause\"/\"causal\" is used for their own findings OR if they identify/estimate effect/impact using exp, diff-in-diff, IV, or RD.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   Otherwise, 0.\n\n    *   *Abstract:* Mentions \"Drawing on archival research and in-depth interviews with lawyers and activists in Turkey\".\n    *   *Introduction:* \"we draw on archival research and 15 in-depth interviews with lawyers and activists\".\n    *   *Methods and data section:*\n        *   \"In the summer of 2014, we interviewed 15 human rights defenders... draws primarily from the accounts of six lawyers and six activists\". -> `qualitative_interviews`.\n        *   \"we assembled an original archive of published and unpublished documents... including human rights reports, feminist newsletters, and case-law documents of the ECHR.\" -> `document_or_content_analysis`.\n        *   \"we conducted follow-up research, including observation of pandemic-era virtual conferences.\" -> `ethnography` (Observation in a setting over time). Wait, let's check if this is a primary method or a small detail. The text says \"we conducted follow-up research, including observation...\". It seems to contribute to the results.\n        *   \"We conducted content analysis of interview transcripts and written documents to identify common themes.\" -> `document_or_content_analysis` (interpreting texts).\n\n    *   *Detailed Method Check:*\n        *   Interviews: 15 people. Clearly `qualitative_interviews`.\n        *   Archival research/Content analysis of documents: \"assembled an original archive... conducted content analysis of interview transcripts and written documents\". This fits `document_or_content_analysis`.\n        *   Observation: \"observation of pandemic-era virtual conferences\". This is observation of a setting over time (even if virtual). Label: `ethnography`.\n\n    *   *Refining labels:*\n        *   `qualitative_interviews`: \"In the summer of 2014, we interviewed 15 human rights defenders, including lawyers, activists, and doctors working at human rights associations in Turkey and the Kurdish region.\"\n        *   `document_or_content_analysis`: \"In addition, we assembled an original archive of published and unpublished documents to trace processes of legal mobilization over three decades, including human rights reports, feminist newsletters, and case-law documents of the ECHR.\"\n        *   `ethnography`: \"In order to capture the recent context of rising authoritarianism and state violence since 2015, we conducted follow-up research, including observation of pandemic-era virtual conferences.\"\n\n    *   Do they use the word \"cause\" or \"causal\" to describe their own findings?\n        *   Searching for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"the causes of inequality\" (not used here).\n        *   Found: No mention of \"cause\" or \"causal\" referring to their own findings.\n    *   Do they use a specific causal design (Experiment, Diff-in-Diff, IV, RD)?\n        *   No. They use qualitative interviews and archival research.\n    *   Do they use \"effect\" or \"impact\"?\n        *   \"impact of ECHR rulings in Turkey has remained limited\" (describing the phenomenon, not a causal claim they are estimating via a design).\n    *   Conclusion: `causal_claim` = 0.\n\n    *   Main method: The interviews and archives are central. I'll list `qualitative_interviews` first.\n    *   Quotes:\n        *   Interviews: \"In the summer of 2014, we interviewed 15 human rights defenders, including lawyers, activists, and doctors working at human rights associations in Turkey and the Kurdish region.\"\n        *   Documents: \"In addition, we assembled an original archive of published and unpublished documents to trace processes of legal mobilization over three decades, including human rights reports, feminist newsletters, and case-law documents of the ECHR.\"\n        *   Ethnography: \"In order to capture the recent context of rising authoritarianism and state violence since 2015, we conducted follow-up research, including observation of pandemic-era virtual conferences.\"\n\n    *   Rule 5: Use labels provided.\n    *   Rule 6: Returns empirical results? Yes, based on qualitative data.\n    *   Causal claim check: Checked.\n\n    *   Wait, \"content analysis of interview transcripts\" is part of processing interviews. But they also did content analysis of *written documents*.\n    *   Label `document_or_content_analysis` covers: \"the researchers themselves read and interpret existing documents, historical records, texts, images or media, without quantitative analysis\". This fits perfectly for the archives.\n    *   Label `ethnography` covers: \"observation or participation in a setting over time\". Virtual conferences are a setting.\n\n    *   Methods:\n        1. `qualitative_interviews`\n        2. `document_or_content_analysis`\n        3. `ethnography`\n\n    *   Causal: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Classify research methods of the \"KEY PAPER\".\n    *   Input: Full text of the sociology article.\n    *   Rules:\n        1.  Report every method used to produce results in the main text. Ignore appendices, footnotes, robustness checks, \"not shown\" results, and methods of cited papers.\n        2.  Judge by what authors did, not just keywords.\n        3.  Main method first.\n        4.  List all methods (even related ones).\n        5.  Use specific labels. If no label fits, use `other` + `other_name` + `other_kind`.\n        6.  If no empirical results, return empty list.\n    *   Causal Claim:\n        *   `causal_claim`: 1 if \"cause\"/\"causal\" is used for their own findings OR if they identify/estimate effect/impact using exp, diff-in-diff, IV, or RD.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   Otherwise, 0.\n\n    *   *Abstract:* Mentions \"Drawing on archival research and in-depth interviews with lawyers and activists in Turkey\".\n    *   *Introduction:* \"we draw on archival research and 15 in-depth interviews with lawyers and activists\".\n    *   *Methods and data section:*\n        *   \"In the summer of 2014, we interviewed 15 human rights defenders... draws primarily from the accounts of six lawyers and six activists\". -> `qualitative_interviews`.\n        *   \"we assembled an original archive of published and unpublished documents... including human rights reports, feminist newsletters, and case-law documents of the ECHR.\" -> `document_or_content_analysis`.\n        *   \"we conducted follow-up research, including observation of pandemic-era virtual conferences.\" -> `ethnography` (Observation in a setting over time). Wait, let's check if this is a primary method or a small detail. The text says \"we conducted follow-up research, including observation...\". It seems to contribute to the results.\n        *   \"We conducted content analysis of interview transcripts and written documents to identify common themes.\" -> `document_or_content_analysis` (interpreting texts).\n\n    *   *Detailed Method Check:*\n        *   Interviews: 15 people. Clearly `qualitative_interviews`.\n        *   Archival research/Content analysis of documents: \"assembled an original archive... conducted content analysis of interview transcripts and written documents\". This fits `document_or_content_analysis`.\n        *   Observation: \"observation of pandemic-era virtual conferences\". This is observation of a setting over time (even if virtual). Label: `ethnography`.\n\n    *   *Refining labels:*\n        *   `qualitative_interviews`: \"In the summer of 2014, we interviewed 15 human rights defenders, including lawyers, activists, and doctors working at human rights associations in Turkey and the Kurdish region.\"\n        *   `document_or_content_analysis`: \"In addition, we assembled an original archive of published and unpublished documents to trace processes of legal mobilization over three decades, including human rights reports, feminist newsletters, and case-law documents of the ECHR.\"\n        *   `ethnography`: \"In order to capture the recent context of rising authoritarianism and state violence since 2015, we conducted follow-up research, including observation of pandemic-era virtual conferences.\"\n\n    *   Do they use the word \"cause\" or \"causal\" to describe their own findings?\n        *   Searching for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"the causes of inequality\" (not used here).\n        *   Found: No mention of \"cause\" or \"causal\" referring to their own findings.\n    *   Do they use a specific causal design (Experiment, Diff-in-Diff, IV, RD)?\n        *   No. They use qualitative interviews and archival research.\n    *   Do they use \"effect\" or \"impact\"?\n        *   \"impact of ECHR rulings in Turkey has remained limited\" (describing the phenomenon, not a causal claim they are estimating via a design).\n    *   Conclusion: `causal_claim` = 0.\n\n    *   Main method: The interviews and archives are central. I'll list `qualitative_interviews` first.\n    *   Quotes:\n        *   Interviews: \"In the summer of 2014, we interviewed 15 human rights defenders, including lawyers, activists, and doctors working at human rights associations in Turkey and the Kurdish region.\"\n        *   Documents: \"In addition, we assembled an original archive of published and unpublished documents to trace processes of legal mobilization over three decades, including human rights reports, feminist newsletters, and case-law documents of the ECHR.\"\n        *   Ethnography: \"In order to capture the recent context of rising authoritarianism and state violence since 2015, we conducted follow-up research, including observation of pandemic-era virtual conferences.\"\n\n    *   Rule 5: Use labels provided.\n    *   Rule 6: Returns empirical results? Yes, based on qualitative data.\n    *   Causal claim check: Checked.\n\n    *   Wait, \"content analysis of interview transcripts\" is part of processing interviews. But they also did content analysis of *written documents*.\n    *   Label `document_or_content_analysis` covers: \"the researchers themselves read and interpret existing documents, historical records, texts, images or media, without quantitative analysis\". This fits perfectly for the archives.\n    *   Label `ethnography` covers: \"observation or participation in a setting over time\". Virtual conferences are a setting.\n\n    *   Methods:\n        1. `qualitative_interviews`\n        2. `document_or_content_analysis`\n        3. `ethnography`\n\n    *   Causal: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17351,
+   "completion_tokens": 1595,
+   "total_tokens": 18946,
+   "cost": 0.00314849,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00314849,
+    "upstream_inference_prompt_cost": 0.00251049,
+    "upstream_inference_completions_cost": 0.000638
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1310,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

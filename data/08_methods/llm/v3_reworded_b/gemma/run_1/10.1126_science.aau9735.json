@@ -1,0 +1,170 @@
+{
+ "key": "10.1126_science.aau9735",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "1e71ebb303358b04fa333dd912ab14a94e1e8e5976b2b7cf4bdbc87893de4bec",
+ "sent_at_utc": "2026-12-27T17:52:37+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798393894-IcVqk9HMPEeCaLfHZCf5",
+  "object": "chat.completion",
+  "created": 1798393894,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n    {\n      \"label\": \"network_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Using data from 11 culturally diverse population-scale networks on four continents\\u2014encompassing 56 million Twitter users and 58 million mobile phone subscribers\\u2014we find that long-range ties are nearly as strong as social ties embedded within a small circle of friends.\"\n    },\n    {\n      \"label\": \"computational_text_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics (tables S2 to S4) as well as social process words (e.g., \\u201cbuddy,\\u201d \\u201ctalk\\u201d), but very few work-related words (e.g., \\u201cjob\\u201d, \\u201cboss\\u201d).\"\n    },\n    {\n      \"label\": \"simulation\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\", or cited papers don't count.\n        *   Go by what was done, not just the words used.\n        *   List all methods.\n        *   Use specific labels provided.\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (use of \"cause\" or \"causal\" regarding their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   Exclude: \"cause\" used for others, general theory, or non-causal words (effect, impact, influence, etc.) without the specific designs.\n\n    *   *Data:* 11 population-scale networks (Twitter and phone subscribers).\n    *   *Analysis 1:* \"Tie strength declined as range increased from two... to four... Instead of declining further, tie strength increased with the network distance spanned... (Fig. 2)\". This is a quantitative analysis of trends/means across categories (range).\n    *   *Analysis 2:* \"Figure 4 addresses these puzzles by decomposing Fig. 2 into the within- and between-individual variation.\" This involves calculating z-scores and comparing means.\n    *   *Analysis 3:* \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics (tables S2 to S4)...\" -> Wait, Tables S2 to S4 are in the Supplementary Materials (SM). The rule says: \"It does not count if it is only in an appendix...\". However, the text says \"Topic modeling... suggested... (tables S2 to S4)\". Does the main text report the results? Yes, it summarizes the findings (\"frequently involved religious and cultural topics\").\n    *   *Analysis 4:* \"temporal analysis suggested that network wormholes were more likely to be interpersonal social relationships... the increase in tie strength with longer range was driven by ties that were active during non-working hours (fig. S12).\" -> Fig S12 is in SM.\n    *   *Analysis 5:* \"Figures S13 and S14 show that physical and network distances were conceptually and empirically distinct dimensions.\" -> SM.\n    *   *Analysis 6:* \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\" -> Fig S18 is in SM.\n    *   *Analysis 7:* \"SM section 5 presents a counterfactual experiment... (fig. S17).\" -> SM.\n\n    *   *Re-evaluating Methods based on the \"Main Text\" rule:*\n        *   The core results are in Fig 2 and Fig 4. These are means/trends of tie strength by range. This fits `descriptive_quantitative`.\n        *   The authors use network data (nodes, edges, path lengths, range). This is `network_analysis`.\n        *   What about the topic modeling? The results are summarized in the text (\"suggested that network wormholes frequently involved religious and cultural topics\"), but the evidence is in Tables S2-S4. The rule says: \"A method counts if the key paper itself uses it and reports its results in the main text. It does not count if it is only in an appendix...\". The *results* (the findings) are reported in the main text. The *evidence* (the tables) is in the SM. Usually, if the conclusion is in the main text, it counts. Let's check the label: `computational_text_analysis`.\n        *   What about the simulation? \"In simulation experiments, contagions also spread more slowly... (fig. S18)\". The result is in the main text. The figure is in the SM. Label: `simulation`.\n        *   Wait, let's look at the `descriptive_quantitative` rule: \"never list it together with another quantitative method\".\n        *   Is `network_analysis` a quantitative method? Yes.\n        *   Is `simulation` a quantitative method? Yes.\n        *   Is `computational_text_analysis` a quantitative method? Yes.\n        *   If I list `network_analysis`, I cannot list `descriptive_quantitative`.\n        *   The primary analysis is calculating tie strength (log frequency/volume) and tie range (second-shortest path). This is fundamentally `network_analysis`.\n\n    *   *Refining the list:*\n        1.  `network_analysis`: The whole paper is about network range and tie strength. Quote: \"Using data from 11 culturally diverse population-scale networks on four continents... we find that long-range ties are nearly as strong as social ties embedded within a small circle of friends.\"\n        2.  `computational_text_analysis`: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics\".\n        3.  `simulation`: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network\".\n\n    *   *Wait, let's double-check the \"Main Text\" rule again.*\n        \"A method counts if the key paper itself uses it and reports its results in the main text. It does not count if it is only in an appendix, a footnote or a robustness check, if its results are 'not shown', or if it belongs to another paper that is cited.\"\n        *   Fig 2 and Fig 4 are in the main text. These are results of `network_analysis`.\n        *   The topic modeling results are summarized in the text.\n        *   The simulation results are summarized in the text.\n        *   The \"counterfactual experiment\" is in SM section 5. The text says \"SM section 5 presents a counterfactual experiment... (fig. S17)\". This is likely a simulation/model, not a real-world random assignment experiment.\n\n    *   *Causal Claim Check:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"We found that missing data do not explain the strength of long-range ties (fig. S8) or cause embedded ties to appear to be long-range (figs. S9 and S10).\" -> This is saying what *doesn't* cause something, and it's about a robustness check/artifact. The rule says: \"Set it to 0 when the authors... use cause or causal... to say that their findings are not causal\".\n        *   Search for design-based claims:\n            *   Experiment? No. (The \"counterfactual experiment\" is a simulation).\n            *   Diff-in-diff? No.\n            *   IV? No.\n            *   RD? No.\n        *   Search for \"effect\", \"impact\", \"influence\":\n            *   \"These high-bandwidth connections have important implications for diffusion and social integration.\" (Implications != causal claim).\n            *   \"The unexpected strength of long-range ties has implications for two related puzzles...\"\n            *   \"These effects, combined with the tendency for network wormholes to link peripheral nodes, support recent studies...\" (Referring to simulation effects).\n        *   Conclusion: No causal claim.\n\n    *   `network_analysis`: \"Using data from 11 culturally diverse population-scale networks on four continents—encompassing 56 million Twitter users and 58 million mobile phone subscribers—we find that long-range ties are nearly as strong as social ties embedded within a small circle of friends.\"\n    *   `computational_text_analysis`: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics (tables S2 to S4) as well as social process words (e.g., “buddy,” “talk”), but very few work-related words (e.g., “job”, “boss”).\"\n    *   `simulation`: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\"\n\n    *   *Self-Correction on `descriptive_quantitative`:* The results in Fig 2 and 4 are essentially means and confidence intervals. However, the calculation of \"tie range\" (second-shortest path) is a specific network analysis technique. Therefore, `network_analysis` is the more accurate and primary label. Since `network_analysis` is a quantitative method, `descriptive_quantitative` must be omitted.\n\n    *   *Double-check `computational_text_analysis` and `simulation`:*\n        The rule says: \"A method counts if the key paper itself uses it and reports its results in the main text.\"\n        The results of the topic modeling are reported: \"suggested that network wormholes frequently involved religious and cultural topics\".\n        The results of the simulation are reported: \"contagions also spread more slowly and reached fewer nodes\".\n        Both are in the main text.\n\n    *   *Causal Claim again:*\n        \"We found that missing data do not... cause embedded ties to appear to be long-range\". This is a negative claim about a potential artifact, not a claim that their main findings are causal.\n        No other mentions of \"cause\" or \"causal\" regarding their results.\n        No experimental design (the \"counterfactual experiment\" is a simulation).\n\n    *   `methods`:\n        1. `network_analysis`\n        2. `computational_text_analysis`\n        3. `simulation`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Wait, is \"Topic modeling\" definitely `computational_text_analysis`? Yes.\n    *   Is \"simulation experiments\" definitely `simulation`? Yes.\n    *   Is the analysis of tie range and strength `network_analysis`? Yes.\n\n    *   One last check on the \"Main Text\" rule for the simulation and topic modeling.\n        Text: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics (tables S2 to S4)...\"\n        Text: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\"\n        The results are explicitly stated in the main text. The *evidence* (tables/figures) is in the SM. This satisfies the rule \"reports its results in the main text\".\n\n    *   Wait, let me re-read the `descriptive_quantitative` rule: \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method\".\n        Since they use `network_analysis` (calculating path lengths, etc.), `descriptive_quantitative` is excluded.\n\n    *   Is there any `observational_regression`?\n        They mention \"z-score is calculated by standardizing\". This is not a regression.\n        They mention \"mean and 99% confidence interval\". This is descriptive.\n        No regression equations or coefficients are reported in the main text.\n\n    *   Final check on causal claims:\n        \"The discovery of high-bandwidth ties... poses intriguing puzzles that call for further research into their formation and surprising strength.\"\n        \"These effects... support recent studies...\"\n        No \"X causes Y\" or \"X has a causal effect on Y\".\n\n    *   One detail: \"We also tested robustness across several alternative measures of tie strength (SM sections 3.2 to 3.4)... In all instances, we observed that tie strength eventually increased with range, confirming the pattern in Fig. 2.\"\n        This is a robustness check. The rule says: \"It does not count if it is only in an appendix, a footnote or a robustness check\".\n        However, the *main* result (Fig 2) is not a robustness check. The main result is the U-shape of tie strength by range. This is `network_analysis`.\n\n    *   Final Method List:\n        1. `network_analysis`\n        2. `computational_text_analysis`\n        3. `simulation`\n\n    *   Wait, let me check if `network_analysis` is the *main* method. Yes, the entire paper is about the strength of ties relative to their range in a network.\n\n    *   Check for any other methods:\n        \"temporal analysis suggested that network wormholes were more likely to be interpersonal social relationships... the increase in tie strength with longer range was driven by ties that were active during non-working hours (fig. S12).\"\n        This is basically descriptive quantitative analysis of the network data (time of day). It doesn't warrant a separate label unless it's a regression or something. It's part of the general network data analysis.\n\n    *   Check for `document_or_content_analysis`:\n        \"Topic modeling\" is `computational_text_analysis`.\n        \"see table S1 for a few example conversations\" -> This is just an example, not a method producing results.\n\n    *   Check for `qualitative_interviews` or `ethnography`: None.\n\n    *   Check for `experiment`:\n        \"SM section 5 presents a counterfactual experiment\".\n        The rule says: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n        A \"counterfactual experiment\" in a network paper usually means a permutation test or a simulation where you shuffle edges. This is not a human-subject experiment with random assignment. It's a `simulation`.\n\n    *   Final check on `causal_claim`:\n        \"We found that missing data do not... cause embedded ties to appear to be long-range\".\n        This is a statement about the *absence* of a causal artifact.\n        The rule says: \"Set it to 0 when the authors... use cause or causal... to say that their findings are not causal\".\n        This fits.\n\n    *   Final JSON structure check.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\", or cited papers don't count.\n        *   Go by what was done, not just the words used.\n        *   List all methods.\n        *   Use specific labels provided.\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (use of \"cause\" or \"causal\" regarding their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   Exclude: \"cause\" used for others, general theory, or non-causal words (effect, impact, influence, etc.) without the specific designs.\n\n    *   *Data:* 11 population-scale networks (Twitter and phone subscribers).\n    *   *Analysis 1:* \"Tie strength declined as range increased from two... to four... Instead of declining further, tie strength increased with the network distance spanned... (Fig. 2)\". This is a quantitative analysis of trends/means across categories (range).\n    *   *Analysis 2:* \"Figure 4 addresses these puzzles by decomposing Fig. 2 into the within- and between-individual variation.\" This involves calculating z-scores and comparing means.\n    *   *Analysis 3:* \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics (tables S2 to S4)...\" -> Wait, Tables S2 to S4 are in the Supplementary Materials (SM). The rule says: \"It does not count if it is only in an appendix...\". However, the text says \"Topic modeling... suggested... (tables S2 to S4)\". Does the main text report the results? Yes, it summarizes the findings (\"frequently involved religious and cultural topics\").\n    *   *Analysis 4:* \"temporal analysis suggested that network wormholes were more likely to be interpersonal social relationships... the increase in tie strength with longer range was driven by ties that were active during non-working hours (fig. S12).\" -> Fig S12 is in SM.\n    *   *Analysis 5:* \"Figures S13 and S14 show that physical and network distances were conceptually and empirically distinct dimensions.\" -> SM.\n    *   *Analysis 6:* \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\" -> Fig S18 is in SM.\n    *   *Analysis 7:* \"SM section 5 presents a counterfactual experiment... (fig. S17).\" -> SM.\n\n    *   *Re-evaluating Methods based on the \"Main Text\" rule:*\n        *   The core results are in Fig 2 and Fig 4. These are means/trends of tie strength by range. This fits `descriptive_quantitative`.\n        *   The authors use network data (nodes, edges, path lengths, range). This is `network_analysis`.\n        *   What about the topic modeling? The results are summarized in the text (\"suggested that network wormholes frequently involved religious and cultural topics\"), but the evidence is in Tables S2-S4. The rule says: \"A method counts if the key paper itself uses it and reports its results in the main text. It does not count if it is only in an appendix...\". The *results* (the findings) are reported in the main text. The *evidence* (the tables) is in the SM. Usually, if the conclusion is in the main text, it counts. Let's check the label: `computational_text_analysis`.\n        *   What about the simulation? \"In simulation experiments, contagions also spread more slowly... (fig. S18)\". The result is in the main text. The figure is in the SM. Label: `simulation`.\n        *   Wait, let's look at the `descriptive_quantitative` rule: \"never list it together with another quantitative method\".\n        *   Is `network_analysis` a quantitative method? Yes.\n        *   Is `simulation` a quantitative method? Yes.\n        *   Is `computational_text_analysis` a quantitative method? Yes.\n        *   If I list `network_analysis`, I cannot list `descriptive_quantitative`.\n        *   The primary analysis is calculating tie strength (log frequency/volume) and tie range (second-shortest path). This is fundamentally `network_analysis`.\n\n    *   *Refining the list:*\n        1.  `network_analysis`: The whole paper is about network range and tie strength. Quote: \"Using data from 11 culturally diverse population-scale networks on four continents... we find that long-range ties are nearly as strong as social ties embedded within a small circle of friends.\"\n        2.  `computational_text_analysis`: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics\".\n        3.  `simulation`: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network\".\n\n    *   *Wait, let's double-check the \"Main Text\" rule again.*\n        \"A method counts if the key paper itself uses it and reports its results in the main text. It does not count if it is only in an appendix, a footnote or a robustness check, if its results are 'not shown', or if it belongs to another paper that is cited.\"\n        *   Fig 2 and Fig 4 are in the main text. These are results of `network_analysis`.\n        *   The topic modeling results are summarized in the text.\n        *   The simulation results are summarized in the text.\n        *   The \"counterfactual experiment\" is in SM section 5. The text says \"SM section 5 presents a counterfactual experiment... (fig. S17)\". This is likely a simulation/model, not a real-world random assignment experiment.\n\n    *   *Causal Claim Check:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"We found that missing data do not explain the strength of long-range ties (fig. S8) or cause embedded ties to appear to be long-range (figs. S9 and S10).\" -> This is saying what *doesn't* cause something, and it's about a robustness check/artifact. The rule says: \"Set it to 0 when the authors... use cause or causal... to say that their findings are not causal\".\n        *   Search for design-based claims:\n            *   Experiment? No. (The \"counterfactual experiment\" is a simulation).\n            *   Diff-in-diff? No.\n            *   IV? No.\n            *   RD? No.\n        *   Search for \"effect\", \"impact\", \"influence\":\n            *   \"These high-bandwidth connections have important implications for diffusion and social integration.\" (Implications != causal claim).\n            *   \"The unexpected strength of long-range ties has implications for two related puzzles...\"\n            *   \"These effects, combined with the tendency for network wormholes to link peripheral nodes, support recent studies...\" (Referring to simulation effects).\n        *   Conclusion: No causal claim.\n\n    *   `network_analysis`: \"Using data from 11 culturally diverse population-scale networks on four continents—encompassing 56 million Twitter users and 58 million mobile phone subscribers—we find that long-range ties are nearly as strong as social ties embedded within a small circle of friends.\"\n    *   `computational_text_analysis`: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics (tables S2 to S4) as well as social process words (e.g., “buddy,” “talk”), but very few work-related words (e.g., “job”, “boss”).\"\n    *   `simulation`: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\"\n\n    *   *Self-Correction on `descriptive_quantitative`:* The results in Fig 2 and 4 are essentially means and confidence intervals. However, the calculation of \"tie range\" (second-shortest path) is a specific network analysis technique. Therefore, `network_analysis` is the more accurate and primary label. Since `network_analysis` is a quantitative method, `descriptive_quantitative` must be omitted.\n\n    *   *Double-check `computational_text_analysis` and `simulation`:*\n        The rule says: \"A method counts if the key paper itself uses it and reports its results in the main text.\"\n        The results of the topic modeling are reported: \"suggested that network wormholes frequently involved religious and cultural topics\".\n        The results of the simulation are reported: \"contagions also spread more slowly and reached fewer nodes\".\n        Both are in the main text.\n\n    *   *Causal Claim again:*\n        \"We found that missing data do not... cause embedded ties to appear to be long-range\". This is a negative claim about a potential artifact, not a claim that their main findings are causal.\n        No other mentions of \"cause\" or \"causal\" regarding their results.\n        No experimental design (the \"counterfactual experiment\" is a simulation).\n\n    *   `methods`:\n        1. `network_analysis`\n        2. `computational_text_analysis`\n        3. `simulation`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Wait, is \"Topic modeling\" definitely `computational_text_analysis`? Yes.\n    *   Is \"simulation experiments\" definitely `simulation`? Yes.\n    *   Is the analysis of tie range and strength `network_analysis`? Yes.\n\n    *   One last check on the \"Main Text\" rule for the simulation and topic modeling.\n        Text: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics (tables S2 to S4)...\"\n        Text: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\"\n        The results are explicitly stated in the main text. The *evidence* (tables/figures) is in the SM. This satisfies the rule \"reports its results in the main text\".\n\n    *   Wait, let me re-read the `descriptive_quantitative` rule: \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method\".\n        Since they use `network_analysis` (calculating path lengths, etc.), `descriptive_quantitative` is excluded.\n\n    *   Is there any `observational_regression`?\n        They mention \"z-score is calculated by standardizing\". This is not a regression.\n        They mention \"mean and 99% confidence interval\". This is descriptive.\n        No regression equations or coefficients are reported in the main text.\n\n    *   Final check on causal claims:\n        \"The discovery of high-bandwidth ties... poses intriguing puzzles that call for further research into their formation and surprising strength.\"\n        \"These effects... support recent studies...\"\n        No \"X causes Y\" or \"X has a causal effect on Y\".\n\n    *   One detail: \"We also tested robustness across several alternative measures of tie strength (SM sections 3.2 to 3.4)... In all instances, we observed that tie strength eventually increased with range, confirming the pattern in Fig. 2.\"\n        This is a robustness check. The rule says: \"It does not count if it is only in an appendix, a footnote or a robustness check\".\n        However, the *main* result (Fig 2) is not a robustness check. The main result is the U-shape of tie strength by range. This is `network_analysis`.\n\n    *   Final Method List:\n        1. `network_analysis`\n        2. `computational_text_analysis`\n        3. `simulation`\n\n    *   Wait, let me check if `network_analysis` is the *main* method. Yes, the entire paper is about the strength of ties relative to their range in a network.\n\n    *   Check for any other methods:\n        \"temporal analysis suggested that network wormholes were more likely to be interpersonal social relationships... the increase in tie strength with longer range was driven by ties that were active during non-working hours (fig. S12).\"\n        This is basically descriptive quantitative analysis of the network data (time of day). It doesn't warrant a separate label unless it's a regression or something. It's part of the general network data analysis.\n\n    *   Check for `document_or_content_analysis`:\n        \"Topic modeling\" is `computational_text_analysis`.\n        \"see table S1 for a few example conversations\" -> This is just an example, not a method producing results.\n\n    *   Check for `qualitative_interviews` or `ethnography`: None.\n\n    *   Check for `experiment`:\n        \"SM section 5 presents a counterfactual experiment\".\n        The rule says: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n        A \"counterfactual experiment\" in a network paper usually means a permutation test or a simulation where you shuffle edges. This is not a human-subject experiment with random assignment. It's a `simulation`.\n\n    *   Final check on `causal_claim`:\n        \"We found that missing data do not... cause embedded ties to appear to be long-range\".\n        This is a statement about the *absence* of a causal artifact.\n        The rule says: \"Set it to 0 when the authors... use cause or causal... to say that their findings are not causal\".\n        This fits.\n\n    *   Final JSON structure check.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 6730,
+   "completion_tokens": 3508,
+   "total_tokens": 10238,
+   "cost": 0.0024127,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0024127,
+    "upstream_inference_prompt_cost": 0.0010095,
+    "upstream_inference_completions_cost": 0.0014032
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3151,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

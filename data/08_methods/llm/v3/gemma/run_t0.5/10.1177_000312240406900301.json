@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_000312240406900301",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "7611b5e922bbdfc5ef38dfba09bdb637011c5445202537311e05e3ffb1b09fc4",
+ "sent_at_utc": "2026-12-27T17:58:39+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394279-V89J4kS4DAVwBCZdpdQs",
+  "object": "chat.completion",
+  "created": 1798394279,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To model this data structure, we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n    },\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Interview items were open-ended, tape recorded, and transcribed.\"\n    },\n    {\n      \"label\": \"cluster_or_dimension_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Following Wasserman and Faust’s (1994:381–85) methodology, we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster based on having ties to the same client corporations and banks, grouping isolates into a single cluster.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"The authors use random effects rather than fixed effects, so observational_regression is used instead of panel_fixed_effects.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and identify any causal claims in the provided sociology article.\n\n    *   *Fieldwork/Interviews:* The authors mention \"original fieldwork at large law firms\" and \"interviews at three law firms and at two corporations.\" They describe the process: \"Interview items were open-ended, tape recorded, and transcribed.\" This fits `qualitative_interviews`.\n    *   *Content Analysis of Interviews:* They say, \"To analyze the data, we first organized the distribution of responses into variables... This task centered on a content analysis and frequency count of each interviewee’s response data.\" However, the rules state: \"document_or_content_analysis: the researchers themselves read and interpret existing documents... not the coding of their own interviews or field notes.\" So, this specific part of the analysis is part of the interview process, not the `document_or_content_analysis` method.\n    *   *Quantitative Data:* They use a \"separate longitudinal dataset on the pricing of legal services.\"\n    *   *Clustering for Status:* They use a \"single-link hierarchical cluster algorithm that assigns law firms to the same status cluster.\" This fits `cluster_or_dimension_analysis`.\n    *   *Regression Analysis:* They use a \"seemingly unrelated random effects pooled cross-sectional time series regression model.\" This is a regression on non-experimental data. It's not a difference-in-differences, IV, RD, or experiment. It's a panel of firms, but the authors describe it as a \"pooled cross-sectional time series regression model\" and use \"random effects.\"\n    *   *Wait, is it `panel_fixed_effects`?* The rules say `panel_fixed_effects` is \"regression with fixed effects for units observed repeatedly over time.\" The authors use \"random effects.\" Random effects are generally categorized under `observational_regression` unless they are fixed effects. The rules specifically say \"fixed effects for units... with or without time fixed effects.\" Random effects $\\neq$ Fixed effects. Therefore, it's `observational_regression`.\n    *   *Descriptive Quantitative:* They report descriptive statistics in Table 1, but they also report regression results. The rules say: \"never list it [descriptive_quantitative] together with another quantitative method.\" So, I omit `descriptive_quantitative`.\n\n    *   *Method 1: observational_regression* (The main method for testing hypotheses).\n    *   *Method 2: qualitative_interviews* (Used to develop hypotheses and provide case-based evidence).\n    *   *Method 3: cluster_or_dimension_analysis* (Used to create the status variable).\n\n    *   *Stated:* Do they use \"cause\" or \"causal\" to describe their own findings?\n        *   Scanning for \"cause\": \"causes the firm’s share price to drop\" (referring to Zuckerman 1999), \"the causes of inequality\" (general topic), \"low law-firm prices might be a cause rather than a consequence of embedded ties\" (discussing a potential alternative explanation/threat to validity).\n        *   I don't see the authors stating \"X causes Y\" for their own results.\n    *   *Design:* Do they use an experiment, DiD, IV, or RD?\n        *   No. They use a random effects pooled regression.\n    *   *Other words:* They use \"affect,\" \"influence,\" \"impact.\" The rules say these don't count unless the design is one of the four specific ones.\n    *   *Conclusion:* `causal_claim` = 0.\n\n    *   *observational_regression:* \"To model this data structure, we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n    *   *qualitative_interviews:* \"Our field questions focused on the law firms’ partnership models, production efficiency, training, cultures, profitability, client development strategies, interfirm ties, and pricing tactics.\" (Or \"Interview items were open-ended, tape recorded, and transcribed.\")\n    *   *cluster_or_dimension_analysis:* \"Following Wasserman and Faust’s (1994:381–85) methodology, we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster based on having ties to the same client corporations and banks, grouping isolates into a single cluster.\"\n\n    *   Main method first? Yes (Regression).\n    *   All methods listed? Yes.\n    *   Correct labels? Yes.\n    *   Causal claim check? 0.\n    *   Quotes exact? Yes.\n\n    *   *Self-Correction on Regression:* The paper mentions \"longitudinal dataset\" and \"random effects.\" In sociology/econometrics, random effects is a type of observational regression. Fixed effects is the specific label `panel_fixed_effects`. Since they used random effects, `observational_regression` is correct.\n    *   *Self-Correction on Content Analysis:* The authors mention \"content analysis\" of their *own* interviews. The rules explicitly exclude \"the coding of their own interviews or field notes\" from `document_or_content_analysis`. So that's excluded.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and identify any causal claims in the provided sociology article.\n\n    *   *Fieldwork/Interviews:* The authors mention \"original fieldwork at large law firms\" and \"interviews at three law firms and at two corporations.\" They describe the process: \"Interview items were open-ended, tape recorded, and transcribed.\" This fits `qualitative_interviews`.\n    *   *Content Analysis of Interviews:* They say, \"To analyze the data, we first organized the distribution of responses into variables... This task centered on a content analysis and frequency count of each interviewee’s response data.\" However, the rules state: \"document_or_content_analysis: the researchers themselves read and interpret existing documents... not the coding of their own interviews or field notes.\" So, this specific part of the analysis is part of the interview process, not the `document_or_content_analysis` method.\n    *   *Quantitative Data:* They use a \"separate longitudinal dataset on the pricing of legal services.\"\n    *   *Clustering for Status:* They use a \"single-link hierarchical cluster algorithm that assigns law firms to the same status cluster.\" This fits `cluster_or_dimension_analysis`.\n    *   *Regression Analysis:* They use a \"seemingly unrelated random effects pooled cross-sectional time series regression model.\" This is a regression on non-experimental data. It's not a difference-in-differences, IV, RD, or experiment. It's a panel of firms, but the authors describe it as a \"pooled cross-sectional time series regression model\" and use \"random effects.\"\n    *   *Wait, is it `panel_fixed_effects`?* The rules say `panel_fixed_effects` is \"regression with fixed effects for units observed repeatedly over time.\" The authors use \"random effects.\" Random effects are generally categorized under `observational_regression` unless they are fixed effects. The rules specifically say \"fixed effects for units... with or without time fixed effects.\" Random effects $\\neq$ Fixed effects. Therefore, it's `observational_regression`.\n    *   *Descriptive Quantitative:* They report descriptive statistics in Table 1, but they also report regression results. The rules say: \"never list it [descriptive_quantitative] together with another quantitative method.\" So, I omit `descriptive_quantitative`.\n\n    *   *Method 1: observational_regression* (The main method for testing hypotheses).\n    *   *Method 2: qualitative_interviews* (Used to develop hypotheses and provide case-based evidence).\n    *   *Method 3: cluster_or_dimension_analysis* (Used to create the status variable).\n\n    *   *Stated:* Do they use \"cause\" or \"causal\" to describe their own findings?\n        *   Scanning for \"cause\": \"causes the firm’s share price to drop\" (referring to Zuckerman 1999), \"the causes of inequality\" (general topic), \"low law-firm prices might be a cause rather than a consequence of embedded ties\" (discussing a potential alternative explanation/threat to validity).\n        *   I don't see the authors stating \"X causes Y\" for their own results.\n    *   *Design:* Do they use an experiment, DiD, IV, or RD?\n        *   No. They use a random effects pooled regression.\n    *   *Other words:* They use \"affect,\" \"influence,\" \"impact.\" The rules say these don't count unless the design is one of the four specific ones.\n    *   *Conclusion:* `causal_claim` = 0.\n\n    *   *observational_regression:* \"To model this data structure, we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n    *   *qualitative_interviews:* \"Our field questions focused on the law firms’ partnership models, production efficiency, training, cultures, profitability, client development strategies, interfirm ties, and pricing tactics.\" (Or \"Interview items were open-ended, tape recorded, and transcribed.\")\n    *   *cluster_or_dimension_analysis:* \"Following Wasserman and Faust’s (1994:381–85) methodology, we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster based on having ties to the same client corporations and banks, grouping isolates into a single cluster.\"\n\n    *   Main method first? Yes (Regression).\n    *   All methods listed? Yes.\n    *   Correct labels? Yes.\n    *   Causal claim check? 0.\n    *   Quotes exact? Yes.\n\n    *   *Self-Correction on Regression:* The paper mentions \"longitudinal dataset\" and \"random effects.\" In sociology/econometrics, random effects is a type of observational regression. Fixed effects is the specific label `panel_fixed_effects`. Since they used random effects, `observational_regression` is correct.\n    *   *Self-Correction on Content Analysis:* The authors mention \"content analysis\" of their *own* interviews. The rules explicitly exclude \"the coding of their own interviews or field notes\" from `document_or_content_analysis`. So that's excluded.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 25982,
+   "completion_tokens": 1429,
+   "total_tokens": 27411,
+   "cost": 0.00437674,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00437674,
+    "upstream_inference_prompt_cost": 0.00380514,
+    "upstream_inference_completions_cost": 0.0005716
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1132,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

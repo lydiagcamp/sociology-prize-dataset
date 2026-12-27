@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_343191",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "67b67119b95ddca95304bbed63eb73310bc4660e3805326c2b6c1e1ae6f0e903",
+ "sent_at_utc": "2026-12-27T18:14:29+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395237-YbG5KLiZ9d73LD7N8EuO",
+  "object": "chat.completion",
+  "created": 1798395237,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Table 1 presents the results of a series of analyses in which adult self-reported criminal involvement was sequentially regressed on the demographic variables (model 1), the adolescent family variables (model 2), the adolescent behavior indices (model 3), and the adult social control variables (model 4).\"}, {\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We elicited open-ended life history narratives from 97 women and 83 men in the sample.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   No appendices, footnotes, robustness checks, \"not shown\" results, or cited papers.\n        *   Go by what was done, not just the words used.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"causes of inequality\" (topic), other papers' findings, or words like \"effect\", \"impact\", \"influence\" without the specific designs.\n\n    *   *Quantitative part:*\n        *   The authors use \"logistic regression analysis\" (though one is \"not shown\", others are in Table 1 and Table 3).\n        *   Table 1: \"Adult Self-Report of Criminal Involvement Regressed on Adolescent and Adult Variables\". This is a regression on non-experimental data.\n        *   Table 3: \"Adult Self-Report of Criminal Involvement Regressed on Adolescent and Adult Variables\".\n        *   The data is longitudinal (adolescent wave and adult follow-up), but the regression is on adult outcomes using adult and adolescent predictors. It's not a panel fixed effects model (it's not comparing the same unit over time to see a change, but rather predicting an adult state). It fits `observational_regression`.\n        *   Table 2: \"Access to the Traditional Respectability Package... and %Desisting in Each Category\". This table shows percentages and mentions \"chi-square tests\". This is `descriptive_quantitative`. However, the rules say: \"never list [descriptive_quantitative] together with another quantitative method\". Since `observational_regression` is present, I should not list `descriptive_quantitative`.\n\n    *   *Qualitative part:*\n        *   The authors conducted \"open-ended life history narratives\" (interviews).\n        *   Quote: \"We elicited open-ended life history narratives from 97 women and 83 men in the sample.\"\n        *   This fits `qualitative_interviews`.\n        *   They also mention \"Independent raters evaluated and coded each narrative... and we offer the results of these counts\". This is a form of content analysis, but the rules for `document_or_content_analysis` say \"not the coding of their own interviews or field notes\". So this doesn't count as `document_or_content_analysis`.\n\n    *   *Summary of Methods:*\n        1.  `observational_regression` (Table 1, Table 3).\n        2.  `qualitative_interviews` (Life history narratives).\n\n    *   *Design check:* Did they use experiment, diff-in-diff, IV, or RD? No.\n    *   *Stated check:* Do they use \"cause\" or \"causal\" to describe their own findings?\n        *   Searching for \"cause\":\n            *   \"initial causes of female delinquency\" (referring to literature).\n            *   \"the causes of inequality\" (not in text, but example in rules).\n            *   \"causes, change agents, or even turning points\" (referring to \"hooks for change\" in their theory).\n            *   \"the causes of their own findings\" - let's look closer.\n            *   \"We refer to potentially prosocial features of the environment as catalysts, change agents, causes, or even turning points...\" (This is describing their theoretical framework/terminology, not claiming a specific causal result from the data).\n            *   \"the causes of female delinquency\" (literature).\n            *   \"the causes of... [other papers]\" (literature).\n        *   Searching for \"causal\":\n            *   No instances of \"causal\" used to describe their own results.\n    *   *Words to ignore:* \"effect\", \"impact\", \"influence\", \"predictive\".\n        *   \"are factors such as strong bonds of marital attachment and job stability predictive of variation...\"\n        *   \"the effect of adult social bonding/control variables\"\n        *   \"the impact of time-1 predictors\"\n        *   \"the beneficial effect for a subset of our respondents\"\n    *   *Conclusion:* No causal claim based on the strict rules.\n\n    *   `methods`:\n        *   `observational_regression`: \"Table 1 presents the results of a series of analyses in which adult self-reported criminal involvement was sequentially regressed on the demographic variables (model 1), the adolescent family variables (model 2), the adolescent behavior indices (model 3), and the adult social control variables (model 4).\"\n        *   `qualitative_interviews`: \"We elicited open-ended life history narratives from 97 women and 83 men in the sample.\"\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I include \"not shown\" results? No.\n    *   Did I include appendices? No.\n    *   Did I use the correct labels? Yes.\n    *   Did I check for \"causal\" or \"cause\" regarding their own findings? Yes. The mention of \"causes\" in the \"hooks for change\" section is a theoretical definition (\"We refer to potentially prosocial features of the environment as catalysts, change agents, causes, or even turning points\"), not a claim that \"X caused Y\" based on the results.\n\n    *   Wait, let me double-check the \"causes\" part.\n        \"We refer to potentially prosocial features of the environment as catalysts, change agents, causes, or even turning points (Laub and Sampson 2001; Maruna 2001), but we prefer to call them 'hooks for change'...\"\n        This is a terminological preference for their theory, not a claim that their findings prove a causal link.\n    *   Check for \"causal\" again. No.\n    *   Check for \"cause\" again.\n        \"initial causes of female delinquency\" -> literature.\n        \"the causes of... [other papers]\" -> literature.\n    *   The rules say: \"Set it to 0 when the authors: use cause or causal only for... their topic, question, theory or hypothesis ('the causes of inequality')\".\n    *   The \"hooks for change\" sentence is about their theory/terminology.\n\n    *   Method 1: `observational_regression`. Quote: \"Table 1 presents the results of a series of analyses in which adult self-reported criminal involvement was sequentially regressed on the demographic variables (model 1), the adolescent family variables (model 2), the adolescent behavior indices (model 3), and the adult social control variables (model 4).\"\n    *   Method 2: `qualitative_interviews`. Quote: \"We elicited open-ended life history narratives from 97 women and 83 men in the sample.\"\n\n    *   Causal claim: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   No appendices, footnotes, robustness checks, \"not shown\" results, or cited papers.\n        *   Go by what was done, not just the words used.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"causes of inequality\" (topic), other papers' findings, or words like \"effect\", \"impact\", \"influence\" without the specific designs.\n\n    *   *Quantitative part:*\n        *   The authors use \"logistic regression analysis\" (though one is \"not shown\", others are in Table 1 and Table 3).\n        *   Table 1: \"Adult Self-Report of Criminal Involvement Regressed on Adolescent and Adult Variables\". This is a regression on non-experimental data.\n        *   Table 3: \"Adult Self-Report of Criminal Involvement Regressed on Adolescent and Adult Variables\".\n        *   The data is longitudinal (adolescent wave and adult follow-up), but the regression is on adult outcomes using adult and adolescent predictors. It's not a panel fixed effects model (it's not comparing the same unit over time to see a change, but rather predicting an adult state). It fits `observational_regression`.\n        *   Table 2: \"Access to the Traditional Respectability Package... and %Desisting in Each Category\". This table shows percentages and mentions \"chi-square tests\". This is `descriptive_quantitative`. However, the rules say: \"never list [descriptive_quantitative] together with another quantitative method\". Since `observational_regression` is present, I should not list `descriptive_quantitative`.\n\n    *   *Qualitative part:*\n        *   The authors conducted \"open-ended life history narratives\" (interviews).\n        *   Quote: \"We elicited open-ended life history narratives from 97 women and 83 men in the sample.\"\n        *   This fits `qualitative_interviews`.\n        *   They also mention \"Independent raters evaluated and coded each narrative... and we offer the results of these counts\". This is a form of content analysis, but the rules for `document_or_content_analysis` say \"not the coding of their own interviews or field notes\". So this doesn't count as `document_or_content_analysis`.\n\n    *   *Summary of Methods:*\n        1.  `observational_regression` (Table 1, Table 3).\n        2.  `qualitative_interviews` (Life history narratives).\n\n    *   *Design check:* Did they use experiment, diff-in-diff, IV, or RD? No.\n    *   *Stated check:* Do they use \"cause\" or \"causal\" to describe their own findings?\n        *   Searching for \"cause\":\n            *   \"initial causes of female delinquency\" (referring to literature).\n            *   \"the causes of inequality\" (not in text, but example in rules).\n            *   \"causes, change agents, or even turning points\" (referring to \"hooks for change\" in their theory).\n            *   \"the causes of their own findings\" - let's look closer.\n            *   \"We refer to potentially prosocial features of the environment as catalysts, change agents, causes, or even turning points...\" (This is describing their theoretical framework/terminology, not claiming a specific causal result from the data).\n            *   \"the causes of female delinquency\" (literature).\n            *   \"the causes of... [other papers]\" (literature).\n        *   Searching for \"causal\":\n            *   No instances of \"causal\" used to describe their own results.\n    *   *Words to ignore:* \"effect\", \"impact\", \"influence\", \"predictive\".\n        *   \"are factors such as strong bonds of marital attachment and job stability predictive of variation...\"\n        *   \"the effect of adult social bonding/control variables\"\n        *   \"the impact of time-1 predictors\"\n        *   \"the beneficial effect for a subset of our respondents\"\n    *   *Conclusion:* No causal claim based on the strict rules.\n\n    *   `methods`:\n        *   `observational_regression`: \"Table 1 presents the results of a series of analyses in which adult self-reported criminal involvement was sequentially regressed on the demographic variables (model 1), the adolescent family variables (model 2), the adolescent behavior indices (model 3), and the adult social control variables (model 4).\"\n        *   `qualitative_interviews`: \"We elicited open-ended life history narratives from 97 women and 83 men in the sample.\"\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I include \"not shown\" results? No.\n    *   Did I include appendices? No.\n    *   Did I use the correct labels? Yes.\n    *   Did I check for \"causal\" or \"cause\" regarding their own findings? Yes. The mention of \"causes\" in the \"hooks for change\" section is a theoretical definition (\"We refer to potentially prosocial features of the environment as catalysts, change agents, causes, or even turning points\"), not a claim that \"X caused Y\" based on the results.\n\n    *   Wait, let me double-check the \"causes\" part.\n        \"We refer to potentially prosocial features of the environment as catalysts, change agents, causes, or even turning points (Laub and Sampson 2001; Maruna 2001), but we prefer to call them 'hooks for change'...\"\n        This is a terminological preference for their theory, not a claim that their findings prove a causal link.\n    *   Check for \"causal\" again. No.\n    *   Check for \"cause\" again.\n        \"initial causes of female delinquency\" -> literature.\n        \"the causes of... [other papers]\" -> literature.\n    *   The rules say: \"Set it to 0 when the authors: use cause or causal only for... their topic, question, theory or hypothesis ('the causes of inequality')\".\n    *   The \"hooks for change\" sentence is about their theory/terminology.\n\n    *   Method 1: `observational_regression`. Quote: \"Table 1 presents the results of a series of analyses in which adult self-reported criminal involvement was sequentially regressed on the demographic variables (model 1), the adolescent family variables (model 2), the adolescent behavior indices (model 3), and the adult social control variables (model 4).\"\n    *   Method 2: `qualitative_interviews`. Quote: \"We elicited open-ended life history narratives from 97 women and 83 men in the sample.\"\n\n    *   Causal claim: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 49563,
+   "completion_tokens": 1913,
+   "total_tokens": 51476,
+   "cost": 0.00809597,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00809597,
+    "upstream_inference_prompt_cost": 0.00733077,
+    "upstream_inference_completions_cost": 0.0007652
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1744,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

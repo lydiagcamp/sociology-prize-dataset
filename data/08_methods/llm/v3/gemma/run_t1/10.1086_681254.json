@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_681254",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "320f1951717f910616dae03727ae1445df4d3ef8d6655c50caa933c9a36acb4d",
+ "sent_at_utc": "2026-12-27T17:59:39+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394339-vmlJjWbkOD0fNvpLZuoE",
+  "object": "chat.completion",
+  "created": 1798394339,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"simulation\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We use an agent-based computational model (Macy and Willer 2002) to identify conditions in which the self-reinforcing dynamics of homophily and social influence can carve deep cultural canyons in a demographic landscape.\"\n  },\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"To produce estimates of average year-specific correlation that account for the variation between item pairs appearing at different time points and with different frequency, we estimated a mixed-effects model with varying intercepts and slopes\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"The authors use 'computational experiments' to describe their simulation, but this does not meet the provided definition of the experiment method.\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report only methods used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, results \"not shown\", and methods of cited papers.\n        *   Judge by action, not just words.\n        *   List the main method first.\n        *   List all applicable methods.\n        *   Use provided labels (Quantitative/Qualitative/Other).\n        *   Empty list if no empirical results (theory paper).\n\n        *   `causal_claim`: 1 if stated or design, 0 otherwise.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The specific sentence.\n\n    *   *Abstract/Intro:* Mentions \"Drawing on a total of 22,572 pairwise correlations from the General Social Survey (1972–2010)\". Mentions \"Computational experiments show how the self-reinforcing dynamics...\".\n    *   *Section \"Lifestyle Politics in the General Social Survey\":*\n        *   Uses GSS data (1972-2010).\n        *   \"we used a linear mixed model to correct possible biases... estimated a mixed-effects model with varying intercepts and slopes\".\n        *   \"We fit the model using Markov chain Monte Carlo (MCMC) techniques.\"\n        *   This is a regression on observational data. The label `observational_regression` covers \"any regression on non-experimental data... including multilevel\". Mixed-effects models are multilevel models.\n        *   They report zero-order and partial correlations (controlling for 10 demographic variables).\n    *   *Section \"A Computational Model of Network Autocorrelation\":*\n        *   \"Using an agent-based model, we simulated McPherson’s... 'ecology of affiliation'\".\n        *   \"The model was implemented in Java and executed on the Amazon EC2 cluster.\"\n        *   They report results from these simulations (Figures 3, 4, 5).\n        *   The label `simulation` covers \"a computer model that generates its own data, such as an agent-based model\".\n\n    *   Method 1: `observational_regression`. (The mixed-effects model on GSS data).\n    *   Method 2: `simulation`. (The agent-based model).\n    *   *Main method:* The paper starts with the GSS data to establish the puzzle and then uses the simulation to explain it. The simulation is the \"solution\" proposed. However, the a la \"main method\" usually refers to the core analytical engine. The GSS part is empirical mapping; the simulation is the theoretical/mechanistic test. I will list `observational_regression` first since it's the empirical basis, but `simulation` is equally central. Actually, the abstract describes the simulation as the \"solution to the puzzle.\" Let's look at the structure. The bulk of the specific \"results\" for the author's own hypothesis comes from the simulation. But the descriptive empirical work is the first half. I'll stick to `observational_regression` then `simulation`. Or maybe `simulation` first? Usually, the a la \"main method\" is the one that provides the primary evidence for the paper's unique contribution. The contribution here is the relational model tested via simulation. Let's go with `observational_regression` since it's the first substantive result set. (Wait, the rules say \"main method first\". The simulation is the key tool for their actual theoretical proposal). Let's check the GSS analysis again. It's a linear mixed model to estimate average correlations. That's definitely `observational_regression`.\n\n    *   *Search for \"cause\", \"causal\", \"causality\", \"causation\":*\n        *   \"The search for causal priors then becomes vulnerable to 'just-so stories' and overfitting.\" (Referring to the standard approach they are critiquing).\n        *   \"A standard approach to causal analysis in opinion research attributes the more changeable side of a correlation to the less changeable...\" (Referring to standard approach).\n        *   \"We then pursue possible solutions to the puzzle... critique of the prevailing explanatory strategy that attributes opinions and lifestyle preferences to the formative effects of causally prior demographic... backgrounds.\" (Critiquing others).\n        *   \"The relational explanation reverses the causal arrow linking geographic location to lifestyle suggested by previous studies...\" (Talking about theory).\n        *   \"In multivariate causal analysis, it is generally assumed that the observed effects of fixed attributes on opinion cannot be spurious...\" (Talking about general methodology).\n    *   *Search for design-based claims:*\n        *   They use an agent-based model. Does the label `simulation` count as one of the \"four designs\" (experiment, DiD, IV, RD)? No.\n        *   The GSS analysis is a linear mixed model (regression). Not DiD, IV, or RD.\n        *   Did they use a real-world experiment? No.\n    *   *Crucial check:* Do they claim *their own* results are causal?\n        *   They say: \"Computational experiments show how the self-reinforcing dynamics... amplify even very small elective affinities... producing a stereotypical world...\"\n        *   Wait, they call them \"Computational experiments\". But does that count as the `experiment` label for causal claim? The `causal_claim` rule says: \"they say they identify, estimate or test the effect or impact of X using an experiment...\".\n        *   Looking at the \"Computational experiments\" sentence: \"Computational experiments show how the self-reinforcing dynamics... amplify... producing a stereotypical world...\". This is describing a simulation.\n        *   The simulation is a generative model. They are showing that *if* these rules exist, *then* this result happens.\n        *   Does the word \"cause\" appear in relation to their own findings?\n        *   \"the observed association is necessarily inconsequential... this indicates that political ideology does not affect heavy metal appreciation (or vice versa)\". (This is a negative claim about their GSS results).\n        *   They talk about \"causal priors\" and \"causal arrows\" mostly in the context of critiquing the standard approach or discussing the general problem of network autocorrelation.\n        *   I don't see them saying \"Our results prove that X causes Y\" or \"We identify the effect of X\". They are proposing a \"relational alternative\" and showing it's *capable* of producing the pattern.\n        *   Let's re-read carefully.\n        *   \"The results show how even a very small within-individual effect is sufficient for inflated correlations to develop...\" - This is a conditional statement about a model, not a causal claim about the real world.\n        *   Verdict: `causal_claim`: 0.\n\n    *   Method 1: `observational_regression`. Quote: \"we estimated a mixed-effects model with varying intercepts and slopes\"\n    *   Method 2: `simulation`. Quote: \"We use an agent-based computational model (Macy and Willer 2002) to identify conditions in which the self-reinforcing dynamics of homophily and social influence can carve deep cultural canyons in a demographic landscape.\"\n    *   Causal Claim: 0. (They discuss causality extensively, but primarily to critique existing paradigms or discuss the nature of the problem).\n\n    *   Wait, check if the mixed-effects model is just \"descriptive quantitative\".\n    *   Rule: \"`descriptive_quantitative`: counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\".\n    *   They use a \"linear mixed model\" (regression). So it is `observational_regression`.\n    *   Check if \"computational experiments\" means `experiment`.\n    *   Rule: \"`experiment`: the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n    *   A simulation is not a random assignment of humans to conditions. It is `simulation`.\n\n    *   Methods:\n        1. `observational_regression` - \"we estimated a mixed-effects model with varying intercepts and slopes\"\n        2. `simulation` - \"We use an agent-based computational model (Macy and Willer 2002) to identify conditions in which the self-reinforcing dynamics of homophily and social influence can carve deep cultural canyons in a demographic landscape.\"\n    *   Causal Claim: 0.\n    *   Causal Basis: \"\".\n    *   Causal Quote: \"\".\n\n    *   *Self-Correction on \"Main Method\":* Is the simulation the main method? The paper is titled \"Why Do Liberals Drink Lattes?\". The first half identifies the correlations (GSS), the second half explains them (Simulation). Usually, the \"why\" (explanation) is the core of the paper. I will list `simulation` first.\n\n    *   Wait, let me double check the `observational_regression` vs `descriptive_quantitative` one more time.\n    *   \"we used a linear mixed model to correct possible biases... estimated a mixed-effects model with varying intercepts and slopes\".\n    *   Yes, linear mixed models are regressions.\n\n    *   Re-evaluating Causal Claim:\n        \"The results show how even a very small within-individual effect is sufficient for inflated correlations to develop, regardless of network size.\"\n        Does \"show how... is sufficient\" count as a causal claim?\n        The rules say: \"stated: they use the word cause or causal... design: they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences...\".\n        \"Sufficient\" is not \"cause\" or \"effect\". \"Show how\" is descriptive of the model's output.\n        They are not claiming to have *identified* a causal effect in the real world; they are showing a *mechanism* in a simulation.\n        The rule says: \"Use only the labels below... If the paper reports no empirical results, return an empty list... Purely mathematical or conceptual arguments... are not methods\". This paper *has* empirical results (GSS) and simulation results.\n        Causal claims are usually about real-world variables. The simulation is used to argue that certain real-world correlations *could* be spurious.\n        The \"causal_claim\" is specifically looking for claims that \"their own findings are causal or that X causes Y\".\n        Their finding is that a model can produce a pattern. That's not a claim that X causes Y in the real world.\n        Conclusion remains 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report only methods used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, results \"not shown\", and methods of cited papers.\n        *   Judge by action, not just words.\n        *   List the main method first.\n        *   List all applicable methods.\n        *   Use provided labels (Quantitative/Qualitative/Other).\n        *   Empty list if no empirical results (theory paper).\n\n        *   `causal_claim`: 1 if stated or design, 0 otherwise.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The specific sentence.\n\n    *   *Abstract/Intro:* Mentions \"Drawing on a total of 22,572 pairwise correlations from the General Social Survey (1972–2010)\". Mentions \"Computational experiments show how the self-reinforcing dynamics...\".\n    *   *Section \"Lifestyle Politics in the General Social Survey\":*\n        *   Uses GSS data (1972-2010).\n        *   \"we used a linear mixed model to correct possible biases... estimated a mixed-effects model with varying intercepts and slopes\".\n        *   \"We fit the model using Markov chain Monte Carlo (MCMC) techniques.\"\n        *   This is a regression on observational data. The label `observational_regression` covers \"any regression on non-experimental data... including multilevel\". Mixed-effects models are multilevel models.\n        *   They report zero-order and partial correlations (controlling for 10 demographic variables).\n    *   *Section \"A Computational Model of Network Autocorrelation\":*\n        *   \"Using an agent-based model, we simulated McPherson’s... 'ecology of affiliation'\".\n        *   \"The model was implemented in Java and executed on the Amazon EC2 cluster.\"\n        *   They report results from these simulations (Figures 3, 4, 5).\n        *   The label `simulation` covers \"a computer model that generates its own data, such as an agent-based model\".\n\n    *   Method 1: `observational_regression`. (The mixed-effects model on GSS data).\n    *   Method 2: `simulation`. (The agent-based model).\n    *   *Main method:* The paper starts with the GSS data to establish the puzzle and then uses the simulation to explain it. The simulation is the \"solution\" proposed. However, the a la \"main method\" usually refers to the core analytical engine. The GSS part is empirical mapping; the simulation is the theoretical/mechanistic test. I will list `observational_regression` first since it's the empirical basis, but `simulation` is equally central. Actually, the abstract describes the simulation as the \"solution to the puzzle.\" Let's look at the structure. The bulk of the specific \"results\" for the author's own hypothesis comes from the simulation. But the descriptive empirical work is the first half. I'll stick to `observational_regression` then `simulation`. Or maybe `simulation` first? Usually, the a la \"main method\" is the one that provides the primary evidence for the paper's unique contribution. The contribution here is the relational model tested via simulation. Let's go with `observational_regression` since it's the first substantive result set. (Wait, the rules say \"main method first\". The simulation is the key tool for their actual theoretical proposal). Let's check the GSS analysis again. It's a linear mixed model to estimate average correlations. That's definitely `observational_regression`.\n\n    *   *Search for \"cause\", \"causal\", \"causality\", \"causation\":*\n        *   \"The search for causal priors then becomes vulnerable to 'just-so stories' and overfitting.\" (Referring to the standard approach they are critiquing).\n        *   \"A standard approach to causal analysis in opinion research attributes the more changeable side of a correlation to the less changeable...\" (Referring to standard approach).\n        *   \"We then pursue possible solutions to the puzzle... critique of the prevailing explanatory strategy that attributes opinions and lifestyle preferences to the formative effects of causally prior demographic... backgrounds.\" (Critiquing others).\n        *   \"The relational explanation reverses the causal arrow linking geographic location to lifestyle suggested by previous studies...\" (Talking about theory).\n        *   \"In multivariate causal analysis, it is generally assumed that the observed effects of fixed attributes on opinion cannot be spurious...\" (Talking about general methodology).\n    *   *Search for design-based claims:*\n        *   They use an agent-based model. Does the label `simulation` count as one of the \"four designs\" (experiment, DiD, IV, RD)? No.\n        *   The GSS analysis is a linear mixed model (regression). Not DiD, IV, or RD.\n        *   Did they use a real-world experiment? No.\n    *   *Crucial check:* Do they claim *their own* results are causal?\n        *   They say: \"Computational experiments show how the self-reinforcing dynamics... amplify even very small elective affinities... producing a stereotypical world...\"\n        *   Wait, they call them \"Computational experiments\". But does that count as the `experiment` label for causal claim? The `causal_claim` rule says: \"they say they identify, estimate or test the effect or impact of X using an experiment...\".\n        *   Looking at the \"Computational experiments\" sentence: \"Computational experiments show how the self-reinforcing dynamics... amplify... producing a stereotypical world...\". This is describing a simulation.\n        *   The simulation is a generative model. They are showing that *if* these rules exist, *then* this result happens.\n        *   Does the word \"cause\" appear in relation to their own findings?\n        *   \"the observed association is necessarily inconsequential... this indicates that political ideology does not affect heavy metal appreciation (or vice versa)\". (This is a negative claim about their GSS results).\n        *   They talk about \"causal priors\" and \"causal arrows\" mostly in the context of critiquing the standard approach or discussing the general problem of network autocorrelation.\n        *   I don't see them saying \"Our results prove that X causes Y\" or \"We identify the effect of X\". They are proposing a \"relational alternative\" and showing it's *capable* of producing the pattern.\n        *   Let's re-read carefully.\n        *   \"The results show how even a very small within-individual effect is sufficient for inflated correlations to develop...\" - This is a conditional statement about a model, not a causal claim about the real world.\n        *   Verdict: `causal_claim`: 0.\n\n    *   Method 1: `observational_regression`. Quote: \"we estimated a mixed-effects model with varying intercepts and slopes\"\n    *   Method 2: `simulation`. Quote: \"We use an agent-based computational model (Macy and Willer 2002) to identify conditions in which the self-reinforcing dynamics of homophily and social influence can carve deep cultural canyons in a demographic landscape.\"\n    *   Causal Claim: 0. (They discuss causality extensively, but primarily to critique existing paradigms or discuss the nature of the problem).\n\n    *   Wait, check if the mixed-effects model is just \"descriptive quantitative\".\n    *   Rule: \"`descriptive_quantitative`: counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\".\n    *   They use a \"linear mixed model\" (regression). So it is `observational_regression`.\n    *   Check if \"computational experiments\" means `experiment`.\n    *   Rule: \"`experiment`: the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n    *   A simulation is not a random assignment of humans to conditions. It is `simulation`.\n\n    *   Methods:\n        1. `observational_regression` - \"we estimated a mixed-effects model with varying intercepts and slopes\"\n        2. `simulation` - \"We use an agent-based computational model (Macy and Willer 2002) to identify conditions in which the self-reinforcing dynamics of homophily and social influence can carve deep cultural canyons in a demographic landscape.\"\n    *   Causal Claim: 0.\n    *   Causal Basis: \"\".\n    *   Causal Quote: \"\".\n\n    *   *Self-Correction on \"Main Method\":* Is the simulation the main method? The paper is titled \"Why Do Liberals Drink Lattes?\". The first half identifies the correlations (GSS), the second half explains them (Simulation). Usually, the \"why\" (explanation) is the core of the paper. I will list `simulation` first.\n\n    *   Wait, let me double check the `observational_regression` vs `descriptive_quantitative` one more time.\n    *   \"we used a linear mixed model to correct possible biases... estimated a mixed-effects model with varying intercepts and slopes\".\n    *   Yes, linear mixed models are regressions.\n\n    *   Re-evaluating Causal Claim:\n        \"The results show how even a very small within-individual effect is sufficient for inflated correlations to develop, regardless of network size.\"\n        Does \"show how... is sufficient\" count as a causal claim?\n        The rules say: \"stated: they use the word cause or causal... design: they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences...\".\n        \"Sufficient\" is not \"cause\" or \"effect\". \"Show how\" is descriptive of the model's output.\n        They are not claiming to have *identified* a causal effect in the real world; they are showing a *mechanism* in a simulation.\n        The rule says: \"Use only the labels below... If the paper reports no empirical results, return an empty list... Purely mathematical or conceptual arguments... are not methods\". This paper *has* empirical results (GSS) and simulation results.\n        Causal claims are usually about real-world variables. The simulation is used to argue that certain real-world correlations *could* be spurious.\n        The \"causal_claim\" is specifically looking for claims that \"their own findings are causal or that X causes Y\".\n        Their finding is that a model can produce a pattern. That's not a claim that X causes Y in the real world.\n        Conclusion remains 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 24434,
+   "completion_tokens": 2559,
+   "total_tokens": 26993,
+   "cost": 0.00459654,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00459654,
+    "upstream_inference_prompt_cost": 0.00357294,
+    "upstream_inference_completions_cost": 0.0010236
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2329,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

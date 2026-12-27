@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_00031224251326096",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "cadd05956f549f55674b360b0881be10b6dc8dae20c53098ffadd492cc303e05",
+ "sent_at_utc": "2026-12-27T17:56:02+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394105-RcQ5wTpF21k7hvoleB8a",
+  "object": "chat.completion",
+  "created": 1798394105,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We conducted semi-structured interviews ranging from 30 to 90 minutes.\"\n  },\n  {\n    \"label\": \"descriptive_quantitative\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Finally, we quantified and compared code frequencies using the data analysis software ATLAS.ti.\"\n  }\n], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"The authors used qualitative interviews as their primary method and reported the frequencies of their codes as percentages in Figure 1.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Abstract:* Mentions \"qualitative data collected from elite independent pre-K–12 schools,\" \"interviews with admissions personnel.\"\n    *   *Methods Section:*\n        *   \"we interviewed admissions personnel directly involved in the process.\"\n        *   \"Our final sample consisted of 35 interviews with 36 admissions professionals at 29 schools in six major metropolitan areas...\"\n        *   \"We conducted semi-structured interviews ranging from 30 to 90 minutes.\"\n        *   \"We tape-recorded and transcribed interviews word-for-word...\"\n        *   \"We developed coding categories inductively and refined them with data analysis (Charmaz 2001).\"\n        *   \"Finally, we quantified and compared code frequencies using the data analysis software ATLAS.ti.\" (Note: This is coding of their own interviews, not a separate quantitative method like a survey or regression).\n    *   *Results:* The paper presents themes and quotes from these interviews. It uses a figure (Figure 1) showing \"Top Criteria Mentioned by Participants,\" which is a summary of the coding frequencies.\n\n    *   *qualitative_interviews:* Yes. The authors conducted semi-structured interviews with admissions personnel.\n    *   *ethnography:* No. They did interviews, not long-term observation/participation in a setting.\n    *   *document_or_content_analysis:* No. They mention looking at applications/checklists, but the primary method is interviews. They don't interpret existing documents as a standalone method to produce results; they use them to describe the process they learned about through interviews.\n    *   *Quantitative methods:* They mention quantifying code frequencies. However, the rules state: \"descriptive_quantitative: counts, percentages... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n    *   Wait, let's re-read the \"descriptive_quantitative\" rule: \"counts, percentages... are the only quantitative results... never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n    *   The authors report code frequencies (percentages/counts) in Figure 1. This is descriptive quantitative analysis of their qualitative data.\n    *   However, usually, in these classification tasks, coding frequencies of interviews are considered part of the qualitative analysis process (content analysis of interviews). But the label `document_or_content_analysis` is specifically for \"existing documents... without quantitative analysis; not the coding of their own interviews or field notes.\"\n    *   So, the primary method is `qualitative_interviews`.\n    *   Does the quantification of codes count as `descriptive_quantitative`? The rule says \"counts, percentages... are the only quantitative results\". Figure 1 is a bar chart of percentages.\n    *   Let's check if there are any other quantitative results. No regressions, no experiments.\n    *   Is the quantification of codes a \"result\" or just a way to present the qualitative findings? The figure is presented as a result (\"As noted in Figure 1...\").\n    *   Actually, most sociology papers that do \"qualitative interviews\" and then a small table of frequencies are just classified as `qualitative_interviews`. But the prompt is very specific about `descriptive_quantitative`.\n    *   Let's look at the `descriptive_quantitative` definition again: \"counts, percentages... are the only quantitative results, and the authors report no regression results... it can be listed with qualitative methods.\"\n    *   Since they have a figure with percentages (Figure 1), and no other quantitative methods, `descriptive_quantitative` fits.\n    *   *Wait*, usually, \"coding frequencies\" in a qualitative paper are not treated as a separate \"quantitative method\" unless the paper is mixed-methods. This paper describes itself as a \"qualitative study\" (Discussion section: \"Through a qualitative study of elite early childhood admissions...\").\n    *   Let's re-evaluate. The core of the paper is the interviews. The quantification is a summary of the interviews. I will stick with `qualitative_interviews`. If I add `descriptive_quantitative`, it might be over-classifying a simple summary table.\n    *   Let's check the `document_or_content_analysis` rule: \"not the coding of their own interviews or field notes.\" This confirms that coding interviews is not `document_or_content_analysis`.\n    *   Is it `descriptive_quantitative`? \"counts, percentages... are the only quantitative results\". Figure 1 shows percentages.\n    *   Let's compare: if a paper says \"50% of interviewees said X,\" is that a quantitative method? Usually no. But if they have a formal figure/table of frequencies, it might be.\n    *   However, the prompt says \"Judge what the authors did, not which words appear.\" The authors did qualitative interviews. The quantification is a descriptive summary of those interviews.\n    *   I'll list `qualitative_interviews`.\n\n    *   *Stated:* Do they use \"cause\" or \"causal\" to describe their own findings?\n        *   Searching for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"the causes of inequality\" (used for topic/theory - excluded by rules).\n        *   \"causal effects of admission\" (referring to Chetty et al. 2023 - excluded).\n        *   \"causal evidence\" (referring to Baert 2016 - excluded).\n        *   I don't see the authors claiming their own results are causal using these words.\n    *   *Design:* Do they use an experiment, diff-in-diff, IV, or RD?\n        *   No. They used interviews.\n    *   *Conclusion on Causal Claim:* `causal_claim` = 0.\n\n    *   Method: `qualitative_interviews`.\n    *   Quote: \"Our final sample consisted of 35 interviews with 36 admissions professionals at 29 schools in six major metropolitan areas in the eastern, western, and central United States\" or \"We conducted semi-structured interviews ranging from 30 to 90 minutes.\"\n    *   Causal Claim: 0.\n\n    *   Did I miss any other methods?\n    *   They mention \"coding categories inductively\" (Grounded Theory approach), which falls under `qualitative_interviews` analysis.\n    *   They mention \"quantified and compared code frequencies using the data analysis software ATLAS.ti.\" This is the descriptive part. I will include `descriptive_quantitative` because Figure 1 is a formal presentation of quantitative data (percentages) and the rules allow it to be listed with qualitative methods.\n    *   Wait, looking at the `descriptive_quantitative` rule again: \"counts, percentages... are the only quantitative results... never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n    *   If I list `qualitative_interviews` and `descriptive_quantitative`, it fits the rule.\n    *   Let's double-check if there's any other method.\n    *   `document_or_content_analysis`? They mention \"written applications,\" \"teacher evaluations,\" and \"developmental screeners.\" But they describe these *through the interviews* with admissions officers. They don't say \"We analyzed 500 applications.\" They say \"The written applications... typically asked targeted questions...\" (based on what they were told or saw as part of the interview process).\n    *   Actually, they say: \"We asked admissions personnel to provide details about the various components of the admissions process (e.g., advertising, written applications...).\" This confirms the information came from the interviews.\n    *   So, `qualitative_interviews` is the main method.\n    *   `descriptive_quantitative` for Figure 1.\n\n    *   `methods`:\n        1.  `qualitative_interviews`: \"We conducted semi-structured interviews ranging from 30 to 90 minutes.\"\n        2.  `descriptive_quantitative`: \"Finally, we quantified and compared code frequencies using the data analysis software ATLAS.ti.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"The authors quantified code frequencies from their interviews, which is reported as percentages in Figure 1.\"\n\n    *   Wait, is the quantification of codes really a \"method\" or just \"analysis\"? In sociology, \"content analysis\" can be quantitative. But the prompt distinguishes `document_or_content_analysis` (qualitative) from `descriptive_quantitative`.\n    *   If the only quantitative results are the percentages of codes, `descriptive_quantitative` is the correct label for that part.\n\n    *   Let's re-read the `descriptive_quantitative` rule one more time: \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\".\n    *   This fits perfectly.\n\n    *   One last check on causal claims:\n        *   \"we show that disability is indeed a salient basis of selection\" -> \"show\" is not \"cause\".\n        *   \"represent a case of essentializing merit\" -> not causal.\n        *   \"serve as a form of social closure\" -> not causal.\n        *   \"identify—and exclude—children\" -> not causal.\n        *   No \"identify the effect of\", \"estimate the impact of\", etc.\n        *   Causal claim is definitely 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Abstract:* Mentions \"qualitative data collected from elite independent pre-K–12 schools,\" \"interviews with admissions personnel.\"\n    *   *Methods Section:*\n        *   \"we interviewed admissions personnel directly involved in the process.\"\n        *   \"Our final sample consisted of 35 interviews with 36 admissions professionals at 29 schools in six major metropolitan areas...\"\n        *   \"We conducted semi-structured interviews ranging from 30 to 90 minutes.\"\n        *   \"We tape-recorded and transcribed interviews word-for-word...\"\n        *   \"We developed coding categories inductively and refined them with data analysis (Charmaz 2001).\"\n        *   \"Finally, we quantified and compared code frequencies using the data analysis software ATLAS.ti.\" (Note: This is coding of their own interviews, not a separate quantitative method like a survey or regression).\n    *   *Results:* The paper presents themes and quotes from these interviews. It uses a figure (Figure 1) showing \"Top Criteria Mentioned by Participants,\" which is a summary of the coding frequencies.\n\n    *   *qualitative_interviews:* Yes. The authors conducted semi-structured interviews with admissions personnel.\n    *   *ethnography:* No. They did interviews, not long-term observation/participation in a setting.\n    *   *document_or_content_analysis:* No. They mention looking at applications/checklists, but the primary method is interviews. They don't interpret existing documents as a standalone method to produce results; they use them to describe the process they learned about through interviews.\n    *   *Quantitative methods:* They mention quantifying code frequencies. However, the rules state: \"descriptive_quantitative: counts, percentages... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n    *   Wait, let's re-read the \"descriptive_quantitative\" rule: \"counts, percentages... are the only quantitative results... never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n    *   The authors report code frequencies (percentages/counts) in Figure 1. This is descriptive quantitative analysis of their qualitative data.\n    *   However, usually, in these classification tasks, coding frequencies of interviews are considered part of the qualitative analysis process (content analysis of interviews). But the label `document_or_content_analysis` is specifically for \"existing documents... without quantitative analysis; not the coding of their own interviews or field notes.\"\n    *   So, the primary method is `qualitative_interviews`.\n    *   Does the quantification of codes count as `descriptive_quantitative`? The rule says \"counts, percentages... are the only quantitative results\". Figure 1 is a bar chart of percentages.\n    *   Let's check if there are any other quantitative results. No regressions, no experiments.\n    *   Is the quantification of codes a \"result\" or just a way to present the qualitative findings? The figure is presented as a result (\"As noted in Figure 1...\").\n    *   Actually, most sociology papers that do \"qualitative interviews\" and then a small table of frequencies are just classified as `qualitative_interviews`. But the prompt is very specific about `descriptive_quantitative`.\n    *   Let's look at the `descriptive_quantitative` definition again: \"counts, percentages... are the only quantitative results, and the authors report no regression results... it can be listed with qualitative methods.\"\n    *   Since they have a figure with percentages (Figure 1), and no other quantitative methods, `descriptive_quantitative` fits.\n    *   *Wait*, usually, \"coding frequencies\" in a qualitative paper are not treated as a separate \"quantitative method\" unless the paper is mixed-methods. This paper describes itself as a \"qualitative study\" (Discussion section: \"Through a qualitative study of elite early childhood admissions...\").\n    *   Let's re-evaluate. The core of the paper is the interviews. The quantification is a summary of the interviews. I will stick with `qualitative_interviews`. If I add `descriptive_quantitative`, it might be over-classifying a simple summary table.\n    *   Let's check the `document_or_content_analysis` rule: \"not the coding of their own interviews or field notes.\" This confirms that coding interviews is not `document_or_content_analysis`.\n    *   Is it `descriptive_quantitative`? \"counts, percentages... are the only quantitative results\". Figure 1 shows percentages.\n    *   Let's compare: if a paper says \"50% of interviewees said X,\" is that a quantitative method? Usually no. But if they have a formal figure/table of frequencies, it might be.\n    *   However, the prompt says \"Judge what the authors did, not which words appear.\" The authors did qualitative interviews. The quantification is a descriptive summary of those interviews.\n    *   I'll list `qualitative_interviews`.\n\n    *   *Stated:* Do they use \"cause\" or \"causal\" to describe their own findings?\n        *   Searching for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"the causes of inequality\" (used for topic/theory - excluded by rules).\n        *   \"causal effects of admission\" (referring to Chetty et al. 2023 - excluded).\n        *   \"causal evidence\" (referring to Baert 2016 - excluded).\n        *   I don't see the authors claiming their own results are causal using these words.\n    *   *Design:* Do they use an experiment, diff-in-diff, IV, or RD?\n        *   No. They used interviews.\n    *   *Conclusion on Causal Claim:* `causal_claim` = 0.\n\n    *   Method: `qualitative_interviews`.\n    *   Quote: \"Our final sample consisted of 35 interviews with 36 admissions professionals at 29 schools in six major metropolitan areas in the eastern, western, and central United States\" or \"We conducted semi-structured interviews ranging from 30 to 90 minutes.\"\n    *   Causal Claim: 0.\n\n    *   Did I miss any other methods?\n    *   They mention \"coding categories inductively\" (Grounded Theory approach), which falls under `qualitative_interviews` analysis.\n    *   They mention \"quantified and compared code frequencies using the data analysis software ATLAS.ti.\" This is the descriptive part. I will include `descriptive_quantitative` because Figure 1 is a formal presentation of quantitative data (percentages) and the rules allow it to be listed with qualitative methods.\n    *   Wait, looking at the `descriptive_quantitative` rule again: \"counts, percentages... are the only quantitative results... never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n    *   If I list `qualitative_interviews` and `descriptive_quantitative`, it fits the rule.\n    *   Let's double-check if there's any other method.\n    *   `document_or_content_analysis`? They mention \"written applications,\" \"teacher evaluations,\" and \"developmental screeners.\" But they describe these *through the interviews* with admissions officers. They don't say \"We analyzed 500 applications.\" They say \"The written applications... typically asked targeted questions...\" (based on what they were told or saw as part of the interview process).\n    *   Actually, they say: \"We asked admissions personnel to provide details about the various components of the admissions process (e.g., advertising, written applications...).\" This confirms the information came from the interviews.\n    *   So, `qualitative_interviews` is the main method.\n    *   `descriptive_quantitative` for Figure 1.\n\n    *   `methods`:\n        1.  `qualitative_interviews`: \"We conducted semi-structured interviews ranging from 30 to 90 minutes.\"\n        2.  `descriptive_quantitative`: \"Finally, we quantified and compared code frequencies using the data analysis software ATLAS.ti.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"The authors quantified code frequencies from their interviews, which is reported as percentages in Figure 1.\"\n\n    *   Wait, is the quantification of codes really a \"method\" or just \"analysis\"? In sociology, \"content analysis\" can be quantitative. But the prompt distinguishes `document_or_content_analysis` (qualitative) from `descriptive_quantitative`.\n    *   If the only quantitative results are the percentages of codes, `descriptive_quantitative` is the correct label for that part.\n\n    *   Let's re-read the `descriptive_quantitative` rule one more time: \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\".\n    *   This fits perfectly.\n\n    *   One last check on causal claims:\n        *   \"we show that disability is indeed a salient basis of selection\" -> \"show\" is not \"cause\".\n        *   \"represent a case of essentializing merit\" -> not causal.\n        *   \"serve as a form of social closure\" -> not causal.\n        *   \"identify—and exclude—children\" -> not causal.\n        *   No \"identify the effect of\", \"estimate the impact of\", etc.\n        *   Causal claim is definitely 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 35034,
+   "completion_tokens": 2325,
+   "total_tokens": 37359,
+   "cost": 0.00609294,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00609294,
+    "upstream_inference_prompt_cost": 0.00516294,
+    "upstream_inference_completions_cost": 0.00093
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2152,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

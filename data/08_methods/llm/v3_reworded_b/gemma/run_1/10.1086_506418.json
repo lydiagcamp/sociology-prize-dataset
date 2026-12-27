@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_506418",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "bb0b3b6582b7efde5c79c8820918631e978ad3d268bc90358554e3f36d486e8c",
+ "sent_at_utc": "2026-12-27T18:13:07+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395140-rnUdYegPI2AarvpCfSfw",
+  "object": "chat.completion",
+  "created": 1798395140,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In order to determine whether manufacturing facility employment or pollution is a stronger predictor of neighborhood racial composition, I regress %black on two grid-based indicators, average employment and average exposure, controlling for median family income, median family income squared, the percentage of housing units in a tract that are owner occupied, the percentage of housing units built before 1960, the percentage of housing units that are vacant, the median property value of owner-occupied housing, median gross rent, and a set of spatial trend variables that take into account the distance and compass direction from the central business district to each census tract.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"The author explicitly states that he is not testing causal hypotheses.\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   No appendices, footnotes, robustness checks, or \"not shown\" results.\n        *   No methods from cited papers.\n        *   Go by what was done, not just the words used.\n        *   List all methods; start with the main one.\n        *   Use specific labels provided.\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\", \"causal\", etc. to describe own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"causes of inequality\" (topic), other papers' findings, or non-causal words like \"effect\", \"impact\", \"influence\".\n\n    *   *Abstract/Introduction:* The author uses GIS to test spatial proximity hypotheses, overcome methodological problems with spatially incomparable data, and measure ecological context. He tests these empirically using environmental inequality data.\n    *   *Section: Measuring Pollution Proximity in Detroit:*\n        *   Data: 1990 U.S. census (tract-level demographics) and 1990 Toxics Release Inventory (TRI) (facility-level pollution).\n        *   Analysis: Correlates %black and median household income with \"average exposure\", \"average minimum distance\", and \"total emissions\".\n        *   Results: Reported in Table 1 using Kendall correlation coefficients.\n        *   Method: `descriptive_quantitative` (correlations, no regression in this specific part).\n    *   *Section: Is it Jobs or Pollution?*\n        *   Data: 1990 U.S. census, TRI, and 1990 Michigan Manufacturers Directory.\n        *   Analysis: Regresses %black on \"average employment\" and \"average exposure\", controlling for various factors (income, housing, spatial trend variables).\n        *   Results: Reported in Table 2.\n        *   Method: `observational_regression`.\n    *   *Section: Using Census Data to Examine Change Over Time:*\n        *   Data: 1980 and 1990 U.S. census, 1980 Directory of Michigan Manufacturers.\n        *   Analysis: Regresses the change in %black (1990 - 1980) on \"average exposure1980\" and controls. Compares \"reaggregated\" data vs \"merged\" data.\n        *   Results: Reported in Table 3.\n        *   Method: `observational_regression`.\n\n    *   *Method 1:* `descriptive_quantitative`. The author reports Kendall correlation coefficients in Table 1. Quote: \"In order to test the black proximity and income proximity hypotheses, %black and median household income are correlated with average exposure, average minimum distance, and total emissions (table 1).\"\n    *   *Method 2:* `observational_regression`. The author runs regressions in Table 2 and Table 3. Quote: \"In order to determine whether manufacturing facility employment or pollution is a stronger predictor of neighborhood racial composition, I regress %black on two grid-based indicators, average employment and average exposure, controlling for median family income...\"\n\n    *   *Check for \"design\":* Did the author use an experiment, diff-in-diff, IV, or RD? No. He used observational data and regressions.\n    *   *Check for \"stated\":* Does the author use \"cause\" or \"causal\" to describe his own findings?\n        *   Searching for \"cause\":\n            *   \"the causes of inequality\" (used in the context of other papers/general topic - excluded).\n            *   \"I am not testing causal hypotheses\" (explicitly denies causal claim).\n            *   \"the causes of inequality\" (general topic).\n        *   Searching for \"causal\":\n            *   \"I am not testing causal hypotheses\" (denial).\n    *   *Check for \"effect\", \"impact\", \"influence\":*\n        *   \"substantive impact on the results researchers obtain\" (referring to the method's impact, not a causal social relationship).\n        *   \"the negative effect of crime on social disorder\" (hypothetical/general).\n        *   \"the effect of abortion clinics on out-of-wedlock births\" (general).\n        *   \"the effect of events in one analysis unit on the presence of events in other analysis units\" (general).\n    *   *Conclusion on Causal Claim:* The author explicitly states, \"I use Kendall correlation coefficients rather than Pearson’s correlation coefficients because the data are not distributed normally, and correlation coefficients rather than multiple regression because I am not testing causal hypotheses.\" This is a clear 0.\n\n    *   `methods`:\n        1.  `observational_regression` (Main method for the core tests in Tables 2 and 3).\n        2.  `descriptive_quantitative` (Used for Table 1).\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"The author explicitly states he is not testing causal hypotheses.\"\n\n    *   Wait, the rules say: \"Begin with the main method if there clearly is one.\" The paper is primarily about a GIS technique, but the *empirical results* are produced via correlations and regressions. The regressions are the more complex part of the analysis.\n    *   Let's double-check the `descriptive_quantitative` rule: \"never list it together with another quantitative method\".\n    *   Wait, the rule says: \"descriptive_quantitative: counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method, but it can be listed with qualitative methods\".\n    *   Since the author *does* report regression results (Table 2 and Table 3), I **cannot** list `descriptive_quantitative`. I must only list the regression method.\n    *   Is there any other method?\n        *   `simulation`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n        *   `regression_discontinuity`? No.\n        *   `instrumental_variable`? No.\n        *   `difference_in_differences`? No.\n        *   `panel_fixed_effects`? No.\n    *   So, only `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In order to determine whether manufacturing facility employment or pollution is a stronger predictor of neighborhood racial composition, I regress %black on two grid-based indicators, average employment and average exposure, controlling for median family income, median family income squared, the percentage of housing units in a tract that are owner occupied, the percentage of housing units built before 1960, the percentage of housing units that are vacant, the median property value of owner-occupied housing, median gross rent, and a set of spatial trend variables that take into account the distance and compass direction from the central business district to each census tract.\"}]`\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"The author explicitly states he is not testing causal hypotheses.\"\n\n    *   Wait, let me re-read the `descriptive_quantitative` rule one more time. \"never list it together with another quantitative method\". This means if there is a regression, `descriptive_quantitative` is excluded.\n    *   Is there any other method? The author uses GIS to create variables. Is \"GIS variable construction\" a method?\n        *   The list of methods provided: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`, `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`, `other`.\n        *   GIS is a tool for data preparation/variable construction. The *results* are produced by the regression.\n        *   Does GIS variable construction count as `other`?\n        *   \"A method counts if the key paper itself uses it and reports its results in the main text.\"\n        *   The author reports the *results* of the regressions using these variables. The GIS part is the *way* the variables were made. Usually, variable construction isn't listed as a separate method unless it's the primary focus of the results (like factor analysis). Here, the results are the coefficients in the tables.\n        *   However, the paper is titled \"Using Geographic Information Systems to Reconceptualize...\". He does show maps (Figures 1, 2, 3, 4, 5, 6). Do maps count as results?\n        *   \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\".\n        *   The maps are illustrative of the technique. The empirical tests are the correlations and regressions.\n        *   I will stick with `observational_regression`.\n\n    *   One more check on causal claims:\n        *   \"I use Kendall correlation coefficients... because I am not testing causal hypotheses.\"\n        *   \"In order to provide more complete support for this argument, we would need to carefully specify the precise distance decay functions...\".\n        *   No \"cause\" or \"causal\" used to claim his own results are causal.\n\n    *   Final check on `observational_regression` quote:\n        \"In order to determine whether manufacturing facility employment or pollution is a stronger predictor of neighborhood racial composition, I regress %black on two grid-based indicators, average employment and average exposure, controlling for median family income, median family income squared, the percentage of housing units in a tract that are owner occupied, the percentage of housing units built before 1960, the percentage of housing units that are vacant, the median property value of owner-occupied housing, median gross rent, and a set of spatial trend variables that take into account the distance and compass direction from the central business district to each census tract.\"\n        (This is a bit long, but it's a single sentence and very clear).\n\n    *   Wait, Table 3 also uses regression: \"I regress the change in %black from one decade to the next (%black1990 – %black1980) on average exposure1980, %black1980, and a set of control variables also measured in 1980\". This confirms `observational_regression`.\n\n    *   Is there any `other` method?\n        *   The author mentions \"S-plus spatial statistics software to control for spatial autocorrelation\". This is part of the regression process (spatial regression/adjustment). It falls under `observational_regression`.\n\n    *   Final check on `causal_claim`:\n        *   The author says \"I am not testing causal hypotheses\".\n        *   He uses \"predictor\", \"associated with\", \"determinant\".\n        *   None of these are \"cause\" or \"causal\".\n        *   No design-based causal methods.\n        *   `causal_claim` = 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   No appendices, footnotes, robustness checks, or \"not shown\" results.\n        *   No methods from cited papers.\n        *   Go by what was done, not just the words used.\n        *   List all methods; start with the main one.\n        *   Use specific labels provided.\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\", \"causal\", etc. to describe own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"causes of inequality\" (topic), other papers' findings, or non-causal words like \"effect\", \"impact\", \"influence\".\n\n    *   *Abstract/Introduction:* The author uses GIS to test spatial proximity hypotheses, overcome methodological problems with spatially incomparable data, and measure ecological context. He tests these empirically using environmental inequality data.\n    *   *Section: Measuring Pollution Proximity in Detroit:*\n        *   Data: 1990 U.S. census (tract-level demographics) and 1990 Toxics Release Inventory (TRI) (facility-level pollution).\n        *   Analysis: Correlates %black and median household income with \"average exposure\", \"average minimum distance\", and \"total emissions\".\n        *   Results: Reported in Table 1 using Kendall correlation coefficients.\n        *   Method: `descriptive_quantitative` (correlations, no regression in this specific part).\n    *   *Section: Is it Jobs or Pollution?*\n        *   Data: 1990 U.S. census, TRI, and 1990 Michigan Manufacturers Directory.\n        *   Analysis: Regresses %black on \"average employment\" and \"average exposure\", controlling for various factors (income, housing, spatial trend variables).\n        *   Results: Reported in Table 2.\n        *   Method: `observational_regression`.\n    *   *Section: Using Census Data to Examine Change Over Time:*\n        *   Data: 1980 and 1990 U.S. census, 1980 Directory of Michigan Manufacturers.\n        *   Analysis: Regresses the change in %black (1990 - 1980) on \"average exposure1980\" and controls. Compares \"reaggregated\" data vs \"merged\" data.\n        *   Results: Reported in Table 3.\n        *   Method: `observational_regression`.\n\n    *   *Method 1:* `descriptive_quantitative`. The author reports Kendall correlation coefficients in Table 1. Quote: \"In order to test the black proximity and income proximity hypotheses, %black and median household income are correlated with average exposure, average minimum distance, and total emissions (table 1).\"\n    *   *Method 2:* `observational_regression`. The author runs regressions in Table 2 and Table 3. Quote: \"In order to determine whether manufacturing facility employment or pollution is a stronger predictor of neighborhood racial composition, I regress %black on two grid-based indicators, average employment and average exposure, controlling for median family income...\"\n\n    *   *Check for \"design\":* Did the author use an experiment, diff-in-diff, IV, or RD? No. He used observational data and regressions.\n    *   *Check for \"stated\":* Does the author use \"cause\" or \"causal\" to describe his own findings?\n        *   Searching for \"cause\":\n            *   \"the causes of inequality\" (used in the context of other papers/general topic - excluded).\n            *   \"I am not testing causal hypotheses\" (explicitly denies causal claim).\n            *   \"the causes of inequality\" (general topic).\n        *   Searching for \"causal\":\n            *   \"I am not testing causal hypotheses\" (denial).\n    *   *Check for \"effect\", \"impact\", \"influence\":*\n        *   \"substantive impact on the results researchers obtain\" (referring to the method's impact, not a causal social relationship).\n        *   \"the negative effect of crime on social disorder\" (hypothetical/general).\n        *   \"the effect of abortion clinics on out-of-wedlock births\" (general).\n        *   \"the effect of events in one analysis unit on the presence of events in other analysis units\" (general).\n    *   *Conclusion on Causal Claim:* The author explicitly states, \"I use Kendall correlation coefficients rather than Pearson’s correlation coefficients because the data are not distributed normally, and correlation coefficients rather than multiple regression because I am not testing causal hypotheses.\" This is a clear 0.\n\n    *   `methods`:\n        1.  `observational_regression` (Main method for the core tests in Tables 2 and 3).\n        2.  `descriptive_quantitative` (Used for Table 1).\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"The author explicitly states he is not testing causal hypotheses.\"\n\n    *   Wait, the rules say: \"Begin with the main method if there clearly is one.\" The paper is primarily about a GIS technique, but the *empirical results* are produced via correlations and regressions. The regressions are the more complex part of the analysis.\n    *   Let's double-check the `descriptive_quantitative` rule: \"never list it together with another quantitative method\".\n    *   Wait, the rule says: \"descriptive_quantitative: counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method, but it can be listed with qualitative methods\".\n    *   Since the author *does* report regression results (Table 2 and Table 3), I **cannot** list `descriptive_quantitative`. I must only list the regression method.\n    *   Is there any other method?\n        *   `simulation`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n        *   `regression_discontinuity`? No.\n        *   `instrumental_variable`? No.\n        *   `difference_in_differences`? No.\n        *   `panel_fixed_effects`? No.\n    *   So, only `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In order to determine whether manufacturing facility employment or pollution is a stronger predictor of neighborhood racial composition, I regress %black on two grid-based indicators, average employment and average exposure, controlling for median family income, median family income squared, the percentage of housing units in a tract that are owner occupied, the percentage of housing units built before 1960, the percentage of housing units that are vacant, the median property value of owner-occupied housing, median gross rent, and a set of spatial trend variables that take into account the distance and compass direction from the central business district to each census tract.\"}]`\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"The author explicitly states he is not testing causal hypotheses.\"\n\n    *   Wait, let me re-read the `descriptive_quantitative` rule one more time. \"never list it together with another quantitative method\". This means if there is a regression, `descriptive_quantitative` is excluded.\n    *   Is there any other method? The author uses GIS to create variables. Is \"GIS variable construction\" a method?\n        *   The list of methods provided: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`, `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`, `other`.\n        *   GIS is a tool for data preparation/variable construction. The *results* are produced by the regression.\n        *   Does GIS variable construction count as `other`?\n        *   \"A method counts if the key paper itself uses it and reports its results in the main text.\"\n        *   The author reports the *results* of the regressions using these variables. The GIS part is the *way* the variables were made. Usually, variable construction isn't listed as a separate method unless it's the primary focus of the results (like factor analysis). Here, the results are the coefficients in the tables.\n        *   However, the paper is titled \"Using Geographic Information Systems to Reconceptualize...\". He does show maps (Figures 1, 2, 3, 4, 5, 6). Do maps count as results?\n        *   \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\".\n        *   The maps are illustrative of the technique. The empirical tests are the correlations and regressions.\n        *   I will stick with `observational_regression`.\n\n    *   One more check on causal claims:\n        *   \"I use Kendall correlation coefficients... because I am not testing causal hypotheses.\"\n        *   \"In order to provide more complete support for this argument, we would need to carefully specify the precise distance decay functions...\".\n        *   No \"cause\" or \"causal\" used to claim his own results are causal.\n\n    *   Final check on `observational_regression` quote:\n        \"In order to determine whether manufacturing facility employment or pollution is a stronger predictor of neighborhood racial composition, I regress %black on two grid-based indicators, average employment and average exposure, controlling for median family income, median family income squared, the percentage of housing units in a tract that are owner occupied, the percentage of housing units built before 1960, the percentage of housing units that are vacant, the median property value of owner-occupied housing, median gross rent, and a set of spatial trend variables that take into account the distance and compass direction from the central business district to each census tract.\"\n        (This is a bit long, but it's a single sentence and very clear).\n\n    *   Wait, Table 3 also uses regression: \"I regress the change in %black from one decade to the next (%black1990 – %black1980) on average exposure1980, %black1980, and a set of control variables also measured in 1980\". This confirms `observational_regression`.\n\n    *   Is there any `other` method?\n        *   The author mentions \"S-plus spatial statistics software to control for spatial autocorrelation\". This is part of the regression process (spatial regression/adjustment). It falls under `observational_regression`.\n\n    *   Final check on `causal_claim`:\n        *   The author says \"I am not testing causal hypotheses\".\n        *   He uses \"predictor\", \"associated with\", \"determinant\".\n        *   None of these are \"cause\" or \"causal\".\n        *   No design-based causal methods.\n        *   `causal_claim` = 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 25110,
+   "completion_tokens": 2854,
+   "total_tokens": 27964,
+   "cost": 0.0049081,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0049081,
+    "upstream_inference_prompt_cost": 0.0037665,
+    "upstream_inference_completions_cost": 0.0011416
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2660,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

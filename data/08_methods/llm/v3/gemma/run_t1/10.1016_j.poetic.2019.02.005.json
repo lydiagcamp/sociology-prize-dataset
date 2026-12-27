@@ -1,0 +1,170 @@
+{
+ "key": "10.1016_j.poetic.2019.02.005",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "4c8956841b65dea1a2eb3bb927da50ed258eaf9672b46fabda2cfa9a8a2fd45e",
+ "sent_at_utc": "2026-12-27T18:06:25+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394758-jm7IxNDezyPxBjFQaTmU",
+  "object": "chat.completion",
+  "created": 1798394758,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The data is comprised of 25 semi-structured interviews with cosmetic surgery providers and patients\"\n    },\n    {\n      \"label\": \"ethnography\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"In addition, I observed surgeon-patient encounters in two clinics in Malaysia over a period of one month.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "*   Goal: Classify research methods and causal claims of a sociology article.\n    *   Rules:\n        1.  Report methods used for results in the main text (ignore appendices, footnotes, robustness checks, other papers).\n        2.  Judge by what authors did, not just words.\n        3.  Main method first.\n        4.  List all methods used.\n        5.  Use specific labels; use \"other\" if no label fits.\n        6.  Empty list if no empirical results.\n    *   Causal Claim Rules:\n        *   `causal_claim`: 1 if stated (use \"cause\"/\"causal\" for own findings) or design (Exp, DiD, IV, RD).\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The sentence.\n        *   Else: 0 and empty.\n\n    *   Section 3 (\"Methods\"):\n        *   \"The data is comprised of 25 semi-structured interviews with cosmetic surgery providers and patients...\" -> `qualitative_interviews`.\n        *   \"...ethnographic observation of doctor-patient interactions in two Malaysian clinics, and ethnographic observation of plastic surgery professional organization meetings in the U.S., Singapore, and Japan.\" -> `ethnography`.\n        *   Mentions \"inductively coded my data in the program Atlas.ti\" (grounded theory approach).\n\n    *   Checking for other methods:\n        *   Any regression? No.\n        *   Any survey? No (interviews were semi-structured).\n        *   Any network analysis? No.\n        *   Any text analysis? No (coding of interviews is explicitly excluded from `document_or_content_analysis` rule: \"not the coding of their own interviews or field notes\").\n        *   Any experiments? No.\n\n    *   Main method: The paper relies heavily on interviews and ethnography. The interviews provided \"insight into surgeons' explanations\" and the ethnography provided a \"better sense of how patients and doctors arrived at and evaluated desired looks.\" Both are central.\n\n    *   Searching for words: \"cause\", \"causal\", \"causation\", \"causality\".\n        *   Abstract: No.\n        *   Intro: No.\n        *   Methods: No.\n        *   Results: No.\n        *   Conclusion: No.\n    *   Searching for design (Exp, DiD, IV, RD):\n        *   The paper is purely qualitative (interviews, ethnography). No such designs.\n    *   Searching for \"effect\", \"impact\", \"influence\", \"leads to\", \"shapes\":\n        *   \"facilitate the spread of beauty ideals\" (not a causal claim by rules).\n        *   \"how beauty ideals spread\" (not a causal claim).\n        *   \"their ability... is a competitive advantage\" (not causal).\n        *   \"can be considered a process of translation\" (not causal).\n    *   Conclusion: `causal_claim` = 0.\n\n    *   `methods`:\n        1.  `qualitative_interviews`: \"The data is comprised of 25 semi-structured interviews with cosmetic surgery providers and patients...\"\n        2.  `ethnography`: \"...ethnographic observation of doctor-patient interactions in two Malaysian clinics, and ethnographic observation of plastic surgery professional organization meetings in the U.S., Singapore, and Japan.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n\n    *   Did I miss `document_or_content_analysis`? The author observed \"advertising materials, office forms, and... diagnostic photographs\". Is this \"reading and interpreting existing documents\"? Yes, but these were part of the ethnographic observation/interview context. However, observing advertising materials in a clinic is often part of ethnography. The core data are interviews and observations. I will stick with the primary ones. Wait, rule says \"document_or_content_analysis: the researchers themselves read and interpret existing documents... without quantitative analysis\". The author says \"allowing me to observe the facilities, cosmetic surgeons’ advertising materials, office forms...\". This is a small part of the ethnographic fieldwork. I'll include it if it feels like a distinct method, but it seems integrated into the ethnography of the clinic. Let's re-read: \"Based on semi-structured interviews... ethnographic observation... and observation of... meetings\". The \"observation\" of materials happens *during* interviews. I will stick to the two main labels.\n    *   Main method first: Interviews seem to be the primary source of the \"looks\" analysis. Ethnography complements.\n\n    *   `qualitative_interviews`: \"The data is comprised of 25 semi-structured interviews with cosmetic surgery providers and patients...\"\n    *   `ethnography`: \"In addition, I observed surgeon-patient encounters in two clinics in Malaysia over a period of one month.\" (Alternative quote). Or \"The data is comprised of... ethnographic observation of doctor-patient interactions in two Malaysian clinics, and ethnographic observation of plastic surgery professional organization meetings in the U.S., Singapore, and Japan.\"\n\n    *   `methods`: `qualitative_interviews`, `ethnography`.\n    *   `causal_claim`: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Classify research methods and causal claims of a sociology article.\n    *   Rules:\n        1.  Report methods used for results in the main text (ignore appendices, footnotes, robustness checks, other papers).\n        2.  Judge by what authors did, not just words.\n        3.  Main method first.\n        4.  List all methods used.\n        5.  Use specific labels; use \"other\" if no label fits.\n        6.  Empty list if no empirical results.\n    *   Causal Claim Rules:\n        *   `causal_claim`: 1 if stated (use \"cause\"/\"causal\" for own findings) or design (Exp, DiD, IV, RD).\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The sentence.\n        *   Else: 0 and empty.\n\n    *   Section 3 (\"Methods\"):\n        *   \"The data is comprised of 25 semi-structured interviews with cosmetic surgery providers and patients...\" -> `qualitative_interviews`.\n        *   \"...ethnographic observation of doctor-patient interactions in two Malaysian clinics, and ethnographic observation of plastic surgery professional organization meetings in the U.S., Singapore, and Japan.\" -> `ethnography`.\n        *   Mentions \"inductively coded my data in the program Atlas.ti\" (grounded theory approach).\n\n    *   Checking for other methods:\n        *   Any regression? No.\n        *   Any survey? No (interviews were semi-structured).\n        *   Any network analysis? No.\n        *   Any text analysis? No (coding of interviews is explicitly excluded from `document_or_content_analysis` rule: \"not the coding of their own interviews or field notes\").\n        *   Any experiments? No.\n\n    *   Main method: The paper relies heavily on interviews and ethnography. The interviews provided \"insight into surgeons' explanations\" and the ethnography provided a \"better sense of how patients and doctors arrived at and evaluated desired looks.\" Both are central.\n\n    *   Searching for words: \"cause\", \"causal\", \"causation\", \"causality\".\n        *   Abstract: No.\n        *   Intro: No.\n        *   Methods: No.\n        *   Results: No.\n        *   Conclusion: No.\n    *   Searching for design (Exp, DiD, IV, RD):\n        *   The paper is purely qualitative (interviews, ethnography). No such designs.\n    *   Searching for \"effect\", \"impact\", \"influence\", \"leads to\", \"shapes\":\n        *   \"facilitate the spread of beauty ideals\" (not a causal claim by rules).\n        *   \"how beauty ideals spread\" (not a causal claim).\n        *   \"their ability... is a competitive advantage\" (not causal).\n        *   \"can be considered a process of translation\" (not causal).\n    *   Conclusion: `causal_claim` = 0.\n\n    *   `methods`:\n        1.  `qualitative_interviews`: \"The data is comprised of 25 semi-structured interviews with cosmetic surgery providers and patients...\"\n        2.  `ethnography`: \"...ethnographic observation of doctor-patient interactions in two Malaysian clinics, and ethnographic observation of plastic surgery professional organization meetings in the U.S., Singapore, and Japan.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n\n    *   Did I miss `document_or_content_analysis`? The author observed \"advertising materials, office forms, and... diagnostic photographs\". Is this \"reading and interpreting existing documents\"? Yes, but these were part of the ethnographic observation/interview context. However, observing advertising materials in a clinic is often part of ethnography. The core data are interviews and observations. I will stick with the primary ones. Wait, rule says \"document_or_content_analysis: the researchers themselves read and interpret existing documents... without quantitative analysis\". The author says \"allowing me to observe the facilities, cosmetic surgeons’ advertising materials, office forms...\". This is a small part of the ethnographic fieldwork. I'll include it if it feels like a distinct method, but it seems integrated into the ethnography of the clinic. Let's re-read: \"Based on semi-structured interviews... ethnographic observation... and observation of... meetings\". The \"observation\" of materials happens *during* interviews. I will stick to the two main labels.\n    *   Main method first: Interviews seem to be the primary source of the \"looks\" analysis. Ethnography complements.\n\n    *   `qualitative_interviews`: \"The data is comprised of 25 semi-structured interviews with cosmetic surgery providers and patients...\"\n    *   `ethnography`: \"In addition, I observed surgeon-patient encounters in two clinics in Malaysia over a period of one month.\" (Alternative quote). Or \"The data is comprised of... ethnographic observation of doctor-patient interactions in two Malaysian clinics, and ethnographic observation of plastic surgery professional organization meetings in the U.S., Singapore, and Japan.\"\n\n    *   `methods`: `qualitative_interviews`, `ethnography`.\n    *   `causal_claim`: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 15564,
+   "completion_tokens": 1331,
+   "total_tokens": 16895,
+   "cost": 0.00277484,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00277484,
+    "upstream_inference_prompt_cost": 0.00224244,
+    "upstream_inference_completions_cost": 0.0005324
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1164,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_00031224241305357",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "7aa1f13f647518aa8c6267756b0d8e8a571d442542c76531d0be274461ca0e4f",
+ "sent_at_utc": "2026-12-27T18:19:39+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395558-lw8Q271mBrgaMci7GXcm",
+  "object": "chat.completion",
+  "created": 1798395558,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"ethnography\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Drawing from an \\u201cenactive ethnography\\u201d (Wacquant 2015) where the lead author trained and worked as a butler in the UK\\u2014 supplemented by interviews (N = 26) and an analysis of instruction literature and memoirs (N = 33 books)\\u2014we demonstrate how butlers undertake all four dimensions of the labor of distinction\"\n  },\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"This was supplemented with participant-observations of students and staff at other butler schools (N = 3), interviews with butlers working in private service (N = 26), and an analysis of butler instruction manuals and memoirs (N = 33).\"\n  },\n  {\n    \"label\": \"document_or_content_analysis\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"This was supplemented with participant-observations of students and staff at other butler schools (N = 3), interviews with butlers working in private service (N = 26), and an analysis of butler instruction manuals and memoirs (N = 33).\"\n  }\n], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   No appendices, footnotes, robustness checks, or \"not shown\" results.\n        *   No methods from cited papers.\n        *   Go by what was done, not just the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"causes of inequality\" (topic), other papers' findings, or non-causal words (effect, impact, influence, etc., unless the design is one of the four).\n\n    *   *Abstract:* Mentions \"enactive ethnography of the butler profession\", \"interviews (N = 26)\", and \"analysis of instruction literature and memoirs (N = 33 books)\".\n    *   *Methods Section:*\n        *   \"Following the principles of 'enactive ethnography'... the lead author sought to study butler labor by training as a butler.\" (Ethnography)\n        *   \"This was supplemented with participant-observations of students and staff at other butler schools (N = 3)...\" (Ethnography)\n        *   \"...interviews with butlers working in private service (N = 26)...\" (Qualitative Interviews)\n        *   \"...and an analysis of butler instruction manuals and memoirs (N = 33).\" (Document or Content Analysis)\n    *   *Results:* The paper describes the four dimensions (curatorship, menialism, Veblenian embodiment, non-personship) using fieldnotes from the ethnography, quotes from interviews, and references to the manuals/memoirs.\n\n    *   *Ethnography:* Yes. The author trained and worked as a butler. Quote: \"Drawing from an “enactive ethnography” (Wacquant 2015) where the lead author trained and worked as a butler in the UK...\"\n    *   *Qualitative Interviews:* Yes. N=26. Quote: \"...supplemented by interviews (N = 26)...\"\n    *   *Document or Content Analysis:* Yes. N=33 books. Quote: \"...and an analysis of instruction literature and memoirs (N = 33 books)...\"\n\n    *   Scanning for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   \"the causes of inequality\" (used in the context of other research or general topic - excluded).\n    *   \"the causes of inequality mirrored our own\" (referring to a time period/general state - excluded).\n    *   \"the causes of inequality\" (general topic - excluded).\n    *   Looking for claims about *their own* findings.\n    *   The authors use words like \"illustrate\", \"demonstrate\", \"theorize\", \"hypothesize\", \"predict\", \"show\".\n    *   They do *not* use an experiment, diff-in-diff, IV, or RD.\n    *   They do *not* state that their findings are \"causal\" or that X \"causes\" Y.\n    *   Example: \"This article shows how the practice of this type of labor... consists of four core dimensions\". (Not causal).\n    *   Example: \"we demonstrate how butlers undertake all four dimensions\". (Not causal).\n    *   Example: \"we hypothesize a division of labor\". (Not causal).\n    *   Conclusion: `causal_claim` = 0.\n\n    *   `methods`:\n        1.  `ethnography`: \"Drawing from an “enactive ethnography” (Wacquant 2015) where the lead author trained and worked as a butler in the UK...\"\n        2.  `qualitative_interviews`: \"...supplemented by interviews (N = 26)...\"\n        3.  `document_or_content_analysis`: \"...and an analysis of instruction literature and memoirs (N = 33 books)...\"\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I include methods from other papers? No.\n    *   Did I include robustness checks? No.\n    *   Is the main method first? Yes (Ethnography).\n    *   Are the labels correct? Yes.\n    *   Is the causal claim logic correct? Yes. (No design, no \"cause/causal\" used for their own results).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   No appendices, footnotes, robustness checks, or \"not shown\" results.\n        *   No methods from cited papers.\n        *   Go by what was done, not just the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"causes of inequality\" (topic), other papers' findings, or non-causal words (effect, impact, influence, etc., unless the design is one of the four).\n\n    *   *Abstract:* Mentions \"enactive ethnography of the butler profession\", \"interviews (N = 26)\", and \"analysis of instruction literature and memoirs (N = 33 books)\".\n    *   *Methods Section:*\n        *   \"Following the principles of 'enactive ethnography'... the lead author sought to study butler labor by training as a butler.\" (Ethnography)\n        *   \"This was supplemented with participant-observations of students and staff at other butler schools (N = 3)...\" (Ethnography)\n        *   \"...interviews with butlers working in private service (N = 26)...\" (Qualitative Interviews)\n        *   \"...and an analysis of butler instruction manuals and memoirs (N = 33).\" (Document or Content Analysis)\n    *   *Results:* The paper describes the four dimensions (curatorship, menialism, Veblenian embodiment, non-personship) using fieldnotes from the ethnography, quotes from interviews, and references to the manuals/memoirs.\n\n    *   *Ethnography:* Yes. The author trained and worked as a butler. Quote: \"Drawing from an “enactive ethnography” (Wacquant 2015) where the lead author trained and worked as a butler in the UK...\"\n    *   *Qualitative Interviews:* Yes. N=26. Quote: \"...supplemented by interviews (N = 26)...\"\n    *   *Document or Content Analysis:* Yes. N=33 books. Quote: \"...and an analysis of instruction literature and memoirs (N = 33 books)...\"\n\n    *   Scanning for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   \"the causes of inequality\" (used in the context of other research or general topic - excluded).\n    *   \"the causes of inequality mirrored our own\" (referring to a time period/general state - excluded).\n    *   \"the causes of inequality\" (general topic - excluded).\n    *   Looking for claims about *their own* findings.\n    *   The authors use words like \"illustrate\", \"demonstrate\", \"theorize\", \"hypothesize\", \"predict\", \"show\".\n    *   They do *not* use an experiment, diff-in-diff, IV, or RD.\n    *   They do *not* state that their findings are \"causal\" or that X \"causes\" Y.\n    *   Example: \"This article shows how the practice of this type of labor... consists of four core dimensions\". (Not causal).\n    *   Example: \"we demonstrate how butlers undertake all four dimensions\". (Not causal).\n    *   Example: \"we hypothesize a division of labor\". (Not causal).\n    *   Conclusion: `causal_claim` = 0.\n\n    *   `methods`:\n        1.  `ethnography`: \"Drawing from an “enactive ethnography” (Wacquant 2015) where the lead author trained and worked as a butler in the UK...\"\n        2.  `qualitative_interviews`: \"...supplemented by interviews (N = 26)...\"\n        3.  `document_or_content_analysis`: \"...and an analysis of instruction literature and memoirs (N = 33 books)...\"\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I include methods from other papers? No.\n    *   Did I include robustness checks? No.\n    *   Is the main method first? Yes (Ethnography).\n    *   Are the labels correct? Yes.\n    *   Is the causal claim logic correct? Yes. (No design, no \"cause/causal\" used for their own results).",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 31073,
+   "completion_tokens": 1561,
+   "total_tokens": 32634,
+   "cost": 0.00518167,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00518167,
+    "upstream_inference_prompt_cost": 0.00455727,
+    "upstream_inference_completions_cost": 0.0006244
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1209,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

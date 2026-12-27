@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0003122420930018",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "b01a2c174845206e6c351df97733764058f0c2f4810c01671a2945bbe5a4365b",
+ "sent_at_utc": "2026-12-27T17:50:38+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798393812-fPy1S1slmh3dqTawe8zw",
+  "object": "chat.completion",
+  "created": 1798393812,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"The authors use employer fixed effects, but since the data are cross-sectional and not a panel of units observed over time, it is classified as observational_regression.\"\n}",
+     "refusal": null,
+     "reasoning": "Classify research methods of a sociology article (the KEY PAPER).\n\n        1. Report every method used to produce results in the main text.\n        2. Ignore appendices, footnotes, robustness checks, results \"not shown\", and methods of cited papers.\n        3. Main method first.\n        4. List all related methods (e.g., diff-in-diff and observational_regression).\n        5. Use only specified labels.\n        6. No empirical results = empty list (theory paper).\n        7. Return JSON format.\n\n        *   *observational_regression*: non-experimental, including multilevel, matching, etc.\n        *   *panel_fixed_effects*: fixed effects for units observed repeatedly over time.\n        *   *difference_in_differences*: changes over time between treated/untreated.\n        *   *instrumental_variable*: uses instrument.\n        *   *regression_discontinuity*: cutoff comparison.\n        *   *experiment*: random assignment.\n        *   *network_analysis*: ties between actors.\n        *   *computational_text_analysis*: algorithms for text.\n        *   *cluster_or_dimension_analysis*: groups/dimensions (latent class, factor, etc.).\n        *   *simulation*: computer model generating data.\n        *   *descriptive_quantitative*: counts, percentages, etc. (only if no regressions).\n        *   *qualitative_interviews*: open-ended/semi-structured.\n        *   *ethnography*: observation/participation.\n        *   *document_or_content_analysis*: interpreting documents without quantitative analysis.\n        *   *other*: name it and categorize.\n\n        *   *stated*: word \"cause\" or \"causal\" used regarding own findings.\n        *   *design*: identifying \"effect\" or \"impact\" using experiment, diff-in-diff, IV, or RD.\n        *   *causal_claim*: 1 if either, else 0.\n\n    *   *Data*: Matched employer-employee data from \"The Shift Project\" (survey based, recruitment via Facebook). Sample: 32,056 respondents in 123 firms.\n    *   *Dependent Variables*: Canceled shifts, On-call, Involuntary part-time, Get time off, Clopening, and a Precarious schedule scale.\n    *   *Analysis Technique 1*: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\" (Equation 1 and 2). These are regressions.\n    *   *Analysis Technique 2 (Fixed Effects)*: \"To account for this sorting in our models, we introduce a set of employer fixed-effects that isolate within-firm variation from between-firm variation.\"\n    *   *Analysis Technique 3 (Decomposition)*: \"we next conduct an Oaxaca-Blinder decomposition of the racial/ethnic gap.\"\n    *   *Wait, is it panel fixed effects?* Rule for `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". In this paper, the workers are nested within firms. The \"employer fixed-effects\" are used to account for firm-level sorting. However, the workers are *not* observed repeatedly over time (it's cross-sectional data). The fixed effects are for the firms (clusters), not for the unit of analysis observed over time. Therefore, this is `observational_regression` (fixed effects for firms in a cross-sectional setting is usually categorized as observational regression unless it's a panel). *Self-correction*: The label `panel_fixed_effects` specifically mentions \"units observed repeatedly over time\". This study is cross-sectional (\"The Shift Project data are cross-sectional rather than longitudinal\"). Thus, `observational_regression` is the correct label.\n    *   *Wait, Oaxaca-Blinder Decomposition*: This is a specific regression-based technique. It doesn't have its own label. It falls under `observational_regression`.\n    *   *Check for other methods*:\n        *   Experiment? No.\n        *   Diff-in-diff? No.\n        *   IV? No.\n        *   RD? No.\n        *   Network analysis? No.\n        *   Text analysis? No.\n        *   Cluster/Dimension analysis? No.\n        *   Simulation? No.\n        *   Descriptive quantitative? They have descriptives (Table 1), but they also have regressions, so `descriptive_quantitative` cannot be listed.\n        *   Qualitative methods? No.\n\n    *   *Causal Claim Analysis*:\n        *   Do they use \"cause\" or \"causal\"?\n            *   Scanning text: \"the causes of inequality\" (in introduction, referring to the general topic/question). \"determinants of the racial/ethnic job quality gap\" (descriptive). \"explain a portion of the gap\" (used frequently, but the rules say \"explain\" alone without the design doesn't count).\n            *   Let's search for \"cause\" or \"causal\":\n                *   \"the causes of inequality\" (refers to topic).\n                *   \"does not allow for causal estimation of a discrimination effect\" (explicitly stating they *cannot* do it).\n                *   \"not allow a precise sizing of the role of discrimination\" (limitation).\n                *   \"The residual disparity is caused by non-discriminatory omitted variables\" (talking about potential bias/errors, not claiming their results are causal).\n                *   Looking for any claim that \"X causes Y\" or \"X is a causal factor\". None found.\n        *   Do they use the \"design\" markers (experiment, diff-in-diff, IV, RD)?\n            *   They use linear probability models and Oaxaca-Blinder decomposition. None of the four specific designs are used.\n        *   Conclusion: `causal_claim` = 0.\n\n    *   Main Method: `observational_regression` (covers the linear probability models and the Oaxaca-Blinder decomposition).\n    *   Quote: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\" OR \"To account for this sorting in our models, we introduce a set of employer fixed-effects that isolate within-firm variation from between-firm variation.\"\n    *   Causal Claim: 0.\n    *   Causal Basis: empty.\n    *   Causal Quote: empty.\n\n    *   Rule 1: Only results in main text? Yes.\n    *   Rule 2: Judge what they did? Yes.\n    *   Rule 3: Main method first? Yes.\n    *   Rule 4: List all? Only one main category here.\n    *   Rule 5: Use only labels? Yes.\n    *   Rule 6: Empirical results? Yes.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods of a sociology article (the KEY PAPER).\n\n        1. Report every method used to produce results in the main text.\n        2. Ignore appendices, footnotes, robustness checks, results \"not shown\", and methods of cited papers.\n        3. Main method first.\n        4. List all related methods (e.g., diff-in-diff and observational_regression).\n        5. Use only specified labels.\n        6. No empirical results = empty list (theory paper).\n        7. Return JSON format.\n\n        *   *observational_regression*: non-experimental, including multilevel, matching, etc.\n        *   *panel_fixed_effects*: fixed effects for units observed repeatedly over time.\n        *   *difference_in_differences*: changes over time between treated/untreated.\n        *   *instrumental_variable*: uses instrument.\n        *   *regression_discontinuity*: cutoff comparison.\n        *   *experiment*: random assignment.\n        *   *network_analysis*: ties between actors.\n        *   *computational_text_analysis*: algorithms for text.\n        *   *cluster_or_dimension_analysis*: groups/dimensions (latent class, factor, etc.).\n        *   *simulation*: computer model generating data.\n        *   *descriptive_quantitative*: counts, percentages, etc. (only if no regressions).\n        *   *qualitative_interviews*: open-ended/semi-structured.\n        *   *ethnography*: observation/participation.\n        *   *document_or_content_analysis*: interpreting documents without quantitative analysis.\n        *   *other*: name it and categorize.\n\n        *   *stated*: word \"cause\" or \"causal\" used regarding own findings.\n        *   *design*: identifying \"effect\" or \"impact\" using experiment, diff-in-diff, IV, or RD.\n        *   *causal_claim*: 1 if either, else 0.\n\n    *   *Data*: Matched employer-employee data from \"The Shift Project\" (survey based, recruitment via Facebook). Sample: 32,056 respondents in 123 firms.\n    *   *Dependent Variables*: Canceled shifts, On-call, Involuntary part-time, Get time off, Clopening, and a Precarious schedule scale.\n    *   *Analysis Technique 1*: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\" (Equation 1 and 2). These are regressions.\n    *   *Analysis Technique 2 (Fixed Effects)*: \"To account for this sorting in our models, we introduce a set of employer fixed-effects that isolate within-firm variation from between-firm variation.\"\n    *   *Analysis Technique 3 (Decomposition)*: \"we next conduct an Oaxaca-Blinder decomposition of the racial/ethnic gap.\"\n    *   *Wait, is it panel fixed effects?* Rule for `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". In this paper, the workers are nested within firms. The \"employer fixed-effects\" are used to account for firm-level sorting. However, the workers are *not* observed repeatedly over time (it's cross-sectional data). The fixed effects are for the firms (clusters), not for the unit of analysis observed over time. Therefore, this is `observational_regression` (fixed effects for firms in a cross-sectional setting is usually categorized as observational regression unless it's a panel). *Self-correction*: The label `panel_fixed_effects` specifically mentions \"units observed repeatedly over time\". This study is cross-sectional (\"The Shift Project data are cross-sectional rather than longitudinal\"). Thus, `observational_regression` is the correct label.\n    *   *Wait, Oaxaca-Blinder Decomposition*: This is a specific regression-based technique. It doesn't have its own label. It falls under `observational_regression`.\n    *   *Check for other methods*:\n        *   Experiment? No.\n        *   Diff-in-diff? No.\n        *   IV? No.\n        *   RD? No.\n        *   Network analysis? No.\n        *   Text analysis? No.\n        *   Cluster/Dimension analysis? No.\n        *   Simulation? No.\n        *   Descriptive quantitative? They have descriptives (Table 1), but they also have regressions, so `descriptive_quantitative` cannot be listed.\n        *   Qualitative methods? No.\n\n    *   *Causal Claim Analysis*:\n        *   Do they use \"cause\" or \"causal\"?\n            *   Scanning text: \"the causes of inequality\" (in introduction, referring to the general topic/question). \"determinants of the racial/ethnic job quality gap\" (descriptive). \"explain a portion of the gap\" (used frequently, but the rules say \"explain\" alone without the design doesn't count).\n            *   Let's search for \"cause\" or \"causal\":\n                *   \"the causes of inequality\" (refers to topic).\n                *   \"does not allow for causal estimation of a discrimination effect\" (explicitly stating they *cannot* do it).\n                *   \"not allow a precise sizing of the role of discrimination\" (limitation).\n                *   \"The residual disparity is caused by non-discriminatory omitted variables\" (talking about potential bias/errors, not claiming their results are causal).\n                *   Looking for any claim that \"X causes Y\" or \"X is a causal factor\". None found.\n        *   Do they use the \"design\" markers (experiment, diff-in-diff, IV, RD)?\n            *   They use linear probability models and Oaxaca-Blinder decomposition. None of the four specific designs are used.\n        *   Conclusion: `causal_claim` = 0.\n\n    *   Main Method: `observational_regression` (covers the linear probability models and the Oaxaca-Blinder decomposition).\n    *   Quote: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\" OR \"To account for this sorting in our models, we introduce a set of employer fixed-effects that isolate within-firm variation from between-firm variation.\"\n    *   Causal Claim: 0.\n    *   Causal Basis: empty.\n    *   Causal Quote: empty.\n\n    *   Rule 1: Only results in main text? Yes.\n    *   Rule 2: Judge what they did? Yes.\n    *   Rule 3: Main method first? Yes.\n    *   Rule 4: List all? Only one main category here.\n    *   Rule 5: Use only labels? Yes.\n    *   Rule 6: Empirical results? Yes.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 34714,
+   "completion_tokens": 1642,
+   "total_tokens": 36356,
+   "cost": 0.0058639,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0058639,
+    "upstream_inference_prompt_cost": 0.0052071,
+    "upstream_inference_completions_cost": 0.0006568
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1501,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

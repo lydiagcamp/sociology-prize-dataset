@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_00031224251325259",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "36ce2f94ac8740b08079a62462c4af26c187a56bf1c7fdcde9740f0753e3b95e",
+ "sent_at_utc": "2026-12-27T17:55:03+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394079-PhFpmwc2DOVtQMmIMqfz",
+  "object": "chat.completion",
+  "created": 1798394079,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"The author explicitly states that the study does not test the causal association between culture and human capital.\"\n}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers.\n        *   Judge by action, not just words.\n        *   Main method first.\n        *   List all methods, even related ones.\n        *   Use specific labels provided.\n        *   If no empirical results, return an empty list (theory paper).\n\n        *   `causal_claim`: 1 if \"stated\" or \"design\" is present, else 0.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `stated`: Use of \"cause\" or \"causal\" to describe their own findings.\n        *   `design`: Use of experiment, diff-in-diff, IV, or RDD to identify/estimate effect/impact.\n        *   Exclude: \"effect\", \"impact\", \"influence\" without the specific designs; \"cause\" used for theory/hypotheses or other papers.\n\n    *   *Data:* 1930 and 1940 Census data (linked).\n    *   *Analysis 1 (Main):* OLS and Linear Probability Models (LPM).\n        *   Dependent variables: years of schooling, high school diploma (dummy), bachelor's degree (dummy).\n        *   Independent variables: parents' years of schooling, group dummies, control variables, county fixed effects.\n        *   Interaction terms: parental education $\\times$ ethnoracial groups.\n        *   Selectivity adjustment: Subtracting average years of schooling of country of origin.\n        *   *Label:* This is `observational_regression`.\n    *   *Analysis 2 (Community/Returns):*\n        *   Mincerian model to calculate race-specific returns to education (log-salary as DV).\n        *   Regression of educational outcomes on community characteristics (Asian population size, density, proportion of college-educated Asians, race-specific returns).\n        *   *Label:* This is also `observational_regression`.\n    *   *Analysis 3 (Descriptive):*\n        *   Table 1 shows means, percentages, and ranks.\n        *   *Label:* `descriptive_quantitative` is only used if *no* regression results are reported. Since regressions are reported, this is not listed.\n    *   *Analysis 4 (Sub-samples/Robustness):*\n        *   Gender-separated models (Table 3).\n        *   Ethnic group models (Table 4).\n        *   Population size groups (Table 6).\n        *   These are all `observational_regression`.\n\n    *   *Search for \"cause\" or \"causal\":*\n        *   \"This distinct culture is a proximate cause of the paradox...\" (Referring to the hyper-selectivity perspective/other theories).\n        *   \"The current study does not test the causal association between culture and human capital...\" (Explicitly denying a causal claim).\n        *   \"The results are largely consistent with the cultural explanation...\" (Not a causal claim).\n        *   \"The hyper-selectivity hypothesis claims that the spillover effect... is the cause of the weak association...\" (Referring to the hypothesis/other theory).\n    *   *Search for \"design\" (Experiment, Diff-in-Diff, IV, RDD):*\n        *   The paper uses OLS/LPM with fixed effects (county). This is `observational_regression`, not one of the four causal designs.\n        *   The author mentions \"identification strategy\" in the context of other papers (Alesina and Giuliano 2015).\n        *   The author says: \"The current study does not test the causal association between culture and human capital...\"\n    *   *Conclusion on Causal Claim:* The author explicitly states they are *not* testing the causal association. They use words like \"associated with\" and \"consistent with\". No causal design (Exp, DiD, IV, RDD) is used.\n    *   `causal_claim`: 0.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"\n    *   Causal Claim: 0.\n\n    *   Did I include robustness checks? No.\n    *   Did I include descriptive stats? No, because regressions are present.\n    *   Did I use the correct labels? Yes.\n    *   Is the main method first? Yes.\n    *   Is the causal claim logic correct? Yes, the author explicitly disclaims causal testing.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers.\n        *   Judge by action, not just words.\n        *   Main method first.\n        *   List all methods, even related ones.\n        *   Use specific labels provided.\n        *   If no empirical results, return an empty list (theory paper).\n\n        *   `causal_claim`: 1 if \"stated\" or \"design\" is present, else 0.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `stated`: Use of \"cause\" or \"causal\" to describe their own findings.\n        *   `design`: Use of experiment, diff-in-diff, IV, or RDD to identify/estimate effect/impact.\n        *   Exclude: \"effect\", \"impact\", \"influence\" without the specific designs; \"cause\" used for theory/hypotheses or other papers.\n\n    *   *Data:* 1930 and 1940 Census data (linked).\n    *   *Analysis 1 (Main):* OLS and Linear Probability Models (LPM).\n        *   Dependent variables: years of schooling, high school diploma (dummy), bachelor's degree (dummy).\n        *   Independent variables: parents' years of schooling, group dummies, control variables, county fixed effects.\n        *   Interaction terms: parental education $\\times$ ethnoracial groups.\n        *   Selectivity adjustment: Subtracting average years of schooling of country of origin.\n        *   *Label:* This is `observational_regression`.\n    *   *Analysis 2 (Community/Returns):*\n        *   Mincerian model to calculate race-specific returns to education (log-salary as DV).\n        *   Regression of educational outcomes on community characteristics (Asian population size, density, proportion of college-educated Asians, race-specific returns).\n        *   *Label:* This is also `observational_regression`.\n    *   *Analysis 3 (Descriptive):*\n        *   Table 1 shows means, percentages, and ranks.\n        *   *Label:* `descriptive_quantitative` is only used if *no* regression results are reported. Since regressions are reported, this is not listed.\n    *   *Analysis 4 (Sub-samples/Robustness):*\n        *   Gender-separated models (Table 3).\n        *   Ethnic group models (Table 4).\n        *   Population size groups (Table 6).\n        *   These are all `observational_regression`.\n\n    *   *Search for \"cause\" or \"causal\":*\n        *   \"This distinct culture is a proximate cause of the paradox...\" (Referring to the hyper-selectivity perspective/other theories).\n        *   \"The current study does not test the causal association between culture and human capital...\" (Explicitly denying a causal claim).\n        *   \"The results are largely consistent with the cultural explanation...\" (Not a causal claim).\n        *   \"The hyper-selectivity hypothesis claims that the spillover effect... is the cause of the weak association...\" (Referring to the hypothesis/other theory).\n    *   *Search for \"design\" (Experiment, Diff-in-Diff, IV, RDD):*\n        *   The paper uses OLS/LPM with fixed effects (county). This is `observational_regression`, not one of the four causal designs.\n        *   The author mentions \"identification strategy\" in the context of other papers (Alesina and Giuliano 2015).\n        *   The author says: \"The current study does not test the causal association between culture and human capital...\"\n    *   *Conclusion on Causal Claim:* The author explicitly states they are *not* testing the causal association. They use words like \"associated with\" and \"consistent with\". No causal design (Exp, DiD, IV, RDD) is used.\n    *   `causal_claim`: 0.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"\n    *   Causal Claim: 0.\n\n    *   Did I include robustness checks? No.\n    *   Did I include descriptive stats? No, because regressions are present.\n    *   Did I use the correct labels? Yes.\n    *   Is the main method first? Yes.\n    *   Is the causal claim logic correct? Yes, the author explicitly disclaims causal testing.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 28459,
+   "completion_tokens": 1159,
+   "total_tokens": 29618,
+   "cost": 0.00464029,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00464029,
+    "upstream_inference_prompt_cost": 0.00417669,
+    "upstream_inference_completions_cost": 0.0004636
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1033,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

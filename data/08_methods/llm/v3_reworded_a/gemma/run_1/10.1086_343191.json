@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_343191",
+ "promptbook": "v3_reworded_a",
+ "promptbook_sha256": "6b08df93845aa253dc38aea21820e69ce2c72e2af341694b3d93dd57a1a60241",
+ "text_sha256": "67b67119b95ddca95304bbed63eb73310bc4660e3805326c2b6c1e1ae6f0e903",
+ "sent_at_utc": "2026-12-27T18:09:24+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394897-9RlCTSgJKNqVphYq6vcm",
+  "object": "chat.completion",
+  "created": 1798394897,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"predictors of desistance are assessed by regressing these adult measures of criminal involvement\\u2014collected in the second wave\\u2014on first-wave (adolescent) and second-wave (adult) social control variables\"\n  },\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We elicited open-ended life history narratives from 97 women and 83 men in the sample.\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to identify the research methods used in the provided sociology article (\"KEY PAPER\") and determine if a causal claim is made.\n\n    *   *Quantitative Data:*\n        *   The authors mention: \"In this article, we first examine the quantitative data to determine whether factors such as marital attachment or job stability are associated with female as well as male desistance from criminal activity.\"\n        *   They use \"regression of adult measures of criminal involvement... on first-wave (adolescent) and second-wave (adult) social control variables.\"\n        *   Table 1 shows \"Adult Self-Report of Criminal Involvement Regressed on Adolescent and Adult Variables.\"\n        *   Table 3 shows \"Adult Self-Report of Criminal Involvement Regressed on Adolescent and Adult Variables\" using a \"complete package\" variable.\n        *   They mention \"logistic regression analysis (not shown here)\" for non-response bias, but the rules say \"Do not record methods... results said to be 'not shown'\". However, the main results in Table 1 and 3 are regressions.\n        *   The data is from a follow-up study (longitudinal), but the regressions are on adult outcomes using adult and adolescent predictors. This fits `observational_regression`.\n        *   They also use chi-square tests and percentages (Table 2), but since they use regression, `descriptive_quantitative` is not recorded (Rule 4/5: \"it is never recorded together with another quantitative method\").\n\n    *   *Qualitative Data:*\n        *   The authors mention: \"We then turn to the relatively unstructured life history narratives we elicited from respondents during the follow-up.\"\n        *   \"We elicited open-ended life history narratives from 97 women and 83 men in the sample.\"\n        *   They analyze these narratives to develop a theory of cognitive transformation.\n        *   This fits `qualitative_interviews` (open-ended, semi-structured, life history narratives).\n        *   They also mention \"Independent raters evaluated and coded each narrative as to the dominance of particular hooks for change... we offer the results of these counts (by gender)\". This is a form of content analysis, but the primary method for the narratives is the interviews themselves. However, the coding of narratives to produce counts is a quantitative step. Wait, the rule for `document_or_content_analysis` says \"without quantitative analysis\". Since they produced counts/percentages from the coding, it's more like a quantitative analysis of qualitative data. But the core method is the interviews. Let's check the labels. `qualitative_interviews` fits best.\n\n    *   *Other Methods:*\n        *   Network analysis? They mention a \"strong social network emphasis\" in the original design, but they don't present network analysis results (like centrality or tie measures) in this paper.\n        *   Ethnography? No.\n        *   Computational text analysis? No.\n\n    *   *Causal Claim:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"A potential limitation of this important body of work is that the sample... was composed entirely of white male offenders... Thus it is not clear whether the findings described (or the theory that derives from them) effectively capture the experiences of female or minority delinquents...\" (Talking about other work).\n        *   \"The first two questions are relatively straightforward and can be addressed using quantitative data... predictors of desistance are assessed by regressing...\" (Predictors $\\neq$ causal).\n        *   \"We conclude that the traditional respectability package appears to have had a beneﬁcial effect for a subset of our respondents...\" (Effect $\\neq$ causal unless design).\n        *   \"Our provisional theory centers on the cognitive shifts that frequently occur as an integral part of the desistance process.\"\n        *   \"We argue that these elements will serve well as catalysts for lasting change...\"\n        *   \"We believe our research contributes to these traditions as well...\"\n        *   Looking for \"identify the effect\", \"estimate the effect\", \"test the effect\" in the context of the specific designs (experiment, DiD, IV, RD).\n        *   The paper uses observational regression. It does not use an experiment, DiD, IV, or RD.\n        *   Does it use the word \"cause\" or \"causal\" about its *own* findings?\n        *   Scanning... \"initial causes of female delinquency\" (talking about literature). \"the causes of inequality\" (not here).\n        *   The authors use words like \"associated with\", \"predictive of\", \"influence\", \"effect\", \"catalysts\".\n        *   Example: \"the traditional respectability package appears to have had a beneﬁcial effect\". This is not \"causal\" or \"cause\".\n        *   Example: \"the effects of the bonding measures are all in the direction predicted\".\n        *   I don't see the word \"cause\" or \"causal\" used to describe their own results.\n        *   I don't see a design-based claim (experiment, DiD, IV, RD).\n        *   Therefore, `causal_claim` = 0.\n\n    *   Method 1: `observational_regression`. Quote: \"Adult Self-Report of Criminal Involvement Regressed on Adolescent and Adult Variables\" (from Table 1 title) or \"predictors of desistance are assessed by regressing these adult measures of criminal involvement... on first-wave (adolescent) and second-wave (adult) social control variables\".\n    *   Method 2: `qualitative_interviews`. Quote: \"We elicited open-ended life history narratives from 97 women and 83 men in the sample.\"\n\n    *   *Observational Regression:* The paper uses OLS/Logistic regression on non-experimental data.\n    *   *Qualitative Interviews:* The paper uses open-ended life history narratives.\n    *   *Causal Claim:* No \"cause/causal\" words for their own results. No design-based claim.\n\n    *   `methods`:\n        1.  `observational_regression`: \"predictors of desistance are assessed by regressing these adult measures of criminal involvement—collected in the second wave—on first-wave (adolescent) and second-wave (adult) social control variables\"\n        2.  `qualitative_interviews`: \"We elicited open-ended life history narratives from 97 women and 83 men in the sample.\"\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Wait, did they use `panel_fixed_effects`? They have two waves (1982 and 1995). But they are regressing adult outcomes on a mix of adolescent and adult predictors. They are not using fixed effects for the units to control for time-invariant heterogeneity. It's a standard regression.\n    *   Did they use `document_or_content_analysis`? They coded the narratives. \"Independent raters evaluated and coded each narrative as to the dominance of particular hooks for change contained within them, and we offer the results of these counts (by gender)\". This is quantitative analysis of the interviews. The rule for `document_or_content_analysis` says \"without quantitative analysis\". So this doesn't fit. The interviews themselves are the method.\n    *   Is `observational_regression` the most important? The paper presents both, but the theory is developed from the qualitative data. However, the quantitative results are presented first and used as a \"structural backdrop\". Usually, the quantitative part is seen as the primary empirical test in these types of papers, but the authors say \"It is primarily through our analyses of these narratives that we developed a somewhat different perspective on desistance.\" I'll put regression first as it's the standard \"main\" result in sociology, or interviews first since the theory comes from it. Actually, the prompt says \"When one method is clearly the most important, put it first.\" The authors emphasize the qualitative narratives as the source of their theory. Let's re-read. \"In this article, we first examine the quantitative data... We then turn to the relatively unstructured life history narratives... It is primarily through our analyses of these narratives that we developed a somewhat different perspective on desistance.\" I'll put `observational_regression` first as it's the first presented and provides the \"empirical backdrop\".\n\n    *   Check for \"cause\" again.\n        *   \"initial causes of female delinquency\" -> literature.\n        *   \"the causes of inequality\" -> not present.\n        *   \"causal\" -> not present in relation to their results.\n        *   \"identify the effect\" -> \"identify the effect of X by means of an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\" They don't use these designs.\n\n    *   Final check on labels:\n        *   `observational_regression` - Yes.\n        *   `qualitative_interviews` - Yes.\n\n    *   Wait, one more check on `document_or_content_analysis`. They read and interpreted the narratives. \"The narratives... are useful not only as an aid in interpreting the quantitative findings, but they also provide a close-in perspective on mechanisms...\". This is the analysis of the interviews. The rule says \"coding their own interviews or field notes does not count\" for `document_or_content_analysis`. So it's definitely just `qualitative_interviews`.\n\n    *   One more check on `descriptive_quantitative`. They have Table 2 (percentages). But they have regressions (Table 1, 3). Rule: \"it is never recorded together with another quantitative method\". So `descriptive_quantitative` is out.\n\n    *   One more check on `panel_fixed_effects`. They have longitudinal data, but they don't use a fixed-effects model (which requires multiple observations per unit on the dependent variable). They have one adult outcome measure. So it's `observational_regression`.\n\n    *   Final JSON structure check.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to identify the research methods used in the provided sociology article (\"KEY PAPER\") and determine if a causal claim is made.\n\n    *   *Quantitative Data:*\n        *   The authors mention: \"In this article, we first examine the quantitative data to determine whether factors such as marital attachment or job stability are associated with female as well as male desistance from criminal activity.\"\n        *   They use \"regression of adult measures of criminal involvement... on first-wave (adolescent) and second-wave (adult) social control variables.\"\n        *   Table 1 shows \"Adult Self-Report of Criminal Involvement Regressed on Adolescent and Adult Variables.\"\n        *   Table 3 shows \"Adult Self-Report of Criminal Involvement Regressed on Adolescent and Adult Variables\" using a \"complete package\" variable.\n        *   They mention \"logistic regression analysis (not shown here)\" for non-response bias, but the rules say \"Do not record methods... results said to be 'not shown'\". However, the main results in Table 1 and 3 are regressions.\n        *   The data is from a follow-up study (longitudinal), but the regressions are on adult outcomes using adult and adolescent predictors. This fits `observational_regression`.\n        *   They also use chi-square tests and percentages (Table 2), but since they use regression, `descriptive_quantitative` is not recorded (Rule 4/5: \"it is never recorded together with another quantitative method\").\n\n    *   *Qualitative Data:*\n        *   The authors mention: \"We then turn to the relatively unstructured life history narratives we elicited from respondents during the follow-up.\"\n        *   \"We elicited open-ended life history narratives from 97 women and 83 men in the sample.\"\n        *   They analyze these narratives to develop a theory of cognitive transformation.\n        *   This fits `qualitative_interviews` (open-ended, semi-structured, life history narratives).\n        *   They also mention \"Independent raters evaluated and coded each narrative as to the dominance of particular hooks for change... we offer the results of these counts (by gender)\". This is a form of content analysis, but the primary method for the narratives is the interviews themselves. However, the coding of narratives to produce counts is a quantitative step. Wait, the rule for `document_or_content_analysis` says \"without quantitative analysis\". Since they produced counts/percentages from the coding, it's more like a quantitative analysis of qualitative data. But the core method is the interviews. Let's check the labels. `qualitative_interviews` fits best.\n\n    *   *Other Methods:*\n        *   Network analysis? They mention a \"strong social network emphasis\" in the original design, but they don't present network analysis results (like centrality or tie measures) in this paper.\n        *   Ethnography? No.\n        *   Computational text analysis? No.\n\n    *   *Causal Claim:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"A potential limitation of this important body of work is that the sample... was composed entirely of white male offenders... Thus it is not clear whether the findings described (or the theory that derives from them) effectively capture the experiences of female or minority delinquents...\" (Talking about other work).\n        *   \"The first two questions are relatively straightforward and can be addressed using quantitative data... predictors of desistance are assessed by regressing...\" (Predictors $\\neq$ causal).\n        *   \"We conclude that the traditional respectability package appears to have had a beneﬁcial effect for a subset of our respondents...\" (Effect $\\neq$ causal unless design).\n        *   \"Our provisional theory centers on the cognitive shifts that frequently occur as an integral part of the desistance process.\"\n        *   \"We argue that these elements will serve well as catalysts for lasting change...\"\n        *   \"We believe our research contributes to these traditions as well...\"\n        *   Looking for \"identify the effect\", \"estimate the effect\", \"test the effect\" in the context of the specific designs (experiment, DiD, IV, RD).\n        *   The paper uses observational regression. It does not use an experiment, DiD, IV, or RD.\n        *   Does it use the word \"cause\" or \"causal\" about its *own* findings?\n        *   Scanning... \"initial causes of female delinquency\" (talking about literature). \"the causes of inequality\" (not here).\n        *   The authors use words like \"associated with\", \"predictive of\", \"influence\", \"effect\", \"catalysts\".\n        *   Example: \"the traditional respectability package appears to have had a beneﬁcial effect\". This is not \"causal\" or \"cause\".\n        *   Example: \"the effects of the bonding measures are all in the direction predicted\".\n        *   I don't see the word \"cause\" or \"causal\" used to describe their own results.\n        *   I don't see a design-based claim (experiment, DiD, IV, RD).\n        *   Therefore, `causal_claim` = 0.\n\n    *   Method 1: `observational_regression`. Quote: \"Adult Self-Report of Criminal Involvement Regressed on Adolescent and Adult Variables\" (from Table 1 title) or \"predictors of desistance are assessed by regressing these adult measures of criminal involvement... on first-wave (adolescent) and second-wave (adult) social control variables\".\n    *   Method 2: `qualitative_interviews`. Quote: \"We elicited open-ended life history narratives from 97 women and 83 men in the sample.\"\n\n    *   *Observational Regression:* The paper uses OLS/Logistic regression on non-experimental data.\n    *   *Qualitative Interviews:* The paper uses open-ended life history narratives.\n    *   *Causal Claim:* No \"cause/causal\" words for their own results. No design-based claim.\n\n    *   `methods`:\n        1.  `observational_regression`: \"predictors of desistance are assessed by regressing these adult measures of criminal involvement—collected in the second wave—on first-wave (adolescent) and second-wave (adult) social control variables\"\n        2.  `qualitative_interviews`: \"We elicited open-ended life history narratives from 97 women and 83 men in the sample.\"\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Wait, did they use `panel_fixed_effects`? They have two waves (1982 and 1995). But they are regressing adult outcomes on a mix of adolescent and adult predictors. They are not using fixed effects for the units to control for time-invariant heterogeneity. It's a standard regression.\n    *   Did they use `document_or_content_analysis`? They coded the narratives. \"Independent raters evaluated and coded each narrative as to the dominance of particular hooks for change contained within them, and we offer the results of these counts (by gender)\". This is quantitative analysis of the interviews. The rule for `document_or_content_analysis` says \"without quantitative analysis\". So this doesn't fit. The interviews themselves are the method.\n    *   Is `observational_regression` the most important? The paper presents both, but the theory is developed from the qualitative data. However, the quantitative results are presented first and used as a \"structural backdrop\". Usually, the quantitative part is seen as the primary empirical test in these types of papers, but the authors say \"It is primarily through our analyses of these narratives that we developed a somewhat different perspective on desistance.\" I'll put regression first as it's the standard \"main\" result in sociology, or interviews first since the theory comes from it. Actually, the prompt says \"When one method is clearly the most important, put it first.\" The authors emphasize the qualitative narratives as the source of their theory. Let's re-read. \"In this article, we first examine the quantitative data... We then turn to the relatively unstructured life history narratives... It is primarily through our analyses of these narratives that we developed a somewhat different perspective on desistance.\" I'll put `observational_regression` first as it's the first presented and provides the \"empirical backdrop\".\n\n    *   Check for \"cause\" again.\n        *   \"initial causes of female delinquency\" -> literature.\n        *   \"the causes of inequality\" -> not present.\n        *   \"causal\" -> not present in relation to their results.\n        *   \"identify the effect\" -> \"identify the effect of X by means of an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\" They don't use these designs.\n\n    *   Final check on labels:\n        *   `observational_regression` - Yes.\n        *   `qualitative_interviews` - Yes.\n\n    *   Wait, one more check on `document_or_content_analysis`. They read and interpreted the narratives. \"The narratives... are useful not only as an aid in interpreting the quantitative findings, but they also provide a close-in perspective on mechanisms...\". This is the analysis of the interviews. The rule says \"coding their own interviews or field notes does not count\" for `document_or_content_analysis`. So it's definitely just `qualitative_interviews`.\n\n    *   One more check on `descriptive_quantitative`. They have Table 2 (percentages). But they have regressions (Table 1, 3). Rule: \"it is never recorded together with another quantitative method\". So `descriptive_quantitative` is out.\n\n    *   One more check on `panel_fixed_effects`. They have longitudinal data, but they don't use a fixed-effects model (which requires multiple observations per unit on the dependent variable). They have one adult outcome measure. So it's `observational_regression`.\n\n    *   Final JSON structure check.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 49589,
+   "completion_tokens": 2394,
+   "total_tokens": 51983,
+   "cost": 0.00829227,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00829227,
+    "upstream_inference_prompt_cost": 0.00733467,
+    "upstream_inference_completions_cost": 0.0009576
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2202,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

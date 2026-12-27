@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0003122419877135",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "93af44fb69aa2b341b64c0336decf2f3708a1bd0cfee5af2b19e0f9a8cd38fe5",
+ "sent_at_utc": "2026-12-27T17:50:59+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798393812-OmKqlZCWgG12yc5XPoxt",
+  "object": "chat.completion",
+  "created": 1798393812,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"computational_text_analysis\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We demonstrate the utility of a new methodological tool, neural-network word embedding models, for large-scale text analysis, revealing how these models produce richer insights into cultural associations and categories than possible with prior methods.\"\n  },\n  {\n    \"label\": \"cluster_or_dimension_analysis\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Using principal components analysis, we find that the dimension capturing the most possible variance in the space explains only 3.65% of its variance.\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"The paper also uses a survey for validation, but since it only reports descriptive results (means and correlations) and other quantitative methods are present, it is not listed per the rules for descriptive_quantitative.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and causal claims of the provided sociology article (\"The Geometry of Culture: Analyzing Meaning through Word Embeddings\").\n\n    *   *Method 1: Word Embeddings.* The authors use neural-network word embedding models (Word2vec, GloVe, fastText) to analyze text. They project words onto \"cultural dimensions\" (gender, class, race) created by averaging antonym pairs.\n    *   *Method 2: Survey.* They conducted a survey of 398 respondents on Amazon Mechanical Turk to rate items on scales of gender, race, and class to validate the word embedding results.\n    *   *Method 3: Longitudinal/Comparative Analysis.* They use Google Ngrams to look at changes over the 20th century (longitudinal) and compare US vs. UK texts (comparative).\n    *   *Method 4: Statistical Validation.* They use Pearson's correlation to compare survey results with embedding projections. They use bootstrapping and subsampling for confidence intervals.\n\n    *   *computational_text_analysis*: Yes. Word embeddings are clearly algorithms to measure/classify text. Quote: \"We demonstrate the utility of a new methodological tool, neural-network word embedding models, for large-scale text analysis...\"\n    *   *descriptive_quantitative*: The survey results are reported as means, and they use correlations. However, the rule says \"never list it together with another quantitative method.\" Since `computational_text_analysis` is a quantitative method, I should check if the survey is a separate method or just part of the validation. The survey produces results (means, correlations) used in the main text. But the primary method is computational text analysis. Wait, is a survey an \"experiment\"? No. Is it \"observational_regression\"? No. Is it \"descriptive_quantitative\"? Yes, they report means and correlations. But the rule says \"never list it together with another quantitative method.\" Let's re-read. \"descriptive_quantitative: counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\". In this paper, they report correlations (Pearson's). Correlations are often grouped with descriptive stats or observational regression. However, they don't do a \"regression\" in the traditional $Y = \\beta X + \\epsilon$ sense (though they mention a linear model in a footnote as something they *could* do but didn't).\n    *   *Wait*, let's look at the survey again. They calculate weighted means. They calculate Pearson correlations. This is quantitative. Is it `observational_regression`? No. Is it `descriptive_quantitative`? If they report *no* other quantitative methods, yes. But they use `computational_text_analysis`.\n    *   *Wait*, the rule for `descriptive_quantitative` says: \"never list it together with another quantitative method\". This means if I list `computational_text_analysis`, I cannot list `descriptive_quantitative`.\n    *   *Is there any other method?*\n        *   `observational_regression`: No.\n        *   `panel_fixed_effects`: No.\n        *   `difference_in_differences`: No.\n        *   `instrumental_variable`: No.\n        *   `regression_discontinuity`: No.\n        *   `experiment`: No.\n        *   `network_analysis`: No.\n        *   `cluster_or_dimension_analysis`: They talk about dimensions, but they *create* them via vector subtraction (linear algebra), not via a statistical algorithm like PCA or Factor Analysis to *find* the dimensions (though they mention PCA once to show variance, it's not the primary method for the results).\n        *   `simulation`: No.\n        *   `qualitative_interviews`: No.\n        *   `ethnography`: No.\n        *   `document_or_content_analysis`: They use computational methods, not manual interpretive reading.\n\n    *   *Decision on Methods:* The primary method is `computational_text_analysis`. The survey is used for validation. Since I can't list `descriptive_quantitative` with another quantitative method, and the survey doesn't fit the other labels, I only list `computational_text_analysis`.\n\n    *   *Causal Claim Check:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify the effect\", \"estimate the impact\", \"test the effect\" using specific designs (Exp, DiD, IV, RD).\n    *   *Scanning text:*\n        *   \"the causes of inequality\" (Not their finding).\n        *   \"the causes of...\" (General).\n        *   \"the impact of 'big data'\" (General).\n        *   \"identify subtle differences\" (Not causal).\n        *   \"investigate how cultural associations shift\" (Not causal).\n        *   \"determine whether 'opera' is considered more masculine...\" (Not causal).\n        *   \"identify the connotation\" (Not causal).\n        *   \"demonstrate the utility\" (Not causal).\n    *   *Result:* No stated causal claims and no causal designs used.\n\n    *   `methods`: `[{\"label\": \"computational_text_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We demonstrate the utility of a new methodological tool, neural-network word embedding models, for large-scale text analysis, revealing how these models produce richer insights into cultural associations and categories than possible with prior methods.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did they use `cluster_or_dimension_analysis`? They mention using PCA to find that the first component explains 3.65% of variance. \"Using principal components analysis, we find that the dimension capturing the most possible variance in the space explains only 3.65% of its variance.\" This is a result reported in the main text. PCA is a dimension analysis.\n    *   Should I list both? \"if the groups or dimensions are then used in a regression, list both\". They didn't use the PCA results in a regression. They used them to argue that the space is high-dimensional.\n    *   Is the \"cultural dimension\" (man-woman) a `cluster_or_dimension_analysis`? No, that's a manual construction via vector arithmetic, not an algorithmic discovery of a latent dimension from the data (like PCA or Factor Analysis).\n    *   So, `computational_text_analysis` is the main one. `cluster_or_dimension_analysis` (PCA) is used for a specific result about variance. I will include it.\n\n    *   Wait, let's re-read the PCA part. \"Using principal components analysis, we find that the dimension capturing the most possible variance in the space explains only 3.65% of its variance.\" This is a quantitative result.\n    *   Let's check the survey again. Is a survey a method? Yes. If it's not an experiment, it's either `observational_regression` (no), `descriptive_quantitative` (yes, but can't be with others), or `other`.\n    *   Actually, the survey is a data collection method. The *analysis* of that survey is descriptive (means, correlations).\n    *   If I list `computational_text_analysis` and `cluster_or_dimension_analysis`, I cannot list `descriptive_quantitative`.\n    *   Is there an \"other\" for surveys? The prompt says \"Use only the labels below. If a method fits none of them, use other and name it.\"\n    *   However, the survey is used to *validate* the computational method. The core results of the paper (historical change, cross-national comparison) rely solely on the word embeddings.\n    *   Let's stick to `computational_text_analysis` and `cluster_or_dimension_analysis`.\n\n    *   Wait, looking at the `cluster_or_dimension_analysis` definition: \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis, including when it is used to build or check a measure\". The PCA was used to check the dimensionality of the space. This fits.\n\n    *   One more check on Causal Claims:\n        *   \"the success of these high-dimensional models motivates a move towards...\" (Not causal).\n        *   \"demonstrate the utility\" (Not causal).\n        *   \"identify subtle differences\" (Not causal).\n        *   \"trace out patterns of macro-cultural change\" (Not causal).\n        *   \"determine how these dimensions are positioned\" (Not causal).\n        *   No mentions of \"cause\", \"causal\", \"effect of X on Y\" (in a design sense).\n\n    *   Final Method list:\n        1. `computational_text_analysis` (Main)\n        2. `cluster_or_dimension_analysis` (PCA)\n\n    *   Wait, is the survey a separate method? The authors \"conducted a survey\". This is a distinct empirical activity. If I can't use `descriptive_quantitative`, I could use `other: survey`. But usually, in these classifications, if the survey is just for validation and the results are descriptive, it's subsumed or ignored if other quantitative methods are present. Let's check the rules: \"Report every method the key paper itself uses to produce results reported in its main text.\" The survey results (Table 2, Table 3) are definitely reported in the main text.\n    *   If I use `other: survey`, is that better? The labels provided are quite specific. `descriptive_quantitative` is specifically for when *no other* quantitative methods are used.\n    *   Let's look at `observational_regression`. Correlation is often seen as the simplest form of regression. But usually, it's not.\n    *   Let's use `computational_text_analysis` and `cluster_or_dimension_analysis`. I will omit the survey as it's descriptive and the rule forbids `descriptive_quantitative` alongside others.\n\n    *   Wait, I should double check the PCA quote. \"Using principal components analysis, we find that the dimension capturing the most possible variance in the space explains only 3.65% of its variance.\" This is a result.\n\n    *   Final check on causal: \"The findings presented here demonstrate the broad utility...\" \"revealing how these models produce richer insights...\" \"demonstrate applications...\" No causal claims.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and causal claims of the provided sociology article (\"The Geometry of Culture: Analyzing Meaning through Word Embeddings\").\n\n    *   *Method 1: Word Embeddings.* The authors use neural-network word embedding models (Word2vec, GloVe, fastText) to analyze text. They project words onto \"cultural dimensions\" (gender, class, race) created by averaging antonym pairs.\n    *   *Method 2: Survey.* They conducted a survey of 398 respondents on Amazon Mechanical Turk to rate items on scales of gender, race, and class to validate the word embedding results.\n    *   *Method 3: Longitudinal/Comparative Analysis.* They use Google Ngrams to look at changes over the 20th century (longitudinal) and compare US vs. UK texts (comparative).\n    *   *Method 4: Statistical Validation.* They use Pearson's correlation to compare survey results with embedding projections. They use bootstrapping and subsampling for confidence intervals.\n\n    *   *computational_text_analysis*: Yes. Word embeddings are clearly algorithms to measure/classify text. Quote: \"We demonstrate the utility of a new methodological tool, neural-network word embedding models, for large-scale text analysis...\"\n    *   *descriptive_quantitative*: The survey results are reported as means, and they use correlations. However, the rule says \"never list it together with another quantitative method.\" Since `computational_text_analysis` is a quantitative method, I should check if the survey is a separate method or just part of the validation. The survey produces results (means, correlations) used in the main text. But the primary method is computational text analysis. Wait, is a survey an \"experiment\"? No. Is it \"observational_regression\"? No. Is it \"descriptive_quantitative\"? Yes, they report means and correlations. But the rule says \"never list it together with another quantitative method.\" Let's re-read. \"descriptive_quantitative: counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\". In this paper, they report correlations (Pearson's). Correlations are often grouped with descriptive stats or observational regression. However, they don't do a \"regression\" in the traditional $Y = \\beta X + \\epsilon$ sense (though they mention a linear model in a footnote as something they *could* do but didn't).\n    *   *Wait*, let's look at the survey again. They calculate weighted means. They calculate Pearson correlations. This is quantitative. Is it `observational_regression`? No. Is it `descriptive_quantitative`? If they report *no* other quantitative methods, yes. But they use `computational_text_analysis`.\n    *   *Wait*, the rule for `descriptive_quantitative` says: \"never list it together with another quantitative method\". This means if I list `computational_text_analysis`, I cannot list `descriptive_quantitative`.\n    *   *Is there any other method?*\n        *   `observational_regression`: No.\n        *   `panel_fixed_effects`: No.\n        *   `difference_in_differences`: No.\n        *   `instrumental_variable`: No.\n        *   `regression_discontinuity`: No.\n        *   `experiment`: No.\n        *   `network_analysis`: No.\n        *   `cluster_or_dimension_analysis`: They talk about dimensions, but they *create* them via vector subtraction (linear algebra), not via a statistical algorithm like PCA or Factor Analysis to *find* the dimensions (though they mention PCA once to show variance, it's not the primary method for the results).\n        *   `simulation`: No.\n        *   `qualitative_interviews`: No.\n        *   `ethnography`: No.\n        *   `document_or_content_analysis`: They use computational methods, not manual interpretive reading.\n\n    *   *Decision on Methods:* The primary method is `computational_text_analysis`. The survey is used for validation. Since I can't list `descriptive_quantitative` with another quantitative method, and the survey doesn't fit the other labels, I only list `computational_text_analysis`.\n\n    *   *Causal Claim Check:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify the effect\", \"estimate the impact\", \"test the effect\" using specific designs (Exp, DiD, IV, RD).\n    *   *Scanning text:*\n        *   \"the causes of inequality\" (Not their finding).\n        *   \"the causes of...\" (General).\n        *   \"the impact of 'big data'\" (General).\n        *   \"identify subtle differences\" (Not causal).\n        *   \"investigate how cultural associations shift\" (Not causal).\n        *   \"determine whether 'opera' is considered more masculine...\" (Not causal).\n        *   \"identify the connotation\" (Not causal).\n        *   \"demonstrate the utility\" (Not causal).\n    *   *Result:* No stated causal claims and no causal designs used.\n\n    *   `methods`: `[{\"label\": \"computational_text_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We demonstrate the utility of a new methodological tool, neural-network word embedding models, for large-scale text analysis, revealing how these models produce richer insights into cultural associations and categories than possible with prior methods.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did they use `cluster_or_dimension_analysis`? They mention using PCA to find that the first component explains 3.65% of variance. \"Using principal components analysis, we find that the dimension capturing the most possible variance in the space explains only 3.65% of its variance.\" This is a result reported in the main text. PCA is a dimension analysis.\n    *   Should I list both? \"if the groups or dimensions are then used in a regression, list both\". They didn't use the PCA results in a regression. They used them to argue that the space is high-dimensional.\n    *   Is the \"cultural dimension\" (man-woman) a `cluster_or_dimension_analysis`? No, that's a manual construction via vector arithmetic, not an algorithmic discovery of a latent dimension from the data (like PCA or Factor Analysis).\n    *   So, `computational_text_analysis` is the main one. `cluster_or_dimension_analysis` (PCA) is used for a specific result about variance. I will include it.\n\n    *   Wait, let's re-read the PCA part. \"Using principal components analysis, we find that the dimension capturing the most possible variance in the space explains only 3.65% of its variance.\" This is a quantitative result.\n    *   Let's check the survey again. Is a survey a method? Yes. If it's not an experiment, it's either `observational_regression` (no), `descriptive_quantitative` (yes, but can't be with others), or `other`.\n    *   Actually, the survey is a data collection method. The *analysis* of that survey is descriptive (means, correlations).\n    *   If I list `computational_text_analysis` and `cluster_or_dimension_analysis`, I cannot list `descriptive_quantitative`.\n    *   Is there an \"other\" for surveys? The prompt says \"Use only the labels below. If a method fits none of them, use other and name it.\"\n    *   However, the survey is used to *validate* the computational method. The core results of the paper (historical change, cross-national comparison) rely solely on the word embeddings.\n    *   Let's stick to `computational_text_analysis` and `cluster_or_dimension_analysis`.\n\n    *   Wait, looking at the `cluster_or_dimension_analysis` definition: \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis, including when it is used to build or check a measure\". The PCA was used to check the dimensionality of the space. This fits.\n\n    *   One more check on Causal Claims:\n        *   \"the success of these high-dimensional models motivates a move towards...\" (Not causal).\n        *   \"demonstrate the utility\" (Not causal).\n        *   \"identify subtle differences\" (Not causal).\n        *   \"trace out patterns of macro-cultural change\" (Not causal).\n        *   \"determine how these dimensions are positioned\" (Not causal).\n        *   No mentions of \"cause\", \"causal\", \"effect of X on Y\" (in a design sense).\n\n    *   Final Method list:\n        1. `computational_text_analysis` (Main)\n        2. `cluster_or_dimension_analysis` (PCA)\n\n    *   Wait, is the survey a separate method? The authors \"conducted a survey\". This is a distinct empirical activity. If I can't use `descriptive_quantitative`, I could use `other: survey`. But usually, in these classifications, if the survey is just for validation and the results are descriptive, it's subsumed or ignored if other quantitative methods are present. Let's check the rules: \"Report every method the key paper itself uses to produce results reported in its main text.\" The survey results (Table 2, Table 3) are definitely reported in the main text.\n    *   If I use `other: survey`, is that better? The labels provided are quite specific. `descriptive_quantitative` is specifically for when *no other* quantitative methods are used.\n    *   Let's look at `observational_regression`. Correlation is often seen as the simplest form of regression. But usually, it's not.\n    *   Let's use `computational_text_analysis` and `cluster_or_dimension_analysis`. I will omit the survey as it's descriptive and the rule forbids `descriptive_quantitative` alongside others.\n\n    *   Wait, I should double check the PCA quote. \"Using principal components analysis, we find that the dimension capturing the most possible variance in the space explains only 3.65% of its variance.\" This is a result.\n\n    *   Final check on causal: \"The findings presented here demonstrate the broad utility...\" \"revealing how these models produce richer insights...\" \"demonstrate applications...\" No causal claims.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 29749,
+   "completion_tokens": 2589,
+   "total_tokens": 32338,
+   "cost": 0.00282531,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 29696,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00282531,
+    "upstream_inference_prompt_cost": 0.00178971,
+    "upstream_inference_completions_cost": 0.0010356
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2353,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

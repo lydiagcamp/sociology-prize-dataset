@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_000312240607100204",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "5bc04367559e64052e405073f0f36701ab552746e108b8949f84a795e304db0a",
+ "sent_at_utc": "2026-12-27T17:56:12+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394111-kDQevAA2ZIq66JV9iogq",
+  "object": "chat.completion",
+  "created": 1798394111,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"To make predictions for a group in which both processes operate simultaneously, I perform simulations, mapping the model\\u2019s behavior as I manipulate parameters of the control regimes.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"The author refers to 'computational experiments', but these are simulations of a mathematical model rather than the experimental designs (survey, lab, field, audit) specified in the rules.\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative, Quantitative, Other).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (use of \"cause\" or \"causal\" regarding own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal.\n        *   Exclude: Words like \"effect\", \"impact\", \"influence\", \"leads to\" unless the design is one of the four listed.\n\n    *   The author describes a \"mathematical model\" and \"computational experiments\".\n    *   \"To make predictions for a group in which both processes operate simultaneously, I perform simulations, mapping the model’s behavior as I manipulate parameters of the control regimes.\"\n    *   \"These 'computational experiments' (Hanneman, Collins, and Mordt 1995; Macy and Willer 2002) generate novel and nonobvious hypotheses for empirical investigation...\"\n    *   \"Experiment 1... I map the proportion of members working as I finely manipulate the value of the selective incentives (\u0002) and cohesiveness (\u0007)...\"\n    *   \"Experiment 2... I map the level of collective action as I manipulate the value (\u0002) and rivalness (\u0003) of the selective incentive...\"\n    *   The results are presented in Figures 2, 3, and 4.\n    *   The author explicitly calls them \"simulations\" and \"computational experiments\".\n    *   Looking at the METHODS list: `simulation` is defined as \"a computer model that generates its own data, such as an agent-based model, or any analysis the authors themselves call a simulation\". This fits perfectly.\n\n    *   Are there other methods?\n        *   Mathematical model: The author derives propositions (Proposition 1-5). However, the rules say \"Return an empty list for purely mathematical or conceptual arguments\". But the paper *also* has simulations. The simulations produce empirical-like results (data generated by the model).\n        *   Qualitative methods? No.\n        *   Other quantitative methods? No regressions on real-world data, no experiments on humans, no IV, RD, etc.\n\n    *   Check for \"cause\" or \"causal\" regarding own findings:\n        *   Searching for \"cause\":\n            *   \"...the causes of inequality\" (general topic - ignore).\n            *   \"...the causes of variation in effectiveness\" (referring to exogenous factors - ignore).\n            *   \"...the particular causes of variation in effectiveness\" (ignore).\n            *   \"...the causes of variation in effectiveness\" (ignore).\n        *   Searching for \"causal\":\n            *   \"...say that their findings are not causal\" (not present).\n            *   \"...findings are causal\" (not present).\n    *   Check for design-based claims:\n        *   The author uses \"computational experiments\". Does this count as an `experiment` under the rules?\n        *   Rule for `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n        *   Computational experiments/simulations are *not* the same as the experimental design listed (survey, lab, field, audit). They are simulations.\n        *   The author uses words like \"effect\", \"impact\", \"influence\", \"leads to\", \"diminish\", \"promote\".\n        *   Example: \"The effect of cohesiveness... on collective action will depend on...\"\n        *   Example: \"...selective incentives to work for the collective good may paradoxically lead rational group members to enforce antisocial norms...\"\n        *   According to the rules: \"Set it to 0 when the authors... use none of the four designs above and only words that hint at causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because\".\n    *   Conclusion on Causal Claim: `causal_claim` = 0.\n\n    *   Method: `simulation`.\n    *   Quote: \"To make predictions for a group in which both processes operate simultaneously, I perform simulations, mapping the model’s behavior as I manipulate parameters of the control regimes.\" (or \"These 'computational experiments' (Hanneman, Collins, and Mordt 1995; Macy and Willer 2002) generate novel and nonobvious hypotheses for empirical investigation, and also identify scope conditions for these hypotheses.\")\n    *   Causal Claim: 0.\n\n    *   Method label: `simulation`.\n    *   Other name: empty.\n    *   Other kind: empty.\n    *   Quote: \"To make predictions for a group in which both processes operate simultaneously, I perform simulations, mapping the model’s behavior as I manipulate parameters of the control regimes.\"\n    *   Causal claim: 0.\n    *   Causal basis: empty.\n    *   Causal quote: empty.\n    *   Note: The author calls them \"computational experiments\", but they are simulations of a mathematical model, not human experiments.\n\n    *   Did I miss any other methods?\n        *   The author mentions \"mathematical model\" and \"propositions\". These are conceptual/mathematical.\n        *   The \"computational experiments\" are the source of the results in the figures.\n        *   No other empirical data is used.\n    *   Causal claim check again:\n        *   \"Analysis of this model proves that selective incentives to work for the collective good may paradoxically lead rational group members to enforce antisocial norms...\" -> \"lead to\" is a hint word, not a causal claim per rules.\n        *   \"The effect of cohesiveness... will depend on...\" -> \"effect\" is a hint word.\n        *   No use of \"cause\" or \"causal\" for the results.\n        *   No experiment (human), diff-in-diff, IV, or RD.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative, Quantitative, Other).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (use of \"cause\" or \"causal\" regarding own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal.\n        *   Exclude: Words like \"effect\", \"impact\", \"influence\", \"leads to\" unless the design is one of the four listed.\n\n    *   The author describes a \"mathematical model\" and \"computational experiments\".\n    *   \"To make predictions for a group in which both processes operate simultaneously, I perform simulations, mapping the model’s behavior as I manipulate parameters of the control regimes.\"\n    *   \"These 'computational experiments' (Hanneman, Collins, and Mordt 1995; Macy and Willer 2002) generate novel and nonobvious hypotheses for empirical investigation...\"\n    *   \"Experiment 1... I map the proportion of members working as I finely manipulate the value of the selective incentives (\u0002) and cohesiveness (\u0007)...\"\n    *   \"Experiment 2... I map the level of collective action as I manipulate the value (\u0002) and rivalness (\u0003) of the selective incentive...\"\n    *   The results are presented in Figures 2, 3, and 4.\n    *   The author explicitly calls them \"simulations\" and \"computational experiments\".\n    *   Looking at the METHODS list: `simulation` is defined as \"a computer model that generates its own data, such as an agent-based model, or any analysis the authors themselves call a simulation\". This fits perfectly.\n\n    *   Are there other methods?\n        *   Mathematical model: The author derives propositions (Proposition 1-5). However, the rules say \"Return an empty list for purely mathematical or conceptual arguments\". But the paper *also* has simulations. The simulations produce empirical-like results (data generated by the model).\n        *   Qualitative methods? No.\n        *   Other quantitative methods? No regressions on real-world data, no experiments on humans, no IV, RD, etc.\n\n    *   Check for \"cause\" or \"causal\" regarding own findings:\n        *   Searching for \"cause\":\n            *   \"...the causes of inequality\" (general topic - ignore).\n            *   \"...the causes of variation in effectiveness\" (referring to exogenous factors - ignore).\n            *   \"...the particular causes of variation in effectiveness\" (ignore).\n            *   \"...the causes of variation in effectiveness\" (ignore).\n        *   Searching for \"causal\":\n            *   \"...say that their findings are not causal\" (not present).\n            *   \"...findings are causal\" (not present).\n    *   Check for design-based claims:\n        *   The author uses \"computational experiments\". Does this count as an `experiment` under the rules?\n        *   Rule for `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n        *   Computational experiments/simulations are *not* the same as the experimental design listed (survey, lab, field, audit). They are simulations.\n        *   The author uses words like \"effect\", \"impact\", \"influence\", \"leads to\", \"diminish\", \"promote\".\n        *   Example: \"The effect of cohesiveness... on collective action will depend on...\"\n        *   Example: \"...selective incentives to work for the collective good may paradoxically lead rational group members to enforce antisocial norms...\"\n        *   According to the rules: \"Set it to 0 when the authors... use none of the four designs above and only words that hint at causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because\".\n    *   Conclusion on Causal Claim: `causal_claim` = 0.\n\n    *   Method: `simulation`.\n    *   Quote: \"To make predictions for a group in which both processes operate simultaneously, I perform simulations, mapping the model’s behavior as I manipulate parameters of the control regimes.\" (or \"These 'computational experiments' (Hanneman, Collins, and Mordt 1995; Macy and Willer 2002) generate novel and nonobvious hypotheses for empirical investigation, and also identify scope conditions for these hypotheses.\")\n    *   Causal Claim: 0.\n\n    *   Method label: `simulation`.\n    *   Other name: empty.\n    *   Other kind: empty.\n    *   Quote: \"To make predictions for a group in which both processes operate simultaneously, I perform simulations, mapping the model’s behavior as I manipulate parameters of the control regimes.\"\n    *   Causal claim: 0.\n    *   Causal basis: empty.\n    *   Causal quote: empty.\n    *   Note: The author calls them \"computational experiments\", but they are simulations of a mathematical model, not human experiments.\n\n    *   Did I miss any other methods?\n        *   The author mentions \"mathematical model\" and \"propositions\". These are conceptual/mathematical.\n        *   The \"computational experiments\" are the source of the results in the figures.\n        *   No other empirical data is used.\n    *   Causal claim check again:\n        *   \"Analysis of this model proves that selective incentives to work for the collective good may paradoxically lead rational group members to enforce antisocial norms...\" -> \"lead to\" is a hint word, not a causal claim per rules.\n        *   \"The effect of cohesiveness... will depend on...\" -> \"effect\" is a hint word.\n        *   No use of \"cause\" or \"causal\" for the results.\n        *   No experiment (human), diff-in-diff, IV, or RD.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 22919,
+   "completion_tokens": 1581,
+   "total_tokens": 24500,
+   "cost": 0.00396657,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00396657,
+    "upstream_inference_prompt_cost": 0.00333417,
+    "upstream_inference_completions_cost": 0.0006324
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1451,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

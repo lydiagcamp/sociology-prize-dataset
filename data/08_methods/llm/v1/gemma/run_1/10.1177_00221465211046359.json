@@ -1,0 +1,169 @@
+{
+ "key": "10.1177_00221465211046359",
+ "promptbook": "v1",
+ "promptbook_sha256": "1b995f17ae5f378dc14ac73e8f6a66d1034e4e2bb5bad42215a34159844bfb86",
+ "text_sha256": "31e15bc6501d7717d0bf6f1d1d0c861e7c11ba5028dcbe88164cb94a4c284786",
+ "sent_at_utc": "2026-12-27T17:06:27+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "archival_qualitative",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798391148-jPp43ZJ7rBduGNF6KeUX",
+  "object": "chat.completion",
+  "created": 1798391148,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n  }\n], \"causal_claim\": 1, \"causal_basis\": \"stated\", \"causal_quote\": \"Through structural equation models of longitudinal data, our findings suggest that belief in the neutrality and fairness of legal institutions has salutary effects for mental health net of social and economic status and across individuals from a wide range of ethnic groups.\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Data:* Longitudinal data from the Greater Toronto Area (Wave 1 in 1999, Wave 2 in 2008).\n    *   *Analysis:*\n        *   \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n        *   \"we used a lagged dependent variable (LDV) approach.\"\n        *   \"Estimates for the SEM analysis were obtained through full-information maximum likelihood (FIML).\"\n        *   \"we conducted a binary logistic regression analysis predicting inclusion in the sample at Wave 2\" (This is for attrition analysis, but the prompt says \"Report every method the key paper itself uses to produce results reported in its main text.\" Attrition analysis is usually a check, but let's see if it's a main result. The prompt says \"Ignore methods that appear only in appendices, footnotes or robustness checks\". The attrition analysis results are in Appendix 3. So, ignore it).\n        *   \"Appendix 4 thus shows results from a series of ordinal logistic analyses predicting each legality belief in turn.\" (Appendix, so ignore).\n        *   \"Table 1 displays descriptive statistics...\" (Descriptive quantitative).\n        *   \"Table 2 shows all results from the structural equation model...\" (SEM is a form of regression on non-experimental data).\n\n    *   *Method Classification:*\n        *   SEM (Structural Equation Modeling) is a regression-based technique on non-experimental data. It fits under `observational_regression`.\n        *   The paper uses longitudinal data with a lagged dependent variable (LDV). Does this count as `panel_fixed_effects`? No, LDV is not the same as unit fixed effects. It's a way to control for baseline levels.\n        *   Descriptive statistics (Table 1) are presented. Are they a \"main result\"? The prompt says \"counts, percentages, trends or cross-tabulations are themselves a main result, not just background to a model\". Table 1 is descriptive statistics for all study variables. Usually, this is background. However, the authors discuss the sample's diversity. Let's look closer. The main results are the SEM paths. Table 1 is standard background. I will stick to `observational_regression`.\n        *   Wait, is SEM `observational_regression`? Yes, \"any regression on non-experimental data that is not one of the designs below\".\n\n    *   *Causal Claim Analysis:*\n        *   Search for \"cause\", \"effect\", \"impact\", \"identify\", \"estimate\".\n        *   Abstract: \"...belief in the neutrality and fairness of legal institutions has salutary effects for mental health...\"\n        *   Introduction: \"...investigate the influence of institutional legality beliefs on mental health.\"\n        *   Introduction: \"...we show that believing that legal institutions are fair can meaningfully improve mental health.\"\n        *   Analysis section: \"This model helps prevent endogeneity bias... LDV models will tend to yield more conservative estimates regarding the focal relationship...\" (This suggests a causal intent).\n        *   Results section: \"the coefficient for beliefs in legal fairness is –.11... This effect size is surpassed... beliefs in legal fairness have an effect that is 57% of the size of the effect of Wave 1 depression on Wave 2 depression.\"\n        *   Discussion: \"We demonstrate that belief in the neutrality and fairness of legal institutions has salutary associations for people’s mental health.\" (Wait, \"associations\" is used here).\n        *   Discussion: \"Our longitudinal findings provide empirical support for this theoretical model.\"\n        *   Discussion: \"We find that across individuals, belief in narratives about law’s fairness... offers salutary effects for well-being.\"\n        *   Discussion: \"This makes it difficult to rule out a reverse causal pathway... That we only see evidence that beliefs in legal fairness predict depression casts doubt on the possibility of a reverse causal pathway.\" (Explicitly discussing causality).\n        *   Conclusion: \"...belief in legal fairness could have a palliative function: beneficial for well-being in the short term but ultimately reinforcing the status quo.\"\n\n    *   *Causal Claim Decision:*\n        *   The authors use the word \"effects\" repeatedly (\"salutary effects for mental health\", \"beneficial effects for well-being\").\n        *   They explicitly discuss \"reverse causal pathway\" and \"endogeneity bias\".\n        *   They claim that believing in fairness \"can meaningfully improve mental health\".\n        *   Is it \"stated\" or \"design\"?\n            *   Stated: \"belief in the neutrality and fairness of legal institutions has salutary effects for mental health\" (Abstract).\n            *   Design: They use SEM with LDV. LDV is not one of the specific designs listed (experiment, DiD, IV, RD).\n        *   Therefore, `causal_claim` = 1, `causal_basis` = \"stated\".\n\n    *   `methods`:\n        *   `observational_regression`: \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"Through structural equation models of longitudinal data, our findings suggest that belief in the neutrality and fairness of legal institutions has salutary effects for mental health net of social and economic status and across individuals from a wide range of ethnic groups.\" (From the abstract).\n\n    *   Did I miss any methods?\n        *   SEM is the core.\n        *   LDV is part of the SEM specification.\n        *   FIML is the estimation method for SEM.\n        *   Descriptive stats are background.\n        *   Attrition analysis is in Appendix.\n        *   Ordinal logistic regression is in Appendix.\n    *   Is SEM `observational_regression`? Yes.\n    *   Is the causal claim \"stated\"? Yes, they use \"effects\" and \"improve mental health\".\n    *   Is the causal claim \"design\"? No, SEM/LDV is not on the list of design-based causal methods (Exp, DiD, IV, RD).\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"}]`\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"Through structural equation models of longitudinal data, our findings suggest that belief in the neutrality and fairness of legal institutions has salutary effects for mental health net of social and economic status and across individuals from a wide range of ethnic groups.\"\n    *   `note`: \"\"\n\n    *Self-Correction on \"descriptive_quantitative\":* Table 1 is just descriptive stats. The prompt says \"counts, percentages, trends or cross-tabulations are themselves a main result, not just background to a model\". Here, they are background to the SEM. So I will omit it.\n\n    *Self-Correction on \"panel_fixed_effects\":* They use longitudinal data (Wave 1 and Wave 2) and a lagged dependent variable. This is not the same as unit fixed effects (which requires multiple observations per unit to subtract out the mean). LDV is a control for the initial state. So it's not `panel_fixed_effects`.\n\n    *Final check on causal claim:*\n    \"Through structural equation models of longitudinal data, our findings suggest that belief in the neutrality and fairness of legal institutions has salutary effects for mental health...\" -> This is a stated causal claim.\n\n    Wait, let me check if they use \"identify\" or \"estimate the effect\" in a way that fits \"design\".\n    \"This model helps prevent endogeneity bias...\"\n    \"LDV models will tend to yield more conservative estimates regarding the focal relationship...\"\n    They are trying to address endogeneity, but the method (SEM/LDV) is not one of the four listed \"design\" methods (experiment, DiD, IV, RD). So it remains \"stated\".",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Data:* Longitudinal data from the Greater Toronto Area (Wave 1 in 1999, Wave 2 in 2008).\n    *   *Analysis:*\n        *   \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n        *   \"we used a lagged dependent variable (LDV) approach.\"\n        *   \"Estimates for the SEM analysis were obtained through full-information maximum likelihood (FIML).\"\n        *   \"we conducted a binary logistic regression analysis predicting inclusion in the sample at Wave 2\" (This is for attrition analysis, but the prompt says \"Report every method the key paper itself uses to produce results reported in its main text.\" Attrition analysis is usually a check, but let's see if it's a main result. The prompt says \"Ignore methods that appear only in appendices, footnotes or robustness checks\". The attrition analysis results are in Appendix 3. So, ignore it).\n        *   \"Appendix 4 thus shows results from a series of ordinal logistic analyses predicting each legality belief in turn.\" (Appendix, so ignore).\n        *   \"Table 1 displays descriptive statistics...\" (Descriptive quantitative).\n        *   \"Table 2 shows all results from the structural equation model...\" (SEM is a form of regression on non-experimental data).\n\n    *   *Method Classification:*\n        *   SEM (Structural Equation Modeling) is a regression-based technique on non-experimental data. It fits under `observational_regression`.\n        *   The paper uses longitudinal data with a lagged dependent variable (LDV). Does this count as `panel_fixed_effects`? No, LDV is not the same as unit fixed effects. It's a way to control for baseline levels.\n        *   Descriptive statistics (Table 1) are presented. Are they a \"main result\"? The prompt says \"counts, percentages, trends or cross-tabulations are themselves a main result, not just background to a model\". Table 1 is descriptive statistics for all study variables. Usually, this is background. However, the authors discuss the sample's diversity. Let's look closer. The main results are the SEM paths. Table 1 is standard background. I will stick to `observational_regression`.\n        *   Wait, is SEM `observational_regression`? Yes, \"any regression on non-experimental data that is not one of the designs below\".\n\n    *   *Causal Claim Analysis:*\n        *   Search for \"cause\", \"effect\", \"impact\", \"identify\", \"estimate\".\n        *   Abstract: \"...belief in the neutrality and fairness of legal institutions has salutary effects for mental health...\"\n        *   Introduction: \"...investigate the influence of institutional legality beliefs on mental health.\"\n        *   Introduction: \"...we show that believing that legal institutions are fair can meaningfully improve mental health.\"\n        *   Analysis section: \"This model helps prevent endogeneity bias... LDV models will tend to yield more conservative estimates regarding the focal relationship...\" (This suggests a causal intent).\n        *   Results section: \"the coefficient for beliefs in legal fairness is –.11... This effect size is surpassed... beliefs in legal fairness have an effect that is 57% of the size of the effect of Wave 1 depression on Wave 2 depression.\"\n        *   Discussion: \"We demonstrate that belief in the neutrality and fairness of legal institutions has salutary associations for people’s mental health.\" (Wait, \"associations\" is used here).\n        *   Discussion: \"Our longitudinal findings provide empirical support for this theoretical model.\"\n        *   Discussion: \"We find that across individuals, belief in narratives about law’s fairness... offers salutary effects for well-being.\"\n        *   Discussion: \"This makes it difficult to rule out a reverse causal pathway... That we only see evidence that beliefs in legal fairness predict depression casts doubt on the possibility of a reverse causal pathway.\" (Explicitly discussing causality).\n        *   Conclusion: \"...belief in legal fairness could have a palliative function: beneficial for well-being in the short term but ultimately reinforcing the status quo.\"\n\n    *   *Causal Claim Decision:*\n        *   The authors use the word \"effects\" repeatedly (\"salutary effects for mental health\", \"beneficial effects for well-being\").\n        *   They explicitly discuss \"reverse causal pathway\" and \"endogeneity bias\".\n        *   They claim that believing in fairness \"can meaningfully improve mental health\".\n        *   Is it \"stated\" or \"design\"?\n            *   Stated: \"belief in the neutrality and fairness of legal institutions has salutary effects for mental health\" (Abstract).\n            *   Design: They use SEM with LDV. LDV is not one of the specific designs listed (experiment, DiD, IV, RD).\n        *   Therefore, `causal_claim` = 1, `causal_basis` = \"stated\".\n\n    *   `methods`:\n        *   `observational_regression`: \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"Through structural equation models of longitudinal data, our findings suggest that belief in the neutrality and fairness of legal institutions has salutary effects for mental health net of social and economic status and across individuals from a wide range of ethnic groups.\" (From the abstract).\n\n    *   Did I miss any methods?\n        *   SEM is the core.\n        *   LDV is part of the SEM specification.\n        *   FIML is the estimation method for SEM.\n        *   Descriptive stats are background.\n        *   Attrition analysis is in Appendix.\n        *   Ordinal logistic regression is in Appendix.\n    *   Is SEM `observational_regression`? Yes.\n    *   Is the causal claim \"stated\"? Yes, they use \"effects\" and \"improve mental health\".\n    *   Is the causal claim \"design\"? No, SEM/LDV is not on the list of design-based causal methods (Exp, DiD, IV, RD).\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"}]`\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"Through structural equation models of longitudinal data, our findings suggest that belief in the neutrality and fairness of legal institutions has salutary effects for mental health net of social and economic status and across individuals from a wide range of ethnic groups.\"\n    *   `note`: \"\"\n\n    *Self-Correction on \"descriptive_quantitative\":* Table 1 is just descriptive stats. The prompt says \"counts, percentages, trends or cross-tabulations are themselves a main result, not just background to a model\". Here, they are background to the SEM. So I will omit it.\n\n    *Self-Correction on \"panel_fixed_effects\":* They use longitudinal data (Wave 1 and Wave 2) and a lagged dependent variable. This is not the same as unit fixed effects (which requires multiple observations per unit to subtract out the mean). LDV is a control for the initial state. So it's not `panel_fixed_effects`.\n\n    *Final check on causal claim:*\n    \"Through structural equation models of longitudinal data, our findings suggest that belief in the neutrality and fairness of legal institutions has salutary effects for mental health...\" -> This is a stated causal claim.\n\n    Wait, let me check if they use \"identify\" or \"estimate the effect\" in a way that fits \"design\".\n    \"This model helps prevent endogeneity bias...\"\n    \"LDV models will tend to yield more conservative estimates regarding the focal relationship...\"\n    They are trying to address endogeneity, but the method (SEM/LDV) is not one of the four listed \"design\" methods (experiment, DiD, IV, RD). So it remains \"stated\".",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18101,
+   "completion_tokens": 1924,
+   "total_tokens": 20025,
+   "cost": 0.00348475,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00348475,
+    "upstream_inference_prompt_cost": 0.00271515,
+    "upstream_inference_completions_cost": 0.0007696
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1786,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "key": "10.1016_j.ssresearch.2017.09.008",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "8b4b7e91cb01db50938b1e6f520c5e6488ac4750a2cd16a8fbad07cabfb0d316",
+ "sent_at_utc": "2026-12-27T18:05:59+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394696-6mT2WVMtkUvrdsbiM5bX",
+  "object": "chat.completion",
+  "created": 1798394696,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"I used ordered logistic regression in Stata to model changes in political attitudes.\"\n  },\n  {\n    \"label\": \"cluster_or_dimension_analysis\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Factor analysis supported the differentiation of three latent factors (see results in Table 1): ethno-national identification, nation-state chauvinism, and patriotism.\"\n  }\n],\n\"causal_claim\": 1,\n\"causal_basis\": \"stated\",\n\"causal_quote\": \"Notably, however, in the causal chain described in this article, the focal mechanisms come after the emergence of perceived national threats.\",\n\"note\": \"The author uses both ordered logistic regression and structural equation modeling, both of which fall under observational_regression.\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   Exclude appendices, footnotes, robustness checks, \"not shown\" results, or cited papers.\n        *   Go by what was done, not just the words used.\n        *   Start with the main method.\n        *   List all methods.\n        *   Use specific labels provided.\n        *   Empty list for theory papers.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if the authors claim their findings are causal.\n        *   `causal_basis`: \"design\" (if using experiment, diff-in-diff, IV, or RD) or \"stated\" (if using words like \"cause\" or \"causal\" for their own findings).\n        *   Exclude: cause/causal used for other papers, theory, or saying findings are *not* causal.\n        *   Exclude: words like \"effect\", \"impact\", \"influence\", \"explains\" unless the design is one of the four listed.\n\n    *   *Data Collection:* The author collected panel data from a representative sample of the Jewish majority in Israel at two time points (Wave 1: during the 2014 Gaza war; Wave 2: four months after).\n    *   *Analysis 1 (Descriptive):* Table 2 shows distributions (percentages, means, SDs) of variables across the two waves.\n    *   *Analysis 2 (Factor Analysis):* \"Factor analysis supported the differentiation of three latent factors (see results in Table 1): ethno-national identification, nation-state chauvinism, and patriotism.\" -> `cluster_or_dimension_analysis`.\n    *   *Analysis 3 (Regression):* \"I used ordered logistic regression in Stata to model changes in political attitudes.\" (Table 3). This is a regression on non-experimental data. It's not diff-in-diff (it's a change-score model on a single group, not comparing treated vs untreated), not IV, not RD. -> `observational_regression`.\n    *   *Analysis 4 (Structural Equation Modeling):* \"I estimated structural equation models (SEM) via STATA.\" (Fig 5 and Fig 6). SEM is listed under `observational_regression` (\"including... structural equation\").\n\n    *   *Method 1: cluster_or_dimension_analysis* (Factor analysis). Quote: \"Factor analysis supported the differentiation of three latent factors (see results in Table 1): ethno-national identification, nation-state chauvinism, and patriotism.\"\n    *   *Method 2: observational_regression* (Ordered logistic regression and SEM). Quote: \"I used ordered logistic regression in Stata to model changes in political attitudes.\" or \"I estimated structural equation models (SEM) via STATA.\"\n\n    *   *Check for \"design\" basis:*\n        *   Experiment? No.\n        *   Diff-in-diff? No. (It's a panel study, but it's not comparing a treated group to a control group over time; it's looking at changes within one group).\n        *   IV? No.\n        *   RD? No.\n    *   *Check for \"stated\" basis:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Abstract: \"To understand what caused these “rally-round-the-ﬂag” (RRTF) effects...\" (This is the research question/goal).\n        *   Section 4.2.2: \"First, I test the possibility that rather than the two rally outcomes being the result of distinct processes, one outcome caused the other.\" (Testing a hypothesis).\n        *   Section 4.2.2: \"I also tested the possibility of the reverse causal relationship...\" (Testing a hypothesis).\n        *   Conclusion: \"Notably, however, in the causal chain described in this article...\" (Referring to the model/findings).\n        *   Wait, let's look closer at the \"stated\" rule: \"the authors use the word cause or causal... to say that X causes Y or that their own findings are causal\".\n        *   \"To understand what caused these 'rally-round-the-flag' (RRTF) effects...\" -> This is the goal.\n        *   \"Notably, however, in the causal chain described in this article...\" -> This refers to the mechanisms the author has just argued for.\n        *   Does the author explicitly say \"X causes Y\" or \"my findings are causal\"?\n        *   The author uses \"associated with\" frequently in the results.\n        *   \"The results reveal that perceived threat to collective security produced two simultaneous rally outcomes through distinct processes\" (Abstract). \"Produced\" is not \"caused\" per the rules (it's like \"leads to\" or \"explains\").\n        *   \"the causal chain described in this article\" -> This is a strong indicator. The author is describing the relationship they found as a \"causal chain\".\n        *   Let's re-read the \"stated\" rule: \"use the word cause or causal... to say that X causes Y or that their own findings are causal\".\n        *   \"the causal chain described in this article\" implies the findings represent a causal chain.\n        *   Is there a more explicit \"X causes Y\"?\n        *   \"To understand what caused these 'rally-round-the-flag' (RRTF) effects...\" (Abstract).\n        *   \"I also tested the possibility of the reverse causal relationship\" (Section 4.2.2).\n        *   The phrase \"the causal chain described in this article\" is the most direct claim that the findings/model are causal.\n\n    *   *Wait, let's double-check the \"design\" basis again.*\n        *   Is it Difference-in-Differences? \"compares changes over time between treated and untreated groups\".\n        *   The author has one group (Jewish majority) and looks at changes from Wave 1 to Wave 2. There is no untreated group. So it's not DiD.\n        *   It's a panel study, but the regression is on the *change* ($\\Delta Y$ on $\\Delta X$). This is a standard observational regression.\n\n    *   *Re-evaluating \"stated\" causal claim:*\n        *   \"Notably, however, in the causal chain described in this article, the focal mechanisms come after the emergence of perceived national threats.\"\n        *   This sentence explicitly labels the described mechanisms (the findings) as a \"causal chain\".\n        *   Therefore, `causal_claim` = 1, `causal_basis` = \"stated\".\n\n    *   `methods`:\n        1.  `cluster_or_dimension_analysis`: \"Factor analysis supported the differentiation of three latent factors (see results in Table 1): ethno-national identification, nation-state chauvinism, and patriotism.\"\n        2.  `observational_regression`: \"I used ordered logistic regression in Stata to model changes in political attitudes.\" (SEM is also used, but both fall under this label).\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"Notably, however, in the causal chain described in this article, the focal mechanisms come after the emergence of perceived national threats.\"\n\n    *   *Method 1:* Factor analysis is clearly `cluster_or_dimension_analysis`.\n    *   *Method 2:* Ordered logistic regression and SEM are `observational_regression`.\n    *   *Causal Claim:* The author uses the term \"causal chain\" to describe the findings/model. This fits the \"stated\" criteria.\n\n    *   *Self-Correction on \"descriptive_quantitative\":* The author reports counts and percentages in Table 2, but since they also report regressions, `descriptive_quantitative` should *not* be listed (Rule: \"never list it together with another quantitative method\").\n\n    *   *Self-Correction on \"panel_fixed_effects\":* The author uses panel data, but the regression is on the *change* ($\\Delta Y = Y_{t2} - Y_{t1}$). This is not a fixed-effects model (which would be $Y_{it} = \\beta X_{it} + \\alpha_i + \\epsilon_{it}$). It's a regression of change on change. This is `observational_regression`.\n\n    *   *Final check on causal quote:* \"Notably, however, in the causal chain described in this article, the focal mechanisms come after the emergence of perceived national threats.\" This is a clear statement that the findings constitute a causal chain.\n\n    *   *Wait, is there any other causal claim?*\n        *   \"To understand what caused these 'rally-round-the-flag' (RRTF) effects...\" (Abstract). This is a goal, not a claim about the results.\n        *   \"the causal chain described in this article\" is the strongest.\n\n    *   *One more check on methods:*\n        *   Factor analysis (Table 1) -> `cluster_or_dimension_analysis`.\n        *   Ordered logistic regression (Table 3) -> `observational_regression`.\n        *   SEM (Fig 5, 6) -> `observational_regression`.\n        *   The order should be the main method first. The main method is the regression/SEM analysis.\n\n    *   *Refining the quote for observational_regression:* \"I used ordered logistic regression in Stata to model changes in political attitudes.\" (Simple and direct).\n\n    *   *Refining the quote for cluster_or_dimension_analysis:* \"Factor analysis supported the differentiation of three latent factors (see results in Table 1): ethno-national identification, nation-state chauvinism, and patriotism.\"\n\n    *   *Final JSON structure check:*\n        *   `methods`: list of objects.\n        *   `causal_claim`: 1.\n        *   `causal_basis`: \"stated\".\n        *   `causal_quote`: \"Notably, however, in the causal chain described in this article, the focal mechanisms come after the emergence of perceived national threats.\"\n        *   `note`: empty or short.\n\n    *   *Wait, is SEM a separate method?* The instructions say \"List all the methods... even if they are related\". However, both ordered logistic regression and SEM are categorized under `observational_regression` in the provided list (\"any regression on non-experimental data... including... structural equation\"). Since they share the same label, I will list the label once or twice? Usually, if they are the same label, one entry is sufficient, but the rule says \"List all the methods... even if they are related\". Let's see: \"difference_in_differences and observational_regression\" are different labels. SEM and OLR are the *same* label. I'll provide one entry for `observational_regression` and mention both or just use one quote. Actually, I'll list it once as it's the same label.\n\n    *   *Wait, let's re-read Rule 4:* \"List all the methods of a paper that uses more than one, even if they are related (for example difference_in_differences and observational_regression).\"\n    *   Since OLR and SEM both map to `observational_regression`, they are the same method *label*. I will list `observational_regression` and `cluster_or_dimension_analysis`.\n\n    *   *Double check causal claim again:*\n        \"Notably, however, in the causal chain described in this article, the focal mechanisms come after the emergence of perceived national threats.\"\n        Does this say \"X causes Y\"? It says the \"causal chain described in this article\" (which is the model where threat -> identification -> support). This is a claim that the findings are causal.\n\n    *   *One last look at the \"design\" basis:*\n        The author uses panel data. Is it `panel_fixed_effects`?\n        \"The regression equation is as follows: $\\Delta Y = Y_{t1} + b_0 + b_1 X_{t1} + b_2 \\Delta X$\".\n        This is a \"first-difference\" style model or a change-score model. It is not a fixed-effects model in the sense of $\\alpha_i$. It's a regression on the difference. In sociology/political science, this is often treated as a way to control for time-invariant characteristics, but it's not \"panel_fixed_effects\" as defined (\"regression with fixed effects for units observed repeatedly over time\"). It's a regression on non-experimental data. `observational_regression` is the safest and most accurate label.\n\n    *   *Final check on \"stated\" causal claim:*\n        \"To understand what caused these 'rally-round-the-flag' (RRTF) effects...\" (Abstract).\n        \"Notably, however, in the causal chain described in this article...\" (Conclusion).\n        Both use \"cause/causal\". The second one is a claim about the findings.\n\n    *   *Wait, is there any other method?*\n        \"I conducted confirmatory factor analysis via SEM in STATA\" (Footnote 17).\n        Rule 1: \"It does not count if it is only in an appendix, a footnote or a robustness check\".\n        Footnote 17 is a footnote. So that specific CFA doesn't count. But the factor analysis in Table 1 is in the main text.\n\n    *   *Final Method List:*\n        1. `observational_regression` (Main method: OLR and SEM).\n        2. `cluster_or_dimension_analysis` (Factor analysis).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used in the key paper and results reported in the main text.\n        *   Exclude appendices, footnotes, robustness checks, \"not shown\" results, or cited papers.\n        *   Go by what was done, not just the words used.\n        *   Start with the main method.\n        *   List all methods.\n        *   Use specific labels provided.\n        *   Empty list for theory papers.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if the authors claim their findings are causal.\n        *   `causal_basis`: \"design\" (if using experiment, diff-in-diff, IV, or RD) or \"stated\" (if using words like \"cause\" or \"causal\" for their own findings).\n        *   Exclude: cause/causal used for other papers, theory, or saying findings are *not* causal.\n        *   Exclude: words like \"effect\", \"impact\", \"influence\", \"explains\" unless the design is one of the four listed.\n\n    *   *Data Collection:* The author collected panel data from a representative sample of the Jewish majority in Israel at two time points (Wave 1: during the 2014 Gaza war; Wave 2: four months after).\n    *   *Analysis 1 (Descriptive):* Table 2 shows distributions (percentages, means, SDs) of variables across the two waves.\n    *   *Analysis 2 (Factor Analysis):* \"Factor analysis supported the differentiation of three latent factors (see results in Table 1): ethno-national identification, nation-state chauvinism, and patriotism.\" -> `cluster_or_dimension_analysis`.\n    *   *Analysis 3 (Regression):* \"I used ordered logistic regression in Stata to model changes in political attitudes.\" (Table 3). This is a regression on non-experimental data. It's not diff-in-diff (it's a change-score model on a single group, not comparing treated vs untreated), not IV, not RD. -> `observational_regression`.\n    *   *Analysis 4 (Structural Equation Modeling):* \"I estimated structural equation models (SEM) via STATA.\" (Fig 5 and Fig 6). SEM is listed under `observational_regression` (\"including... structural equation\").\n\n    *   *Method 1: cluster_or_dimension_analysis* (Factor analysis). Quote: \"Factor analysis supported the differentiation of three latent factors (see results in Table 1): ethno-national identification, nation-state chauvinism, and patriotism.\"\n    *   *Method 2: observational_regression* (Ordered logistic regression and SEM). Quote: \"I used ordered logistic regression in Stata to model changes in political attitudes.\" or \"I estimated structural equation models (SEM) via STATA.\"\n\n    *   *Check for \"design\" basis:*\n        *   Experiment? No.\n        *   Diff-in-diff? No. (It's a panel study, but it's not comparing a treated group to a control group over time; it's looking at changes within one group).\n        *   IV? No.\n        *   RD? No.\n    *   *Check for \"stated\" basis:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Abstract: \"To understand what caused these “rally-round-the-ﬂag” (RRTF) effects...\" (This is the research question/goal).\n        *   Section 4.2.2: \"First, I test the possibility that rather than the two rally outcomes being the result of distinct processes, one outcome caused the other.\" (Testing a hypothesis).\n        *   Section 4.2.2: \"I also tested the possibility of the reverse causal relationship...\" (Testing a hypothesis).\n        *   Conclusion: \"Notably, however, in the causal chain described in this article...\" (Referring to the model/findings).\n        *   Wait, let's look closer at the \"stated\" rule: \"the authors use the word cause or causal... to say that X causes Y or that their own findings are causal\".\n        *   \"To understand what caused these 'rally-round-the-flag' (RRTF) effects...\" -> This is the goal.\n        *   \"Notably, however, in the causal chain described in this article...\" -> This refers to the mechanisms the author has just argued for.\n        *   Does the author explicitly say \"X causes Y\" or \"my findings are causal\"?\n        *   The author uses \"associated with\" frequently in the results.\n        *   \"The results reveal that perceived threat to collective security produced two simultaneous rally outcomes through distinct processes\" (Abstract). \"Produced\" is not \"caused\" per the rules (it's like \"leads to\" or \"explains\").\n        *   \"the causal chain described in this article\" -> This is a strong indicator. The author is describing the relationship they found as a \"causal chain\".\n        *   Let's re-read the \"stated\" rule: \"use the word cause or causal... to say that X causes Y or that their own findings are causal\".\n        *   \"the causal chain described in this article\" implies the findings represent a causal chain.\n        *   Is there a more explicit \"X causes Y\"?\n        *   \"To understand what caused these 'rally-round-the-flag' (RRTF) effects...\" (Abstract).\n        *   \"I also tested the possibility of the reverse causal relationship\" (Section 4.2.2).\n        *   The phrase \"the causal chain described in this article\" is the most direct claim that the findings/model are causal.\n\n    *   *Wait, let's double-check the \"design\" basis again.*\n        *   Is it Difference-in-Differences? \"compares changes over time between treated and untreated groups\".\n        *   The author has one group (Jewish majority) and looks at changes from Wave 1 to Wave 2. There is no untreated group. So it's not DiD.\n        *   It's a panel study, but the regression is on the *change* ($\\Delta Y$ on $\\Delta X$). This is a standard observational regression.\n\n    *   *Re-evaluating \"stated\" causal claim:*\n        *   \"Notably, however, in the causal chain described in this article, the focal mechanisms come after the emergence of perceived national threats.\"\n        *   This sentence explicitly labels the described mechanisms (the findings) as a \"causal chain\".\n        *   Therefore, `causal_claim` = 1, `causal_basis` = \"stated\".\n\n    *   `methods`:\n        1.  `cluster_or_dimension_analysis`: \"Factor analysis supported the differentiation of three latent factors (see results in Table 1): ethno-national identification, nation-state chauvinism, and patriotism.\"\n        2.  `observational_regression`: \"I used ordered logistic regression in Stata to model changes in political attitudes.\" (SEM is also used, but both fall under this label).\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"Notably, however, in the causal chain described in this article, the focal mechanisms come after the emergence of perceived national threats.\"\n\n    *   *Method 1:* Factor analysis is clearly `cluster_or_dimension_analysis`.\n    *   *Method 2:* Ordered logistic regression and SEM are `observational_regression`.\n    *   *Causal Claim:* The author uses the term \"causal chain\" to describe the findings/model. This fits the \"stated\" criteria.\n\n    *   *Self-Correction on \"descriptive_quantitative\":* The author reports counts and percentages in Table 2, but since they also report regressions, `descriptive_quantitative` should *not* be listed (Rule: \"never list it together with another quantitative method\").\n\n    *   *Self-Correction on \"panel_fixed_effects\":* The author uses panel data, but the regression is on the *change* ($\\Delta Y = Y_{t2} - Y_{t1}$). This is not a fixed-effects model (which would be $Y_{it} = \\beta X_{it} + \\alpha_i + \\epsilon_{it}$). It's a regression of change on change. This is `observational_regression`.\n\n    *   *Final check on causal quote:* \"Notably, however, in the causal chain described in this article, the focal mechanisms come after the emergence of perceived national threats.\" This is a clear statement that the findings constitute a causal chain.\n\n    *   *Wait, is there any other causal claim?*\n        *   \"To understand what caused these 'rally-round-the-flag' (RRTF) effects...\" (Abstract). This is a goal, not a claim about the results.\n        *   \"the causal chain described in this article\" is the strongest.\n\n    *   *One more check on methods:*\n        *   Factor analysis (Table 1) -> `cluster_or_dimension_analysis`.\n        *   Ordered logistic regression (Table 3) -> `observational_regression`.\n        *   SEM (Fig 5, 6) -> `observational_regression`.\n        *   The order should be the main method first. The main method is the regression/SEM analysis.\n\n    *   *Refining the quote for observational_regression:* \"I used ordered logistic regression in Stata to model changes in political attitudes.\" (Simple and direct).\n\n    *   *Refining the quote for cluster_or_dimension_analysis:* \"Factor analysis supported the differentiation of three latent factors (see results in Table 1): ethno-national identification, nation-state chauvinism, and patriotism.\"\n\n    *   *Final JSON structure check:*\n        *   `methods`: list of objects.\n        *   `causal_claim`: 1.\n        *   `causal_basis`: \"stated\".\n        *   `causal_quote`: \"Notably, however, in the causal chain described in this article, the focal mechanisms come after the emergence of perceived national threats.\"\n        *   `note`: empty or short.\n\n    *   *Wait, is SEM a separate method?* The instructions say \"List all the methods... even if they are related\". However, both ordered logistic regression and SEM are categorized under `observational_regression` in the provided list (\"any regression on non-experimental data... including... structural equation\"). Since they share the same label, I will list the label once or twice? Usually, if they are the same label, one entry is sufficient, but the rule says \"List all the methods... even if they are related\". Let's see: \"difference_in_differences and observational_regression\" are different labels. SEM and OLR are the *same* label. I'll provide one entry for `observational_regression` and mention both or just use one quote. Actually, I'll list it once as it's the same label.\n\n    *   *Wait, let's re-read Rule 4:* \"List all the methods of a paper that uses more than one, even if they are related (for example difference_in_differences and observational_regression).\"\n    *   Since OLR and SEM both map to `observational_regression`, they are the same method *label*. I will list `observational_regression` and `cluster_or_dimension_analysis`.\n\n    *   *Double check causal claim again:*\n        \"Notably, however, in the causal chain described in this article, the focal mechanisms come after the emergence of perceived national threats.\"\n        Does this say \"X causes Y\"? It says the \"causal chain described in this article\" (which is the model where threat -> identification -> support). This is a claim that the findings are causal.\n\n    *   *One last look at the \"design\" basis:*\n        The author uses panel data. Is it `panel_fixed_effects`?\n        \"The regression equation is as follows: $\\Delta Y = Y_{t1} + b_0 + b_1 X_{t1} + b_2 \\Delta X$\".\n        This is a \"first-difference\" style model or a change-score model. It is not a fixed-effects model in the sense of $\\alpha_i$. It's a regression on the difference. In sociology/political science, this is often treated as a way to control for time-invariant characteristics, but it's not \"panel_fixed_effects\" as defined (\"regression with fixed effects for units observed repeatedly over time\"). It's a regression on non-experimental data. `observational_regression` is the safest and most accurate label.\n\n    *   *Final check on \"stated\" causal claim:*\n        \"To understand what caused these 'rally-round-the-flag' (RRTF) effects...\" (Abstract).\n        \"Notably, however, in the causal chain described in this article...\" (Conclusion).\n        Both use \"cause/causal\". The second one is a claim about the findings.\n\n    *   *Wait, is there any other method?*\n        \"I conducted confirmatory factor analysis via SEM in STATA\" (Footnote 17).\n        Rule 1: \"It does not count if it is only in an appendix, a footnote or a robustness check\".\n        Footnote 17 is a footnote. So that specific CFA doesn't count. But the factor analysis in Table 1 is in the main text.\n\n    *   *Final Method List:*\n        1. `observational_regression` (Main method: OLR and SEM).\n        2. `cluster_or_dimension_analysis` (Factor analysis).",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 22244,
+   "completion_tokens": 3275,
+   "total_tokens": 25519,
+   "cost": 0.00454292,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00454292,
+    "upstream_inference_prompt_cost": 0.00323292,
+    "upstream_inference_completions_cost": 0.00131
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3057,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

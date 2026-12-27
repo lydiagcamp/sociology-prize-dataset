@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0001839216682728",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "0da24ca35ecb89d9d7692555d695c273b8aa96d3bafd06b7934688dc2edda646",
+ "sent_at_utc": "2026-12-27T17:51:28+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798393812-F0NnBq10ivYvUXGfpfEk",
+  "object": "chat.completion",
+  "created": 1798393812,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We isolate the effect of rejection from such idiosyncratic factors by employing an estimation that incorporates candidate fixed effects to control for unobserved heterogeneity in stable individual characteristics.\"\n    },\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We test our hypotheses using ordered logit models because the outcome variable (Willingness to apply again) is categorical and ordinal\"\n    },\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The final study is an experiment in which we test the confirmation effect, by randomly assigning participants to adopt the perspective of a candidate who was rejected or accepted after applying for an executive role\"\n    }\n  ],\n  \"causal_claim\": 1,\n  \"causal_basis\": \"both\",\n  \"causal_quote\": \"an earlier experiment provided causal support for Hypothesis 1.\",\n  \"note\": \"The paper uses three separate studies with different empirical designs.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods of the provided sociology article (\"Leaning Out: How Negative Recruitment Experiences Shape Women’s Decisions to Compete for Executive Roles\") and determine if a causal claim is made.\n\n    *   *Study 1:* Uses longitudinal archival data from an executive search firm. It employs a \"linear probability model (LPM), with candidate fixed effects.\" This fits `panel_fixed_effects` (regression with fixed effects for units observed repeatedly over time).\n    *   *Study 2:* Uses a survey of executives. It performs an \"exploratory analysis of the qualitative data\" (reading written responses) and then uses \"ordered logit models\" (regression on non-experimental data).\n        *   Qualitative part: \"Two independent coders analyzed participants’ written responses...\". This is `document_or_content_analysis` (interpreting existing texts/responses without quantitative analysis, though they coded them, the prompt says \"not the coding of their own interviews or field notes\" - wait, these are survey responses. Let's re-read the rule for `document_or_content_analysis`: \"the researchers themselves read and interpret existing documents... without quantitative analysis; not the coding of their own interviews or field notes\". The authors coded survey responses. Is that \"their own\"? Yes, they conducted the survey. But the result reported is \"Nearly 30% of the respondents mentioned issues of fit...\". This is descriptive. Actually, looking at the labels, `observational_regression` fits the ordered logit models.\n    *   *Study 3:* An experiment. \"We used a between-participants design while manipulating rejection (i.e., rejected versus accepted).\" This is `experiment`. It also uses mediation analysis (regressions), but `experiment` is the primary design.\n\n    *   *Study 1:* `panel_fixed_effects`. Quote: \"We isolate the effect of rejection from such idiosyncratic factors by employing an estimation that incorporates candidate fixed effects to control for unobserved heterogeneity in stable individual characteristics.\"\n    *   *Study 2:* `observational_regression`. Quote: \"We test our hypotheses using ordered logit models because the outcome variable (Willingness to apply again) is categorical and ordinal\".\n    *   *Study 3:* `experiment`. Quote: \"The final study is an experiment in which we test the confirmation effect, by randomly assigning participants to adopt the perspective of a candidate who was rejected or accepted after applying for an executive role\".\n\n    *   *Wait, what about the qualitative part of Study 2?* The authors read the open-ended responses. \"Two independent coders analyzed participants’ written responses about the recruitment experience...\". They report percentages (30% mentioned fit, etc.). This is quantitative (counts/percentages). However, they also provide quotes. But they are using this to \"assess whether... individuals mentioned fair treatment\". This looks like a mix. But the primary results of Study 2 are the ordered logit models. The prompt says: \"descriptive_quantitative: counts, percentages... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method\". Since they report regressions, I cannot list `descriptive_quantitative`. Is it `document_or_content_analysis`? \"the researchers themselves read and interpret existing documents... without quantitative analysis\". They did quantitative analysis (percentages). So it doesn't fit.\n\n    *   *Causal Claim?*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" using an experiment, DiD, IV, or RD.\n        *   Study 3 is an experiment. The authors say: \"An accurate test of this mechanism therefore requires exposing individuals to an objectively identical rejection event... This is only feasible in a controlled experimental setting\".\n        *   In the discussion of Study 3: \"an earlier experiment provided causal support for Hypothesis 1.\" (Found in footnote 13).\n        *   Also, \"We test our theory with three studies... an experiment using executive respondents.\"\n        *   The phrase \"causal support\" is explicitly used in footnote 13.\n        *   The prompt says: \"Ignore methods that appear only in appendices, footnotes or robustness checks\". Footnote 13 describes an *earlier* experiment. Does the main text make a causal claim about the results of the *current* experiment (Study 3)?\n        *   Study 3 results: \"the indirect effect... of rejection on willingness to apply again for women... This result indicates support for the hypothesized confirmation effect\".\n        *   Does it say \"identify the effect\" or \"estimate the effect\"?\n        *   \"We test our theory with three studies... an experiment using executive respondents.\"\n        *   \"The results, which are consistent with our model...\"\n        *   Let's look for the word \"causal\". Footnote 13: \"an earlier experiment provided causal support for Hypothesis 1.\"\n        *   Let's look for \"identify the effect\". Study 1: \"Our goal is to identify gender differences in the effect of these past rejections\". (This is observational, so doesn't count for 'design' unless it's DiD, IV, RD, or Experiment).\n        *   Study 3 is an experiment. \"We used a between-participants design while manipulating rejection\".\n        *   Does the author claim the results of Study 3 are causal?\n        *   The prompt: \"design: they say they identify, estimate or test the effect or impact of X using an experiment...\".\n        *   Study 3: \"The main purpose of this study was to test Hypothesis 3... An accurate test of this mechanism therefore requires exposing individuals to an objectively identical rejection event... This is only feasible in a controlled experimental setting\".\n        *   The authors are using an experiment to test a mechanism (the effect of rejection on belonging uncertainty and then on willingness). This is a \"test of the effect\" using an experiment.\n        *   Also, the phrase \"causal support\" is used in the text (albeit in a footnote).\n        *   Wait, the rule says: \"Ignore methods that appear only in appendices, footnotes...\". But the *causal claim* rule says: \"Look only at what the authors claim about their own findings.\" It doesn't explicitly say to ignore footnotes for the claim, but it's generally implied. However, the main text of Study 3 is an experiment designed to test the effect.\n        *   Let's check if they use \"cause\" in the main text.\n        *   \"the causes of inequality\" (mentioned as a topic, not their finding - rule says this is 0).\n        *   \"could eventually cause large differences\" (theoretical speculation, not a claim about their findings - rule says 0).\n        *   The most explicit causal claim is \"causal support\" in footnote 13.\n        *   Does the main text say they \"identify the effect\" using the experiment?\n        *   \"We test our theory with three studies... an experiment...\".\n        *   \"The results... have implications...\".\n        *   Actually, the \"design\" criteria: \"they say they identify, estimate or test the effect or impact of X using an experiment\".\n        *   Study 3: \"The main purpose of this study was to test Hypothesis 3... [which] proposes that recruitment rejection triggers belonging uncertainty... negatively affecting women's perceptions... and in turn, their willingness...\".\n        *   Testing a hypothesis about X triggering Y using an experiment is \"testing the effect\".\n        *   Let's look for \"identify the effect\" or \"estimate the effect\".\n        *   Study 1: \"Our goal is to identify gender differences in the effect of these past rejections\". (Not an experiment/DiD/IV/RD).\n        *   Study 3: \"An accurate test of this mechanism therefore requires... a controlled experimental setting\".\n        *   This is a claim that the experiment is the way to test the effect.\n        *   Is there a more direct statement?\n        *   Footnote 13: \"an earlier experiment provided causal support for Hypothesis 1.\" This is a direct \"stated\" causal claim. Even if it's in a footnote, it's a claim about their own findings (their earlier experiment).\n        *   Let's re-read the rules for causal_claim: \"stated: they use the word cause or causal... to say that their own findings are causal... design: they say they identify, estimate or test the effect or impact of X using an experiment...\".\n        *   The authors use an experiment to test the effect of rejection.\n        *   Causal claim = 1. Basis = \"both\" (stated in footnote, design in Study 3). Or just \"design\" if we ignore the footnote. But the footnote is part of the \"KEY PAPER\".\n\n    *   `panel_fixed_effects` (Study 1)\n    *   `observational_regression` (Study 2)\n    *   `experiment` (Study 3)\n\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"both\" (or \"design\"). Let's check \"stated\" again. \"an earlier experiment provided causal support for Hypothesis 1.\" This is a stated claim about their findings.\n    *   `causal_quote`: \"an earlier experiment provided causal support for Hypothesis 1.\" (Wait, the prompt says \"the stated one if both\").\n\n    *   *Wait, let me double check Study 1 again.* \"linear probability model (LPM), with candidate fixed effects\". This is definitely `panel_fixed_effects`.\n    *   *Study 2:* \"ordered logit models\". This is `observational_regression`.\n    *   *Study 3:* \"experiment\". This is `experiment`.\n\n    *   *Check for other methods:*\n        *   `cluster_or_dimension_analysis`? They did a \"Confirmatory Factor Analysis\" in Appendix A. Rule: \"Ignore methods that appear only in appendices\".\n        *   `computational_text_analysis`? No, they read the texts manually.\n        *   `document_or_content_analysis`? They read the survey responses. But they reported counts/percentages. The rule for `descriptive_quantitative` says \"never list it together with another quantitative method\". The rule for `document_or_content_analysis` says \"without quantitative analysis\". Since they used counts/percentages, it's not `document_or_content_analysis`.\n\n    *   *Causal claim check:*\n        *   \"identify gender differences in the effect of these past rejections\" (Study 1) - Not a causal design.\n        *   \"an earlier experiment provided causal support for Hypothesis 1\" (Footnote 13) - Stated.\n        *   \"An accurate test of this mechanism therefore requires... a controlled experimental setting\" (Study 3) - Design.\n\n    *   *Final Method List:*\n        1.  `panel_fixed_effects` (Main method for Study 1)\n        2.  `observational_regression` (Study 2)\n        3.  `experiment` (Study 3)\n\n    *   *Refining the quotes:*\n        *   `panel_fixed_effects`: \"We isolate the effect of rejection from such idiosyncratic factors by employing an estimation that incorporates candidate fixed effects to control for unobserved heterogeneity in stable individual characteristics.\"\n        *   `observational_regression`: \"We test our hypotheses using ordered logit models because the outcome variable (Willingness to apply again) is categorical and ordinal\"\n        *   `experiment`: \"The final study is an experiment in which we test the confirmation effect, by randomly assigning participants to adopt the perspective of a candidate who was rejected or accepted after applying for an executive role\"\n\n    *   *Causal quote:* \"an earlier experiment provided causal support for Hypothesis 1.\"\n\n    *   *Note:* The paper uses three distinct studies with different methods.\n\n    *   *Self-Correction on Causal Basis:* Is \"testing a hypothesis\" the same as \"testing the effect\"?\n        *   Hypothesis 3: \"recruitment rejection triggers belonging uncertainty... negatively affecting women's perceptions... and in turn, their willingness...\".\n        *   The authors use an experiment to test this. This is \"testing the effect of X (rejection) on Y (willingness) via Z\". This fits the \"design\" criteria.\n        *   The word \"causal\" is used in footnote 13. This fits the \"stated\" criteria.\n        *   Therefore, `causal_basis` is \"both\".",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods of the provided sociology article (\"Leaning Out: How Negative Recruitment Experiences Shape Women’s Decisions to Compete for Executive Roles\") and determine if a causal claim is made.\n\n    *   *Study 1:* Uses longitudinal archival data from an executive search firm. It employs a \"linear probability model (LPM), with candidate fixed effects.\" This fits `panel_fixed_effects` (regression with fixed effects for units observed repeatedly over time).\n    *   *Study 2:* Uses a survey of executives. It performs an \"exploratory analysis of the qualitative data\" (reading written responses) and then uses \"ordered logit models\" (regression on non-experimental data).\n        *   Qualitative part: \"Two independent coders analyzed participants’ written responses...\". This is `document_or_content_analysis` (interpreting existing texts/responses without quantitative analysis, though they coded them, the prompt says \"not the coding of their own interviews or field notes\" - wait, these are survey responses. Let's re-read the rule for `document_or_content_analysis`: \"the researchers themselves read and interpret existing documents... without quantitative analysis; not the coding of their own interviews or field notes\". The authors coded survey responses. Is that \"their own\"? Yes, they conducted the survey. But the result reported is \"Nearly 30% of the respondents mentioned issues of fit...\". This is descriptive. Actually, looking at the labels, `observational_regression` fits the ordered logit models.\n    *   *Study 3:* An experiment. \"We used a between-participants design while manipulating rejection (i.e., rejected versus accepted).\" This is `experiment`. It also uses mediation analysis (regressions), but `experiment` is the primary design.\n\n    *   *Study 1:* `panel_fixed_effects`. Quote: \"We isolate the effect of rejection from such idiosyncratic factors by employing an estimation that incorporates candidate fixed effects to control for unobserved heterogeneity in stable individual characteristics.\"\n    *   *Study 2:* `observational_regression`. Quote: \"We test our hypotheses using ordered logit models because the outcome variable (Willingness to apply again) is categorical and ordinal\".\n    *   *Study 3:* `experiment`. Quote: \"The final study is an experiment in which we test the confirmation effect, by randomly assigning participants to adopt the perspective of a candidate who was rejected or accepted after applying for an executive role\".\n\n    *   *Wait, what about the qualitative part of Study 2?* The authors read the open-ended responses. \"Two independent coders analyzed participants’ written responses about the recruitment experience...\". They report percentages (30% mentioned fit, etc.). This is quantitative (counts/percentages). However, they also provide quotes. But they are using this to \"assess whether... individuals mentioned fair treatment\". This looks like a mix. But the primary results of Study 2 are the ordered logit models. The prompt says: \"descriptive_quantitative: counts, percentages... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method\". Since they report regressions, I cannot list `descriptive_quantitative`. Is it `document_or_content_analysis`? \"the researchers themselves read and interpret existing documents... without quantitative analysis\". They did quantitative analysis (percentages). So it doesn't fit.\n\n    *   *Causal Claim?*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" using an experiment, DiD, IV, or RD.\n        *   Study 3 is an experiment. The authors say: \"An accurate test of this mechanism therefore requires exposing individuals to an objectively identical rejection event... This is only feasible in a controlled experimental setting\".\n        *   In the discussion of Study 3: \"an earlier experiment provided causal support for Hypothesis 1.\" (Found in footnote 13).\n        *   Also, \"We test our theory with three studies... an experiment using executive respondents.\"\n        *   The phrase \"causal support\" is explicitly used in footnote 13.\n        *   The prompt says: \"Ignore methods that appear only in appendices, footnotes or robustness checks\". Footnote 13 describes an *earlier* experiment. Does the main text make a causal claim about the results of the *current* experiment (Study 3)?\n        *   Study 3 results: \"the indirect effect... of rejection on willingness to apply again for women... This result indicates support for the hypothesized confirmation effect\".\n        *   Does it say \"identify the effect\" or \"estimate the effect\"?\n        *   \"We test our theory with three studies... an experiment using executive respondents.\"\n        *   \"The results, which are consistent with our model...\"\n        *   Let's look for the word \"causal\". Footnote 13: \"an earlier experiment provided causal support for Hypothesis 1.\"\n        *   Let's look for \"identify the effect\". Study 1: \"Our goal is to identify gender differences in the effect of these past rejections\". (This is observational, so doesn't count for 'design' unless it's DiD, IV, RD, or Experiment).\n        *   Study 3 is an experiment. \"We used a between-participants design while manipulating rejection\".\n        *   Does the author claim the results of Study 3 are causal?\n        *   The prompt: \"design: they say they identify, estimate or test the effect or impact of X using an experiment...\".\n        *   Study 3: \"The main purpose of this study was to test Hypothesis 3... An accurate test of this mechanism therefore requires exposing individuals to an objectively identical rejection event... This is only feasible in a controlled experimental setting\".\n        *   The authors are using an experiment to test a mechanism (the effect of rejection on belonging uncertainty and then on willingness). This is a \"test of the effect\" using an experiment.\n        *   Also, the phrase \"causal support\" is used in the text (albeit in a footnote).\n        *   Wait, the rule says: \"Ignore methods that appear only in appendices, footnotes...\". But the *causal claim* rule says: \"Look only at what the authors claim about their own findings.\" It doesn't explicitly say to ignore footnotes for the claim, but it's generally implied. However, the main text of Study 3 is an experiment designed to test the effect.\n        *   Let's check if they use \"cause\" in the main text.\n        *   \"the causes of inequality\" (mentioned as a topic, not their finding - rule says this is 0).\n        *   \"could eventually cause large differences\" (theoretical speculation, not a claim about their findings - rule says 0).\n        *   The most explicit causal claim is \"causal support\" in footnote 13.\n        *   Does the main text say they \"identify the effect\" using the experiment?\n        *   \"We test our theory with three studies... an experiment...\".\n        *   \"The results... have implications...\".\n        *   Actually, the \"design\" criteria: \"they say they identify, estimate or test the effect or impact of X using an experiment\".\n        *   Study 3: \"The main purpose of this study was to test Hypothesis 3... [which] proposes that recruitment rejection triggers belonging uncertainty... negatively affecting women's perceptions... and in turn, their willingness...\".\n        *   Testing a hypothesis about X triggering Y using an experiment is \"testing the effect\".\n        *   Let's look for \"identify the effect\" or \"estimate the effect\".\n        *   Study 1: \"Our goal is to identify gender differences in the effect of these past rejections\". (Not an experiment/DiD/IV/RD).\n        *   Study 3: \"An accurate test of this mechanism therefore requires... a controlled experimental setting\".\n        *   This is a claim that the experiment is the way to test the effect.\n        *   Is there a more direct statement?\n        *   Footnote 13: \"an earlier experiment provided causal support for Hypothesis 1.\" This is a direct \"stated\" causal claim. Even if it's in a footnote, it's a claim about their own findings (their earlier experiment).\n        *   Let's re-read the rules for causal_claim: \"stated: they use the word cause or causal... to say that their own findings are causal... design: they say they identify, estimate or test the effect or impact of X using an experiment...\".\n        *   The authors use an experiment to test the effect of rejection.\n        *   Causal claim = 1. Basis = \"both\" (stated in footnote, design in Study 3). Or just \"design\" if we ignore the footnote. But the footnote is part of the \"KEY PAPER\".\n\n    *   `panel_fixed_effects` (Study 1)\n    *   `observational_regression` (Study 2)\n    *   `experiment` (Study 3)\n\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"both\" (or \"design\"). Let's check \"stated\" again. \"an earlier experiment provided causal support for Hypothesis 1.\" This is a stated claim about their findings.\n    *   `causal_quote`: \"an earlier experiment provided causal support for Hypothesis 1.\" (Wait, the prompt says \"the stated one if both\").\n\n    *   *Wait, let me double check Study 1 again.* \"linear probability model (LPM), with candidate fixed effects\". This is definitely `panel_fixed_effects`.\n    *   *Study 2:* \"ordered logit models\". This is `observational_regression`.\n    *   *Study 3:* \"experiment\". This is `experiment`.\n\n    *   *Check for other methods:*\n        *   `cluster_or_dimension_analysis`? They did a \"Confirmatory Factor Analysis\" in Appendix A. Rule: \"Ignore methods that appear only in appendices\".\n        *   `computational_text_analysis`? No, they read the texts manually.\n        *   `document_or_content_analysis`? They read the survey responses. But they reported counts/percentages. The rule for `descriptive_quantitative` says \"never list it together with another quantitative method\". The rule for `document_or_content_analysis` says \"without quantitative analysis\". Since they used counts/percentages, it's not `document_or_content_analysis`.\n\n    *   *Causal claim check:*\n        *   \"identify gender differences in the effect of these past rejections\" (Study 1) - Not a causal design.\n        *   \"an earlier experiment provided causal support for Hypothesis 1\" (Footnote 13) - Stated.\n        *   \"An accurate test of this mechanism therefore requires... a controlled experimental setting\" (Study 3) - Design.\n\n    *   *Final Method List:*\n        1.  `panel_fixed_effects` (Main method for Study 1)\n        2.  `observational_regression` (Study 2)\n        3.  `experiment` (Study 3)\n\n    *   *Refining the quotes:*\n        *   `panel_fixed_effects`: \"We isolate the effect of rejection from such idiosyncratic factors by employing an estimation that incorporates candidate fixed effects to control for unobserved heterogeneity in stable individual characteristics.\"\n        *   `observational_regression`: \"We test our hypotheses using ordered logit models because the outcome variable (Willingness to apply again) is categorical and ordinal\"\n        *   `experiment`: \"The final study is an experiment in which we test the confirmation effect, by randomly assigning participants to adopt the perspective of a candidate who was rejected or accepted after applying for an executive role\"\n\n    *   *Causal quote:* \"an earlier experiment provided causal support for Hypothesis 1.\"\n\n    *   *Note:* The paper uses three distinct studies with different methods.\n\n    *   *Self-Correction on Causal Basis:* Is \"testing a hypothesis\" the same as \"testing the effect\"?\n        *   Hypothesis 3: \"recruitment rejection triggers belonging uncertainty... negatively affecting women's perceptions... and in turn, their willingness...\".\n        *   The authors use an experiment to test this. This is \"testing the effect of X (rejection) on Y (willingness) via Z\". This fits the \"design\" criteria.\n        *   The word \"causal\" is used in footnote 13. This fits the \"stated\" criteria.\n        *   Therefore, `causal_basis` is \"both\".",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 31668,
+   "completion_tokens": 3056,
+   "total_tokens": 34724,
+   "cost": 0.0059726,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0059726,
+    "upstream_inference_prompt_cost": 0.0047502,
+    "upstream_inference_completions_cost": 0.0012224
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2774,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

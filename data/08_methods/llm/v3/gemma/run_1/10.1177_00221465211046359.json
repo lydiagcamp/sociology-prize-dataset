@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_00221465211046359",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "31e15bc6501d7717d0bf6f1d1d0c861e7c11ba5028dcbe88164cb94a4c284786",
+ "sent_at_utc": "2026-12-27T17:34:54+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798392852-c3YZzodeWU4Wjlc93TBv",
+  "object": "chat.completion",
+  "created": 1798392852,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers.\n        *   Judge by action, not just words.\n        *   Main method first.\n        *   List all methods, even related ones.\n        *   Use specific labels provided.\n        *   If no empirical results, return empty list (theory paper).\n\n        *   `causal_claim`: 1 if \"stated\" or \"design\".\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `stated`: Use of \"cause\" or \"causal\" regarding their own findings.\n        *   `design`: Use of experiment, diff-in-diff, IV, or RD to identify/estimate effect/impact.\n        *   `causal_quote`: The specific sentence.\n\n    *   *Abstract:* Mentions \"structural equation models of longitudinal data\".\n    *   *Introduction:* Mentions \"Using longitudinal data and structural equation modeling, we show that believing that legal institutions are fair can meaningfully improve mental health.\"\n    *   *Data and Methods:*\n        *   Data: Longitudinal survey (Wave 1 in 1999, Wave 2 in 2008).\n        *   Dependent Variable: Depression index (CES-D).\n        *   Independent Variable: Legality beliefs (neutrality/fairness, game, helps weak).\n        *   Analysis: \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n        *   Analysis: \"we used a lagged dependent variable (LDV) approach.\"\n        *   Analysis: \"Estimates for the SEM analysis were obtained through full-information maximum likelihood (FIML).\"\n        *   Analysis: \"we conducted a binary logistic regression analysis predicting inclusion in the sample at Wave 2\" (This is an attrition analysis, usually considered a robustness check or diagnostic, but the prompt says \"Report every method the key paper itself uses to produce results reported in its main text.\" However, the results of this specific logistic regression are summarized in the text: \"We found that none of the key variables... predicted inclusion... Full results... can be found in Appendix 3.\" Since the result is reported in the main text, I should consider it, but is it a *main* method? The prompt says \"Ignore methods that appear only in appendices... results described as 'not shown'\". The attrition analysis result *is* in the text. But is it a \"method used to produce results reported in its main text\"? Yes. However, the primary analysis is SEM.\n        *   *Wait*, let's look at the labels. SEM falls under `observational_regression`. LDV is also a type of `observational_regression`.\n        *   *Cluster/Dimension Analysis:* The authors mention \"We also conducted an exploratory principal components factor analysis... Results from this analysis (not shown) suggested...\". The prompt says \"Ignore... results described as 'not shown'\". So, exclude PCA.\n        *   *Descriptive Quantitative:* Table 1 shows descriptive statistics. But the prompt says \"never list it together with another quantitative method\". Since they use SEM, `descriptive_quantitative` is excluded.\n        *   *Other methods:* They mention \"ordinal logistic analyses predicting each legality belief in turn\" in Appendix 4. The prompt says \"Ignore methods that appear only in appendices\". The main text says \"Appendix 4 thus shows results from a series of ordinal logistic analyses... Our results did not show differential associations...\". Since the results are summarized in the main text, but the method is primarily in the appendix, I need to be careful. Usually, if the results are in the main text, the method is part of the paper. However, the prompt says \"Ignore methods that appear only in appendices\". The *results* are in the main text, but the *method* (the actual model/table) is in the appendix. Let's re-read: \"Report every method the key paper itself uses to produce results reported in its main text.\" The results of the ordinal logistic regression *are* reported in the main text. So I should include it. Ordinal logistic regression is `observational_regression`.\n\n    *   *Refining Methods:*\n        1.  `observational_regression` (SEM, LDV, Logistic Regression).\n        *   Wait, is SEM `observational_regression`? Yes: \"any regression on non-experimental data... including... structural equation\".\n        *   Is LDV `observational_regression`? Yes: \"including... lagged dependent variable\".\n        *   Is Logistic Regression `observational_regression`? Yes.\n\n    *   *Causal Claim Analysis:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"This makes it difficult to rule out a reverse causal pathway...\" (This is saying they *cannot* prove causality, not claiming it).\n        *   \"Although further waves of data are ideally needed to rule out the possibility of reciprocal causation...\" (Again, discussing limitations).\n        *   \"The structural equation model... helps prevent endogeneity bias...\" (This is a methodological justification, not a claim of causality).\n        *   \"we show that believing that legal institutions are fair can meaningfully improve mental health.\" (Does \"improve\" count? The rules say \"use only other words that suggest causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because, without one of the four designs above\" -> causal_claim = 0).\n        *   \"salutary effects for mental health\" (Effect = 0).\n        *   \"influence of institutional legality beliefs on mental health\" (Influence = 0).\n        *   \"identify law as a belief system\" (Identify here is used as \"define\" or \"categorize\", not \"causally identify\").\n        *   Check for \"design\" basis: Did they use an experiment, diff-in-diff, IV, or RD? No. They used SEM with LDV. LDV is not one of the four specific designs listed for `causal_basis: design`.\n\n    *   *Conclusion on Causal Claim:*\n        *   The authors are very careful. They use words like \"associated with\", \"predict\", \"influence\", \"effect\".\n        *   They explicitly mention the difficulty of ruling out \"reverse causal pathway\" and \"reciprocal causation\".\n        *   They do *not* use the word \"cause\" or \"causal\" to claim their findings are causal.\n        *   They do *not* use one of the four specific designs (Exp, DiD, IV, RD).\n        *   Therefore, `causal_claim` = 0.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\" (or \"Using longitudinal data and structural equation modeling, we show that believing that legal institutions are fair can meaningfully improve mental health.\")\n    *   Causal Claim: 0.\n\n    *   *Wait, did I miss any other methods?*\n        *   \"binary logistic regression analysis predicting inclusion in the sample at Wave 2\" -> `observational_regression`.\n        *   \"ordinal logistic analyses predicting each legality belief in turn\" -> `observational_regression`.\n        *   Since all these are `observational_regression`, I only list it once.\n\n    *   *Double check the \"design\" rule:* \"they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n        *   They use the word \"effect\" and \"impact\" many times.\n        *   But they do *not* use one of those four designs. They use SEM/LDV.\n        *   So `causal_claim` remains 0.\n\n    *   *Double check the \"stated\" rule:* \"they use the word cause or causal... to say that their own findings are causal or that X causes Y\".\n        *   They use \"causal\" only to say they *can't* rule out reverse causality.\n        *   So `causal_claim` remains 0.\n\n    *   *Final Method check:*\n        *   SEM: `observational_regression`.\n        *   LDV: `observational_regression`.\n        *   Logistic regression: `observational_regression`.\n        *   PCA: \"not shown\" -> ignore.\n        *   Descriptives: listed with regression -> ignore.\n\n    *   *Wait, is SEM a separate label?* No, it's under `observational_regression`.\n    *   *Is LDV a separate label?* No, it's under `observational_regression`.\n\n    *   *One more look at the text for any other methods:*\n        *   \"full-information maximum likelihood (FIML)\" -> This is an estimation method for SEM, not a separate research method.\n        *   \"clustered robust standard errors\" -> Estimation detail.\n        *   \"change scores\" -> \"These analyses (not shown) reveal...\" -> ignore.\n\n    *   *Final Method List:* `observational_regression`.\n\n    *   *Quote selection:* \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n\n    *   *Causal Claim:* 0.\n\n    *   *Note:* The authors use a lagged dependent variable (LDV) to address endogeneity, but this is not one of the four specific designs (Exp, DiD, IV, RD) that trigger a \"design\" causal claim.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   *Self-Correction on \"identify\":* The prompt says \"they say they identify... the effect... using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n    *   The authors say: \"In so doing, we identify law as a belief system...\" -> This is not identifying a causal effect.\n    *   They say: \"This model helps prevent endogeneity bias...\" -> This is a claim about the model's properties, not a claim that they have identified a causal effect in the sense of the \"design\" rule.\n\n    *   *Wait, let me check the \"stated\" rule again.* \"they use the word cause or causal... to say that their own findings are causal or that X causes Y\".\n    *   Text: \"This makes it difficult to rule out a reverse causal pathway...\"\n    *   Text: \"Although further waves of data are ideally needed to rule out the possibility of reciprocal causation...\"\n    *   Neither of these are claiming the findings *are* causal.\n\n    *   *Final check on methods:*\n        *   SEM (Structural Equation Modeling) -> `observational_regression`.\n        *   LDV (Lagged Dependent Variable) -> `observational_regression`.\n        *   Logistic Regression (Attrition and Appendix 4) -> `observational_regression`.\n        *   All fall under one label.\n\n    *   *Wait, is there any \"cluster_or_dimension_analysis\"?*\n        *   They did a \"principal components factor analysis\", but the results were \"not shown\". Rule 1: \"Ignore... results described as 'not shown'\".\n\n    *   *Is there any \"descriptive_quantitative\"?*\n        *   They have Table 1. But Rule 5: \"never list it together with another quantitative method\".\n\n    *   *Is there any \"qualitative\"?*\n        *   No.\n\n    *   *Is there any \"other\"?*\n        *   No.\n\n    *   *Final JSON structure check.*",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers.\n        *   Judge by action, not just words.\n        *   Main method first.\n        *   List all methods, even related ones.\n        *   Use specific labels provided.\n        *   If no empirical results, return empty list (theory paper).\n\n        *   `causal_claim`: 1 if \"stated\" or \"design\".\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `stated`: Use of \"cause\" or \"causal\" regarding their own findings.\n        *   `design`: Use of experiment, diff-in-diff, IV, or RD to identify/estimate effect/impact.\n        *   `causal_quote`: The specific sentence.\n\n    *   *Abstract:* Mentions \"structural equation models of longitudinal data\".\n    *   *Introduction:* Mentions \"Using longitudinal data and structural equation modeling, we show that believing that legal institutions are fair can meaningfully improve mental health.\"\n    *   *Data and Methods:*\n        *   Data: Longitudinal survey (Wave 1 in 1999, Wave 2 in 2008).\n        *   Dependent Variable: Depression index (CES-D).\n        *   Independent Variable: Legality beliefs (neutrality/fairness, game, helps weak).\n        *   Analysis: \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n        *   Analysis: \"we used a lagged dependent variable (LDV) approach.\"\n        *   Analysis: \"Estimates for the SEM analysis were obtained through full-information maximum likelihood (FIML).\"\n        *   Analysis: \"we conducted a binary logistic regression analysis predicting inclusion in the sample at Wave 2\" (This is an attrition analysis, usually considered a robustness check or diagnostic, but the prompt says \"Report every method the key paper itself uses to produce results reported in its main text.\" However, the results of this specific logistic regression are summarized in the text: \"We found that none of the key variables... predicted inclusion... Full results... can be found in Appendix 3.\" Since the result is reported in the main text, I should consider it, but is it a *main* method? The prompt says \"Ignore methods that appear only in appendices... results described as 'not shown'\". The attrition analysis result *is* in the text. But is it a \"method used to produce results reported in its main text\"? Yes. However, the primary analysis is SEM.\n        *   *Wait*, let's look at the labels. SEM falls under `observational_regression`. LDV is also a type of `observational_regression`.\n        *   *Cluster/Dimension Analysis:* The authors mention \"We also conducted an exploratory principal components factor analysis... Results from this analysis (not shown) suggested...\". The prompt says \"Ignore... results described as 'not shown'\". So, exclude PCA.\n        *   *Descriptive Quantitative:* Table 1 shows descriptive statistics. But the prompt says \"never list it together with another quantitative method\". Since they use SEM, `descriptive_quantitative` is excluded.\n        *   *Other methods:* They mention \"ordinal logistic analyses predicting each legality belief in turn\" in Appendix 4. The prompt says \"Ignore methods that appear only in appendices\". The main text says \"Appendix 4 thus shows results from a series of ordinal logistic analyses... Our results did not show differential associations...\". Since the results are summarized in the main text, but the method is primarily in the appendix, I need to be careful. Usually, if the results are in the main text, the method is part of the paper. However, the prompt says \"Ignore methods that appear only in appendices\". The *results* are in the main text, but the *method* (the actual model/table) is in the appendix. Let's re-read: \"Report every method the key paper itself uses to produce results reported in its main text.\" The results of the ordinal logistic regression *are* reported in the main text. So I should include it. Ordinal logistic regression is `observational_regression`.\n\n    *   *Refining Methods:*\n        1.  `observational_regression` (SEM, LDV, Logistic Regression).\n        *   Wait, is SEM `observational_regression`? Yes: \"any regression on non-experimental data... including... structural equation\".\n        *   Is LDV `observational_regression`? Yes: \"including... lagged dependent variable\".\n        *   Is Logistic Regression `observational_regression`? Yes.\n\n    *   *Causal Claim Analysis:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"This makes it difficult to rule out a reverse causal pathway...\" (This is saying they *cannot* prove causality, not claiming it).\n        *   \"Although further waves of data are ideally needed to rule out the possibility of reciprocal causation...\" (Again, discussing limitations).\n        *   \"The structural equation model... helps prevent endogeneity bias...\" (This is a methodological justification, not a claim of causality).\n        *   \"we show that believing that legal institutions are fair can meaningfully improve mental health.\" (Does \"improve\" count? The rules say \"use only other words that suggest causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because, without one of the four designs above\" -> causal_claim = 0).\n        *   \"salutary effects for mental health\" (Effect = 0).\n        *   \"influence of institutional legality beliefs on mental health\" (Influence = 0).\n        *   \"identify law as a belief system\" (Identify here is used as \"define\" or \"categorize\", not \"causally identify\").\n        *   Check for \"design\" basis: Did they use an experiment, diff-in-diff, IV, or RD? No. They used SEM with LDV. LDV is not one of the four specific designs listed for `causal_basis: design`.\n\n    *   *Conclusion on Causal Claim:*\n        *   The authors are very careful. They use words like \"associated with\", \"predict\", \"influence\", \"effect\".\n        *   They explicitly mention the difficulty of ruling out \"reverse causal pathway\" and \"reciprocal causation\".\n        *   They do *not* use the word \"cause\" or \"causal\" to claim their findings are causal.\n        *   They do *not* use one of the four specific designs (Exp, DiD, IV, RD).\n        *   Therefore, `causal_claim` = 0.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\" (or \"Using longitudinal data and structural equation modeling, we show that believing that legal institutions are fair can meaningfully improve mental health.\")\n    *   Causal Claim: 0.\n\n    *   *Wait, did I miss any other methods?*\n        *   \"binary logistic regression analysis predicting inclusion in the sample at Wave 2\" -> `observational_regression`.\n        *   \"ordinal logistic analyses predicting each legality belief in turn\" -> `observational_regression`.\n        *   Since all these are `observational_regression`, I only list it once.\n\n    *   *Double check the \"design\" rule:* \"they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n        *   They use the word \"effect\" and \"impact\" many times.\n        *   But they do *not* use one of those four designs. They use SEM/LDV.\n        *   So `causal_claim` remains 0.\n\n    *   *Double check the \"stated\" rule:* \"they use the word cause or causal... to say that their own findings are causal or that X causes Y\".\n        *   They use \"causal\" only to say they *can't* rule out reverse causality.\n        *   So `causal_claim` remains 0.\n\n    *   *Final Method check:*\n        *   SEM: `observational_regression`.\n        *   LDV: `observational_regression`.\n        *   Logistic regression: `observational_regression`.\n        *   PCA: \"not shown\" -> ignore.\n        *   Descriptives: listed with regression -> ignore.\n\n    *   *Wait, is SEM a separate label?* No, it's under `observational_regression`.\n    *   *Is LDV a separate label?* No, it's under `observational_regression`.\n\n    *   *One more look at the text for any other methods:*\n        *   \"full-information maximum likelihood (FIML)\" -> This is an estimation method for SEM, not a separate research method.\n        *   \"clustered robust standard errors\" -> Estimation detail.\n        *   \"change scores\" -> \"These analyses (not shown) reveal...\" -> ignore.\n\n    *   *Final Method List:* `observational_regression`.\n\n    *   *Quote selection:* \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n\n    *   *Causal Claim:* 0.\n\n    *   *Note:* The authors use a lagged dependent variable (LDV) to address endogeneity, but this is not one of the four specific designs (Exp, DiD, IV, RD) that trigger a \"design\" causal claim.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   *Self-Correction on \"identify\":* The prompt says \"they say they identify... the effect... using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n    *   The authors say: \"In so doing, we identify law as a belief system...\" -> This is not identifying a causal effect.\n    *   They say: \"This model helps prevent endogeneity bias...\" -> This is a claim about the model's properties, not a claim that they have identified a causal effect in the sense of the \"design\" rule.\n\n    *   *Wait, let me check the \"stated\" rule again.* \"they use the word cause or causal... to say that their own findings are causal or that X causes Y\".\n    *   Text: \"This makes it difficult to rule out a reverse causal pathway...\"\n    *   Text: \"Although further waves of data are ideally needed to rule out the possibility of reciprocal causation...\"\n    *   Neither of these are claiming the findings *are* causal.\n\n    *   *Final check on methods:*\n        *   SEM (Structural Equation Modeling) -> `observational_regression`.\n        *   LDV (Lagged Dependent Variable) -> `observational_regression`.\n        *   Logistic Regression (Attrition and Appendix 4) -> `observational_regression`.\n        *   All fall under one label.\n\n    *   *Wait, is there any \"cluster_or_dimension_analysis\"?*\n        *   They did a \"principal components factor analysis\", but the results were \"not shown\". Rule 1: \"Ignore... results described as 'not shown'\".\n\n    *   *Is there any \"descriptive_quantitative\"?*\n        *   They have Table 1. But Rule 5: \"never list it together with another quantitative method\".\n\n    *   *Is there any \"qualitative\"?*\n        *   No.\n\n    *   *Is there any \"other\"?*\n        *   No.\n\n    *   *Final JSON structure check.*",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18355,
+   "completion_tokens": 2738,
+   "total_tokens": 21093,
+   "cost": 0.00384845,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00384845,
+    "upstream_inference_prompt_cost": 0.00275325,
+    "upstream_inference_completions_cost": 0.0010952
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2663,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

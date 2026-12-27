@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_713786",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "171f1381e6346ba0283bd3ddc638f7d5de75b1d3788a1c9fd4b63ca01a0a91ec",
+ "sent_at_utc": "2026-12-27T17:55:40+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394091-G5IkGgAHtqOae2lfC109",
+  "object": "chat.completion",
+  "created": 1798394091,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I spoke with key organizers in the study cities, as well as some peripheral volunteers, for a total of 24 interviews.\"\n    },\n    {\n      \"label\": \"ethnography\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Fieldnotes were collected between 2016 and 2019 at commemorative events organized by and/or recommended by members of the above organizations.\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Finally, my analysis draws on a documentary about Macon Reed’s Eulogy for the Dyke Bar—an installation that Reed built in New York in 2016; J. D. Samson’s 2015 ﬁlm for Vice, The Last Lesbian Bars; Sapphic Laser’s music video, “Dyke Bars Never Last,” Alexis Clements’s documentary, All We’ve Got; and Last Call’s podcasts.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and methods of cited papers.\n        *   Judge by what authors *did*, not just words.\n        *   Main method first.\n        *   List all methods if multiple.\n        *   Use specific labels from the provided list.\n        *   If no empirical results, it's a theory paper (empty list).\n\n        *   `causal_claim`: 1 if stated (\"cause\", \"causal\", \"causality\", \"causation\") OR design (experiment, diff-in-diff, IV, RD).\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n\n        *   Quantitative: `observational_regression`, `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`, `experiment`, `network_analysis`, `computational_text_analysis`, `cluster_or_dimension_analysis`, `simulation`, `descriptive_quantitative`.\n        *   Qualitative: `qualitative_interviews`, `ethnography`, `document_or_content_analysis`.\n        *   Other: `other` (name and kind required).\n\n    *   *Abstract/Intro:* Mentions \"Drawing on interviews with organizers, ethnographic observations of plays, lectures, tours, social events, workshops, and analysis of films, song, and podcasts...\"\n    *   *Methods Section:*\n        *   \"The study triangulates analysis of films, songs, and podcasts with interviews with organizers and ethnographic observation of events associated with bar commemoration...\"\n        *   \"I spoke with key organizers... for a total of 24 interviews.\" -> `qualitative_interviews`.\n        *   \"Interviews... were recorded, transcribed, and coded.\" -> Confirms `qualitative_interviews`.\n        *   \"Fieldnotes were collected between 2016 and 2019 at commemorative events... These included Lost Dyke Bar Tours... guided tour... performances... workshops... dinner... public lecture... exhibit... informal interactions...\" -> `ethnography`.\n        *   \"Finally, my analysis draws on a documentary... J. D. Samson’s 2015 film... Sapphic Laser’s music video... Alexis Clements’s documentary... and Last Call’s podcasts.\" -> `document_or_content_analysis`.\n\n    *   *Causal Claims Check:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify the effect\", \"estimate the impact\" using the four specific designs.\n        *   Found: \"Here commemorators offer a causal argument for bar closures: gentriﬁcation-driven population dispersion combines with rising commercial rents to produce institutional loss.\" -> This is the *commemorators'* argument, not the author's claim about their own findings.\n        *   Found: \"Despite increasing emphasis on postgay identities as a causal explanation for shifts in LGBTQIA1 institutions...\" -> This refers to other scholars' explanations.\n        *   Found: \"the degree to which... postgay identities emerge with cultural, social, and legal victories...\" -> Not a causal claim by the author.\n        *   Found: \"this article predicts that many groups will turn to alternate sources of amorphous threat...\" -> Prediction, not a causal claim.\n        *   The author describes processes and motivations. They use words like \"facilitates\", \"leads to\", \"underlines how\", \"demonstrates how\".\n        *   Let's look closer at the \"causal argument\" section. The author says \"Here commemorators offer a causal argument...\". The author is reporting what the *subjects* believe, not claiming a causal relationship they have proven.\n        *   Does the author use \"cause\" or \"causal\" to describe their *own* findings? No.\n        *   Does the author use one of the four designs (experiment, DiD, IV, RD)? No.\n        *   Conclusion: `causal_claim`: 0.\n\n    *   Method 1: `qualitative_interviews`. Quote: \"I spoke with key organizers in the study cities, as well as some peripheral volunteers, for a total of 24 interviews.\"\n    *   Method 2: `ethnography`. Quote: \"Fieldnotes were collected between 2016 and 2019 at commemorative events organized by and/or recommended by members of the above organizations.\"\n    *   Method 3: `document_or_content_analysis`. Quote: \"Finally, my analysis draws on a documentary about Macon Reed’s Eulogy for the Dyke Bar... J. D. Samson’s 2015 film for Vice, The Last Lesbian Bars; Sapphic Laser’s music video, “Dyke Bars Never Last,” Alexis Clements’s documentary, All We’ve Got; and Last Call’s podcasts.\"\n\n    *   Wait, which one is \"main\"? The author says \"The study triangulates analysis of films, songs, and podcasts with interviews with organizers and ethnographic observation...\". Interviews seem central to the \"why\" and \"how\" (the motivations). Ethnography provides the context. Document analysis provides the narratives. Usually, in this type of work, interviews are the primary driver of the findings about motivation. I'll list interviews first.\n\n    *   *Self-Correction on Causal Claim:* I must be very strict.\n        *   \"causal argument for bar closures\" -> attributed to commemorators.\n        *   \"causal explanation for shifts\" -> attributed to \"increasing emphasis\" (other scholars).\n        *   No mention of \"I identify the effect of X\" or \"X causes Y\" by the author.\n\n    *   Methods:\n        1. `qualitative_interviews`\n        2. `ethnography`\n        3. `document_or_content_analysis`\n    *   Causal Claim: 0.\n\n    *   `methods`: List of 3 objects.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *   Check labels again.\n    *   `qualitative_interviews`: Correct.\n    *   `ethnography`: Correct.\n    *   `document_or_content_analysis`: Correct. (The authors read and interpret existing documents/media without quantitative analysis).\n\n    *   Check quotes:\n        *   Interviews: \"I spoke with key organizers in the study cities, as well as some peripheral volunteers, for a total of 24 interviews.\"\n        *   Ethnography: \"Fieldnotes were collected between 2016 and 2019 at commemorative events organized by and/or recommended by members of the above organizations.\"\n        *   Document: \"Finally, my analysis draws on a documentary about Macon Reed’s Eulogy for the Dyke Bar... J. D. Samson’s 2015 film for Vice, The Last Lesbian Bars; Sapphic Laser’s music video, “Dyke Bars Never Last,” Alexis Clements’s documentary, All We’ve Got; and Last Call’s podcasts.\" (Shorten slightly if needed, but the prompt asks for a short sentence copied exactly).\n\n    *   Final check on \"main method\": The author mentions \"Drawing on interviews... ethnographic observations... and analysis of films... this article asks why...\". The interviews provide the explicit motivations. I'll stick with interviews first.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and methods of cited papers.\n        *   Judge by what authors *did*, not just words.\n        *   Main method first.\n        *   List all methods if multiple.\n        *   Use specific labels from the provided list.\n        *   If no empirical results, it's a theory paper (empty list).\n\n        *   `causal_claim`: 1 if stated (\"cause\", \"causal\", \"causality\", \"causation\") OR design (experiment, diff-in-diff, IV, RD).\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n\n        *   Quantitative: `observational_regression`, `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`, `experiment`, `network_analysis`, `computational_text_analysis`, `cluster_or_dimension_analysis`, `simulation`, `descriptive_quantitative`.\n        *   Qualitative: `qualitative_interviews`, `ethnography`, `document_or_content_analysis`.\n        *   Other: `other` (name and kind required).\n\n    *   *Abstract/Intro:* Mentions \"Drawing on interviews with organizers, ethnographic observations of plays, lectures, tours, social events, workshops, and analysis of films, song, and podcasts...\"\n    *   *Methods Section:*\n        *   \"The study triangulates analysis of films, songs, and podcasts with interviews with organizers and ethnographic observation of events associated with bar commemoration...\"\n        *   \"I spoke with key organizers... for a total of 24 interviews.\" -> `qualitative_interviews`.\n        *   \"Interviews... were recorded, transcribed, and coded.\" -> Confirms `qualitative_interviews`.\n        *   \"Fieldnotes were collected between 2016 and 2019 at commemorative events... These included Lost Dyke Bar Tours... guided tour... performances... workshops... dinner... public lecture... exhibit... informal interactions...\" -> `ethnography`.\n        *   \"Finally, my analysis draws on a documentary... J. D. Samson’s 2015 film... Sapphic Laser’s music video... Alexis Clements’s documentary... and Last Call’s podcasts.\" -> `document_or_content_analysis`.\n\n    *   *Causal Claims Check:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify the effect\", \"estimate the impact\" using the four specific designs.\n        *   Found: \"Here commemorators offer a causal argument for bar closures: gentriﬁcation-driven population dispersion combines with rising commercial rents to produce institutional loss.\" -> This is the *commemorators'* argument, not the author's claim about their own findings.\n        *   Found: \"Despite increasing emphasis on postgay identities as a causal explanation for shifts in LGBTQIA1 institutions...\" -> This refers to other scholars' explanations.\n        *   Found: \"the degree to which... postgay identities emerge with cultural, social, and legal victories...\" -> Not a causal claim by the author.\n        *   Found: \"this article predicts that many groups will turn to alternate sources of amorphous threat...\" -> Prediction, not a causal claim.\n        *   The author describes processes and motivations. They use words like \"facilitates\", \"leads to\", \"underlines how\", \"demonstrates how\".\n        *   Let's look closer at the \"causal argument\" section. The author says \"Here commemorators offer a causal argument...\". The author is reporting what the *subjects* believe, not claiming a causal relationship they have proven.\n        *   Does the author use \"cause\" or \"causal\" to describe their *own* findings? No.\n        *   Does the author use one of the four designs (experiment, DiD, IV, RD)? No.\n        *   Conclusion: `causal_claim`: 0.\n\n    *   Method 1: `qualitative_interviews`. Quote: \"I spoke with key organizers in the study cities, as well as some peripheral volunteers, for a total of 24 interviews.\"\n    *   Method 2: `ethnography`. Quote: \"Fieldnotes were collected between 2016 and 2019 at commemorative events organized by and/or recommended by members of the above organizations.\"\n    *   Method 3: `document_or_content_analysis`. Quote: \"Finally, my analysis draws on a documentary about Macon Reed’s Eulogy for the Dyke Bar... J. D. Samson’s 2015 film for Vice, The Last Lesbian Bars; Sapphic Laser’s music video, “Dyke Bars Never Last,” Alexis Clements’s documentary, All We’ve Got; and Last Call’s podcasts.\"\n\n    *   Wait, which one is \"main\"? The author says \"The study triangulates analysis of films, songs, and podcasts with interviews with organizers and ethnographic observation...\". Interviews seem central to the \"why\" and \"how\" (the motivations). Ethnography provides the context. Document analysis provides the narratives. Usually, in this type of work, interviews are the primary driver of the findings about motivation. I'll list interviews first.\n\n    *   *Self-Correction on Causal Claim:* I must be very strict.\n        *   \"causal argument for bar closures\" -> attributed to commemorators.\n        *   \"causal explanation for shifts\" -> attributed to \"increasing emphasis\" (other scholars).\n        *   No mention of \"I identify the effect of X\" or \"X causes Y\" by the author.\n\n    *   Methods:\n        1. `qualitative_interviews`\n        2. `ethnography`\n        3. `document_or_content_analysis`\n    *   Causal Claim: 0.\n\n    *   `methods`: List of 3 objects.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *   Check labels again.\n    *   `qualitative_interviews`: Correct.\n    *   `ethnography`: Correct.\n    *   `document_or_content_analysis`: Correct. (The authors read and interpret existing documents/media without quantitative analysis).\n\n    *   Check quotes:\n        *   Interviews: \"I spoke with key organizers in the study cities, as well as some peripheral volunteers, for a total of 24 interviews.\"\n        *   Ethnography: \"Fieldnotes were collected between 2016 and 2019 at commemorative events organized by and/or recommended by members of the above organizations.\"\n        *   Document: \"Finally, my analysis draws on a documentary about Macon Reed’s Eulogy for the Dyke Bar... J. D. Samson’s 2015 film for Vice, The Last Lesbian Bars; Sapphic Laser’s music video, “Dyke Bars Never Last,” Alexis Clements’s documentary, All We’ve Got; and Last Call’s podcasts.\" (Shorten slightly if needed, but the prompt asks for a short sentence copied exactly).\n\n    *   Final check on \"main method\": The author mentions \"Drawing on interviews... ethnographic observations... and analysis of films... this article asks why...\". The interviews provide the explicit motivations. I'll stick with interviews first.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 36844,
+   "completion_tokens": 2000,
+   "total_tokens": 38844,
+   "cost": 0.00623444,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00623444,
+    "upstream_inference_prompt_cost": 0.00543444,
+    "upstream_inference_completions_cost": 0.0008
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1681,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

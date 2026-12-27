@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0197918318801059",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "21e9aaba2b48b9948a2f8272b970df81344e09606b8ff7aef7de760809b91bdf",
+ "sent_at_utc": "2026-12-27T18:04:00+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394625-2fqksqssn5Jhd3Wrx689",
+  "object": "chat.completion",
+  "created": 1798394625,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data, in which individuals and households are nested within survey communities, and we predict the odds of undocumented relative to documented migration.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Data Sources:* Mexican Migration Project (MMP) individual-level survey data and Mexican Census municipal-level data.\n    *   *Analysis:*\n        *   The authors use \"multilevel models\" (HLM software version 6.331).\n        *   Specifically, they use \"two-level logistic regression\" (individuals nested in communities) to predict the odds of undocumented vs. documented migration.\n        *   They also use \"three-level multinomial logistic regression\" (individuals nested in households nested in communities) to predict three outcomes: not migrating, migrating undocumented, or migrating documented.\n        *   They mention a \"single-level Heckman probit selection model\" but state results are \"substantively similar and available upon request\" (Rule 1: Ignore results described as \"not shown\" or \"available upon request\").\n        *   They report descriptive statistics (Table 1, Table 2) but these are alongside the regressions.\n    *   *Method Labeling:*\n        *   Multilevel models/logistic regressions on non-experimental data $\\rightarrow$ `observational_regression`.\n        *   Wait, is it `panel_fixed_effects`? No, they aren't using fixed effects for units observed repeatedly over time in a panel sense; they are using a hierarchical/multilevel structure.\n        *   Is it `difference_in_differences`? No.\n        *   Is it `experiment`? No.\n        *   Is it `descriptive_quantitative`? No, because they report regression results.\n\n    *   *Causal Claim Analysis:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" using specific designs (experiment, DiD, IV, RD).\n        *   *Findings:*\n            *   \"Though we lack data to identify a causal relationship...\" (Explicitly denies causal claim).\n            *   \"First, with data capable of attributing causal effects to place would be invaluable.\" (Future work, not a claim about current results).\n            *   \"We examine if having origins in an indigenous place... is associated with migrants’ documentation status...\" (Association, not causation).\n            *   \"We find that the context of indigeneity is a significant sorting mechanism...\" (Mechanism/association).\n            *   \"We hypothesize that Mexican migrants from indigenous communities in Mexico are more likely to enter the United States undocumented than documented...\" (Hypothesis about likelihood/association).\n            *   \"The association we observe is robust...\" (Association).\n        *   *Conclusion:* `causal_claim` = 0.\n\n    *   `methods`:\n        *   Label: `observational_regression`\n        *   Quote: \"Using multilevel models, we find that migrants from communities in indigenous municipalities in Mexico are more likely to migrate undocumented than documented to the United States compared with those from communities in nonindigenous municipalities, net of the economic and social resources identified in prior workasuseful for international movement.\" (Or \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data...\")\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Rule 1: Only methods producing results in main text. Multilevel models are the core.\n    *   Rule 2: Judge what they did. They did multilevel logistic regressions.\n    *   Rule 3: Main method first.\n    *   Rule 4: List all. Only one main quantitative method here.\n    *   Rule 5: Use labels. `observational_regression` fits multilevel models.\n    *   Rule 6: Empirical results are present.\n\n    *   `methods`: `observational_regression`.\n    *   `causal_claim`: 0. (They explicitly say \"Though we lack data to identify a causal relationship\").",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Data Sources:* Mexican Migration Project (MMP) individual-level survey data and Mexican Census municipal-level data.\n    *   *Analysis:*\n        *   The authors use \"multilevel models\" (HLM software version 6.331).\n        *   Specifically, they use \"two-level logistic regression\" (individuals nested in communities) to predict the odds of undocumented vs. documented migration.\n        *   They also use \"three-level multinomial logistic regression\" (individuals nested in households nested in communities) to predict three outcomes: not migrating, migrating undocumented, or migrating documented.\n        *   They mention a \"single-level Heckman probit selection model\" but state results are \"substantively similar and available upon request\" (Rule 1: Ignore results described as \"not shown\" or \"available upon request\").\n        *   They report descriptive statistics (Table 1, Table 2) but these are alongside the regressions.\n    *   *Method Labeling:*\n        *   Multilevel models/logistic regressions on non-experimental data $\\rightarrow$ `observational_regression`.\n        *   Wait, is it `panel_fixed_effects`? No, they aren't using fixed effects for units observed repeatedly over time in a panel sense; they are using a hierarchical/multilevel structure.\n        *   Is it `difference_in_differences`? No.\n        *   Is it `experiment`? No.\n        *   Is it `descriptive_quantitative`? No, because they report regression results.\n\n    *   *Causal Claim Analysis:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" using specific designs (experiment, DiD, IV, RD).\n        *   *Findings:*\n            *   \"Though we lack data to identify a causal relationship...\" (Explicitly denies causal claim).\n            *   \"First, with data capable of attributing causal effects to place would be invaluable.\" (Future work, not a claim about current results).\n            *   \"We examine if having origins in an indigenous place... is associated with migrants’ documentation status...\" (Association, not causation).\n            *   \"We find that the context of indigeneity is a significant sorting mechanism...\" (Mechanism/association).\n            *   \"We hypothesize that Mexican migrants from indigenous communities in Mexico are more likely to enter the United States undocumented than documented...\" (Hypothesis about likelihood/association).\n            *   \"The association we observe is robust...\" (Association).\n        *   *Conclusion:* `causal_claim` = 0.\n\n    *   `methods`:\n        *   Label: `observational_regression`\n        *   Quote: \"Using multilevel models, we find that migrants from communities in indigenous municipalities in Mexico are more likely to migrate undocumented than documented to the United States compared with those from communities in nonindigenous municipalities, net of the economic and social resources identified in prior workasuseful for international movement.\" (Or \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data...\")\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Rule 1: Only methods producing results in main text. Multilevel models are the core.\n    *   Rule 2: Judge what they did. They did multilevel logistic regressions.\n    *   Rule 3: Main method first.\n    *   Rule 4: List all. Only one main quantitative method here.\n    *   Rule 5: Use labels. `observational_regression` fits multilevel models.\n    *   Rule 6: Empirical results are present.\n\n    *   `methods`: `observational_regression`.\n    *   `causal_claim`: 0. (They explicitly say \"Though we lack data to identify a causal relationship\").",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 30896,
+   "completion_tokens": 1047,
+   "total_tokens": 31943,
+   "cost": 0.00227688,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 30848,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00227688,
+    "upstream_inference_prompt_cost": 0.00185808,
+    "upstream_inference_completions_cost": 0.0004188
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 904,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0891243214554799",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "48e74673f5e2dd3b731955caa6bf4828013c9b36bd777f5685db9bea2677a483",
+ "sent_at_utc": "2026-12-27T17:55:33+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394095-YzfIEalN3IsbjLo1IEP8",
+  "object": "chat.completion",
+  "created": 1798394095,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis, including gun enthusiasts (n = 40) and firearms instructors (n = 20).\"}, {\"label\": \"ethnography\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used by the key paper and reported in the main text.\n        *   No appendices, footnotes, robustness checks, or results \"not shown\".\n        *   No methods from cited papers.\n        *   Go by what was done, not just the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal.\n        *   Exclude: Words like \"effect\", \"impact\", \"influence\", \"leads to\", \"shapes\", \"explains\" unless the design is one of the four listed.\n\n    *   *Abstract/Intro:* \"This study uses in-depth interviews and participant observation with gun carriers in Michigan...\"\n    *   *Methods Section:*\n        *   \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\" -> `ethnography`.\n        *   \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis...\" -> `qualitative_interviews`.\n        *   \"Interviews lasted between one and five hours and were semi-structured.\" -> `qualitative_interviews`.\n        *   \"I analyzed data using ATLAS.ti, and I inductively developed my coding scheme...\" -> This is part of the qualitative interview analysis.\n    *   *Other data mentioned:*\n        *   The author mentions Bureau of Labor Statistics, U.S. Census data, Michigan State Police data, and FBI Uniform Crime Report.\n        *   Example: \"Manufacturing jobs declined from 2000 to 2009, with a loss of more than 435,000 jobs, according to the Bureau of Labor Statistics...\"\n        *   Example: \"Based on data from the Michigan State Police in May 2013, there were 425,790 residents with concealed carry licenses...\"\n        *   Are these \"results\" produced by the author? No, these are cited statistics used as background/context for the case of Michigan. The rules say: \"Quoting a newspaper, document or study only as background or as an example does not count as a method.\"\n    *   *Results:* The results are presented as narratives and thematic analysis from the interviews and observations.\n\n    *   *Method 1:* `qualitative_interviews`. Quote: \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis, including gun enthusiasts (n = 40) and firearms instructors (n = 20).\"\n    *   *Method 2:* `ethnography`. Quote: \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\"\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   \"the causes of inequality\" (not about own findings).\n    *   \"the causes of crime\" (not about own findings).\n    *   Looking through the text...\n    *   \"this is the first study to examine how socioeconomic decline shapes the appropriation of guns by men.\" (\"shapes\" is not a causal word per rules).\n    *   \"I argue that against this backdrop of decline, men use guns... to negotiate their own position...\" (Argument, not a causal claim per rules).\n    *   \"the narrative of crime allows men to negotiate...\" (Not a causal word).\n    *   \"perceptions of socioeconomic decline enhance the appeal of guns.\" (Not a causal word).\n    *   \"contemporary contexts of socioeconomic decline shape men’s gender identities and, as a result, their turn to guns.\" (\"shape\" and \"as a result\" are not \"cause\" or \"causal\").\n    *   Check for the four designs: Experiment, Diff-in-Diff, IV, RD. None used.\n    *   Conclusion: No stated causal claim using the word \"cause/causal\" and no causal design.\n\n    *   `methods`:\n        1.  `qualitative_interviews`: \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis, including gun enthusiasts (n = 40) and firearms instructors (n = 20).\"\n        2.  `ethnography`: \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *   Did I miss any quantitative methods? The author reports some percentages about the sample (e.g., \"The majority of interviewees were white (85 percent)\"). This is descriptive of the sample, but the primary results are qualitative. However, the rules say `descriptive_quantitative` is for when \"counts, percentages... are the only quantitative results, and the authors report no regression results\". Here, the percentages describe the *sample* of the qualitative study, not the *results* of the study. The results are the themes from the interviews. Usually, sample descriptions aren't listed as a separate method unless the paper is purely descriptive quantitative.\n    *   Wait, the rules say: \"A method counts if the key paper itself uses it and reports its results in the main text.\" The results of this paper are the qualitative findings. The percentages are just sample characteristics.\n    *   Check for `document_or_content_analysis`. The author mentions reading about \"Mayberry\" and citing other works, but doesn't perform a systematic content analysis of documents as a method to produce results.\n    *   Causal check again: \"shapes\", \"impacts\", \"leads to\", \"explains\".\n        *   \"examine how socioeconomic decline shapes the appropriation of guns\"\n        *   \"this narrative of decline impacts how both privileged and marginalized men think\"\n        *   \"economic imaginaries that lead them to embrace guns\"\n        *   \"perceptions of socioeconomic decline enhance the appeal of guns\"\n        *   All these are explicitly excluded by the rules (\"use none of the four designs above and only words that hint at causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because\").\n\n    *   `methods`: `qualitative_interviews`, `ethnography`.\n    *   `causal_claim`: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used by the key paper and reported in the main text.\n        *   No appendices, footnotes, robustness checks, or results \"not shown\".\n        *   No methods from cited papers.\n        *   Go by what was done, not just the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal.\n        *   Exclude: Words like \"effect\", \"impact\", \"influence\", \"leads to\", \"shapes\", \"explains\" unless the design is one of the four listed.\n\n    *   *Abstract/Intro:* \"This study uses in-depth interviews and participant observation with gun carriers in Michigan...\"\n    *   *Methods Section:*\n        *   \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\" -> `ethnography`.\n        *   \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis...\" -> `qualitative_interviews`.\n        *   \"Interviews lasted between one and five hours and were semi-structured.\" -> `qualitative_interviews`.\n        *   \"I analyzed data using ATLAS.ti, and I inductively developed my coding scheme...\" -> This is part of the qualitative interview analysis.\n    *   *Other data mentioned:*\n        *   The author mentions Bureau of Labor Statistics, U.S. Census data, Michigan State Police data, and FBI Uniform Crime Report.\n        *   Example: \"Manufacturing jobs declined from 2000 to 2009, with a loss of more than 435,000 jobs, according to the Bureau of Labor Statistics...\"\n        *   Example: \"Based on data from the Michigan State Police in May 2013, there were 425,790 residents with concealed carry licenses...\"\n        *   Are these \"results\" produced by the author? No, these are cited statistics used as background/context for the case of Michigan. The rules say: \"Quoting a newspaper, document or study only as background or as an example does not count as a method.\"\n    *   *Results:* The results are presented as narratives and thematic analysis from the interviews and observations.\n\n    *   *Method 1:* `qualitative_interviews`. Quote: \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis, including gun enthusiasts (n = 40) and firearms instructors (n = 20).\"\n    *   *Method 2:* `ethnography`. Quote: \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\"\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   \"the causes of inequality\" (not about own findings).\n    *   \"the causes of crime\" (not about own findings).\n    *   Looking through the text...\n    *   \"this is the first study to examine how socioeconomic decline shapes the appropriation of guns by men.\" (\"shapes\" is not a causal word per rules).\n    *   \"I argue that against this backdrop of decline, men use guns... to negotiate their own position...\" (Argument, not a causal claim per rules).\n    *   \"the narrative of crime allows men to negotiate...\" (Not a causal word).\n    *   \"perceptions of socioeconomic decline enhance the appeal of guns.\" (Not a causal word).\n    *   \"contemporary contexts of socioeconomic decline shape men’s gender identities and, as a result, their turn to guns.\" (\"shape\" and \"as a result\" are not \"cause\" or \"causal\").\n    *   Check for the four designs: Experiment, Diff-in-Diff, IV, RD. None used.\n    *   Conclusion: No stated causal claim using the word \"cause/causal\" and no causal design.\n\n    *   `methods`:\n        1.  `qualitative_interviews`: \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis, including gun enthusiasts (n = 40) and firearms instructors (n = 20).\"\n        2.  `ethnography`: \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *   Did I miss any quantitative methods? The author reports some percentages about the sample (e.g., \"The majority of interviewees were white (85 percent)\"). This is descriptive of the sample, but the primary results are qualitative. However, the rules say `descriptive_quantitative` is for when \"counts, percentages... are the only quantitative results, and the authors report no regression results\". Here, the percentages describe the *sample* of the qualitative study, not the *results* of the study. The results are the themes from the interviews. Usually, sample descriptions aren't listed as a separate method unless the paper is purely descriptive quantitative.\n    *   Wait, the rules say: \"A method counts if the key paper itself uses it and reports its results in the main text.\" The results of this paper are the qualitative findings. The percentages are just sample characteristics.\n    *   Check for `document_or_content_analysis`. The author mentions reading about \"Mayberry\" and citing other works, but doesn't perform a systematic content analysis of documents as a method to produce results.\n    *   Causal check again: \"shapes\", \"impacts\", \"leads to\", \"explains\".\n        *   \"examine how socioeconomic decline shapes the appropriation of guns\"\n        *   \"this narrative of decline impacts how both privileged and marginalized men think\"\n        *   \"economic imaginaries that lead them to embrace guns\"\n        *   \"perceptions of socioeconomic decline enhance the appeal of guns\"\n        *   All these are explicitly excluded by the rules (\"use none of the four designs above and only words that hint at causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because\").\n\n    *   `methods`: `qualitative_interviews`, `ethnography`.\n    *   `causal_claim`: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 15189,
+   "completion_tokens": 1829,
+   "total_tokens": 17018,
+   "cost": 0.00290627,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00290627,
+    "upstream_inference_prompt_cost": 0.00217467,
+    "upstream_inference_completions_cost": 0.0007316
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1672,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

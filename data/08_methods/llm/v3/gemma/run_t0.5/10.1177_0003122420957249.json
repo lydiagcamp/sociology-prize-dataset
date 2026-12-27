@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0003122420957249",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "f2b41f94134828cb2f80379534dee1f300001a987066810352a730cb9207c46b",
+ "sent_at_utc": "2026-12-27T18:04:51+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394640-Z60Wzsa6qk1GIzcgZvoq",
+  "object": "chat.completion",
+  "created": 1798394640,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model\"\n    },\n    {\n      \"label\": \"other\",\n      \"other_name\": \"bounding estimator\",\n      \"other_kind\": \"quantitative\",\n      \"quote\": \"we perform an additional analysis using a novel bounding estimator developed by Oster (2019), which generalizes the bounding analysis first used by Altonji, Elder, and Taber (2005).\"\n    }\n  ],\n  \"causal_claim\": 1,\n  \"causal_basis\": \"stated\",\n  \"causal_quote\": \"We use a novel bounding estimator developed by Oster (2019) to bound the causal effect of being born and raised by same-sex parents.\",\n  \"note\": \"Coarsened exact matching is also used, but it falls under the observational_regression label per the provided rules.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Goal:* Compare school outcomes of children raised by same-sex parents vs. different-sex parents using administrative longitudinal data from the Netherlands.\n    *   *Data:* Administrative records from Statistics Netherlands (1995-2019), including children born 1998-2007.\n    *   *Methods used to produce results in the main text:*\n        *   \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model...\" -> `observational_regression`.\n        *   \"To account for this, we perform coarsened exact matching (CEM)...\" -> `observational_regression` (Matching is listed under `observational_regression` in the rules: \"including... matching or weighting models\"). Wait, let me re-read the rules. \"observational_regression: any regression on non-experimental data that is not one of the designs below... including... matching or weighting models\".\n        *   \"To explore these selection effects in more depth, we perform an additional analysis using a novel bounding estimator developed by Oster (2019)...\" -> This is a specific statistical technique to bound causal effects. Does it fit the labels? Not `observational_regression` (it's a bounding estimator), not `experiment`, `diff-in-diff`, etc. It's a specific econometric method. I should check if it's a regression. It uses \"uncontrolled regression\" and \"controlled regression\" to calculate a ratio. It's essentially a sensitivity analysis for an observational regression. I'll check if it fits \"other\".\n        *   \"In a supplemental analysis, we also include cousin fixed effects.\" -> The rules say \"Ignore methods that appear only in appendices, footnotes or robustness checks\". This is described as a \"supplemental analysis\" and results are in \"Table S13 in the online supplement\". I should ignore it.\n        *   \"Table 1 presents descriptive statistics.\" -> The authors report means and percentages. However, they also report regressions in Table 2. Rule: \"descriptive_quantitative: ... never list it together with another quantitative method\". Since they use OLS, I cannot list `descriptive_quantitative`.\n\n    *   *Refining the methods list:*\n        1.  `observational_regression`: They use OLS regressions (Equation 1). Quote: \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model\".\n        2.  `observational_regression`: They use Coarsened Exact Matching (CEM). Quote: \"To account for this, we perform coarsened exact matching (CEM) as in Blackwell and colleagues (2009) and Iacus, King, and Porro (2012).\" (Note: Since both OLS and CEM fall under `observational_regression` per the rules, I should list them. Wait, the rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". This implies that if they are the *same* label, I might just list it once, or if they are distinct enough, list them. But the labels are fixed. If both are `observational_regression`, I list `observational_regression`. Let's check if CEM is a separate label. No. Is it a `cluster_or_dimension_analysis`? No. Is it a `simulation`? No. So it's `observational_regression`.)\n        3.  `other`: The Oster bounding estimator. It's not a standard regression, it's a bounding analysis. Quote: \"we perform an additional analysis using a novel bounding estimator developed by Oster (2019), which generalizes the bounding analysis first used by Altonji, Elder, and Taber (2005).\" Name: \"bounding estimator\" or \"Oster bounding analysis\". Kind: \"quantitative\".\n\n    *   *Re-evaluating CEM:* The prompt says \"If the paper uses two or more methods, list them all, even when they are related\". If I use the same label twice, it's redundant. I will list `observational_regression` and provide a quote that covers the regression/matching.\n\n    *   *Re-evaluating Bounding Analysis:* Is it just a robustness check? The authors say \"To explore these selection effects in more depth, we perform an additional analysis...\". They report the results in Table 4 of the main text. It's not in an appendix. It produces a result (the selection ratio 3.19). So it counts.\n\n    *   *Causal Claim:*\n        *   Search for \"cause\", \"causal\", \"identify\", \"estimate effect\", \"impact\".\n        *   \"We use a novel bounding estimator developed by Oster (2019) to bound the causal effect of being born and raised by same-sex parents.\" -> Stated \"causal effect\".\n        *   \"Treatment effect bounds indicate that the selection on unobserved characteristics... would have to be more than three times higher... to reduce the positive association to zero.\"\n        *   \"If we find that the effect of unobservables would need to be several times larger than the effect of observables, this would suggest our findings likely have a causal interpretation...\"\n        *   \"We used a bounding analysis to analyze the causal effect of living with same-sex parents.\"\n        *   Does it fit the \"design\" criteria? They use a bounding estimator. The \"design\" list is: \"experiment, difference-in-differences, an instrumental variable or a regression discontinuity\". Bounding is not on that list.\n        *   So, it's a `stated` causal claim.\n        *   `causal_claim`: 1.\n        *   `causal_basis`: \"stated\".\n        *   `causal_quote`: \"We use a novel bounding estimator developed by Oster (2019) to bound the causal effect of being born and raised by same-sex parents.\"\n\n    *   `methods`:\n        1.  `observational_regression`: \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model\"\n        2.  `other` (bounding estimator, quantitative): \"we perform an additional analysis using a novel bounding estimator developed by Oster (2019), which generalizes the bounding analysis first used by Altonji, Elder, and Taber (2005).\"\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"We use a novel bounding estimator developed by Oster (2019) to bound the causal effect of being born and raised by same-sex parents.\"\n\n    *   *Wait*, the rules for `observational_regression` include \"matching or weighting models\". CEM is a matching model. OLS is a regression. Both are `observational_regression`.\n    *   *Wait*, did they use `panel_fixed_effects`? They mention \"neighborhood of residence (a more detailed level than municipality) to account for children of same-sex parents potentially being located in wealthier neighborhoods\" and \"indicators for neighborhood of residence as fixed effects in the regression\". They also mention \"cousin fixed effects\" but that's in the supplement. Neighborhood fixed effects are usually treated as `observational_regression` unless the units are observed repeatedly over time. The units are children. Are they observed repeatedly? \"followed from birth... until the end of primary education\". However, the regression is on the *outcome* (test score at age 12). It's a cross-sectional regression of a final outcome on birth characteristics. So it's not `panel_fixed_effects`.\n\n    *   *One more check on causal claim:* Did they say they \"identify\" or \"estimate the effect\" using one of the four designs?\n        *   They use CEM. Is CEM one of the four? No (Experiment, DiD, IV, RD).\n        *   They use a bounding estimator. Is that one of the four? No.\n        *   So it's only `stated`.\n\n    *   *Double check labels:*\n        *   `observational_regression` - Yes.\n        *   `other` - Yes (bounding analysis).\n\n    *   *Quote for observational_regression:* \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model\"\n    *   *Quote for other:* \"we perform an additional analysis using a novel bounding estimator developed by Oster (2019), which generalizes the bounding analysis first used by Altonji, Elder, and Taber (2005).\"\n\n    *   *Wait*, the rules say \"List the main method first\". OLS is the main method.\n\n    *   *Check for other methods:*\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   *Final check on causal basis:*\n        \"We use a novel bounding estimator developed by Oster (2019) to bound the causal effect of being born and raised by same-sex parents.\" -> This is a direct use of the word \"causal effect\". This is `stated`.\n\n    *   *One detail:* The authors mention \"Treatment effect bounds\". Does \"Treatment effect\" imply a design? The rule says: \"they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\" Bounding is not on that list. So `stated` is correct.\n\n    *   *Wait*, I should check if the bounding estimator is considered a \"robustness check\". The prompt says: \"Ignore methods that appear only in appendices, footnotes or robustness checks\".\n        The bounding analysis is discussed in its own section (\"Bounding Analysis\"), has its own results table (Table 4) in the main text, and is used to draw a conclusion about the causal interpretation. It's not just a \"robustness check\" (like \"our results are robust to X\"); it's a primary analytical step to address selection on unobservables. I will include it.\n\n    *   *Final Method List:*\n        1. `observational_regression`\n        2. `other` (bounding estimator)\n\n    *   *Causal Claim:* 1, `stated`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Goal:* Compare school outcomes of children raised by same-sex parents vs. different-sex parents using administrative longitudinal data from the Netherlands.\n    *   *Data:* Administrative records from Statistics Netherlands (1995-2019), including children born 1998-2007.\n    *   *Methods used to produce results in the main text:*\n        *   \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model...\" -> `observational_regression`.\n        *   \"To account for this, we perform coarsened exact matching (CEM)...\" -> `observational_regression` (Matching is listed under `observational_regression` in the rules: \"including... matching or weighting models\"). Wait, let me re-read the rules. \"observational_regression: any regression on non-experimental data that is not one of the designs below... including... matching or weighting models\".\n        *   \"To explore these selection effects in more depth, we perform an additional analysis using a novel bounding estimator developed by Oster (2019)...\" -> This is a specific statistical technique to bound causal effects. Does it fit the labels? Not `observational_regression` (it's a bounding estimator), not `experiment`, `diff-in-diff`, etc. It's a specific econometric method. I should check if it's a regression. It uses \"uncontrolled regression\" and \"controlled regression\" to calculate a ratio. It's essentially a sensitivity analysis for an observational regression. I'll check if it fits \"other\".\n        *   \"In a supplemental analysis, we also include cousin fixed effects.\" -> The rules say \"Ignore methods that appear only in appendices, footnotes or robustness checks\". This is described as a \"supplemental analysis\" and results are in \"Table S13 in the online supplement\". I should ignore it.\n        *   \"Table 1 presents descriptive statistics.\" -> The authors report means and percentages. However, they also report regressions in Table 2. Rule: \"descriptive_quantitative: ... never list it together with another quantitative method\". Since they use OLS, I cannot list `descriptive_quantitative`.\n\n    *   *Refining the methods list:*\n        1.  `observational_regression`: They use OLS regressions (Equation 1). Quote: \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model\".\n        2.  `observational_regression`: They use Coarsened Exact Matching (CEM). Quote: \"To account for this, we perform coarsened exact matching (CEM) as in Blackwell and colleagues (2009) and Iacus, King, and Porro (2012).\" (Note: Since both OLS and CEM fall under `observational_regression` per the rules, I should list them. Wait, the rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". This implies that if they are the *same* label, I might just list it once, or if they are distinct enough, list them. But the labels are fixed. If both are `observational_regression`, I list `observational_regression`. Let's check if CEM is a separate label. No. Is it a `cluster_or_dimension_analysis`? No. Is it a `simulation`? No. So it's `observational_regression`.)\n        3.  `other`: The Oster bounding estimator. It's not a standard regression, it's a bounding analysis. Quote: \"we perform an additional analysis using a novel bounding estimator developed by Oster (2019), which generalizes the bounding analysis first used by Altonji, Elder, and Taber (2005).\" Name: \"bounding estimator\" or \"Oster bounding analysis\". Kind: \"quantitative\".\n\n    *   *Re-evaluating CEM:* The prompt says \"If the paper uses two or more methods, list them all, even when they are related\". If I use the same label twice, it's redundant. I will list `observational_regression` and provide a quote that covers the regression/matching.\n\n    *   *Re-evaluating Bounding Analysis:* Is it just a robustness check? The authors say \"To explore these selection effects in more depth, we perform an additional analysis...\". They report the results in Table 4 of the main text. It's not in an appendix. It produces a result (the selection ratio 3.19). So it counts.\n\n    *   *Causal Claim:*\n        *   Search for \"cause\", \"causal\", \"identify\", \"estimate effect\", \"impact\".\n        *   \"We use a novel bounding estimator developed by Oster (2019) to bound the causal effect of being born and raised by same-sex parents.\" -> Stated \"causal effect\".\n        *   \"Treatment effect bounds indicate that the selection on unobserved characteristics... would have to be more than three times higher... to reduce the positive association to zero.\"\n        *   \"If we find that the effect of unobservables would need to be several times larger than the effect of observables, this would suggest our findings likely have a causal interpretation...\"\n        *   \"We used a bounding analysis to analyze the causal effect of living with same-sex parents.\"\n        *   Does it fit the \"design\" criteria? They use a bounding estimator. The \"design\" list is: \"experiment, difference-in-differences, an instrumental variable or a regression discontinuity\". Bounding is not on that list.\n        *   So, it's a `stated` causal claim.\n        *   `causal_claim`: 1.\n        *   `causal_basis`: \"stated\".\n        *   `causal_quote`: \"We use a novel bounding estimator developed by Oster (2019) to bound the causal effect of being born and raised by same-sex parents.\"\n\n    *   `methods`:\n        1.  `observational_regression`: \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model\"\n        2.  `other` (bounding estimator, quantitative): \"we perform an additional analysis using a novel bounding estimator developed by Oster (2019), which generalizes the bounding analysis first used by Altonji, Elder, and Taber (2005).\"\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"We use a novel bounding estimator developed by Oster (2019) to bound the causal effect of being born and raised by same-sex parents.\"\n\n    *   *Wait*, the rules for `observational_regression` include \"matching or weighting models\". CEM is a matching model. OLS is a regression. Both are `observational_regression`.\n    *   *Wait*, did they use `panel_fixed_effects`? They mention \"neighborhood of residence (a more detailed level than municipality) to account for children of same-sex parents potentially being located in wealthier neighborhoods\" and \"indicators for neighborhood of residence as fixed effects in the regression\". They also mention \"cousin fixed effects\" but that's in the supplement. Neighborhood fixed effects are usually treated as `observational_regression` unless the units are observed repeatedly over time. The units are children. Are they observed repeatedly? \"followed from birth... until the end of primary education\". However, the regression is on the *outcome* (test score at age 12). It's a cross-sectional regression of a final outcome on birth characteristics. So it's not `panel_fixed_effects`.\n\n    *   *One more check on causal claim:* Did they say they \"identify\" or \"estimate the effect\" using one of the four designs?\n        *   They use CEM. Is CEM one of the four? No (Experiment, DiD, IV, RD).\n        *   They use a bounding estimator. Is that one of the four? No.\n        *   So it's only `stated`.\n\n    *   *Double check labels:*\n        *   `observational_regression` - Yes.\n        *   `other` - Yes (bounding analysis).\n\n    *   *Quote for observational_regression:* \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model\"\n    *   *Quote for other:* \"we perform an additional analysis using a novel bounding estimator developed by Oster (2019), which generalizes the bounding analysis first used by Altonji, Elder, and Taber (2005).\"\n\n    *   *Wait*, the rules say \"List the main method first\". OLS is the main method.\n\n    *   *Check for other methods:*\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   *Final check on causal basis:*\n        \"We use a novel bounding estimator developed by Oster (2019) to bound the causal effect of being born and raised by same-sex parents.\" -> This is a direct use of the word \"causal effect\". This is `stated`.\n\n    *   *One detail:* The authors mention \"Treatment effect bounds\". Does \"Treatment effect\" imply a design? The rule says: \"they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\" Bounding is not on that list. So `stated` is correct.\n\n    *   *Wait*, I should check if the bounding estimator is considered a \"robustness check\". The prompt says: \"Ignore methods that appear only in appendices, footnotes or robustness checks\".\n        The bounding analysis is discussed in its own section (\"Bounding Analysis\"), has its own results table (Table 4) in the main text, and is used to draw a conclusion about the causal interpretation. It's not just a \"robustness check\" (like \"our results are robust to X\"); it's a primary analytical step to address selection on unobservables. I will include it.\n\n    *   *Final Method List:*\n        1. `observational_regression`\n        2. `other` (bounding estimator)\n\n    *   *Causal Claim:* 1, `stated`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 25783,
+   "completion_tokens": 2645,
+   "total_tokens": 28428,
+   "cost": 0.00483329,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00483329,
+    "upstream_inference_prompt_cost": 0.00377529,
+    "upstream_inference_completions_cost": 0.001058
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2396,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

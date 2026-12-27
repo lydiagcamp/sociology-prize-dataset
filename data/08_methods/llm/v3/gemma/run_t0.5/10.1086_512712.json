@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_512712",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "c8a99de4e162a0aeabf573608af004471e400f747cf40fb67939c99ce53d03cb",
+ "sent_at_utc": "2026-12-27T18:08:22+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394864-8cnSFaZYaV7xq3lIXKDw",
+  "object": "chat.completion",
+  "created": 1798394864,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In multivariate analyses, we estimate change in self-rated health over the period 1984\\u20132001 at five-year intervals (with the exception of the final two waves) using growth curve models and the SAS Proc Mixed procedure.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"The authors use hierarchical linear modeling (growth curves) and propensity score adjustments, both of which fall under observational_regression.\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used for results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and methods of cited papers.\n        *   Judge based on what authors *did*, not just words used.\n        *   Main method first.\n        *   Use specific labels provided.\n        *   If no empirical results, return an empty list (theory paper).\n        *   Causal claim: `stated` (uses \"cause\"/\"causal\" for own findings) or `design` (uses experiment, DiD, IV, RD to identify/estimate effect/impact).\n        *   Return JSON.\n\n    *   *Title:* Cumulative Advantage Processes as Mechanisms of Inequality in Life Course Health.\n    *   *Data:* Longitudinal data from the Panel Study of Income Dynamics (PSID).\n    *   *Analysis 1 (Main):* \"In multivariate analyses, we estimate change in self-rated health... using growth curve models and the SAS Proc Mixed procedure. Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time.\"\n        *   *Method:* Hierarchical Linear Modeling (HLM) on longitudinal data.\n        *   *Label:* `panel_fixed_effects`? No, HLM/growth curves are generally `observational_regression` unless they specifically use unit fixed effects. Wait, let's check the labels. `panel_fixed_effects` is \"regression with fixed effects for units observed repeatedly over time\". HLM (Growth Curves) typically uses random effects (intercepts/slopes). Let's look at `observational_regression`: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\". HLM is multilevel. So, `observational_regression`.\n    *   *Analysis 2 (Selection Bias):* \"we used data from the 1968 wave of the PSID to predict inclusion in our analytic sample. From logistic regression models predicting inclusion into our sample, we derived predicted probabilities... including these probabilities, or propensity scores, as a control function.\"\n        *   *Method:* Logistic regression to create propensity scores, then using those scores in the main regression.\n        *   *Label:* Propensity score weighting/control is generally part of `observational_regression` (matching or weighting models).\n    *   *Descriptive Analysis:* Table 1 contains descriptive statistics (means, medians).\n        *   *Label:* `descriptive_quantitative`. However, the rules say: \"never list it together with another quantitative method\". Since there are regressions, I omit `descriptive_quantitative`.\n\n    *   *Causal Claim Check:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"causality is very difficult to establish, even in longitudinal studies.\" (This is a disclaimer, not a claim).\n        *   \"To limit the problem of reverse causality...\" (Disclaimer).\n        *   \"the cumulative advantage process may appear to be bounded by age because of the disproportionate attrition...\" (Explanation, but does it claim causality?).\n        *   \"cumulative advantage as a mechanism for inequality explains the stratification of health\" (Explains/Mechanism, but does it use the word \"cause\"?).\n        *   \"We took several steps to limit the problem of reverse causality...\" (Again, disclaimer).\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" using the four designs (Experiment, DiD, IV, RD).\n        *   The authors use HLM and Propensity Scores. These are not Experiment, DiD, IV, or RD.\n        *   They mention \"estimate life course trajectories\", \"examine the over-time relationship\", \"assess this process\".\n        *   They do *not* claim their findings are causal using the word \"cause\" or \"causal\" for their own results. They actually explicitly state that causality is hard to establish.\n        *   They do *not* use one of the four specific designs (Exp, DiD, IV, RD).\n        *   *Result:* `causal_claim`: 0.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"In multivariate analyses, we estimate change in self-rated health over the period 1984–2001 at five-year intervals (with the exception of the final two waves) using growth curve models and the SAS Proc Mixed procedure.\"\n    *   Causal Claim: 0.\n\n    *   Wait, is HLM `panel_fixed_effects`?\n        *   Rule: `panel_fixed_effects` is \"regression with fixed effects for units observed repeatedly over time\".\n        *   HLM/Growth curves usually use random effects. The text says \"Growth curve models are hierarchical linear models... measurements at different points in time are 'nested' within individuals.\" This is the definition of a multilevel model.\n        *   Rule for `observational_regression`: \"...including multilevel...\".\n        *   Therefore, `observational_regression` is the correct label.\n\n    *   Are there other methods?\n        *   Logistic regression for propensity scores? This is a step in the `observational_regression` process (weighting/matching).\n        *   Descriptive stats? Ignored because regression is present.\n\n    *   Causal claim again:\n        *   \"causality is very difficult to establish, even in longitudinal studies.\" -> Explicitly denying/cautioning against causal claims.\n        *   \"We took several steps to limit the problem of reverse causality...\" -> Cautioning.\n        *   No \"X causes Y\" or \"causal effect of X\".\n        *   No Experiment, DiD, IV, RD.\n        *   `causal_claim`: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used for results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and methods of cited papers.\n        *   Judge based on what authors *did*, not just words used.\n        *   Main method first.\n        *   Use specific labels provided.\n        *   If no empirical results, return an empty list (theory paper).\n        *   Causal claim: `stated` (uses \"cause\"/\"causal\" for own findings) or `design` (uses experiment, DiD, IV, RD to identify/estimate effect/impact).\n        *   Return JSON.\n\n    *   *Title:* Cumulative Advantage Processes as Mechanisms of Inequality in Life Course Health.\n    *   *Data:* Longitudinal data from the Panel Study of Income Dynamics (PSID).\n    *   *Analysis 1 (Main):* \"In multivariate analyses, we estimate change in self-rated health... using growth curve models and the SAS Proc Mixed procedure. Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time.\"\n        *   *Method:* Hierarchical Linear Modeling (HLM) on longitudinal data.\n        *   *Label:* `panel_fixed_effects`? No, HLM/growth curves are generally `observational_regression` unless they specifically use unit fixed effects. Wait, let's check the labels. `panel_fixed_effects` is \"regression with fixed effects for units observed repeatedly over time\". HLM (Growth Curves) typically uses random effects (intercepts/slopes). Let's look at `observational_regression`: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\". HLM is multilevel. So, `observational_regression`.\n    *   *Analysis 2 (Selection Bias):* \"we used data from the 1968 wave of the PSID to predict inclusion in our analytic sample. From logistic regression models predicting inclusion into our sample, we derived predicted probabilities... including these probabilities, or propensity scores, as a control function.\"\n        *   *Method:* Logistic regression to create propensity scores, then using those scores in the main regression.\n        *   *Label:* Propensity score weighting/control is generally part of `observational_regression` (matching or weighting models).\n    *   *Descriptive Analysis:* Table 1 contains descriptive statistics (means, medians).\n        *   *Label:* `descriptive_quantitative`. However, the rules say: \"never list it together with another quantitative method\". Since there are regressions, I omit `descriptive_quantitative`.\n\n    *   *Causal Claim Check:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"causality is very difficult to establish, even in longitudinal studies.\" (This is a disclaimer, not a claim).\n        *   \"To limit the problem of reverse causality...\" (Disclaimer).\n        *   \"the cumulative advantage process may appear to be bounded by age because of the disproportionate attrition...\" (Explanation, but does it claim causality?).\n        *   \"cumulative advantage as a mechanism for inequality explains the stratification of health\" (Explains/Mechanism, but does it use the word \"cause\"?).\n        *   \"We took several steps to limit the problem of reverse causality...\" (Again, disclaimer).\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" using the four designs (Experiment, DiD, IV, RD).\n        *   The authors use HLM and Propensity Scores. These are not Experiment, DiD, IV, or RD.\n        *   They mention \"estimate life course trajectories\", \"examine the over-time relationship\", \"assess this process\".\n        *   They do *not* claim their findings are causal using the word \"cause\" or \"causal\" for their own results. They actually explicitly state that causality is hard to establish.\n        *   They do *not* use one of the four specific designs (Exp, DiD, IV, RD).\n        *   *Result:* `causal_claim`: 0.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"In multivariate analyses, we estimate change in self-rated health over the period 1984–2001 at five-year intervals (with the exception of the final two waves) using growth curve models and the SAS Proc Mixed procedure.\"\n    *   Causal Claim: 0.\n\n    *   Wait, is HLM `panel_fixed_effects`?\n        *   Rule: `panel_fixed_effects` is \"regression with fixed effects for units observed repeatedly over time\".\n        *   HLM/Growth curves usually use random effects. The text says \"Growth curve models are hierarchical linear models... measurements at different points in time are 'nested' within individuals.\" This is the definition of a multilevel model.\n        *   Rule for `observational_regression`: \"...including multilevel...\".\n        *   Therefore, `observational_regression` is the correct label.\n\n    *   Are there other methods?\n        *   Logistic regression for propensity scores? This is a step in the `observational_regression` process (weighting/matching).\n        *   Descriptive stats? Ignored because regression is present.\n\n    *   Causal claim again:\n        *   \"causality is very difficult to establish, even in longitudinal studies.\" -> Explicitly denying/cautioning against causal claims.\n        *   \"We took several steps to limit the problem of reverse causality...\" -> Cautioning.\n        *   No \"X causes Y\" or \"causal effect of X\".\n        *   No Experiment, DiD, IV, RD.\n        *   `causal_claim`: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 24544,
+   "completion_tokens": 1418,
+   "total_tokens": 25962,
+   "cost": 0.00415664,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00415664,
+    "upstream_inference_prompt_cost": 0.00358944,
+    "upstream_inference_completions_cost": 0.0005672
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1278,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

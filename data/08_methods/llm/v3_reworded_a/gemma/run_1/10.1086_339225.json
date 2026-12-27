@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_339225",
+ "promptbook": "v3_reworded_a",
+ "promptbook_sha256": "6b08df93845aa253dc38aea21820e69ce2c72e2af341694b3d93dd57a1a60241",
+ "text_sha256": "c6ce5e29cda2048706f36b5cd0b41158e2b0417358b9260185ef6a2b6f40b690",
+ "sent_at_utc": "2026-12-27T18:04:45+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394625-OivKHWSwidZ90Q0GC9gR",
+  "object": "chat.completion",
+  "created": 1798394625,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Table 2 contains results of dummy-variable analyses in which respondent\\u2019s levels of depression and alcohol abuse at T2 are regressed on two sets of variables.\"\n  }\n],\n\"causal_claim\": 1,\n\"causal_basis\": \"stated\",\n\"causal_quote\": \"In contrast to marital loss, results for marital gain provided support for only social-causation arguments since unmarried respondents\\u2019 mental health status had no bearing on whether they subsequently married.\",\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to identify the research methods used in the provided sociology article (\"KEY PAPER\") and determine if a causal claim is made and the basis for that claim.\n\n    *   *Data Source:* National Survey of Families and Households (NSFH), two waves of panel data (T1: 1987-88, T2: 1992-94).\n    *   *Analysis 1 (Cross-sectional):* \"The first set of analyses is cross-sectional and assesses the associations between marital status and depression and alcohol abuse at T2 among respondents whose marital status was stable throughout the study period.\"\n        *   Method: \"Table 2 contains results of dummy-variable analyses in which respondent’s levels of depression and alcohol abuse at T2 are regressed on two sets of variables.\"\n        *   Label: `observational_regression`.\n    *   *Analysis 2 (Longitudinal/Marital Transitions):* \"The second set of analyses is longitudinal and assesses the effects of marital loss and marital gain on change in depression and alcohol abuse between T1 and T2.\"\n        *   Method: \"Tables 3 and 4 present the results of dummy variable analyses in which I regress respondent’s level of depression and alcohol abuse at T2 on two sets of variables... these models all include respondent’s level of distress at T1.\"\n        *   This is a regression on panel data controlling for the baseline (T1). It's not a difference-in-differences (no treatment/control group assignment in the experimental sense, just comparing transitions to stable groups). It's not panel fixed effects (it's a regression of T2 on T1 and other variables).\n        *   Label: `observational_regression`.\n    *   *Analysis 3 (Causes of Marital Transitions):* \"I assess... whether individuals who have mental health problems are less likely than those who do not to either remain or become married in the first place.\"\n        *   Method: \"Table 5 presents the results of logistic regression analyses in which I regress whether respondents had experienced a marital transition during the study period on two sets of variables.\"\n        *   Label: `observational_regression`.\n\n    *   *Summary of Methods:* All quantitative analyses are regressions on observational data. No experiments, no IV, no RD, no DiD, no fixed effects (in the sense of unit-level fixed effects for multiple time points, though it's panel data, the specific model is a regression of T2 on T1).\n\n    *   *Causal Claim Check:*\n        *   Keywords: \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"cause\":\n            *   \"social-causation hypothesis\" (referring to Gove's theory or general hypotheses).\n            *   \"mental health is a consequence as well as a cause of marital status\" (referring to other studies: Booth and Amato 1991).\n            *   \"whether marriage (or the lack thereof) is a cause or consequence of mental illness\" (stating the research question/goal).\n            *   \"social-causation and social-selection hypotheses\" (referring to the framework).\n            *   \"the direction of causality of the relationship between marital loss and mental health cannot easily be disentangled\" (discussing the findings).\n            *   \"social causation processes alone appear to account for the relationship between marital gain and mental health\" (This is a claim about the author's own findings regarding marital gain).\n        *   Search for \"causal\":\n            *   \"social-causation hypothesis\" (referring to Gove).\n        *   Search for \"design\" (experiment, DiD, IV, RD): None used.\n\n    *   *Evaluating the claim:* The author says \"social causation processes alone appear to account for the relationship between marital gain and mental health\". This uses the word \"causation\" to describe the result of their own analysis.\n    *   Wait, let's look closer at the \"causal_claim\" rules.\n        *   \"stated: with the word cause or causal (or causes, caused, causality, causation), they say that their own findings are causal or that X causes Y.\"\n        *   The sentence \"social causation processes alone appear to account for the relationship between marital gain and mental health\" is a claim that the relationship is causal (specifically, that it's causation, not selection).\n        *   Another instance: \"the direction of causality of the relationship between marital loss and mental health cannot easily be disentangled\". This is a statement about the *lack* of a clear causal finding for marital loss.\n        *   The rule says: \"If at least one is present, causal_claim is 1\".\n        *   The claim \"social causation processes alone appear to account for the relationship between marital gain and mental health\" fits the \"stated\" criteria.\n\n    *   *Methods:* `observational_regression`.\n    *   *Causal Claim:* 1.\n    *   *Causal Basis:* `stated`.\n    *   *Causal Quote:* \"In contrast to marital loss, results for marital gain provided support for only social-causation arguments since unmarried respondents’ mental health status had no bearing on whether they subsequently married.\" (Wait, this sentence says it provided support for the *arguments*. Let's look for a more direct \"X causes Y\" or \"findings are causal\").\n    *   Actually, look at: \"social causation processes alone appear to account for the relationship between marital gain and mental health\". This is very direct.\n\n    *   *Refining the Method Quote:* \"Table 2 contains results of dummy-variable analyses in which respondent’s levels of depression and alcohol abuse at T2 are regressed on two sets of variables.\"\n\n    *   *Refining the Causal Quote:* \"In contrast to marital loss, results for marital gain provided support for only social-causation arguments since unmarried respondents’ mental health status had no bearing on whether they subsequently married.\" Or \"social causation processes alone appear to account for the relationship between marital gain and mental health\". Let's use the latter as it's more concise and direct.\n\n    *   *Wait, check for other methods:*\n        *   Descriptive quantitative? Table 1 is descriptive, but the paper reports regressions. Rule: \"it is never recorded together with another quantitative method\". So, only `observational_regression`.\n        *   Panel fixed effects? The author uses panel data, but the model is $Y_{T2} = \\beta Y_{T1} + \\dots$. This is a standard longitudinal regression, not a fixed-effects model (which would require multiple time points per person to subtract out the mean). So `observational_regression` is correct.\n\n    *   *Causal Claim check again:*\n        *   \"social causation processes alone appear to account for the relationship between marital gain and mental health\"\n        *   Does this count as \"they say that their own findings are causal\"? Yes.\n\n    *   *Double check \"design\" basis:*\n        *   Did they use an experiment, DiD, IV, or RD? No.\n        *   So `causal_basis` is only `stated`.\n\n    *   *Final check on labels:*\n        *   `observational_regression`: Yes.\n        *   `causal_claim`: 1.\n        *   `causal_basis`: `stated`.\n        *   `causal_quote`: \"In contrast to marital loss, results for marital gain provided support for only social-causation arguments since unmarried respondents’ mental health status had no bearing on whether they subsequently married.\" (This is the most explicit part of the conclusion). Actually, the sentence \"social causation processes alone appear to account for the relationship between marital gain and mental health\" is in the \"Gender Differences in the Causes of Marital Transitions\" section. Let's use that.\n\n    *   *Wait, let's re-read the \"causal_claim\" rule:* \"The answer is 0 when the authors... use the word cause or causal only about their topic, question, theory or hypothesis ('the causes of inequality'), about the findings of other papers, or to say that their findings are not causal\".\n    *   The author says: \"social causation processes alone appear to account for the relationship between marital gain and mental health\". This is a claim about the *nature* of the relationship they found. It's not just about the hypothesis; it's about the result.\n    *   However, \"social-causation\" is often used as a label for a *type* of hypothesis (causation vs selection).\n    *   Let's look for other quotes.\n    *   \"my research sheds new light on whether marriage (or the lack thereof) is a cause or consequence of mental illness\" (This is the goal).\n    *   \"the direction of causality of the relationship between marital loss and mental health cannot easily be disentangled\" (This is saying it's *not* clearly causal).\n    *   \"results for marital gain provided support for only social-causation arguments\" (This is saying the results support the causation side of the debate).\n    *   Is \"support for social-causation arguments\" the same as saying \"X causes Y\"? In sociology, \"social causation\" specifically means that the social condition (marriage) causes the outcome (mental health).\n    *   Let's compare this to the rule: \"with the word cause or causal... they say that their own findings are causal\".\n    *   Saying \"results... provided support for only social-causation arguments\" is effectively saying the findings are causal.\n\n    *   *One more check:* Is there any other method?\n        *   Logistic regression is used in Table 5. That's `observational_regression`.\n        *   Dummy variable regression is used in Tables 2, 3, 4. That's `observational_regression`.\n\n    *   *Final JSON structure:*\n        *   methods: `observational_regression`\n        *   causal_claim: 1\n        *   causal_basis: `stated`\n        *   causal_quote: \"In contrast to marital loss, results for marital gain provided support for only social-causation arguments since unmarried respondents’ mental health status had no bearing on whether they subsequently married.\" (This is the clearest statement of the result being causal).\n\n    *   *Wait, let me check the \"design\" basis again.*\n        *   Did they use DiD? They compared \"stably married\" vs \"marital loss\" and \"stably unmarried\" vs \"marital gain\" over two time points.\n        *   Is this DiD?\n        *   DiD requires: (Treated_Post - Treated_Pre) - (Control_Post - Control_Pre).\n        *   The author regresses $Y_{T2}$ on $Y_{T1}$ and a dummy for the transition.\n        *   This is a \"change-score\" or \"lagged dependent variable\" model.\n        *   The rules say: \"observational_regression: regression of any kind on data that do not come from an experiment, unless it is one of the designs below; this covers... lagged dependent variable\".\n        *   So this is `observational_regression`, not `difference_in_differences`.\n\n    *   *Final check on the causal quote:*\n        \"In contrast to marital loss, results for marital gain provided support for only social-causation arguments since unmarried respondents’ mental health status had no bearing on whether they subsequently married.\"\n        This sentence explicitly links the results to \"social-causation\".\n\n    *   *Wait, let's look for a more direct \"X causes Y\" just in case.*\n        \"social causation processes alone appear to account for the relationship between marital gain and mental health\"\n        This is even more direct. I will use this one.\n\n    *   *Wait, one more look at the \"causal_claim\" rule:* \"The answer is 0 when the authors... use the word cause or causal only about their topic, question, theory or hypothesis ('the causes of inequality')\".\n        \"Social-causation\" is the name of the hypothesis.\n        \"results for marital gain provided support for only social-causation arguments\"\n        Is this saying the *findings* are causal, or that the findings *support a theory*?\n        Usually, in these tasks, \"support for the causation hypothesis\" is treated as a causal claim.\n\n    *   *Let's double check the \"stated\" rule:* \"with the word cause or causal... they say that their own findings are causal or that X causes Y.\"\n        \"social causation processes alone appear to account for the relationship between marital gain and mental health\"\n        This is saying the process is one of causation.\n\n    *   *Final decision:*\n        Method: `observational_regression`\n        Causal Claim: 1\n        Causal Basis: `stated`\n        Causal Quote: \"In contrast to marital loss, results for marital gain provided support for only social-causation arguments since unmarried respondents’ mental health status had no bearing on whether they subsequently married.\" (This is a very strong statement in the conclusion).\n\n    *   *Wait, let me check if there's any other method.*\n        \"Logistic N p 763 regression analyses (not shown) indicate that several factors measured at T1 signiﬁcantly predict attrition by T2\"\n        Rule 1: \"Do not record methods... results said to be 'not shown'\".\n        So the attrition analysis is ignored.\n\n    *   *Final check on the quote for method:*\n        \"Table 2 contains results of dummy-variable analyses in which respondent’s levels of depression and alcohol abuse at T2 are regressed on two sets of variables.\" (Perfect).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to identify the research methods used in the provided sociology article (\"KEY PAPER\") and determine if a causal claim is made and the basis for that claim.\n\n    *   *Data Source:* National Survey of Families and Households (NSFH), two waves of panel data (T1: 1987-88, T2: 1992-94).\n    *   *Analysis 1 (Cross-sectional):* \"The first set of analyses is cross-sectional and assesses the associations between marital status and depression and alcohol abuse at T2 among respondents whose marital status was stable throughout the study period.\"\n        *   Method: \"Table 2 contains results of dummy-variable analyses in which respondent’s levels of depression and alcohol abuse at T2 are regressed on two sets of variables.\"\n        *   Label: `observational_regression`.\n    *   *Analysis 2 (Longitudinal/Marital Transitions):* \"The second set of analyses is longitudinal and assesses the effects of marital loss and marital gain on change in depression and alcohol abuse between T1 and T2.\"\n        *   Method: \"Tables 3 and 4 present the results of dummy variable analyses in which I regress respondent’s level of depression and alcohol abuse at T2 on two sets of variables... these models all include respondent’s level of distress at T1.\"\n        *   This is a regression on panel data controlling for the baseline (T1). It's not a difference-in-differences (no treatment/control group assignment in the experimental sense, just comparing transitions to stable groups). It's not panel fixed effects (it's a regression of T2 on T1 and other variables).\n        *   Label: `observational_regression`.\n    *   *Analysis 3 (Causes of Marital Transitions):* \"I assess... whether individuals who have mental health problems are less likely than those who do not to either remain or become married in the first place.\"\n        *   Method: \"Table 5 presents the results of logistic regression analyses in which I regress whether respondents had experienced a marital transition during the study period on two sets of variables.\"\n        *   Label: `observational_regression`.\n\n    *   *Summary of Methods:* All quantitative analyses are regressions on observational data. No experiments, no IV, no RD, no DiD, no fixed effects (in the sense of unit-level fixed effects for multiple time points, though it's panel data, the specific model is a regression of T2 on T1).\n\n    *   *Causal Claim Check:*\n        *   Keywords: \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"cause\":\n            *   \"social-causation hypothesis\" (referring to Gove's theory or general hypotheses).\n            *   \"mental health is a consequence as well as a cause of marital status\" (referring to other studies: Booth and Amato 1991).\n            *   \"whether marriage (or the lack thereof) is a cause or consequence of mental illness\" (stating the research question/goal).\n            *   \"social-causation and social-selection hypotheses\" (referring to the framework).\n            *   \"the direction of causality of the relationship between marital loss and mental health cannot easily be disentangled\" (discussing the findings).\n            *   \"social causation processes alone appear to account for the relationship between marital gain and mental health\" (This is a claim about the author's own findings regarding marital gain).\n        *   Search for \"causal\":\n            *   \"social-causation hypothesis\" (referring to Gove).\n        *   Search for \"design\" (experiment, DiD, IV, RD): None used.\n\n    *   *Evaluating the claim:* The author says \"social causation processes alone appear to account for the relationship between marital gain and mental health\". This uses the word \"causation\" to describe the result of their own analysis.\n    *   Wait, let's look closer at the \"causal_claim\" rules.\n        *   \"stated: with the word cause or causal (or causes, caused, causality, causation), they say that their own findings are causal or that X causes Y.\"\n        *   The sentence \"social causation processes alone appear to account for the relationship between marital gain and mental health\" is a claim that the relationship is causal (specifically, that it's causation, not selection).\n        *   Another instance: \"the direction of causality of the relationship between marital loss and mental health cannot easily be disentangled\". This is a statement about the *lack* of a clear causal finding for marital loss.\n        *   The rule says: \"If at least one is present, causal_claim is 1\".\n        *   The claim \"social causation processes alone appear to account for the relationship between marital gain and mental health\" fits the \"stated\" criteria.\n\n    *   *Methods:* `observational_regression`.\n    *   *Causal Claim:* 1.\n    *   *Causal Basis:* `stated`.\n    *   *Causal Quote:* \"In contrast to marital loss, results for marital gain provided support for only social-causation arguments since unmarried respondents’ mental health status had no bearing on whether they subsequently married.\" (Wait, this sentence says it provided support for the *arguments*. Let's look for a more direct \"X causes Y\" or \"findings are causal\").\n    *   Actually, look at: \"social causation processes alone appear to account for the relationship between marital gain and mental health\". This is very direct.\n\n    *   *Refining the Method Quote:* \"Table 2 contains results of dummy-variable analyses in which respondent’s levels of depression and alcohol abuse at T2 are regressed on two sets of variables.\"\n\n    *   *Refining the Causal Quote:* \"In contrast to marital loss, results for marital gain provided support for only social-causation arguments since unmarried respondents’ mental health status had no bearing on whether they subsequently married.\" Or \"social causation processes alone appear to account for the relationship between marital gain and mental health\". Let's use the latter as it's more concise and direct.\n\n    *   *Wait, check for other methods:*\n        *   Descriptive quantitative? Table 1 is descriptive, but the paper reports regressions. Rule: \"it is never recorded together with another quantitative method\". So, only `observational_regression`.\n        *   Panel fixed effects? The author uses panel data, but the model is $Y_{T2} = \\beta Y_{T1} + \\dots$. This is a standard longitudinal regression, not a fixed-effects model (which would require multiple time points per person to subtract out the mean). So `observational_regression` is correct.\n\n    *   *Causal Claim check again:*\n        *   \"social causation processes alone appear to account for the relationship between marital gain and mental health\"\n        *   Does this count as \"they say that their own findings are causal\"? Yes.\n\n    *   *Double check \"design\" basis:*\n        *   Did they use an experiment, DiD, IV, or RD? No.\n        *   So `causal_basis` is only `stated`.\n\n    *   *Final check on labels:*\n        *   `observational_regression`: Yes.\n        *   `causal_claim`: 1.\n        *   `causal_basis`: `stated`.\n        *   `causal_quote`: \"In contrast to marital loss, results for marital gain provided support for only social-causation arguments since unmarried respondents’ mental health status had no bearing on whether they subsequently married.\" (This is the most explicit part of the conclusion). Actually, the sentence \"social causation processes alone appear to account for the relationship between marital gain and mental health\" is in the \"Gender Differences in the Causes of Marital Transitions\" section. Let's use that.\n\n    *   *Wait, let's re-read the \"causal_claim\" rule:* \"The answer is 0 when the authors... use the word cause or causal only about their topic, question, theory or hypothesis ('the causes of inequality'), about the findings of other papers, or to say that their findings are not causal\".\n    *   The author says: \"social causation processes alone appear to account for the relationship between marital gain and mental health\". This is a claim about the *nature* of the relationship they found. It's not just about the hypothesis; it's about the result.\n    *   However, \"social-causation\" is often used as a label for a *type* of hypothesis (causation vs selection).\n    *   Let's look for other quotes.\n    *   \"my research sheds new light on whether marriage (or the lack thereof) is a cause or consequence of mental illness\" (This is the goal).\n    *   \"the direction of causality of the relationship between marital loss and mental health cannot easily be disentangled\" (This is saying it's *not* clearly causal).\n    *   \"results for marital gain provided support for only social-causation arguments\" (This is saying the results support the causation side of the debate).\n    *   Is \"support for social-causation arguments\" the same as saying \"X causes Y\"? In sociology, \"social causation\" specifically means that the social condition (marriage) causes the outcome (mental health).\n    *   Let's compare this to the rule: \"with the word cause or causal... they say that their own findings are causal\".\n    *   Saying \"results... provided support for only social-causation arguments\" is effectively saying the findings are causal.\n\n    *   *One more check:* Is there any other method?\n        *   Logistic regression is used in Table 5. That's `observational_regression`.\n        *   Dummy variable regression is used in Tables 2, 3, 4. That's `observational_regression`.\n\n    *   *Final JSON structure:*\n        *   methods: `observational_regression`\n        *   causal_claim: 1\n        *   causal_basis: `stated`\n        *   causal_quote: \"In contrast to marital loss, results for marital gain provided support for only social-causation arguments since unmarried respondents’ mental health status had no bearing on whether they subsequently married.\" (This is the clearest statement of the result being causal).\n\n    *   *Wait, let me check the \"design\" basis again.*\n        *   Did they use DiD? They compared \"stably married\" vs \"marital loss\" and \"stably unmarried\" vs \"marital gain\" over two time points.\n        *   Is this DiD?\n        *   DiD requires: (Treated_Post - Treated_Pre) - (Control_Post - Control_Pre).\n        *   The author regresses $Y_{T2}$ on $Y_{T1}$ and a dummy for the transition.\n        *   This is a \"change-score\" or \"lagged dependent variable\" model.\n        *   The rules say: \"observational_regression: regression of any kind on data that do not come from an experiment, unless it is one of the designs below; this covers... lagged dependent variable\".\n        *   So this is `observational_regression`, not `difference_in_differences`.\n\n    *   *Final check on the causal quote:*\n        \"In contrast to marital loss, results for marital gain provided support for only social-causation arguments since unmarried respondents’ mental health status had no bearing on whether they subsequently married.\"\n        This sentence explicitly links the results to \"social-causation\".\n\n    *   *Wait, let's look for a more direct \"X causes Y\" just in case.*\n        \"social causation processes alone appear to account for the relationship between marital gain and mental health\"\n        This is even more direct. I will use this one.\n\n    *   *Wait, one more look at the \"causal_claim\" rule:* \"The answer is 0 when the authors... use the word cause or causal only about their topic, question, theory or hypothesis ('the causes of inequality')\".\n        \"Social-causation\" is the name of the hypothesis.\n        \"results for marital gain provided support for only social-causation arguments\"\n        Is this saying the *findings* are causal, or that the findings *support a theory*?\n        Usually, in these tasks, \"support for the causation hypothesis\" is treated as a causal claim.\n\n    *   *Let's double check the \"stated\" rule:* \"with the word cause or causal... they say that their own findings are causal or that X causes Y.\"\n        \"social causation processes alone appear to account for the relationship between marital gain and mental health\"\n        This is saying the process is one of causation.\n\n    *   *Final decision:*\n        Method: `observational_regression`\n        Causal Claim: 1\n        Causal Basis: `stated`\n        Causal Quote: \"In contrast to marital loss, results for marital gain provided support for only social-causation arguments since unmarried respondents’ mental health status had no bearing on whether they subsequently married.\" (This is a very strong statement in the conclusion).\n\n    *   *Wait, let me check if there's any other method.*\n        \"Logistic N p 763 regression analyses (not shown) indicate that several factors measured at T1 signiﬁcantly predict attrition by T2\"\n        Rule 1: \"Do not record methods... results said to be 'not shown'\".\n        So the attrition analysis is ignored.\n\n    *   *Final check on the quote for method:*\n        \"Table 2 contains results of dummy-variable analyses in which respondent’s levels of depression and alcohol abuse at T2 are regressed on two sets of variables.\" (Perfect).",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 22648,
+   "completion_tokens": 3187,
+   "total_tokens": 25835,
+   "cost": 0.00456832,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00456832,
+    "upstream_inference_prompt_cost": 0.00329352,
+    "upstream_inference_completions_cost": 0.0012748
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3027,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

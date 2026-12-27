@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0003122414556308",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "8d4d12baa4d4c8ea389f5d30fdf67ec3eecbf5bab247a551f520e39565271c66",
+ "sent_at_utc": "2026-12-27T18:05:57+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394704-BLFEKQwRdzgE5H2xnuPr",
+  "object": "chat.completion",
+  "created": 1798394704,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"panel_fixed_effects\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Because these models are designed to test causal processes and the effects of contextual variables on individual students, we employ a conservative fixed-effects strategy at the student and school levels.\"\n  },\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We model multivariate effects with multilevel fixed-effects linear regression models using Stata 13 (Statacorp 2013).\"\n  }\n],\n\"causal_claim\": 1,\n\"causal_basis\": \"stated\",\n\"causal_quote\": \"the dependent variable is naturally time-ordered, providing initial support for a causal relationship between disciplinary context and academic achievement among non-suspended students.\",\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article (the KEY PAPER).\n\n        *   Report all methods used for results in the main text.\n        *   Ignore appendices, footnotes, robustness checks (though the instructions say \"ignore... robustness checks\", I need to be careful; usually, if a method is part of the main analytical strategy, it's a method. Placebo regressions are often considered robustness checks, but if they are a primary way the authors argue for causality, are they a \"method\"? Rule 1 says \"Ignore methods that appear only in... robustness checks\". I will check if they use them to produce reported results in the main text).\n        *   Judge based on what authors *did*, not just words.\n        *   Main method first.\n        *   Use specific labels.\n        *   Empty list if no empirical results.\n        *   Causal claim: `stated` (use \"cause\" or \"causal\") or `design` (experiment, DiD, IV, RD).\n        *   Return JSON.\n\n    *   *Objective:* Examine the effect of school-level out-of-school suspension on reading and math achievement of non-suspended students.\n    *   *Data:* Longitudinal and hierarchical dataset (students nested in schools, observed over time/semesters).\n    *   *Methodology described:*\n        *   \"multilevel fixed-effects linear regression models\"\n        *   \"three-level structure where level-1 observations (time points) are nested in level-2 individual students, which are nested in level-3 schools.\"\n        *   \"employ a conservative fixed-effects strategy at the student and school levels.\"\n        *   \"quadratic growth curve model\"\n        *   \"placebo regressions\" (Used to test for spuriousness/reverse causation).\n    *   *Results reported:* Tables 3 and 4 show results of the mixed-effects linear regression. Table 5 shows results of placebo regressions.\n    *   *Analysis of methods:*\n        *   `panel_fixed_effects`: The authors use fixed effects for units observed repeatedly over time (students and schools). \"In these models, all time-invariant heterogeneity at the student and school levels is controlled.\" \"The level-2 fixed effect is incorporated using Stata’s -fe option, and a level-3 fixed effect is achieved by including dichotomous school indicators.\" This fits `panel_fixed_effects`.\n        *   `observational_regression`: They use multilevel linear regression. While `panel_fixed_effects` is a specific type of regression, the instructions say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\" Multilevel regression is listed under `observational_regression`. However, the primary identifying strategy here is the fixed effects on a panel.\n        *   `descriptive_quantitative`: They provide counts and percentages (Table 1, Table 2). But the rule says \"never list it together with another quantitative method\". Since they have regression, I exclude this.\n\n    *   *Wait, let's refine the method selection:*\n        *   They use a \"multilevel fixed-effects linear regression\".\n        *   They use a \"quadratic growth curve model\" (which is a form of regression).\n        *   They use \"placebo regressions\".\n        *   The core is fixed effects for people and schools over time. This is `panel_fixed_effects`.\n        *   Does it also count as `observational_regression`? The example \"difference_in_differences and observational_regression\" suggests that if a specific design is used, we list both the specific one and the general one if applicable. `panel_fixed_effects` is a subset of observational regressions.\n        *   Let's look at the definitions:\n            *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below... including multilevel...\".\n            *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n        *   The authors use a multilevel model AND fixed effects. They specifically say they use a \"fixed-effects strategy at the student and school levels.\"\n        *   Therefore, both `panel_fixed_effects` and `observational_regression` (because it's a multilevel model) fit.\n        *   Main method: `panel_fixed_effects` (this is their strategy to reduce threats to causality).\n\n    *   *Causal Claim:*\n        *   Do they use the word \"cause\" or \"causal\"?\n            *   \"...nor have existing studies employed a fixed-effects strategy to reduce threats to **causality**.\"\n            *   \"the dependent variable is naturally time-ordered, providing initial support for a **causal** relationship...\"\n            *   \"To assess the robustness of our **causal** argument, we perform a set of placebo regressions...\"\n            *   \"We can conclude that the effects of exclusionary discipline on student achievement are probably not attributable to reverse causation or to a spurious relationship, providing additional support for a **causal** argument.\"\n            *   \"We settled on this combination of control variables because they pose the greatest potential threat to our **causal** argument...\"\n        *   Do they use a design?\n            *   `experiment`? No.\n            *   `difference_in_differences`? No.\n            *   `instrumental_variable`? No.\n            *   `regression_discontinuity`? No.\n        *   Conclusion: They use the word \"causal\" to describe their own findings/argument. `causal_claim` = 1. `causal_basis` = \"stated\".\n\n    *   *Method 1:* `panel_fixed_effects`. Quote: \"Because these models are designed to test causal processes and the effects of contextual variables on individual students, we employ a conservative fixed-effects strategy at the student and school levels.\"\n    *   *Method 2:* `observational_regression`. Quote: \"We model multivariate effects with multilevel fixed-effects linear regression models using Stata 13 (Statacorp 2013).\" (Multilevel is specifically listed under `observational_regression`).\n\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"the dependent variable is naturally time-ordered, providing initial support for a causal relationship between disciplinary context and academic achievement among non-suspended students.\"\n\n    *   Check Rules:\n        *   Report every method used in main text? Yes.\n        *   Ignore appendices/robustness? The placebo regressions are part of the main \"Analyses\" section and reported in Table 5. However, a placebo regression is essentially the same method as the main regression (just different variables/timing). I don't need a separate label for \"placebo regression\" as it's still `observational_regression` or `panel_fixed_effects`.\n        *   Main method first? `panel_fixed_effects` is the core strategy.\n        *   Labels used correctly? Yes.\n        *   Causal claim check? \"causal relationship\" is explicitly stated about their own findings.\n\n    *   *Wait, one more look at the labels:*\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\"\n        *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time...\"\n        *   Since the authors use a \"multilevel fixed-effects linear regression\", and `observational_regression` specifically includes \"multilevel\", but `panel_fixed_effects` covers \"fixed effects for units observed repeatedly over time\", both are applicable.\n\n    *   *Refining the quotes:*\n        *   `panel_fixed_effects`: \"In these models, all time-invariant heterogeneity at the student and school levels is controlled.\" (Or the one about \"fixed-effects strategy\").\n        *   `observational_regression`: \"We model multivariate effects with multilevel fixed-effects linear regression models using Stata 13 (Statacorp 2013).\"\n\n    *   *Causal Basis Check again:*\n        *   The authors say \"providing initial support for a causal relationship\" and \"providing additional support for a causal argument.\" This is a stated claim.\n        *   They do NOT use an experiment, DiD, IV, or RD. They use fixed effects and placebo tests. Fixed effects are not listed as a `design` for `causal_basis` in the rules (only \"experiment, difference-in-differences, an instrumental variable or a regression discontinuity\").\n        *   Therefore, `causal_basis` is \"stated\".\n\n    *   *Wait, is a \"growth curve model\" something else?*\n        *   \"we estimate a quadratic growth curve model to incorporate longitudinal variation\".\n        *   Growth curve models are typically multilevel models (regression).\n\n    *   *Final check on the quote for `panel_fixed_effects`:*\n        \"Because these models are designed to test causal processes and the effects of contextual variables on individual students, we employ a conservative fixed-effects strategy at the student and school levels.\" (This is very clear).\n\n    *   *Final check on the quote for `observational_regression`:*\n        \"We model multivariate effects with multilevel fixed-effects linear regression models using Stata 13 (Statacorp 2013).\"\n\n    *   *Wait, just to be sure about `observational_regression` and `panel_fixed_effects`:*\n        The prompt says: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        DiD is a specific type of observational regression. Panel fixed effects is also a specific type of observational regression.\n        Given the explicit instruction to list related methods, I will list both.\n\n    *   *One last detail: \"Ignore methods that appear only in... robustness checks\".*\n        The placebo regressions are technically robustness checks. They use the same regression method. I won't list \"placebo regression\" as a separate method because it's not a label, and it's just a variation of the regression already listed.\n\n    *   `methods`: [ `panel_fixed_effects`, `observational_regression` ]\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"the dependent variable is naturally time-ordered, providing initial support for a causal relationship between disciplinary context and academic achievement among non-suspended students.\"\n\n    *Let's double check if `panel_fixed_effects` is truly the main method.*\n    The authors emphasize the \"fixed-effects strategy\" to reduce threats to causality. Yes.\n\n    *Wait, looking at the list of labels for `observational_regression`:* \"...including multilevel, event-history, structural equation, lagged dependent variable and matching or weighting models\".\n    The authors use a \"multilevel fixed-effects linear regression\".\n    `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    Both fit perfectly.\n\n    *Double check `causal_basis` again:*\n    Does \"design\" apply? \"they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n    They do NOT use these four. They use Fixed Effects. Fixed Effects is NOT in the \"design\" list.\n    So it is \"stated\" only.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article (the KEY PAPER).\n\n        *   Report all methods used for results in the main text.\n        *   Ignore appendices, footnotes, robustness checks (though the instructions say \"ignore... robustness checks\", I need to be careful; usually, if a method is part of the main analytical strategy, it's a method. Placebo regressions are often considered robustness checks, but if they are a primary way the authors argue for causality, are they a \"method\"? Rule 1 says \"Ignore methods that appear only in... robustness checks\". I will check if they use them to produce reported results in the main text).\n        *   Judge based on what authors *did*, not just words.\n        *   Main method first.\n        *   Use specific labels.\n        *   Empty list if no empirical results.\n        *   Causal claim: `stated` (use \"cause\" or \"causal\") or `design` (experiment, DiD, IV, RD).\n        *   Return JSON.\n\n    *   *Objective:* Examine the effect of school-level out-of-school suspension on reading and math achievement of non-suspended students.\n    *   *Data:* Longitudinal and hierarchical dataset (students nested in schools, observed over time/semesters).\n    *   *Methodology described:*\n        *   \"multilevel fixed-effects linear regression models\"\n        *   \"three-level structure where level-1 observations (time points) are nested in level-2 individual students, which are nested in level-3 schools.\"\n        *   \"employ a conservative fixed-effects strategy at the student and school levels.\"\n        *   \"quadratic growth curve model\"\n        *   \"placebo regressions\" (Used to test for spuriousness/reverse causation).\n    *   *Results reported:* Tables 3 and 4 show results of the mixed-effects linear regression. Table 5 shows results of placebo regressions.\n    *   *Analysis of methods:*\n        *   `panel_fixed_effects`: The authors use fixed effects for units observed repeatedly over time (students and schools). \"In these models, all time-invariant heterogeneity at the student and school levels is controlled.\" \"The level-2 fixed effect is incorporated using Stata’s -fe option, and a level-3 fixed effect is achieved by including dichotomous school indicators.\" This fits `panel_fixed_effects`.\n        *   `observational_regression`: They use multilevel linear regression. While `panel_fixed_effects` is a specific type of regression, the instructions say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\" Multilevel regression is listed under `observational_regression`. However, the primary identifying strategy here is the fixed effects on a panel.\n        *   `descriptive_quantitative`: They provide counts and percentages (Table 1, Table 2). But the rule says \"never list it together with another quantitative method\". Since they have regression, I exclude this.\n\n    *   *Wait, let's refine the method selection:*\n        *   They use a \"multilevel fixed-effects linear regression\".\n        *   They use a \"quadratic growth curve model\" (which is a form of regression).\n        *   They use \"placebo regressions\".\n        *   The core is fixed effects for people and schools over time. This is `panel_fixed_effects`.\n        *   Does it also count as `observational_regression`? The example \"difference_in_differences and observational_regression\" suggests that if a specific design is used, we list both the specific one and the general one if applicable. `panel_fixed_effects` is a subset of observational regressions.\n        *   Let's look at the definitions:\n            *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below... including multilevel...\".\n            *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n        *   The authors use a multilevel model AND fixed effects. They specifically say they use a \"fixed-effects strategy at the student and school levels.\"\n        *   Therefore, both `panel_fixed_effects` and `observational_regression` (because it's a multilevel model) fit.\n        *   Main method: `panel_fixed_effects` (this is their strategy to reduce threats to causality).\n\n    *   *Causal Claim:*\n        *   Do they use the word \"cause\" or \"causal\"?\n            *   \"...nor have existing studies employed a fixed-effects strategy to reduce threats to **causality**.\"\n            *   \"the dependent variable is naturally time-ordered, providing initial support for a **causal** relationship...\"\n            *   \"To assess the robustness of our **causal** argument, we perform a set of placebo regressions...\"\n            *   \"We can conclude that the effects of exclusionary discipline on student achievement are probably not attributable to reverse causation or to a spurious relationship, providing additional support for a **causal** argument.\"\n            *   \"We settled on this combination of control variables because they pose the greatest potential threat to our **causal** argument...\"\n        *   Do they use a design?\n            *   `experiment`? No.\n            *   `difference_in_differences`? No.\n            *   `instrumental_variable`? No.\n            *   `regression_discontinuity`? No.\n        *   Conclusion: They use the word \"causal\" to describe their own findings/argument. `causal_claim` = 1. `causal_basis` = \"stated\".\n\n    *   *Method 1:* `panel_fixed_effects`. Quote: \"Because these models are designed to test causal processes and the effects of contextual variables on individual students, we employ a conservative fixed-effects strategy at the student and school levels.\"\n    *   *Method 2:* `observational_regression`. Quote: \"We model multivariate effects with multilevel fixed-effects linear regression models using Stata 13 (Statacorp 2013).\" (Multilevel is specifically listed under `observational_regression`).\n\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"the dependent variable is naturally time-ordered, providing initial support for a causal relationship between disciplinary context and academic achievement among non-suspended students.\"\n\n    *   Check Rules:\n        *   Report every method used in main text? Yes.\n        *   Ignore appendices/robustness? The placebo regressions are part of the main \"Analyses\" section and reported in Table 5. However, a placebo regression is essentially the same method as the main regression (just different variables/timing). I don't need a separate label for \"placebo regression\" as it's still `observational_regression` or `panel_fixed_effects`.\n        *   Main method first? `panel_fixed_effects` is the core strategy.\n        *   Labels used correctly? Yes.\n        *   Causal claim check? \"causal relationship\" is explicitly stated about their own findings.\n\n    *   *Wait, one more look at the labels:*\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\"\n        *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time...\"\n        *   Since the authors use a \"multilevel fixed-effects linear regression\", and `observational_regression` specifically includes \"multilevel\", but `panel_fixed_effects` covers \"fixed effects for units observed repeatedly over time\", both are applicable.\n\n    *   *Refining the quotes:*\n        *   `panel_fixed_effects`: \"In these models, all time-invariant heterogeneity at the student and school levels is controlled.\" (Or the one about \"fixed-effects strategy\").\n        *   `observational_regression`: \"We model multivariate effects with multilevel fixed-effects linear regression models using Stata 13 (Statacorp 2013).\"\n\n    *   *Causal Basis Check again:*\n        *   The authors say \"providing initial support for a causal relationship\" and \"providing additional support for a causal argument.\" This is a stated claim.\n        *   They do NOT use an experiment, DiD, IV, or RD. They use fixed effects and placebo tests. Fixed effects are not listed as a `design` for `causal_basis` in the rules (only \"experiment, difference-in-differences, an instrumental variable or a regression discontinuity\").\n        *   Therefore, `causal_basis` is \"stated\".\n\n    *   *Wait, is a \"growth curve model\" something else?*\n        *   \"we estimate a quadratic growth curve model to incorporate longitudinal variation\".\n        *   Growth curve models are typically multilevel models (regression).\n\n    *   *Final check on the quote for `panel_fixed_effects`:*\n        \"Because these models are designed to test causal processes and the effects of contextual variables on individual students, we employ a conservative fixed-effects strategy at the student and school levels.\" (This is very clear).\n\n    *   *Final check on the quote for `observational_regression`:*\n        \"We model multivariate effects with multilevel fixed-effects linear regression models using Stata 13 (Statacorp 2013).\"\n\n    *   *Wait, just to be sure about `observational_regression` and `panel_fixed_effects`:*\n        The prompt says: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        DiD is a specific type of observational regression. Panel fixed effects is also a specific type of observational regression.\n        Given the explicit instruction to list related methods, I will list both.\n\n    *   *One last detail: \"Ignore methods that appear only in... robustness checks\".*\n        The placebo regressions are technically robustness checks. They use the same regression method. I won't list \"placebo regression\" as a separate method because it's not a label, and it's just a variation of the regression already listed.\n\n    *   `methods`: [ `panel_fixed_effects`, `observational_regression` ]\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"stated\"\n    *   `causal_quote`: \"the dependent variable is naturally time-ordered, providing initial support for a causal relationship between disciplinary context and academic achievement among non-suspended students.\"\n\n    *Let's double check if `panel_fixed_effects` is truly the main method.*\n    The authors emphasize the \"fixed-effects strategy\" to reduce threats to causality. Yes.\n\n    *Wait, looking at the list of labels for `observational_regression`:* \"...including multilevel, event-history, structural equation, lagged dependent variable and matching or weighting models\".\n    The authors use a \"multilevel fixed-effects linear regression\".\n    `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    Both fit perfectly.\n\n    *Double check `causal_basis` again:*\n    Does \"design\" apply? \"they say they identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity.\"\n    They do NOT use these four. They use Fixed Effects. Fixed Effects is NOT in the \"design\" list.\n    So it is \"stated\" only.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18196,
+   "completion_tokens": 2776,
+   "total_tokens": 20972,
+   "cost": 0.00374764,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00374764,
+    "upstream_inference_prompt_cost": 0.00263724,
+    "upstream_inference_completions_cost": 0.0011104
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2565,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0003122414529585",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "48aff940d48ded78d7a9f908115c46496aa7c529222790ae72310372956f73a0",
+ "sent_at_utc": "2026-12-27T17:51:08+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798393812-r3dUnL6hPz0IbeBQaCDR",
+  "object": "chat.completion",
+  "created": 1798393812,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"ethnography\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Primarily, I use ethnographic case data on three Black Mexicans whose Blackness facilitated upward mobility: Carla, the cosmopolitan striver, whose Blackness helps her reach Elite University and a professional career; Valerio, the self-described thug, whose Blackness helps him avoid self-perceived complications of being Mexican and succeed in school and work; and Linda, whose “good girl” Blackness led to college graduation and work.\"\n    },\n    {\n      \"label\": \"descriptive_quantitative\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I use variable-oriented net-effects analysis (Abbott 2001; Ragin 2008) to determine how Black and Mexican practices and identities correlate with outcomes in the entire NYCOMP dataset.\"\n    }\n  ],\n  \"causal_claim\": 1,\n  \"causal_basis\": \"stated\",\n  \"causal_quote\": \"I use a case-based logic of analysis (often used in ethnographic and historical research), describing complex causality via case explication.\",\n  \"note\": \"The quantitative analysis uses Fisher's Exact Tests on cross-tabulations (net-effects analysis), but reports no regressions, fitting descriptive_quantitative.\"\n}",
+     "refusal": null,
+     "reasoning": "*   Goal: Classify research methods of the provided \"KEY PAPER\".\n    *   Constraint 1: Report every method used to produce results in the main text.\n    *   Constraint 2: Ignore appendices, footnotes, robustness checks, \"not shown\" results, and methods of cited papers.\n    *   Constraint 3: Judge by what authors did, not just keywords.\n    *   Constraint 4: List the main method first.\n    *   Constraint 5: Use only provided labels (or 'other' with details).\n    *   Constraint 6: Return empty list if it's a theory paper (no empirical results).\n    *   Causal Claim: Set `causal_claim` to 1 if \"cause/causal\" is used for their own findings OR if specific designs (experiment, DiD, IV, RD) are used to estimate \"effect/impact\".\n    *   Return Format: JSON.\n\n    *   *Abstract:* Mentions \"more than 15 years of research\", \"case-based ethnographic analysis\", and \"net-effects analysis\".\n    *   *Introduction/Methods Section:*\n        *   \"Primarily, I use ethnographic case data on three Black Mexicans...\"\n        *   \"Second, I present data from the whole 98- person dataset... showing that Black friends, practices, and institutions also promoted upward mobility...\" (This is the \"net-effects analysis\").\n        *   \"Finally, I analyze larger social conditions... using data describing the population (e.g., Census data)...\"\n    *   *Ethnographic Analysis details:* \"longitudinal ethnography\", \"direct observation and multiple interviews\", \"shadowing\". This fits `ethnography`.\n    *   *Net-Effects Analysis details:* \"I use variable-oriented net-effects analysis... to determine how Black and Mexican practices and identities correlate with outcomes... I coded all 98 cases... Table 2 shows... (p = .019)... (p = .000)... Fisher’s Exact P-Value\". This is quantitative analysis of non-experimental data. It's not a design like DiD or IV. It looks like cross-tabulations with significance tests (Fisher's Exact Test).\n    *   *Evaluating \"net-effects analysis\" against the labels:*\n        *   `observational_regression`? The author uses \"net-effects analysis\", but looking at Table 2, he's using Fisher's Exact tests on binary outcomes (College graduate+ vs Non-college graduate) and binary predictors (Yes/No for various practices). These are essentially cross-tabulations with p-values.\n        *   `descriptive_quantitative`? The rules say: \"counts, percentages, trends, cross-tabulations, t-tests or curves... are the only quantitative results, and the authors report no regression results\". Here, the author reports p-values from Fisher's Exact Tests. Is a Fisher's Exact test a regression? No. Is it a \"cross-tabulation\" (with a test for independence)? Yes. Since there are no regressions mentioned (multilevel, SEM, etc.), this falls under `descriptive_quantitative`.\n    *   *Census Data:* The author uses Census data in Table 1 and Table 3. This is descriptive (percentages, population counts).\n\n    *   *Main Method:* The paper identifies as \"Long-Term Ethnographic Analysis\" in the title and says \"Primarily, I use ethnographic case data\". So `ethnography` is first.\n    *   *Second Method:* The \"net-effects analysis\" produces statistical results (Table 2). Since these are cross-tabulations/percentage comparisons with p-values (Fisher's Exact Test) and no regression, it is `descriptive_quantitative`.\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   Search for \"effect\", \"impact\" in the context of \"identify\", \"estimate\", or \"test\" using a specific design.\n    *   *Finding 1:* \"First, it contradicts most assimilation theory... that expect integration into Black, inner-city culture to cause downward mobility.\" (This refers to *theory/other papers*, not the author's own findings).\n    *   *Finding 2:* \"I use a case-based logic of analysis... describing complex causality via case explication.\" (Mentioning \"causality\" in the context of the *logic/approach*).\n    *   *Finding 3:* \"Valerio’s causal theory that attending Comercio helped him prosper must be taken seriously...\" (This is *Valerio's* theory, not the author's claim about the result of a statistical model).\n    *   *Finding 4:* \"The patterns and meaning-making recurred in parallel lives...\"\n    *   *Finding 5:* Looking for \"identify the effect\" or \"estimate the impact\". He mentions \"net-effects analysis\", but he explicitly says \"This nonrandom dataset cannot generalize... but effects are statistically significant\". However, the \"net-effects analysis\" described is just correlating practices with outcomes using Fisher's tests. He does not claim to \"identify the effect\" in a causal econometric sense (using one of the four designs).\n    *   *Finding 6:* Does he use \"cause\" to describe his own findings? \"I use a case-based logic of analysis... describing complex causality via case explication.\" This is a statement about the *goal* or *method* of his analysis.\n    *   *Finding 7:* \"Understanding how such theory does not accommodate... deepens our theoretical knowledge.\"\n    *   *Finding 8:* He discusses \"mechanisms\" (e.g., \"how\" mechanisms), but does not claim a causal link in the strict sense defined by the rules (\"they use the word cause or causal... to say that their own findings are causal or that X causes Y\").\n    *   *Re-evaluating Finding 2:* \"I use a case-based logic of analysis... describing complex causality via case explication.\" Does this mean he is saying his *findings* are causal? He is saying his *method* (case explication) allows him to describe causality. Usually, this is a claim about the findings. Let's check if he says \"X causes Y\".\n    *   *Checking the text again:* He says \"This choice saved him from himself\". He describes the \"how\" and \"why\". He doesn't say \"X causes Y\" or \"my findings are causal\". The mention of \"describing complex causality via case explication\" is a methodological justification, but it's very close.\n    *   *Wait*, looking at the \"CAUSAL CLAIM\" rules: \"they use the word cause or causal... to say that their own findings are causal\". He says he is \"describing complex causality via case explication\". This means he is claiming that his results (the descriptions of the cases) show the causal process.\n    *   *Let's double check for \"identify\", \"estimate\", \"test the effect\" with a design:* He uses \"net-effects analysis\", but that's not one of the four designs (experiment, DiD, IV, RD).\n    *   *Conclusion on causal claim:* The phrase \"describing complex causality via case explication\" is a statement that the author is presenting causal results.\n\n    *   `methods`:\n        1. `ethnography`: \"Primarily, I use ethnographic case data on three Black Mexicans whose Blackness facilitated upward mobility...\"\n        2. `descriptive_quantitative`: \"I use variable-oriented net-effects analysis... to determine how Black and Mexican practices and identities correlate with outcomes in the entire NYCOMP dataset.\" (Table 2 contains cross-tabs/percentages/p-values).\n    *   `causal_claim`: 1.\n    *   `causal_basis`: \"stated\".\n    *   `causal_quote`: \"I use a case-based logic of analysis (often used in ethnographic and historical research), describing complex causality via case explication.\"\n\n    *   *Rule Check:* \"never list it [descriptive_quantitative] together with another quantitative method\". I'm listing it with a qualitative method, which is allowed.\n    *   *Rule Check:* \"Judge what the authors did, not which words appear.\" They did ethnographic work and they did cross-tabulations of their dataset.\n    *   *Causal Claim Check:* \"they use the word cause or causal... to say that their own findings are causal\". The author claims his analysis is \"describing complex causality\". This fits.\n\n    *   Methods:\n        *   Ethnography: Quote \"Primarily, I use ethnographic case data on three Black Mexicans whose Blackness facilitated upward mobility: Carla, the cosmopolitan striver, whose Blackness helps her reach Elite University and a professional career; Valerio, the self-described thug, whose Blackness helps him avoid self-perceived complications of being Mexican and succeed in school and work; and Linda, whose “good girl” Blackness led to college graduation and work.\"\n        *   Descriptive Quantitative: Quote \"I use variable-oriented net-effects analysis (Abbott 2001; Ragin 2008) to determine how Black and Mexican practices and identities correlate with outcomes in the entire NYCOMP dataset.\"\n    *   Causal Claim: 1. Basis: stated. Quote: \"I use a case-based logic of analysis (often used in ethnographic and historical research), describing complex causality via case explication.\"\n\n    *   Wait, look at the \"Net-Effects Analysis\" again. He uses p-values (Fisher's Exact). Is this `observational_regression`? No. A regression implies a model where one variable is predicted by others. He is doing bivariate comparisons (Group A vs Group B on a specific practice). That's a cross-tabulation.\n    *   Looking at the definition of `descriptive_quantitative`: \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\". This fits perfectly.\n\n    *   `methods`: `ethnography`, `descriptive_quantitative`.\n    *   `causal_claim`: 1.\n    *   `causal_basis`: `stated`.\n    *   `causal_quote`: \"I use a case-based logic of analysis (often used in ethnographic and historical research), describing complex causality via case explication.\"\n\n    *   *Refining quote for ethnography:* \"Primarily, I use ethnographic case data on three Black Mexicans whose Blackness facilitated upward mobility: Carla, the cosmopolitan striver, whose Blackness helps her reach Elite University and a professional career; Valerio, the self-described thug, whose Blackness helps him avoid self-perceived complications of being Mexican and succeed in school and work; and Linda, whose “good girl” Blackness led to college graduation and work.\" (Too long, I'll shorten it).\n    *   *Shortened quote:* \"Primarily, I use ethnographic case data on three Black Mexicans whose Blackness facilitated upward mobility...\"\n\n    *   *Refining quote for descriptive_quantitative:* \"I use variable-oriented net-effects analysis (Abbott 2001; Ragin 2008) to determine how Black and Mexican practices and identities correlate with outcomes in the entire NYCOMP dataset.\"\n\n    *   *Note:* The distinction between a \"net-effects analysis\" and a regression is important here. The author explicitly refers to it as \"variable-oriented\", but the actual output (Table 2) is purely descriptive statistics (counts/percentages) with a test of association (Fisher's Exact Test). No coefficients, no controls, no model.\n\n    *   *Checking \"causal_claim\" once more:* \"describing complex causality via case explication\". This is definitely using the word \"causality\" to describe his own analytic approach/findings.\n\n    *   *Wait*, the rules say: \"It is 0 when the authors... use the word cause or causal only for their topic, question, theory or hypothesis ('the causes of inequality'), for other papers' findings, or to say that their findings are not causal\".\n    *   Is \"describing complex causality via case explication\" saying the *findings* are causal, or is it saying he is *using a logic* to describe it? He says \"I use a case-based logic... describing complex causality\". This means the *result* of his case explication is a description of causality. This counts as a stated causal claim about his findings.\n\n    *   Final check on methods order: Ethnography is the primary method, followed by the quantitative analysis.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Classify research methods of the provided \"KEY PAPER\".\n    *   Constraint 1: Report every method used to produce results in the main text.\n    *   Constraint 2: Ignore appendices, footnotes, robustness checks, \"not shown\" results, and methods of cited papers.\n    *   Constraint 3: Judge by what authors did, not just keywords.\n    *   Constraint 4: List the main method first.\n    *   Constraint 5: Use only provided labels (or 'other' with details).\n    *   Constraint 6: Return empty list if it's a theory paper (no empirical results).\n    *   Causal Claim: Set `causal_claim` to 1 if \"cause/causal\" is used for their own findings OR if specific designs (experiment, DiD, IV, RD) are used to estimate \"effect/impact\".\n    *   Return Format: JSON.\n\n    *   *Abstract:* Mentions \"more than 15 years of research\", \"case-based ethnographic analysis\", and \"net-effects analysis\".\n    *   *Introduction/Methods Section:*\n        *   \"Primarily, I use ethnographic case data on three Black Mexicans...\"\n        *   \"Second, I present data from the whole 98- person dataset... showing that Black friends, practices, and institutions also promoted upward mobility...\" (This is the \"net-effects analysis\").\n        *   \"Finally, I analyze larger social conditions... using data describing the population (e.g., Census data)...\"\n    *   *Ethnographic Analysis details:* \"longitudinal ethnography\", \"direct observation and multiple interviews\", \"shadowing\". This fits `ethnography`.\n    *   *Net-Effects Analysis details:* \"I use variable-oriented net-effects analysis... to determine how Black and Mexican practices and identities correlate with outcomes... I coded all 98 cases... Table 2 shows... (p = .019)... (p = .000)... Fisher’s Exact P-Value\". This is quantitative analysis of non-experimental data. It's not a design like DiD or IV. It looks like cross-tabulations with significance tests (Fisher's Exact Test).\n    *   *Evaluating \"net-effects analysis\" against the labels:*\n        *   `observational_regression`? The author uses \"net-effects analysis\", but looking at Table 2, he's using Fisher's Exact tests on binary outcomes (College graduate+ vs Non-college graduate) and binary predictors (Yes/No for various practices). These are essentially cross-tabulations with p-values.\n        *   `descriptive_quantitative`? The rules say: \"counts, percentages, trends, cross-tabulations, t-tests or curves... are the only quantitative results, and the authors report no regression results\". Here, the author reports p-values from Fisher's Exact Tests. Is a Fisher's Exact test a regression? No. Is it a \"cross-tabulation\" (with a test for independence)? Yes. Since there are no regressions mentioned (multilevel, SEM, etc.), this falls under `descriptive_quantitative`.\n    *   *Census Data:* The author uses Census data in Table 1 and Table 3. This is descriptive (percentages, population counts).\n\n    *   *Main Method:* The paper identifies as \"Long-Term Ethnographic Analysis\" in the title and says \"Primarily, I use ethnographic case data\". So `ethnography` is first.\n    *   *Second Method:* The \"net-effects analysis\" produces statistical results (Table 2). Since these are cross-tabulations/percentage comparisons with p-values (Fisher's Exact Test) and no regression, it is `descriptive_quantitative`.\n\n    *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n    *   Search for \"effect\", \"impact\" in the context of \"identify\", \"estimate\", or \"test\" using a specific design.\n    *   *Finding 1:* \"First, it contradicts most assimilation theory... that expect integration into Black, inner-city culture to cause downward mobility.\" (This refers to *theory/other papers*, not the author's own findings).\n    *   *Finding 2:* \"I use a case-based logic of analysis... describing complex causality via case explication.\" (Mentioning \"causality\" in the context of the *logic/approach*).\n    *   *Finding 3:* \"Valerio’s causal theory that attending Comercio helped him prosper must be taken seriously...\" (This is *Valerio's* theory, not the author's claim about the result of a statistical model).\n    *   *Finding 4:* \"The patterns and meaning-making recurred in parallel lives...\"\n    *   *Finding 5:* Looking for \"identify the effect\" or \"estimate the impact\". He mentions \"net-effects analysis\", but he explicitly says \"This nonrandom dataset cannot generalize... but effects are statistically significant\". However, the \"net-effects analysis\" described is just correlating practices with outcomes using Fisher's tests. He does not claim to \"identify the effect\" in a causal econometric sense (using one of the four designs).\n    *   *Finding 6:* Does he use \"cause\" to describe his own findings? \"I use a case-based logic of analysis... describing complex causality via case explication.\" This is a statement about the *goal* or *method* of his analysis.\n    *   *Finding 7:* \"Understanding how such theory does not accommodate... deepens our theoretical knowledge.\"\n    *   *Finding 8:* He discusses \"mechanisms\" (e.g., \"how\" mechanisms), but does not claim a causal link in the strict sense defined by the rules (\"they use the word cause or causal... to say that their own findings are causal or that X causes Y\").\n    *   *Re-evaluating Finding 2:* \"I use a case-based logic of analysis... describing complex causality via case explication.\" Does this mean he is saying his *findings* are causal? He is saying his *method* (case explication) allows him to describe causality. Usually, this is a claim about the findings. Let's check if he says \"X causes Y\".\n    *   *Checking the text again:* He says \"This choice saved him from himself\". He describes the \"how\" and \"why\". He doesn't say \"X causes Y\" or \"my findings are causal\". The mention of \"describing complex causality via case explication\" is a methodological justification, but it's very close.\n    *   *Wait*, looking at the \"CAUSAL CLAIM\" rules: \"they use the word cause or causal... to say that their own findings are causal\". He says he is \"describing complex causality via case explication\". This means he is claiming that his results (the descriptions of the cases) show the causal process.\n    *   *Let's double check for \"identify\", \"estimate\", \"test the effect\" with a design:* He uses \"net-effects analysis\", but that's not one of the four designs (experiment, DiD, IV, RD).\n    *   *Conclusion on causal claim:* The phrase \"describing complex causality via case explication\" is a statement that the author is presenting causal results.\n\n    *   `methods`:\n        1. `ethnography`: \"Primarily, I use ethnographic case data on three Black Mexicans whose Blackness facilitated upward mobility...\"\n        2. `descriptive_quantitative`: \"I use variable-oriented net-effects analysis... to determine how Black and Mexican practices and identities correlate with outcomes in the entire NYCOMP dataset.\" (Table 2 contains cross-tabs/percentages/p-values).\n    *   `causal_claim`: 1.\n    *   `causal_basis`: \"stated\".\n    *   `causal_quote`: \"I use a case-based logic of analysis (often used in ethnographic and historical research), describing complex causality via case explication.\"\n\n    *   *Rule Check:* \"never list it [descriptive_quantitative] together with another quantitative method\". I'm listing it with a qualitative method, which is allowed.\n    *   *Rule Check:* \"Judge what the authors did, not which words appear.\" They did ethnographic work and they did cross-tabulations of their dataset.\n    *   *Causal Claim Check:* \"they use the word cause or causal... to say that their own findings are causal\". The author claims his analysis is \"describing complex causality\". This fits.\n\n    *   Methods:\n        *   Ethnography: Quote \"Primarily, I use ethnographic case data on three Black Mexicans whose Blackness facilitated upward mobility: Carla, the cosmopolitan striver, whose Blackness helps her reach Elite University and a professional career; Valerio, the self-described thug, whose Blackness helps him avoid self-perceived complications of being Mexican and succeed in school and work; and Linda, whose “good girl” Blackness led to college graduation and work.\"\n        *   Descriptive Quantitative: Quote \"I use variable-oriented net-effects analysis (Abbott 2001; Ragin 2008) to determine how Black and Mexican practices and identities correlate with outcomes in the entire NYCOMP dataset.\"\n    *   Causal Claim: 1. Basis: stated. Quote: \"I use a case-based logic of analysis (often used in ethnographic and historical research), describing complex causality via case explication.\"\n\n    *   Wait, look at the \"Net-Effects Analysis\" again. He uses p-values (Fisher's Exact). Is this `observational_regression`? No. A regression implies a model where one variable is predicted by others. He is doing bivariate comparisons (Group A vs Group B on a specific practice). That's a cross-tabulation.\n    *   Looking at the definition of `descriptive_quantitative`: \"counts, percentages, trends, cross-tabulations, t-tests or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\". This fits perfectly.\n\n    *   `methods`: `ethnography`, `descriptive_quantitative`.\n    *   `causal_claim`: 1.\n    *   `causal_basis`: `stated`.\n    *   `causal_quote`: \"I use a case-based logic of analysis (often used in ethnographic and historical research), describing complex causality via case explication.\"\n\n    *   *Refining quote for ethnography:* \"Primarily, I use ethnographic case data on three Black Mexicans whose Blackness facilitated upward mobility: Carla, the cosmopolitan striver, whose Blackness helps her reach Elite University and a professional career; Valerio, the self-described thug, whose Blackness helps him avoid self-perceived complications of being Mexican and succeed in school and work; and Linda, whose “good girl” Blackness led to college graduation and work.\" (Too long, I'll shorten it).\n    *   *Shortened quote:* \"Primarily, I use ethnographic case data on three Black Mexicans whose Blackness facilitated upward mobility...\"\n\n    *   *Refining quote for descriptive_quantitative:* \"I use variable-oriented net-effects analysis (Abbott 2001; Ragin 2008) to determine how Black and Mexican practices and identities correlate with outcomes in the entire NYCOMP dataset.\"\n\n    *   *Note:* The distinction between a \"net-effects analysis\" and a regression is important here. The author explicitly refers to it as \"variable-oriented\", but the actual output (Table 2) is purely descriptive statistics (counts/percentages) with a test of association (Fisher's Exact Test). No coefficients, no controls, no model.\n\n    *   *Checking \"causal_claim\" once more:* \"describing complex causality via case explication\". This is definitely using the word \"causality\" to describe his own analytic approach/findings.\n\n    *   *Wait*, the rules say: \"It is 0 when the authors... use the word cause or causal only for their topic, question, theory or hypothesis ('the causes of inequality'), for other papers' findings, or to say that their findings are not causal\".\n    *   Is \"describing complex causality via case explication\" saying the *findings* are causal, or is it saying he is *using a logic* to describe it? He says \"I use a case-based logic... describing complex causality\". This means the *result* of his case explication is a description of causality. This counts as a stated causal claim about his findings.\n\n    *   Final check on methods order: Ethnography is the primary method, followed by the quantitative analysis.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 31570,
+   "completion_tokens": 3063,
+   "total_tokens": 34633,
+   "cost": 0.0059607,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0059607,
+    "upstream_inference_prompt_cost": 0.0047355,
+    "upstream_inference_completions_cost": 0.0012252
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2748,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

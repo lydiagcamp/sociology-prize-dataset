@@ -1,0 +1,170 @@
+{
+ "key": "10.1093_socpro_spad053",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "b4211104dc446b5ef0285b9cf756bbbf32df89a511cbd700c17586f0c0057ca4",
+ "sent_at_utc": "2026-12-27T18:13:15+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395166-xGmHcxPSspfQ3ma10Ngo",
+  "object": "chat.completion",
+  "created": 1798395166,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"ethnography\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We conducted an offline and online ethnography (understanding how interaction enabled by the platforms traveled to real world change) of the use of space in what we characterize as a \\u201cleading edge\\u201d or \\u201cstalled\\u201d area of gentrification.\"}, {\"label\": \"document_or_content_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"First, the authors created a \\u201cdigital archive\\u201d (Gallon 2016) of daily Nextdoor and 311 app posts and discussions.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used by the key paper and reported in the main text.\n        *   No appendices, footnotes, robustness checks, or \"not shown\" results.\n        *   No methods from cited papers.\n        *   Go by what was done, not just the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal.\n        *   Exclude: Words like \"effect\", \"impact\", \"influence\", \"leads to\", \"shapes\", \"explains\" unless the design is one of the four listed.\n\n    *   *Abstract:* \"Using offline and online ethnography of one community’s year-long contestation over public space...\"\n    *   *Methods Section:*\n        *   \"We conducted an offline and online ethnography... of the use of space...\"\n        *   \"These observations took three forms.\"\n            1.  \"the authors created a 'digital archive' (Gallon 2016) of daily Nextdoor and 311 app posts and discussions.\" -> This is reading and interpreting existing texts/media without quantitative analysis. This fits `document_or_content_analysis`.\n            2.  \"we observed monthly virtual meetings of residents with the local political district office and police department...\" -> This is observation in a setting over time. This fits `ethnography`.\n            3.  \"on a nightly basis, we physically observed how the Arby and Laurel parking lots were used... We conducted walks around these areas... took detailed field notes...\" -> This is observation in a setting over time. This fits `ethnography`.\n        *   \"We rely on within-case process tracing endemic to ethnographic research.\"\n    *   *Findings Section:* The authors present their analysis of the digital archive (Figures 1-8) and their observations of the parking lots and meetings.\n\n    *   *Method 1: Ethnography.* The authors explicitly state they conducted \"offline and online ethnography.\" They observed meetings and physically observed the parking lots.\n    *   *Method 2: Document or Content Analysis.* They created a \"digital archive\" of Nextdoor and 311 posts and analyzed them qualitatively.\n\n    *   *Search for \"cause\" or \"causal\":*\n        *   \"To infer casual social forces, this kind of analysis relies on poignant scenes...\" (Wait, \"casual\" here is likely a typo for \"causal\", but let's check the context. \"To infer casual social forces... this is a gold standard in ethnographic evidence (Katz 2001; Tavory and Timmermans (2013)\"). This is describing the *method* of ethnography/process tracing, not claiming their specific findings are causal.\n        *   \"A pragmatist approach to causality in ethnography\" (Reference title).\n        *   \"the causes of inequality\" (General topic - excluded).\n        *   \"the causes of... [other papers]\" (Excluded).\n    *   *Search for Design:*\n        *   Did they use an experiment, diff-in-diff, IV, or RD? No. They used a case study/ethnography.\n    *   *Search for \"effect\", \"impact\", \"influence\", \"shapes\":*\n        *   \"The technology has three unique effects on residents.\" (Excluded per rules: \"use none of the four designs above and only words that hint at causality, such as effect...\").\n        *   \"how social media apps affect the reconstruction of the urban order.\" (Excluded).\n        *   \"digital platforms are playing a role in maintaining the urban order\" (Excluded).\n        *   \"the platforms facilitate the accrual of offline material resources\" (Excluded).\n    *   *Conclusion on Causal Claim:* No \"stated\" claim using the word \"cause\" or \"causal\" regarding their own results, and no \"design\" based claim.\n\n    *   `methods`:\n        1.  `ethnography`: \"We conducted an offline and online ethnography (understanding how interaction enabled by the platforms traveled to real world change) of the use of space in what we characterize as a “leading edge” or “stalled” area of gentrification.\"\n        2.  `document_or_content_analysis`: \"First, the authors created a “digital archive” (Gallon 2016) of daily Nextdoor and 311 app posts and discussions.\"\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I miss any quantitative methods? No.\n    *   Did I miss any interviews? No, they explicitly say \"While interview-based studies... have their own benefits... we rely on within-case process tracing\".\n    *   Is the \"digital archive\" content analysis? Yes, they read and interpret posts without quantitative analysis.\n    *   Is the \"causal\" mention in the methods section a claim? \"To infer casual social forces, this kind of analysis relies on...\" This is a description of the logic of ethnographic process tracing (citing Katz 2001), not a claim that \"X caused Y\" in their results. Also, it says \"casual\" (typo for causal), but it's about the *kind of analysis* generally.\n\n    *   Wait, let me double-check the \"causal\" word again.\n    *   \"To infer casual social forces, this kind of analysis relies on poignant scenes...\"\n    *   The rule says: \"the authors use the word cause or causal (or causes, caused, causality, causation) to say that X causes Y or that their own findings are causal\".\n    *   The sentence \"To infer casual social forces, this kind of analysis relies on...\" is explaining the *theoretical basis* for using process tracing in ethnography to make inferences. It is not a claim that their specific findings *are* causal or that X caused Y. It's a methodological justification.\n    *   Therefore, `causal_claim` remains 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used by the key paper and reported in the main text.\n        *   No appendices, footnotes, robustness checks, or \"not shown\" results.\n        *   No methods from cited papers.\n        *   Go by what was done, not just the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal.\n        *   Exclude: Words like \"effect\", \"impact\", \"influence\", \"leads to\", \"shapes\", \"explains\" unless the design is one of the four listed.\n\n    *   *Abstract:* \"Using offline and online ethnography of one community’s year-long contestation over public space...\"\n    *   *Methods Section:*\n        *   \"We conducted an offline and online ethnography... of the use of space...\"\n        *   \"These observations took three forms.\"\n            1.  \"the authors created a 'digital archive' (Gallon 2016) of daily Nextdoor and 311 app posts and discussions.\" -> This is reading and interpreting existing texts/media without quantitative analysis. This fits `document_or_content_analysis`.\n            2.  \"we observed monthly virtual meetings of residents with the local political district office and police department...\" -> This is observation in a setting over time. This fits `ethnography`.\n            3.  \"on a nightly basis, we physically observed how the Arby and Laurel parking lots were used... We conducted walks around these areas... took detailed field notes...\" -> This is observation in a setting over time. This fits `ethnography`.\n        *   \"We rely on within-case process tracing endemic to ethnographic research.\"\n    *   *Findings Section:* The authors present their analysis of the digital archive (Figures 1-8) and their observations of the parking lots and meetings.\n\n    *   *Method 1: Ethnography.* The authors explicitly state they conducted \"offline and online ethnography.\" They observed meetings and physically observed the parking lots.\n    *   *Method 2: Document or Content Analysis.* They created a \"digital archive\" of Nextdoor and 311 posts and analyzed them qualitatively.\n\n    *   *Search for \"cause\" or \"causal\":*\n        *   \"To infer casual social forces, this kind of analysis relies on poignant scenes...\" (Wait, \"casual\" here is likely a typo for \"causal\", but let's check the context. \"To infer casual social forces... this is a gold standard in ethnographic evidence (Katz 2001; Tavory and Timmermans (2013)\"). This is describing the *method* of ethnography/process tracing, not claiming their specific findings are causal.\n        *   \"A pragmatist approach to causality in ethnography\" (Reference title).\n        *   \"the causes of inequality\" (General topic - excluded).\n        *   \"the causes of... [other papers]\" (Excluded).\n    *   *Search for Design:*\n        *   Did they use an experiment, diff-in-diff, IV, or RD? No. They used a case study/ethnography.\n    *   *Search for \"effect\", \"impact\", \"influence\", \"shapes\":*\n        *   \"The technology has three unique effects on residents.\" (Excluded per rules: \"use none of the four designs above and only words that hint at causality, such as effect...\").\n        *   \"how social media apps affect the reconstruction of the urban order.\" (Excluded).\n        *   \"digital platforms are playing a role in maintaining the urban order\" (Excluded).\n        *   \"the platforms facilitate the accrual of offline material resources\" (Excluded).\n    *   *Conclusion on Causal Claim:* No \"stated\" claim using the word \"cause\" or \"causal\" regarding their own results, and no \"design\" based claim.\n\n    *   `methods`:\n        1.  `ethnography`: \"We conducted an offline and online ethnography (understanding how interaction enabled by the platforms traveled to real world change) of the use of space in what we characterize as a “leading edge” or “stalled” area of gentrification.\"\n        2.  `document_or_content_analysis`: \"First, the authors created a “digital archive” (Gallon 2016) of daily Nextdoor and 311 app posts and discussions.\"\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I miss any quantitative methods? No.\n    *   Did I miss any interviews? No, they explicitly say \"While interview-based studies... have their own benefits... we rely on within-case process tracing\".\n    *   Is the \"digital archive\" content analysis? Yes, they read and interpret posts without quantitative analysis.\n    *   Is the \"causal\" mention in the methods section a claim? \"To infer casual social forces, this kind of analysis relies on...\" This is a description of the logic of ethnographic process tracing (citing Katz 2001), not a claim that \"X caused Y\" in their results. Also, it says \"casual\" (typo for causal), but it's about the *kind of analysis* generally.\n\n    *   Wait, let me double-check the \"causal\" word again.\n    *   \"To infer casual social forces, this kind of analysis relies on poignant scenes...\"\n    *   The rule says: \"the authors use the word cause or causal (or causes, caused, causality, causation) to say that X causes Y or that their own findings are causal\".\n    *   The sentence \"To infer casual social forces, this kind of analysis relies on...\" is explaining the *theoretical basis* for using process tracing in ethnography to make inferences. It is not a claim that their specific findings *are* causal or that X caused Y. It's a methodological justification.\n    *   Therefore, `causal_claim` remains 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 19459,
+   "completion_tokens": 1767,
+   "total_tokens": 21226,
+   "cost": 0.00352197,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00352197,
+    "upstream_inference_prompt_cost": 0.00281517,
+    "upstream_inference_completions_cost": 0.0007068
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1571,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

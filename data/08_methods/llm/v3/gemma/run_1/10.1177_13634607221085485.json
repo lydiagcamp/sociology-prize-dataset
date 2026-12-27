@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_13634607221085485",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "9fcd7edf1cf4294c9c50d68168bcf72c0bc2e004e557314d61fadfd3a5206602",
+ "sent_at_utc": "2026-12-27T17:34:45+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798392853-V34q19K1Ev58nakpkzff",
+  "object": "chat.completion",
+  "created": 1798392853,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"However, a regression analysis confirmed that the relationship between education and identity history was spurious and no longer significant when controlling for age.\"\n  },\n  {\n    \"label\": \"document_or_content_analysis\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Qualitative content analysis is especially useful for answering these questions because of its strengths in identifying patterns and processes in text-based data and in personal accounts/statements (Mayring, 2004).\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"The authors state that OLS regressions were 'not shown' in the methods section, but they report a specific result from a regression analysis in the findings section.\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers.\n        *   Judge by action, not just words.\n        *   Main method first.\n        *   List all methods, even related ones.\n        *   Use specific labels provided.\n        *   If no empirical results, return empty list (theory paper).\n\n        *   `observational_regression`\n        *   `panel_fixed_effects`\n        *   `difference_in_differences`\n        *   `instrumental_variable`\n        *   `regression_discontinuity`\n        *   `experiment`\n        *   `network_analysis`\n        *   `computational_text_analysis`\n        *   `cluster_or_dimension_analysis`\n        *   `simulation`\n        *   `descriptive_quantitative` (only if no other quant methods)\n        *   `qualitative_interviews`\n        *   `ethnography`\n        *   `document_or_content_analysis`\n        *   `other`\n\n        *   `causal_claim`: 1 if \"cause/causal\" is used for their own findings OR if a specific design (experiment, DiD, IV, RD) is used to identify effect/impact.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The specific sentence.\n\n    *   *Abstract:* Mentions \"Quantitative data suggests...\" and \"Qualitative data supports these findings...\".\n    *   *Introduction:* \"we explore the relationship between bi-/pansexuality and asexuality through quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"\n    *   *Methods - 2018 Asexual Community Survey:*\n        *   \"To test these hypotheses, we relied on descriptive statistics that identified proportions...\"\n        *   \"We also ran t-tests to examine differences...\"\n        *   \"T-tests were supported by OLS regressions (not shown) to account for spuriousness.\" -> *Rule 1: Ignore results described as \"not shown\".*\n    *   *Methods - Qualitative Content Analysis:*\n        *   \"Qualitative content analysis is especially useful for answering these questions...\"\n        *   \"Analysis focuses on 117 posts from AVEN and Reddit.\"\n        *   \"Following grounded theory techniques... Winer first used initial coding... focused coding... wrote memos... until reaching saturation.\"\n        *   \"Yang did an additional round of coding independently... to ensure inter-rater reliability.\"\n    *   *Findings - Quantitative Analysis:*\n        *   Reports percentages (47%, 65%, etc.).\n        *   Reports t-test results (significant differences in age, education, race, gender, etc.).\n        *   Mentions: \"However, a regression analysis confirmed that the relationship between education and identity history was spurious and no longer significant when controlling for age.\" -> *Wait, is this result reported in the main text?* Yes, the *result* (that it was spurious/no longer significant) is reported in the main text, even if the regression table itself is \"not shown\".\n        *   *Re-evaluating Rule 1:* \"Ignore methods that appear only in appendices, footnotes or robustness checks, results described as 'not shown'\". The text says \"T-tests were supported by OLS regressions (not shown)\". This suggests the regression was a robustness check or a supporting analysis whose specific coefficients weren't shown. However, the *finding* from that regression is explicitly stated in the results section: \"However, a regression analysis confirmed that the relationship between education and identity history was spurious...\".\n        *   *Decision on `observational_regression`:* The authors used OLS regression to control for age and reported the result of that control. This fits `observational_regression`.\n        *   *Decision on `descriptive_quantitative`:* Since they used regression (and t-tests), `descriptive_quantitative` cannot be used (Rule: \"never list it together with another quantitative method\").\n    *   *Findings - Qualitative Content Analysis:*\n        *   Analyzed posts from Reddit and AVEN.\n        *   Identified themes (identity pathway, simultaneous identity, outward vs inward).\n        *   This is `document_or_content_analysis`.\n\n    *   *Method 1:* `observational_regression`. Quote: \"However, a regression analysis confirmed that the relationship between education and identity history was spurious and no longer significant when controlling for age.\"\n    *   *Method 2:* `document_or_content_analysis`. Quote: \"Qualitative content analysis is especially useful for answering these questions because of its strengths in identifying patterns and processes in text-based data and in personal accounts/statements (Mayring, 2004).\" (Or \"Analysis focuses on 117 posts from AVEN and Reddit.\")\n\n    *   *Search for \"cause\", \"causal\", \"causality\", \"causation\":*\n        *   \"the causes of inequality\" (not their findings)\n        *   \"the causes of...\" (none found for their own results)\n    *   *Search for \"identify\", \"estimate\", \"test the effect/impact\" using specific designs:*\n        *   They used OLS regression, but not DiD, IV, RD, or Experiment.\n        *   They \"test these hypotheses\" using t-tests and regressions, but they don't claim to \"identify the effect\" or \"estimate the impact\" in a causal sense. They talk about \"relationships\", \"associations\", \"connections\", and \"patterns\".\n    *   *Conclusion:* `causal_claim` = 0.\n\n    *   Main method: The paper is mixed-methods. The quantitative part is quite descriptive (t-tests, proportions), but the qualitative part provides the \"why\". Usually, the one they spend more time explaining or the one that drives the theory is main. They lead with quantitative in the findings, but the qualitative analysis is the core of the \"identity pathway\" argument. However, the prompt asks to list the main one first. The quantitative analysis is presented first and provides the baseline. Let's list `observational_regression` and `document_or_content_analysis`.\n    *   Wait, looking at the quantitative part again: \"To test these hypotheses, we relied on descriptive statistics... We also ran t-tests... T-tests were supported by OLS regressions (not shown)\". The regression was used to check for spuriousness. The bulk of the quantitative results are t-tests and percentages.\n    *   Is it `descriptive_quantitative`? No, because they used regression.\n    *   Is it `observational_regression`? Yes, OLS is a regression.\n    *   Is it `document_or_content_analysis`? Yes, they analyzed forum posts.\n\n    *   `methods`:\n        1.  `observational_regression`: \"However, a regression analysis confirmed that the relationship between education and identity history was spurious and no longer significant when controlling for age.\"\n        2.  `document_or_content_analysis`: \"Qualitative content analysis is especially useful for answering these questions because of its strengths in identifying patterns and processes in text-based data and in personal accounts/statements (Mayring, 2004).\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"The authors mention OLS regressions were 'not shown' in the methods section, but they report a specific result from a regression analysis in the findings section.\"\n\n    *   Did I miss any methods?\n        *   T-tests? (Covered by `observational_regression` or `descriptive_quantitative`, but since regression is used, `observational_regression` is the label).\n        *   Grounded theory? (This is the approach for the `document_or_content_analysis`).\n        *   Cyber-ethnography? The author mentions he *had been* conducting one, but for *this* study, he \"shifted his focus toward a qualitative content analysis\". So ethnography is not a method of this paper.\n    *   Causal claim check:\n        *   \"identify (a) how prominent... (b) how... compare\" -> Not causal.\n        *   \"test these hypotheses\" -> Not necessarily causal.\n        *   \"relationship between... was spurious\" -> This is a check for causality/spuriousness, but not a claim that they *found* a causal effect.\n        *   \"identify the effect of X\" -> Not present.\n        *   \"X causes Y\" -> Not present.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers.\n        *   Judge by action, not just words.\n        *   Main method first.\n        *   List all methods, even related ones.\n        *   Use specific labels provided.\n        *   If no empirical results, return empty list (theory paper).\n\n        *   `observational_regression`\n        *   `panel_fixed_effects`\n        *   `difference_in_differences`\n        *   `instrumental_variable`\n        *   `regression_discontinuity`\n        *   `experiment`\n        *   `network_analysis`\n        *   `computational_text_analysis`\n        *   `cluster_or_dimension_analysis`\n        *   `simulation`\n        *   `descriptive_quantitative` (only if no other quant methods)\n        *   `qualitative_interviews`\n        *   `ethnography`\n        *   `document_or_content_analysis`\n        *   `other`\n\n        *   `causal_claim`: 1 if \"cause/causal\" is used for their own findings OR if a specific design (experiment, DiD, IV, RD) is used to identify effect/impact.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The specific sentence.\n\n    *   *Abstract:* Mentions \"Quantitative data suggests...\" and \"Qualitative data supports these findings...\".\n    *   *Introduction:* \"we explore the relationship between bi-/pansexuality and asexuality through quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"\n    *   *Methods - 2018 Asexual Community Survey:*\n        *   \"To test these hypotheses, we relied on descriptive statistics that identified proportions...\"\n        *   \"We also ran t-tests to examine differences...\"\n        *   \"T-tests were supported by OLS regressions (not shown) to account for spuriousness.\" -> *Rule 1: Ignore results described as \"not shown\".*\n    *   *Methods - Qualitative Content Analysis:*\n        *   \"Qualitative content analysis is especially useful for answering these questions...\"\n        *   \"Analysis focuses on 117 posts from AVEN and Reddit.\"\n        *   \"Following grounded theory techniques... Winer first used initial coding... focused coding... wrote memos... until reaching saturation.\"\n        *   \"Yang did an additional round of coding independently... to ensure inter-rater reliability.\"\n    *   *Findings - Quantitative Analysis:*\n        *   Reports percentages (47%, 65%, etc.).\n        *   Reports t-test results (significant differences in age, education, race, gender, etc.).\n        *   Mentions: \"However, a regression analysis confirmed that the relationship between education and identity history was spurious and no longer significant when controlling for age.\" -> *Wait, is this result reported in the main text?* Yes, the *result* (that it was spurious/no longer significant) is reported in the main text, even if the regression table itself is \"not shown\".\n        *   *Re-evaluating Rule 1:* \"Ignore methods that appear only in appendices, footnotes or robustness checks, results described as 'not shown'\". The text says \"T-tests were supported by OLS regressions (not shown)\". This suggests the regression was a robustness check or a supporting analysis whose specific coefficients weren't shown. However, the *finding* from that regression is explicitly stated in the results section: \"However, a regression analysis confirmed that the relationship between education and identity history was spurious...\".\n        *   *Decision on `observational_regression`:* The authors used OLS regression to control for age and reported the result of that control. This fits `observational_regression`.\n        *   *Decision on `descriptive_quantitative`:* Since they used regression (and t-tests), `descriptive_quantitative` cannot be used (Rule: \"never list it together with another quantitative method\").\n    *   *Findings - Qualitative Content Analysis:*\n        *   Analyzed posts from Reddit and AVEN.\n        *   Identified themes (identity pathway, simultaneous identity, outward vs inward).\n        *   This is `document_or_content_analysis`.\n\n    *   *Method 1:* `observational_regression`. Quote: \"However, a regression analysis confirmed that the relationship between education and identity history was spurious and no longer significant when controlling for age.\"\n    *   *Method 2:* `document_or_content_analysis`. Quote: \"Qualitative content analysis is especially useful for answering these questions because of its strengths in identifying patterns and processes in text-based data and in personal accounts/statements (Mayring, 2004).\" (Or \"Analysis focuses on 117 posts from AVEN and Reddit.\")\n\n    *   *Search for \"cause\", \"causal\", \"causality\", \"causation\":*\n        *   \"the causes of inequality\" (not their findings)\n        *   \"the causes of...\" (none found for their own results)\n    *   *Search for \"identify\", \"estimate\", \"test the effect/impact\" using specific designs:*\n        *   They used OLS regression, but not DiD, IV, RD, or Experiment.\n        *   They \"test these hypotheses\" using t-tests and regressions, but they don't claim to \"identify the effect\" or \"estimate the impact\" in a causal sense. They talk about \"relationships\", \"associations\", \"connections\", and \"patterns\".\n    *   *Conclusion:* `causal_claim` = 0.\n\n    *   Main method: The paper is mixed-methods. The quantitative part is quite descriptive (t-tests, proportions), but the qualitative part provides the \"why\". Usually, the one they spend more time explaining or the one that drives the theory is main. They lead with quantitative in the findings, but the qualitative analysis is the core of the \"identity pathway\" argument. However, the prompt asks to list the main one first. The quantitative analysis is presented first and provides the baseline. Let's list `observational_regression` and `document_or_content_analysis`.\n    *   Wait, looking at the quantitative part again: \"To test these hypotheses, we relied on descriptive statistics... We also ran t-tests... T-tests were supported by OLS regressions (not shown)\". The regression was used to check for spuriousness. The bulk of the quantitative results are t-tests and percentages.\n    *   Is it `descriptive_quantitative`? No, because they used regression.\n    *   Is it `observational_regression`? Yes, OLS is a regression.\n    *   Is it `document_or_content_analysis`? Yes, they analyzed forum posts.\n\n    *   `methods`:\n        1.  `observational_regression`: \"However, a regression analysis confirmed that the relationship between education and identity history was spurious and no longer significant when controlling for age.\"\n        2.  `document_or_content_analysis`: \"Qualitative content analysis is especially useful for answering these questions because of its strengths in identifying patterns and processes in text-based data and in personal accounts/statements (Mayring, 2004).\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"The authors mention OLS regressions were 'not shown' in the methods section, but they report a specific result from a regression analysis in the findings section.\"\n\n    *   Did I miss any methods?\n        *   T-tests? (Covered by `observational_regression` or `descriptive_quantitative`, but since regression is used, `observational_regression` is the label).\n        *   Grounded theory? (This is the approach for the `document_or_content_analysis`).\n        *   Cyber-ethnography? The author mentions he *had been* conducting one, but for *this* study, he \"shifted his focus toward a qualitative content analysis\". So ethnography is not a method of this paper.\n    *   Causal claim check:\n        *   \"identify (a) how prominent... (b) how... compare\" -> Not causal.\n        *   \"test these hypotheses\" -> Not necessarily causal.\n        *   \"relationship between... was spurious\" -> This is a check for causality/spuriousness, but not a claim that they *found* a causal effect.\n        *   \"identify the effect of X\" -> Not present.\n        *   \"X causes Y\" -> Not present.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18010,
+   "completion_tokens": 2165,
+   "total_tokens": 20175,
+   "cost": 0.0035675,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0035675,
+    "upstream_inference_prompt_cost": 0.0027015,
+    "upstream_inference_completions_cost": 0.000866
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1945,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

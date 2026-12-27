@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_00221465211041031",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "318667f9626b081cc01222d9bddc543a4ca480791ac689a4e099f3f0f2b1d069",
+ "sent_at_utc": "2026-12-27T18:11:53+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395064-d9JevXNSsQc3I1iiX2KW",
+  "object": "chat.completion",
+  "created": 1798395064,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\"\n    },\n    {\n      \"label\": \"cluster_or_dimension_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To ensure that there was not confounding between items comprising the psychological distress and self-esteem scales, we conducted a principal components factor analysis.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"The authors use the term 'causal mediation' to describe their statistical method but explicitly state in the limitations that 'definitive statements about causal ordering cannot be established'.\"\n}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        1.  Report every method used in the main text (ignore appendices, footnotes, robustness checks, \"not shown\" results, other papers' methods).\n        2.  Judge by action, not just words.\n        3.  Main method first.\n        4.  List all methods, even related ones.\n        5.  Use specific labels.\n        6.  No empirical results = theory paper (empty list).\n\n        *   `observational_regression`: Non-experimental regression (multilevel, SEM, etc.).\n        *   `panel_fixed_effects`: Fixed effects for units over time.\n        *   `difference_in_differences`: Changes over time between treated/untreated.\n        *   `instrumental_variable`: Instrument used.\n        *   `regression_discontinuity`: Cutoff comparison.\n        *   `experiment`: Random assignment.\n        *   `network_analysis`: Ties between actors.\n        *   `computational_text_analysis`: Algorithms for text.\n        *   `cluster_or_dimension_analysis`: Latent class, factor, etc. (include if used for measures).\n        *   `simulation`: Computer model/ABM.\n        *   `descriptive_quantitative`: Only counts/percentages/t-tests (no regression).\n        *   `qualitative_interviews`: Open-ended/semi-structured.\n        *   `ethnography`: Observation/participation.\n        *   `document_or_content_analysis`: Reading/interpreting documents without quant analysis.\n        *   `other`: Name it and specify kind.\n\n        *   `causal_claim`: 1 if stated or design-based; 0 otherwise.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n\n    *   *Data Source:* Nashville Stress and Health Study (NSAHS), population-based sample.\n    *   *Analytic Strategy:*\n        *   \"First, we ran weighted descriptive statistics to describe the analytic sample (Table 1).\" -> This is descriptive, but since regressions are used, `descriptive_quantitative` is NOT listed (per rule: \"never list it together with another quantitative method\").\n        *   \"We then used separate regressions to specify the association between race and each coping resource... (Table 2).\" -> `observational_regression`.\n        *   \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\" -> `observational_regression`.\n        *   \"In analyses of any DSM-IV disorder, we used a linear probability model (LPM).\" -> `observational_regression`.\n        *   \"To ensure that there was not confounding between items comprising the psychological distress and self-esteem scales, we conducted a principal components factor analysis.\" -> `cluster_or_dimension_analysis`.\n        *   \"To formally assess the indirect effect... we employed parametric mediation methods in the counterfactual framework using the paramed command in Stata 14.\" -> This is a form of regression-based mediation analysis. Does it fit a specific label? It's not a design (DiD, IV, RD, Exp). It's an observational regression analysis.\n\n    *   *Checking for other methods:*\n        *   No panel data (cross-sectional).\n        *   No experiments.\n        *   No network analysis.\n        *   No text analysis.\n        *   No simulations.\n        *   No interviews, ethnography, or document analysis.\n\n    *   *Refining Method List:*\n        1.  `observational_regression` (Main method: OLS, LPM, Mediation).\n        2.  `cluster_or_dimension_analysis` (Factor analysis used to check the scale).\n\n    *   *Causal Claim Analysis:*\n        *   The authors use \"causal mediation techniques\" and \"causal mediation analyses\".\n        *   Quote: \"Causal mediation techniques reveal that self-esteem has the largest effect in explaining black–white differences in depressive symptoms...\" (Abstract).\n        *   Quote: \"Taken together, our results from causal mediation analyses show that self-esteem was the strongest mediator...\" (Results).\n        *   Wait, let's check the rules for `causal_claim`.\n            *   `stated`: use the word \"cause\" or \"causal\" to say their findings are causal or X causes Y.\n            *   `design`: use experiment, DiD, IV, or RD.\n        *   The authors use the phrase \"Causal mediation techniques\" and \"causal mediation analyses\". Does this mean they are claiming their *findings* are causal, or just naming the method?\n        *   Looking at the \"Limitations\" section: \"the NSAHS is cross-sectional; therefore, definitive statements about causal ordering cannot be established.\"\n        *   This is a crucial disclaimer. They explicitly say they *cannot* make definitive causal statements.\n        *   However, the rule says: \"stated: they use the word cause or causal... to say that their own findings are causal or that X causes Y\".\n        *   In the abstract: \"Causal mediation techniques reveal that self-esteem has the largest effect...\"\n        *   In the results: \"Taken together, our results from causal mediation analyses show that self-esteem was the strongest mediator...\"\n        *   Does using the name of a technique (\"Causal mediation\") count as claiming the *findings* are causal?\n        *   Usually, in these classification tasks, if they say \"causal mediation analysis shows X\", they are attributing a causal nature to the result. But the limitation section is very explicit: \"definitive statements about causal ordering cannot be established.\"\n        *   Let's re-read: \"Set causal_claim to 1 if either is present... It is 0 when the authors... use the word cause or causal... to say that their findings are not causal.\"\n        *   The authors say: \"the NSAHS is cross-sectional; therefore, definitive statements about causal ordering cannot be established.\" This is a direct statement that their findings are *not* (definitively) causal.\n        *   Therefore, `causal_claim` should be 0.\n\n    *   *Wait, let me double-check the \"stated\" rule again:* \"they use the word cause or causal... to say that their own findings are causal or that X causes Y\".\n    *   \"Causal mediation techniques reveal that...\" -> This describes the *technique* as causal.\n    *   \"our results from causal mediation analyses show that...\" -> Again, naming the analysis.\n    *   Contrast this with the limitation: \"definitive statements about causal ordering cannot be established.\"\n    *   The limitation is a specific disclaimer about the findings. The other mentions are labels for the statistical method used (`paramed` command).\n    *   Conclusion: `causal_claim` = 0.\n\n    *   *Method 1:* `observational_regression`. Quote: \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\"\n    *   *Method 2:* `cluster_or_dimension_analysis`. Quote: \"To ensure that there was not confounding between items comprising the psychological distress and self-esteem scales, we conducted a principal components factor analysis.\"\n\n    *   *Double check labels:*\n        *   `observational_regression`: Correct.\n        *   `cluster_or_dimension_analysis`: Correct (factor analysis).\n\n    *   *Causal Claim Check:*\n        *   `causal_claim`: 0.\n        *   `causal_basis`: \"\".\n        *   `causal_quote`: \"\".\n\n    *   *Note:* Mention the factor analysis was used for measure validation and the mediation analysis is part of observational regression.\n\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `cluster_or_dimension_analysis`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"The authors use 'causal mediation' as the name of the method but explicitly state in the limitations that causal ordering cannot be established.\"\n\n    *   Wait, look at the \"Causal Claim\" rule again: \"It is 0 when the authors... use the word cause or causal... to say that their findings are not causal\".\n    *   The sentence \"the NSAHS is cross-sectional; therefore, definitive statements about causal ordering cannot be established\" fits this perfectly.\n\n    *   One more check on methods: Did they use any others?\n        *   \"weighted descriptive statistics\" -> `descriptive_quantitative`? No, because they used regression.\n        *   \"linear probability model (LPM)\" -> `observational_regression`.\n        *   \"binary logistic regression\" -> robustness check (ignore).\n        *   \"paramed command\" (mediation) -> `observational_regression`.\n        *   \"principal components factor analysis\" -> `cluster_or_dimension_analysis`.\n\n    *   Final Method list:\n        1. `observational_regression`\n        2. `cluster_or_dimension_analysis`\n\n    *   Wait, is mediation a separate method? The labels provided are specific. Mediation is usually implemented via regression. It doesn't have its own label. It fits `observational_regression`.\n\n    *   Final check on quotes:\n        *   Regression: \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\"\n        *   Factor analysis: \"To ensure that there was not confounding between items comprising the psychological distress and self-esteem scales, we conducted a principal components factor analysis.\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        1.  Report every method used in the main text (ignore appendices, footnotes, robustness checks, \"not shown\" results, other papers' methods).\n        2.  Judge by action, not just words.\n        3.  Main method first.\n        4.  List all methods, even related ones.\n        5.  Use specific labels.\n        6.  No empirical results = theory paper (empty list).\n\n        *   `observational_regression`: Non-experimental regression (multilevel, SEM, etc.).\n        *   `panel_fixed_effects`: Fixed effects for units over time.\n        *   `difference_in_differences`: Changes over time between treated/untreated.\n        *   `instrumental_variable`: Instrument used.\n        *   `regression_discontinuity`: Cutoff comparison.\n        *   `experiment`: Random assignment.\n        *   `network_analysis`: Ties between actors.\n        *   `computational_text_analysis`: Algorithms for text.\n        *   `cluster_or_dimension_analysis`: Latent class, factor, etc. (include if used for measures).\n        *   `simulation`: Computer model/ABM.\n        *   `descriptive_quantitative`: Only counts/percentages/t-tests (no regression).\n        *   `qualitative_interviews`: Open-ended/semi-structured.\n        *   `ethnography`: Observation/participation.\n        *   `document_or_content_analysis`: Reading/interpreting documents without quant analysis.\n        *   `other`: Name it and specify kind.\n\n        *   `causal_claim`: 1 if stated or design-based; 0 otherwise.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n\n    *   *Data Source:* Nashville Stress and Health Study (NSAHS), population-based sample.\n    *   *Analytic Strategy:*\n        *   \"First, we ran weighted descriptive statistics to describe the analytic sample (Table 1).\" -> This is descriptive, but since regressions are used, `descriptive_quantitative` is NOT listed (per rule: \"never list it together with another quantitative method\").\n        *   \"We then used separate regressions to specify the association between race and each coping resource... (Table 2).\" -> `observational_regression`.\n        *   \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\" -> `observational_regression`.\n        *   \"In analyses of any DSM-IV disorder, we used a linear probability model (LPM).\" -> `observational_regression`.\n        *   \"To ensure that there was not confounding between items comprising the psychological distress and self-esteem scales, we conducted a principal components factor analysis.\" -> `cluster_or_dimension_analysis`.\n        *   \"To formally assess the indirect effect... we employed parametric mediation methods in the counterfactual framework using the paramed command in Stata 14.\" -> This is a form of regression-based mediation analysis. Does it fit a specific label? It's not a design (DiD, IV, RD, Exp). It's an observational regression analysis.\n\n    *   *Checking for other methods:*\n        *   No panel data (cross-sectional).\n        *   No experiments.\n        *   No network analysis.\n        *   No text analysis.\n        *   No simulations.\n        *   No interviews, ethnography, or document analysis.\n\n    *   *Refining Method List:*\n        1.  `observational_regression` (Main method: OLS, LPM, Mediation).\n        2.  `cluster_or_dimension_analysis` (Factor analysis used to check the scale).\n\n    *   *Causal Claim Analysis:*\n        *   The authors use \"causal mediation techniques\" and \"causal mediation analyses\".\n        *   Quote: \"Causal mediation techniques reveal that self-esteem has the largest effect in explaining black–white differences in depressive symptoms...\" (Abstract).\n        *   Quote: \"Taken together, our results from causal mediation analyses show that self-esteem was the strongest mediator...\" (Results).\n        *   Wait, let's check the rules for `causal_claim`.\n            *   `stated`: use the word \"cause\" or \"causal\" to say their findings are causal or X causes Y.\n            *   `design`: use experiment, DiD, IV, or RD.\n        *   The authors use the phrase \"Causal mediation techniques\" and \"causal mediation analyses\". Does this mean they are claiming their *findings* are causal, or just naming the method?\n        *   Looking at the \"Limitations\" section: \"the NSAHS is cross-sectional; therefore, definitive statements about causal ordering cannot be established.\"\n        *   This is a crucial disclaimer. They explicitly say they *cannot* make definitive causal statements.\n        *   However, the rule says: \"stated: they use the word cause or causal... to say that their own findings are causal or that X causes Y\".\n        *   In the abstract: \"Causal mediation techniques reveal that self-esteem has the largest effect...\"\n        *   In the results: \"Taken together, our results from causal mediation analyses show that self-esteem was the strongest mediator...\"\n        *   Does using the name of a technique (\"Causal mediation\") count as claiming the *findings* are causal?\n        *   Usually, in these classification tasks, if they say \"causal mediation analysis shows X\", they are attributing a causal nature to the result. But the limitation section is very explicit: \"definitive statements about causal ordering cannot be established.\"\n        *   Let's re-read: \"Set causal_claim to 1 if either is present... It is 0 when the authors... use the word cause or causal... to say that their findings are not causal.\"\n        *   The authors say: \"the NSAHS is cross-sectional; therefore, definitive statements about causal ordering cannot be established.\" This is a direct statement that their findings are *not* (definitively) causal.\n        *   Therefore, `causal_claim` should be 0.\n\n    *   *Wait, let me double-check the \"stated\" rule again:* \"they use the word cause or causal... to say that their own findings are causal or that X causes Y\".\n    *   \"Causal mediation techniques reveal that...\" -> This describes the *technique* as causal.\n    *   \"our results from causal mediation analyses show that...\" -> Again, naming the analysis.\n    *   Contrast this with the limitation: \"definitive statements about causal ordering cannot be established.\"\n    *   The limitation is a specific disclaimer about the findings. The other mentions are labels for the statistical method used (`paramed` command).\n    *   Conclusion: `causal_claim` = 0.\n\n    *   *Method 1:* `observational_regression`. Quote: \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\"\n    *   *Method 2:* `cluster_or_dimension_analysis`. Quote: \"To ensure that there was not confounding between items comprising the psychological distress and self-esteem scales, we conducted a principal components factor analysis.\"\n\n    *   *Double check labels:*\n        *   `observational_regression`: Correct.\n        *   `cluster_or_dimension_analysis`: Correct (factor analysis).\n\n    *   *Causal Claim Check:*\n        *   `causal_claim`: 0.\n        *   `causal_basis`: \"\".\n        *   `causal_quote`: \"\".\n\n    *   *Note:* Mention the factor analysis was used for measure validation and the mediation analysis is part of observational regression.\n\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `cluster_or_dimension_analysis`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"The authors use 'causal mediation' as the name of the method but explicitly state in the limitations that causal ordering cannot be established.\"\n\n    *   Wait, look at the \"Causal Claim\" rule again: \"It is 0 when the authors... use the word cause or causal... to say that their findings are not causal\".\n    *   The sentence \"the NSAHS is cross-sectional; therefore, definitive statements about causal ordering cannot be established\" fits this perfectly.\n\n    *   One more check on methods: Did they use any others?\n        *   \"weighted descriptive statistics\" -> `descriptive_quantitative`? No, because they used regression.\n        *   \"linear probability model (LPM)\" -> `observational_regression`.\n        *   \"binary logistic regression\" -> robustness check (ignore).\n        *   \"paramed command\" (mediation) -> `observational_regression`.\n        *   \"principal components factor analysis\" -> `cluster_or_dimension_analysis`.\n\n    *   Final Method list:\n        1. `observational_regression`\n        2. `cluster_or_dimension_analysis`\n\n    *   Wait, is mediation a separate method? The labels provided are specific. Mediation is usually implemented via regression. It doesn't have its own label. It fits `observational_regression`.\n\n    *   Final check on quotes:\n        *   Regression: \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\"\n        *   Factor analysis: \"To ensure that there was not confounding between items comprising the psychological distress and self-esteem scales, we conducted a principal components factor analysis.\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17353,
+   "completion_tokens": 2348,
+   "total_tokens": 19701,
+   "cost": 0.00344999,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00344999,
+    "upstream_inference_prompt_cost": 0.00251079,
+    "upstream_inference_completions_cost": 0.0009392
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2140,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

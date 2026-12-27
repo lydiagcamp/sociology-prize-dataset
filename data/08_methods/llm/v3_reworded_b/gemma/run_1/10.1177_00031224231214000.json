@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_00031224231214000",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "86151008baedf8b16b65df51e53a52d4e89c29de1e389b0bc277727b3d23a892",
+ "sent_at_utc": "2026-12-27T17:59:58+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394359-FxTYQUTKz24DeqOQ3Ffw",
+  "object": "chat.completion",
+  "created": 1798394359,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"panel_fixed_effects\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We evaluate domestic and global arguments using regression models with country fixed effects for 155 countries from 1960 to 2022.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Method Rules:\n        *   Must be used in the key paper and results reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: document_or_content_analysis, ethnography, qualitative_interviews; Quantitative: descriptive_quantitative, simulation, cluster_or_dimension_analysis, computational_text_analysis, network_analysis, experiment, regression_discontinuity, instrumental_variable, difference_in_differences, panel_fixed_effects, observational_regression; Other: other).\n        *   Theory papers (no empirical results) = empty list.\n    *   Causal Claim Rules:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) OR stated (uses \"cause\", \"causal\", etc. to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"causes of inequality\" (topic), other papers' findings, or words like \"effect\", \"impact\", \"influence\" without the specific design or \"causal\" word.\n\n    *   *Abstract:* \"We evaluate domestic and global arguments using regression models with country fixed effects for 155 countries from 1960 to 2022.\"\n    *   *Data and Methods section:* \"Our analyses use a country-year panel dataset... we use panel regression models... we use models with country fixed effects in our main tables.\"\n    *   *Findings section:* \"Table 2 presents the results of our fixed-effects panel models.\"\n    *   *Method Identification:* This is clearly `panel_fixed_effects`.\n    *   *Other methods?*\n        *   The authors mention \"Figures 1 and 2 present the world and regional averages...\". These are descriptive trends. However, the rules say: \"descriptive_quantitative... never list it together with another quantitative method\". Since they use panel regression, `descriptive_quantitative` is excluded.\n        *   They mention \"Bayesian factor analysis model\" used to construct the Academic Freedom Index, but this was done by the V-Dem team (Coppedge et al. 2023b), not the authors of this paper.\n        *   They mention \"robustness checks\" in the Appendix. These are excluded by Rule 1.\n        *   They mention \"case-based literature\" and \"interviews\" in other papers. These are excluded.\n\n    *   *Search for \"cause\" or \"causal\":*\n        *   \"The absence... has limited systematic analysis... the literature is not oriented toward explaining broad trends...\" (Not a claim about their results).\n        *   \"We conceptualize memberships in these organizations not in direct causal terms but as a proxy...\" (Explicitly denying a causal claim for that specific variable).\n        *   \"Our argument is not about all oppositions... It is about alternative modernities...\" (Theoretical).\n        *   Scanning the text for \"cause\", \"causal\", \"causality\", \"causation\"...\n        *   Found: \"We conceptualize memberships in these organizations not in direct causal terms but as a proxy...\" (This is a negative claim).\n        *   Found: \"The causes of inequality\" (Not in this text, just checking the rule example).\n        *   Looking for \"X causes Y\" or \"our findings are causal\".\n        *   The authors use words like \"associated with\", \"associated positively\", \"negative and statistically significant correlations\", \"undermines\", \"shape\".\n        *   Rule check: \"use none of the four designs above and only words that hint at causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because\" -> `causal_claim` = 0.\n    *   *Search for Design-based causality:*\n        *   Designs: experiment, difference-in-differences, instrumental variable, regression discontinuity.\n        *   The paper uses `panel_fixed_effects`. This is NOT one of the four designs that automatically trigger a causal claim.\n    *   *Conclusion on Causal Claim:* No \"stated\" causal claim about their own results, and no \"design\" that triggers it.\n\n    *   `methods`: `panel_fixed_effects`.\n    *   `quote`: \"We evaluate domestic and global arguments using regression models with country fixed effects for 155 countries from 1960 to 2022.\" (or \"we use models with country fixed effects in our main tables.\")\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *   Did I miss any other methods? They mention \"z-score\" and \"summing\" to create indices. This is part of the variable construction for the regression, not a separate method like cluster analysis.\n    *   Did I miss any causal claims? I searched for \"cause\" and \"causal\". The only mention is \"not in direct causal terms\".\n    *   Is `panel_fixed_effects` the correct label? Yes, they explicitly say \"regression models with country fixed effects\" and \"panel regression models\".",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Method Rules:\n        *   Must be used in the key paper and results reported in the main text.\n        *   Appendices, footnotes, robustness checks, \"not shown\" results, or cited papers don't count.\n        *   Go by what was done, not the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: document_or_content_analysis, ethnography, qualitative_interviews; Quantitative: descriptive_quantitative, simulation, cluster_or_dimension_analysis, computational_text_analysis, network_analysis, experiment, regression_discontinuity, instrumental_variable, difference_in_differences, panel_fixed_effects, observational_regression; Other: other).\n        *   Theory papers (no empirical results) = empty list.\n    *   Causal Claim Rules:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) OR stated (uses \"cause\", \"causal\", etc. to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The exact sentence.\n        *   Exclude: \"causes of inequality\" (topic), other papers' findings, or words like \"effect\", \"impact\", \"influence\" without the specific design or \"causal\" word.\n\n    *   *Abstract:* \"We evaluate domestic and global arguments using regression models with country fixed effects for 155 countries from 1960 to 2022.\"\n    *   *Data and Methods section:* \"Our analyses use a country-year panel dataset... we use panel regression models... we use models with country fixed effects in our main tables.\"\n    *   *Findings section:* \"Table 2 presents the results of our fixed-effects panel models.\"\n    *   *Method Identification:* This is clearly `panel_fixed_effects`.\n    *   *Other methods?*\n        *   The authors mention \"Figures 1 and 2 present the world and regional averages...\". These are descriptive trends. However, the rules say: \"descriptive_quantitative... never list it together with another quantitative method\". Since they use panel regression, `descriptive_quantitative` is excluded.\n        *   They mention \"Bayesian factor analysis model\" used to construct the Academic Freedom Index, but this was done by the V-Dem team (Coppedge et al. 2023b), not the authors of this paper.\n        *   They mention \"robustness checks\" in the Appendix. These are excluded by Rule 1.\n        *   They mention \"case-based literature\" and \"interviews\" in other papers. These are excluded.\n\n    *   *Search for \"cause\" or \"causal\":*\n        *   \"The absence... has limited systematic analysis... the literature is not oriented toward explaining broad trends...\" (Not a claim about their results).\n        *   \"We conceptualize memberships in these organizations not in direct causal terms but as a proxy...\" (Explicitly denying a causal claim for that specific variable).\n        *   \"Our argument is not about all oppositions... It is about alternative modernities...\" (Theoretical).\n        *   Scanning the text for \"cause\", \"causal\", \"causality\", \"causation\"...\n        *   Found: \"We conceptualize memberships in these organizations not in direct causal terms but as a proxy...\" (This is a negative claim).\n        *   Found: \"The causes of inequality\" (Not in this text, just checking the rule example).\n        *   Looking for \"X causes Y\" or \"our findings are causal\".\n        *   The authors use words like \"associated with\", \"associated positively\", \"negative and statistically significant correlations\", \"undermines\", \"shape\".\n        *   Rule check: \"use none of the four designs above and only words that hint at causality, such as effect, impact, influence, leads to, shapes, undermines, allows, explains or because\" -> `causal_claim` = 0.\n    *   *Search for Design-based causality:*\n        *   Designs: experiment, difference-in-differences, instrumental variable, regression discontinuity.\n        *   The paper uses `panel_fixed_effects`. This is NOT one of the four designs that automatically trigger a causal claim.\n    *   *Conclusion on Causal Claim:* No \"stated\" causal claim about their own results, and no \"design\" that triggers it.\n\n    *   `methods`: `panel_fixed_effects`.\n    *   `quote`: \"We evaluate domestic and global arguments using regression models with country fixed effects for 155 countries from 1960 to 2022.\" (or \"we use models with country fixed effects in our main tables.\")\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *   Did I miss any other methods? They mention \"z-score\" and \"summing\" to create indices. This is part of the variable construction for the regression, not a separate method like cluster analysis.\n    *   Did I miss any causal claims? I searched for \"cause\" and \"causal\". The only mention is \"not in direct causal terms\".\n    *   Is `panel_fixed_effects` the correct label? Yes, they explicitly say \"regression models with country fixed effects\" and \"panel regression models\".",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 34882,
+   "completion_tokens": 1327,
+   "total_tokens": 36209,
+   "cost": 0.00565942,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00565942,
+    "upstream_inference_prompt_cost": 0.00512862,
+    "upstream_inference_completions_cost": 0.0005308
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1235,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

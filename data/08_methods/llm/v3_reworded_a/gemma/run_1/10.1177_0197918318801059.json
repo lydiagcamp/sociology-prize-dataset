@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0197918318801059",
+ "promptbook": "v3_reworded_a",
+ "promptbook_sha256": "6b08df93845aa253dc38aea21820e69ce2c72e2af341694b3d93dd57a1a60241",
+ "text_sha256": "21e9aaba2b48b9948a2f8272b970df81344e09606b8ff7aef7de760809b91bdf",
+ "sent_at_utc": "2026-12-27T18:04:07+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394621-YHcwDZmTxZ29VYcycvpV",
+  "object": "chat.completion",
+  "created": 1798394621,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data, in which individuals and households are nested within survey communities, and we predict the odds of undocumented relative to documented migration.\"\n  }\n], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to identify the research methods used in the provided sociology article (\"KEY PAPER\"), determine if a causal claim is made, and identify the basis for that claim.\n\n    *   *Abstract:* Mentions \"individual-level data from the Mexican Migration Project merged with municipal-level data from the Mexican Census.\" Mentions \"Using multilevel models.\"\n    *   *Introduction:* Confirms the use of \"multilevel models\" to test the claim that migrants from indigenous places are more likely to enter the US undocumented.\n    *   *Data and Methodology:*\n        *   Data: MMP (individual-level survey) and Mexican Census (municipal-level).\n        *   Analytic Strategy: \"We use HLM software... to estimate a series of multilevel models to account for the hierarchical structure of the data... we predict the odds of undocumented relative to documented migration.\"\n        *   Model 1: \"two-level logistic regression with individuals at the first level and communities at the second.\"\n        *   Model 2: \"three-level multinomial logistic regression with individuals at the first level, households at the second level, and communities at the third level.\"\n        *   Alternative model mentioned: \"single-level Heckman probit selection model... results are substantively similar and available upon request.\" (Rule 1: Do not record results said to be \"not shown\" or \"available upon request\").\n    *   *Results:* Tables 3 and 4 show odds ratios from the logistic regressions.\n    *   *Additional Considerations:* Mentions descriptive statistics for a small sample of \"movers\" (n=194).\n\n    *   The authors use multilevel logistic regression (two-level and three-level).\n    *   Looking at the provided labels:\n        *   `observational_regression`: \"regression of any kind on data that do not come from an experiment... this covers multilevel... models\".\n        *   `panel_fixed_effects`: No. The data is not a panel of units seen repeatedly over time in the regression; it's a cross-sectional survey (MMP) merged with census data.\n        *   `difference_in_differences`: No.\n        *   `instrumental_variable`: No.\n        *   `regression_discontinuity`: No.\n        *   `experiment`: No.\n        *   `network_analysis`: No.\n        *   `computational_text_analysis`: No.\n        *   `cluster_or_dimension_analysis`: No.\n        *   `simulation`: No.\n        *   `descriptive_quantitative`: They have descriptive stats (Table 1, Table 2), but they *do* report regression results. Rule: \"it is never recorded together with another quantitative method\". So, `observational_regression` takes precedence.\n        *   `qualitative_interviews`: No.\n        *   `ethnography`: No.\n        *   `document_or_content_analysis`: No.\n\n    *   *Method:* `observational_regression`.\n    *   *Quote:* \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data, in which individuals and households are nested within survey communities, and we predict the odds of undocumented relative to documented migration.\"\n\n    *   *Stated:* Do they use the word \"cause\" or \"causal\" to describe their own findings?\n        *   Search for \"cause\": \"the causes of inequality\" (about topic), \"identify a causal relationship\" (they say \"Though we lack data to identify a causal relationship\").\n        *   Search for \"causal\": \"identify a causal relationship\" (denial).\n    *   *Design:* Do they use an experiment, diff-in-diff, IV, or RD?\n        *   No. They use multilevel logistic regression.\n    *   *Conclusion on Causal Claim:* The authors explicitly state they *lack* the data to identify a causal relationship. Therefore, `causal_claim` is 0.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data, in which individuals and households are nested within survey communities, and we predict the odds of undocumented relative to documented migration.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I include results from appendices? No.\n    *   Did I include results \"not shown\"? No.\n    *   Did I use the correct label? Yes, `observational_regression` covers multilevel models.\n    *   Did I check for causal claims correctly? Yes, they explicitly denied having a causal identification.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to identify the research methods used in the provided sociology article (\"KEY PAPER\"), determine if a causal claim is made, and identify the basis for that claim.\n\n    *   *Abstract:* Mentions \"individual-level data from the Mexican Migration Project merged with municipal-level data from the Mexican Census.\" Mentions \"Using multilevel models.\"\n    *   *Introduction:* Confirms the use of \"multilevel models\" to test the claim that migrants from indigenous places are more likely to enter the US undocumented.\n    *   *Data and Methodology:*\n        *   Data: MMP (individual-level survey) and Mexican Census (municipal-level).\n        *   Analytic Strategy: \"We use HLM software... to estimate a series of multilevel models to account for the hierarchical structure of the data... we predict the odds of undocumented relative to documented migration.\"\n        *   Model 1: \"two-level logistic regression with individuals at the first level and communities at the second.\"\n        *   Model 2: \"three-level multinomial logistic regression with individuals at the first level, households at the second level, and communities at the third level.\"\n        *   Alternative model mentioned: \"single-level Heckman probit selection model... results are substantively similar and available upon request.\" (Rule 1: Do not record results said to be \"not shown\" or \"available upon request\").\n    *   *Results:* Tables 3 and 4 show odds ratios from the logistic regressions.\n    *   *Additional Considerations:* Mentions descriptive statistics for a small sample of \"movers\" (n=194).\n\n    *   The authors use multilevel logistic regression (two-level and three-level).\n    *   Looking at the provided labels:\n        *   `observational_regression`: \"regression of any kind on data that do not come from an experiment... this covers multilevel... models\".\n        *   `panel_fixed_effects`: No. The data is not a panel of units seen repeatedly over time in the regression; it's a cross-sectional survey (MMP) merged with census data.\n        *   `difference_in_differences`: No.\n        *   `instrumental_variable`: No.\n        *   `regression_discontinuity`: No.\n        *   `experiment`: No.\n        *   `network_analysis`: No.\n        *   `computational_text_analysis`: No.\n        *   `cluster_or_dimension_analysis`: No.\n        *   `simulation`: No.\n        *   `descriptive_quantitative`: They have descriptive stats (Table 1, Table 2), but they *do* report regression results. Rule: \"it is never recorded together with another quantitative method\". So, `observational_regression` takes precedence.\n        *   `qualitative_interviews`: No.\n        *   `ethnography`: No.\n        *   `document_or_content_analysis`: No.\n\n    *   *Method:* `observational_regression`.\n    *   *Quote:* \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data, in which individuals and households are nested within survey communities, and we predict the odds of undocumented relative to documented migration.\"\n\n    *   *Stated:* Do they use the word \"cause\" or \"causal\" to describe their own findings?\n        *   Search for \"cause\": \"the causes of inequality\" (about topic), \"identify a causal relationship\" (they say \"Though we lack data to identify a causal relationship\").\n        *   Search for \"causal\": \"identify a causal relationship\" (denial).\n    *   *Design:* Do they use an experiment, diff-in-diff, IV, or RD?\n        *   No. They use multilevel logistic regression.\n    *   *Conclusion on Causal Claim:* The authors explicitly state they *lack* the data to identify a causal relationship. Therefore, `causal_claim` is 0.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data, in which individuals and households are nested within survey communities, and we predict the odds of undocumented relative to documented migration.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Did I include results from appendices? No.\n    *   Did I include results \"not shown\"? No.\n    *   Did I use the correct label? Yes, `observational_regression` covers multilevel models.\n    *   Did I check for causal claims correctly? Yes, they explicitly denied having a causal identification.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 30971,
+   "completion_tokens": 1208,
+   "total_tokens": 32179,
+   "cost": 0.00502517,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00502517,
+    "upstream_inference_prompt_cost": 0.00454197,
+    "upstream_inference_completions_cost": 0.0004832
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1079,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_2156869313487224",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "16cf811040c768ee3d0de7e5853b48060516ffba09a4a3fb1bb4e2a35644c042",
+ "sent_at_utc": "2026-12-27T18:13:09+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395160-pL2YBBqAbTVVY4fE3zOW",
+  "object": "chat.completion",
+  "created": 1798395160,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Next, we use a series of autoregressive models to test alternative assumptions about the direction of influence between husband\\u2019s and wife\\u2019s depressive symptoms.\"\n  },\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Second, we conduct a qualitative analysis of in-depth interviews with 29 couples wherein one or both spouses experienced depression to provide additional insight into how gender impacts depression and reactions to depression within marriage.\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and identify causal claims in the provided sociology article.\n\n    *   *Quantitative Part:*\n        *   Data: Health and Retirement Study (HRS), longitudinal, 2,601 couples.\n        *   Method: \"We use a series of autoregressive models to test alternative assumptions about the direction of influence between husband’s and wife’s depressive symptoms.\"\n        *   Details: Model 1 (bidirectional), Model 2 (unidirectional wife $\\rightarrow$ husband), Model 3 (unidirectional husband $\\rightarrow$ wife).\n        *   Controls: Marital duration, education, health, race, children, income, employment status.\n        *   Software: Mplus 6.1 using Full Information Maximum Likelihood (FIML).\n        *   Classification: This is a regression on longitudinal non-experimental data. It's not a difference-in-differences, IV, or RD. It's not panel fixed effects (it's a cross-lagged/autoregressive model, which falls under `observational_regression` as per the rules: \"any regression on non-experimental data that is not one of the designs below, including... lagged dependent variable\").\n\n    *   *Qualitative Part:*\n        *   Data: In-depth couple-linked interviews from the Marital Quality over the Life Course (MQ) project.\n        *   Sample: 29 couples (58 individual interviews).\n        *   Method: \"We use Charmaz’s (2006) qualitative analysis approach, which builds upon Glaser and Strauss’s (1967) grounded theory.\" \"We did open line-by-line coding to identify repeated concepts.\"\n        *   Classification: This is `qualitative_interviews`.\n\n    *   *Other Quantitative results:*\n        *   \"The analysis begins with a comparison of summary statistics... Means, proportions, and standard deviations are calculated, and chi-square difference tests are conducted.\"\n        *   Rule check: \"descriptive_quantitative... never list it together with another quantitative method\". Since `observational_regression` is used, I omit `descriptive_quantitative`.\n\n    *   *Causal Claim Check:*\n        *   Keywords: \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Design-based claims: \"identify\", \"estimate\", \"test the effect or impact\" using experiment, DiD, IV, or RD.\n        *   Scanning the text:\n            *   \"address whether depressive symptoms in one spouse shape the other spouse’s depressive symptoms\" (shape $\\neq$ cause).\n            *   \"wife’s depressive symptoms influence her husband’s future depressive symptoms\" (influence $\\neq$ cause).\n            *   \"test the extent to which these reverberations are gendered\" (test $\\neq$ causal design).\n            *   \"the husband’s depressive symptoms do not affect wives’ depressive symptoms longitudinally\" (affect $\\neq$ cause).\n            *   \"one spouse’s depressive symptoms lead to increases in the other spouse’s depressive symptoms over time\" (lead to $\\neq$ cause).\n            *   \"women’s depressive symptoms have a stronger influence on their husband’s depressive symptoms than vice versa\" (influence $\\neq$ cause).\n            *   \"the link between spouses’ depressive symptoms primarily flows from the influence of wives on husbands\" (influence $\\neq$ cause).\n            *   Searching for the word \"cause\":\n                *   \"the causes of inequality\" (context: general theory/topic, not their own findings).\n                *   \"the causes of depression\" (general).\n                *   \"cause and effect with things that are not me\" (quote from a participant).\n            *   Searching for \"causal\": No instances found relating to their own results.\n            *   Searching for \"identify\", \"estimate\", \"impact\", \"effect\":\n                *   \"estimated effects of husband’s and wife’s depressive symptoms\" (Used in the context of regression coefficients, but not in the context of a causal design like DiD, IV, etc.).\n                *   \"test the effect or impact\" using one of the four designs? No. They used autoregressive models (observational regression).\n\n    *   *Conclusion on Causal Claim:* The authors use words like \"influence\", \"shape\", \"affect\", and \"lead to\", but they do not use the word \"cause\" or \"causal\" to describe their findings, nor do they use one of the four specific causal designs (experiment, DiD, IV, RD). Therefore, `causal_claim` = 0.\n\n    *   Method 1: `observational_regression`\n        *   Quote: \"Next, we use a series of autoregressive models to test alternative assumptions about the direction of influence between husband’s and wife’s depressive symptoms.\"\n    *   Method 2: `qualitative_interviews`\n        *   Quote: \"Second, we conduct a qualitative analysis of in-depth interviews with 29 couples wherein one or both spouses experienced depression to provide additional insight into how gender impacts depression and reactions to depression within marriage.\"\n\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `qualitative_interviews`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Rule 1: Reported methods used for results in main text? Yes.\n    *   Rule 2: Judge what authors did? Yes (Autoregressive models $\\rightarrow$ observational_regression).\n    *   Rule 3: Main method first? The paper presents itself as mixed-methods, but the quantitative analysis is the primary population-level test. I'll list it first.\n    *   Rule 4: List all methods? Yes.\n    *   Rule 5: Use labels? Yes.\n    *   Rule 6: Empirical results present? Yes.\n\n    *Wait, let me double check the causal claim one more time.*\n    \"The difference in chi-square statistics... indicating that the model in which husbands’ depressive symptoms do not affect wives’ depressive symptoms is not a much better fit... these findings support the conclusion that the husband’s depressive symptoms do not affect wives’ depressive symptoms longitudinally.\"\n    \"Affect\" is explicitly listed as a word that does *not* count as a causal claim unless paired with a specific design.\n    \"A wife’s depressive symptoms contribute to her husband’s future depressive symptoms\" (Contribute $\\neq$ cause).\n    No \"causal\" or \"cause\" used for their own results. No experiment, DiD, IV, or RD.\n    Result: `causal_claim`: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and identify causal claims in the provided sociology article.\n\n    *   *Quantitative Part:*\n        *   Data: Health and Retirement Study (HRS), longitudinal, 2,601 couples.\n        *   Method: \"We use a series of autoregressive models to test alternative assumptions about the direction of influence between husband’s and wife’s depressive symptoms.\"\n        *   Details: Model 1 (bidirectional), Model 2 (unidirectional wife $\\rightarrow$ husband), Model 3 (unidirectional husband $\\rightarrow$ wife).\n        *   Controls: Marital duration, education, health, race, children, income, employment status.\n        *   Software: Mplus 6.1 using Full Information Maximum Likelihood (FIML).\n        *   Classification: This is a regression on longitudinal non-experimental data. It's not a difference-in-differences, IV, or RD. It's not panel fixed effects (it's a cross-lagged/autoregressive model, which falls under `observational_regression` as per the rules: \"any regression on non-experimental data that is not one of the designs below, including... lagged dependent variable\").\n\n    *   *Qualitative Part:*\n        *   Data: In-depth couple-linked interviews from the Marital Quality over the Life Course (MQ) project.\n        *   Sample: 29 couples (58 individual interviews).\n        *   Method: \"We use Charmaz’s (2006) qualitative analysis approach, which builds upon Glaser and Strauss’s (1967) grounded theory.\" \"We did open line-by-line coding to identify repeated concepts.\"\n        *   Classification: This is `qualitative_interviews`.\n\n    *   *Other Quantitative results:*\n        *   \"The analysis begins with a comparison of summary statistics... Means, proportions, and standard deviations are calculated, and chi-square difference tests are conducted.\"\n        *   Rule check: \"descriptive_quantitative... never list it together with another quantitative method\". Since `observational_regression` is used, I omit `descriptive_quantitative`.\n\n    *   *Causal Claim Check:*\n        *   Keywords: \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Design-based claims: \"identify\", \"estimate\", \"test the effect or impact\" using experiment, DiD, IV, or RD.\n        *   Scanning the text:\n            *   \"address whether depressive symptoms in one spouse shape the other spouse’s depressive symptoms\" (shape $\\neq$ cause).\n            *   \"wife’s depressive symptoms influence her husband’s future depressive symptoms\" (influence $\\neq$ cause).\n            *   \"test the extent to which these reverberations are gendered\" (test $\\neq$ causal design).\n            *   \"the husband’s depressive symptoms do not affect wives’ depressive symptoms longitudinally\" (affect $\\neq$ cause).\n            *   \"one spouse’s depressive symptoms lead to increases in the other spouse’s depressive symptoms over time\" (lead to $\\neq$ cause).\n            *   \"women’s depressive symptoms have a stronger influence on their husband’s depressive symptoms than vice versa\" (influence $\\neq$ cause).\n            *   \"the link between spouses’ depressive symptoms primarily flows from the influence of wives on husbands\" (influence $\\neq$ cause).\n            *   Searching for the word \"cause\":\n                *   \"the causes of inequality\" (context: general theory/topic, not their own findings).\n                *   \"the causes of depression\" (general).\n                *   \"cause and effect with things that are not me\" (quote from a participant).\n            *   Searching for \"causal\": No instances found relating to their own results.\n            *   Searching for \"identify\", \"estimate\", \"impact\", \"effect\":\n                *   \"estimated effects of husband’s and wife’s depressive symptoms\" (Used in the context of regression coefficients, but not in the context of a causal design like DiD, IV, etc.).\n                *   \"test the effect or impact\" using one of the four designs? No. They used autoregressive models (observational regression).\n\n    *   *Conclusion on Causal Claim:* The authors use words like \"influence\", \"shape\", \"affect\", and \"lead to\", but they do not use the word \"cause\" or \"causal\" to describe their findings, nor do they use one of the four specific causal designs (experiment, DiD, IV, RD). Therefore, `causal_claim` = 0.\n\n    *   Method 1: `observational_regression`\n        *   Quote: \"Next, we use a series of autoregressive models to test alternative assumptions about the direction of influence between husband’s and wife’s depressive symptoms.\"\n    *   Method 2: `qualitative_interviews`\n        *   Quote: \"Second, we conduct a qualitative analysis of in-depth interviews with 29 couples wherein one or both spouses experienced depression to provide additional insight into how gender impacts depression and reactions to depression within marriage.\"\n\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `qualitative_interviews`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Rule 1: Reported methods used for results in main text? Yes.\n    *   Rule 2: Judge what authors did? Yes (Autoregressive models $\\rightarrow$ observational_regression).\n    *   Rule 3: Main method first? The paper presents itself as mixed-methods, but the quantitative analysis is the primary population-level test. I'll list it first.\n    *   Rule 4: List all methods? Yes.\n    *   Rule 5: Use labels? Yes.\n    *   Rule 6: Empirical results present? Yes.\n\n    *Wait, let me double check the causal claim one more time.*\n    \"The difference in chi-square statistics... indicating that the model in which husbands’ depressive symptoms do not affect wives’ depressive symptoms is not a much better fit... these findings support the conclusion that the husband’s depressive symptoms do not affect wives’ depressive symptoms longitudinally.\"\n    \"Affect\" is explicitly listed as a word that does *not* count as a causal claim unless paired with a specific design.\n    \"A wife’s depressive symptoms contribute to her husband’s future depressive symptoms\" (Contribute $\\neq$ cause).\n    No \"causal\" or \"cause\" used for their own results. No experiment, DiD, IV, or RD.\n    Result: `causal_claim`: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 19297,
+   "completion_tokens": 1681,
+   "total_tokens": 20978,
+   "cost": 0.00183895,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 19200,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00183895,
+    "upstream_inference_prompt_cost": 0.00116655,
+    "upstream_inference_completions_cost": 0.0006724
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1482,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

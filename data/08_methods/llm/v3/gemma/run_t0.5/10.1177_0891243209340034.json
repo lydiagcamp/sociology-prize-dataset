@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_0891243209340034",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "4ec3d4bf1f73b8e7526be752679458f8e8915e0875f3693364b240b207b9cd57",
+ "sent_at_utc": "2026-12-27T18:09:06+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394878-GdOPdpfGNE7Gsuy8z4e4",
+  "object": "chat.completion",
+  "created": 1798394878,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Between 2003 and 2007, Schilt conducted in-depth interviews with 54 transmen in Southern California and Central Texas.\"\n  },\n  {\n    \"label\": \"descriptive_quantitative\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Journalists attribute the other 67 percent to reasons more closely related to being transgender.\"\n  }\n],\n\"causal_claim\": 0,\n\"causal_basis\": \"\",\n\"causal_quote\": \"\",\n\"note\": \"The media analysis uses both qualitative coding and quantitative percentages; descriptive_quantitative is used because document_or_content_analysis explicitly excludes quantitative analysis.\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report all methods used for main results.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers' methods.\n        *   Judge by action, not just words.\n        *   Main method first.\n        *   List all methods, even if related.\n        *   Use specific labels provided. If none fit, use `other`.\n        *   If no empirical results, return an empty list (theory paper).\n\n        *   `causal_claim`: 1 if \"stated\" or \"design\".\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `stated`: Uses \"cause\" or \"causal\" to describe their own findings.\n        *   `design`: Uses experiment, diff-in-diff, IV, or RD to identify effect/impact.\n        *   Ignore: \"effect\", \"impact\", \"influence\" without the design; \"cause\" used for topic/hypothesis or other papers.\n\n    *   *Abstract/Introduction:* Mentions \"two case studies\". One is an \"ethnographic study of transmen... in the workplace\" and the other is a \"textual analysis of media narratives about the killings... of transwomen\".\n    *   *Methods Section:*\n        *   Case Study 1: \"Between 2003 and 2007, Schilt conducted in-depth interviews with 54 transmen... Fourteen coworkers... were interviewed.\" $\\rightarrow$ This fits `qualitative_interviews`. (Note: The intro calls it \"ethnographic\", but the methods section explicitly describes \"in-depth interviews\". Ethnography usually involves observation/participation. Let's check if there's observation. The text says \"conducted in-depth interviews\". It doesn't describe spending time in the workplace observing, though it mentions \"ethnographic study\" in the intro. However, the actual data described are interviews. Wait, looking closer at the \"Methods\" section: \"Schilt conducted in-depth interviews...\". I will list `qualitative_interviews`.)\n        *   Case Study 2: \"Westbrook systematically collected all the available nonfiction texts produced by the mainstream news media... analyzed 7,183 individual news stories... analyzed texts using the qualitative data analysis software Atlas.ti. Coding focused on how each news story explained the act of violence...\". $\\rightarrow$ This fits `document_or_content_analysis`.\n    *   *Results Sections:*\n        *   \"Doing Gender and Heteronormativity in Public Relationships\": Reports findings from the interviews (quotes from Jake, Kelly, Ken, etc.).\n        *   \"Doing Gender and Heteronormativity in Private Relationships\": Reports findings from the media analysis (percentages like \"33 percent\", \"67 percent\", \"56 percent\", \"6 percent\", \"95 percent\").\n    *   *Method check:*\n        *   Interviews $\\rightarrow$ `qualitative_interviews`.\n        *   Media analysis $\\rightarrow$ `document_or_content_analysis`.\n        *   Wait, the intro says \"ethnographic study\". Does it use ethnography? The methods section only describes interviews. Usually, if they only do interviews, it's `qualitative_interviews`. If they did observation, it's `ethnography`. The text describes the *process* as interviews. I'll stick with `qualitative_interviews`.\n        *   Wait, the media analysis reports percentages (e.g., \"56 percent, journalists depict violence as resulting from private...\"). Is this `descriptive_quantitative`?\n            *   Rule: \"descriptive_quantitative: counts, percentages... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method, but it can be listed with qualitative methods\".\n            *   The percentages are derived from the content analysis of 7,183 stories. This is a quantitative content analysis.\n            *   Does `document_or_content_analysis` cover this? \"the researchers themselves read and interpret existing documents... without quantitative analysis\".\n            *   Since the authors report percentages (counts), it *is* quantitative analysis of documents.\n            *   Therefore, the media analysis part is both `document_or_content_analysis` (interpreting frames) and `descriptive_quantitative` (reporting the percentages of those frames).\n            *   Wait, if they use percentages to describe the results of their content analysis, is it `descriptive_quantitative`? The rule says \"never list it together with another quantitative method\". It doesn't say it can't be listed with qualitative methods.\n            *   Let's re-read `document_or_content_analysis`: \"...without quantitative analysis\".\n            *   The authors *did* quantitative analysis (percentages of 7,183 stories).\n            *   So, the media analysis is `descriptive_quantitative` (for the counts/percentages) and potentially `document_or_content_analysis` if there's purely qualitative interpretation. But the rule for `document_or_content_analysis` explicitly says \"without quantitative analysis\".\n            *   Actually, looking at the \"Methods\" section for the second study: \"Westbrook analyzed texts using the qualitative data analysis software Atlas.ti. Coding focused on how each news story explained...\". This is content analysis. Then they report the percentages.\n            *   If I have to choose: the percentages make it quantitative. But the core method is content analysis.\n            *   Let's look at the labels again. `descriptive_quantitative` is for when counts/percentages are the *only* quantitative results. Here, they are.\n            *   However, the primary activity was reading and coding documents.\n            *   Let's check if `document_or_content_analysis` is the better fit. \"the researchers themselves read and interpret existing documents... without quantitative analysis\".\n            *   Since they *did* quantitative analysis (percentages), it doesn't fit the strict definition of `document_or_content_analysis`.\n            *   But it's definitely content analysis.\n            *   Maybe `other`? No, `descriptive_quantitative` fits the \"counts, percentages\" part.\n            *   Let's re-evaluate. The paper uses interviews (Qualitative) and a large-scale content analysis of news stories (Quantitative/Qualitative mix).\n            *   Method 1: `qualitative_interviews`.\n            *   Method 2: `descriptive_quantitative` (because they report percentages and no regressions).\n            *   Method 3: `document_or_content_analysis`? If I list `descriptive_quantitative`, can I list `document_or_content_analysis`? The rule says \"without quantitative analysis\". This is a contradiction if the content analysis *is* the source of the quantitative data.\n            *   Actually, the most accurate description of the second study is a quantitative content analysis. Since \"quantitative content analysis\" isn't a label, and `document_or_content_analysis` excludes quantitative analysis, and `descriptive_quantitative` covers percentages, I will use `descriptive_quantitative` and `qualitative_interviews`.\n            *   Wait, let's look at the \"ethnography\" mention again. \"We draw on two case studies: an ethnographic study of transmen... and a textual analysis of media narratives...\".\n            *   In the methods section: \"Schilt conducted in-depth interviews with 54 transmen... Fourteen coworkers... were interviewed.\"\n            *   There is no mention of participant observation or field notes. It's just interviews. I'll use `qualitative_interviews`.\n\n    *   *Causal Claim Search:*\n        *   \"Journalists frame a minority of the murders... as caused by reasons wholly, or mostly, unrelated to their membership in the group 'transgender'.\" $\\rightarrow$ This is about how *journalists* frame it, not the authors' own causal claim about their findings.\n        *   \"Articles describe homophobia or transphobia as the primary cause of violence...\" $\\rightarrow$ Again, describing the *articles*.\n        *   \"Articles explain the resulting violence as caused by the perpetrators feeling deceived...\" $\\rightarrow$ Describing the *articles*.\n        *   \"the discovery of the transgender status of a sexual partner, men and women respond differently.\" $\\rightarrow$ Correlation/Observation.\n        *   \"the combined threat... can result in hypergendered responses by cisgender men.\" $\\rightarrow$ \"can result in\" is not \"cause\" or \"causal\".\n        *   \"the punishment for attempting to 'trick' someone into homosexuality is death\" $\\rightarrow$ Descriptive.\n        *   \"the discovery of the transgender status... led to chaos\" $\\rightarrow$ This is a quote from a news story.\n        *   Looking for \"cause\", \"causal\", \"identify the effect\", \"estimate the impact\".\n        *   The authors argue that certain factors *explain* the violence or *illuminate* the relationship, but they don't use the word \"cause\" or \"causal\" to describe their own results, nor do they use a causal design (experiment, DiD, IV, RD).\n        *   They use words like \"demonstrate\", \"show\", \"reveal\", \"explain\", \"result in\".\n        *   Example: \"the combined threat to both gender and sexuality posed by transgender bodies in private, sexual relationships can result in hypergendered responses by cisgender men.\" $\\rightarrow$ \"result in\" is not on the \"stated\" list.\n        *   Conclusion: `causal_claim`: 0.\n\n    *   Method 1: `qualitative_interviews`. Quote: \"Between 2003 and 2007, Schilt conducted in-depth interviews with 54 transmen in Southern California and Central Texas.\"\n    *   Method 2: `descriptive_quantitative`. Quote: \"Journalists attribute the other 67 percent to reasons more closely related to being transgender.\" (This shows they are reporting percentages from their data).\n    *   Wait, is the media analysis `document_or_content_analysis`? The rule says \"without quantitative analysis\". Since they have percentages, it's quantitative. I will use `descriptive_quantitative`.\n    *   Wait, is it possible they did `document_or_content_analysis` *and* `descriptive_quantitative`? The rule says \"never list [descriptive_quantitative] together with another quantitative method\". It doesn't forbid listing it with a qualitative one. But is `document_or_content_analysis` qualitative? Yes.\n    *   However, the definition of `document_or_content_analysis` says \"without quantitative analysis\". If the authors did quantitative analysis on the documents, then the method used on those documents is *not* `document_or_content_analysis` by that definition. It is quantitative content analysis. Since that's not a label, and the results are percentages, `descriptive_quantitative` is the only fit for the quantitative part.\n    *   What about the qualitative part of the media analysis? They \"analyzed texts using the qualitative data analysis software Atlas.ti\" and \"Coding focused on how each news story explained the act of violence\". This is qualitative interpretation.\n    *   But the rule for `document_or_content_analysis` is very strict: \"without quantitative analysis\".\n    *   This is a tricky one. If I list `descriptive_quantitative`, I can't list `document_or_content_analysis` because the latter requires *no* quantitative analysis.\n    *   Let's check if there's another label. `other`? \"quantitative content analysis\"?\n    *   Actually, the most prominent quantitative results are the percentages. The qualitative part is the \"framing\" analysis.\n    *   Let's look at the \"Methods\" section again. \"Westbrook analyzed texts using the qualitative data analysis software Atlas.ti.\"\n    *   I will list `qualitative_interviews` and `descriptive_quantitative`.\n    *   Wait, the prompt says \"List the main method first\". Which one is main? They are \"two case studies\". I'll list interviews first as they are discussed extensively.\n\n    *   `methods`:\n        1.  `qualitative_interviews`: \"Between 2003 and 2007, Schilt conducted in-depth interviews with 54 transmen in Southern California and Central Texas.\"\n        2.  `descriptive_quantitative`: \"Journalists attribute the other 67 percent to reasons more closely related to being transgender.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"The media analysis includes both qualitative coding and quantitative percentages; descriptive_quantitative is used as document_or_content_analysis excludes quantitative analysis.\"\n\n    *   Is there any other method?\n    *   \"ethnographic study\": The authors call it that in the intro, but the methods section only describes interviews. I'll stick with `qualitative_interviews`.\n    *   \"textual analysis\": This is the media study.\n    *   Any regressions? No.\n    *   Any experiments? No.\n    *   Any network analysis? No.\n    *   Any computational text analysis? They used Atlas.ti, which is a tool for manual coding, not an algorithm for automated measurement (like LDA or sentiment analysis). So not `computational_text_analysis`.\n    *   Any causal claims?\n        *   \"the combined threat... can result in hypergendered responses\" $\\rightarrow$ Not \"cause\".\n        *   \"the discovery of the transgender status... led to chaos\" $\\rightarrow$ Quote.\n        *   \"the punishment... is death\" $\\rightarrow$ Descriptive.\n        *   \"the discovery... can result in hypergendered responses\" $\\rightarrow$ Not \"cause\".\n        *   \"the discovery... led to chaos\" $\\rightarrow$ Quote.\n        *   \"the discovery of the transgender status... led to chaos\" $\\rightarrow$ Quote.\n        *   The authors use \"explain\" and \"demonstrate\", but not \"cause\" or \"causal\" for their own findings.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report all methods used for main results.\n        *   Ignore appendices, footnotes, robustness checks, \"not shown\" results, and cited papers' methods.\n        *   Judge by action, not just words.\n        *   Main method first.\n        *   List all methods, even if related.\n        *   Use specific labels provided. If none fit, use `other`.\n        *   If no empirical results, return an empty list (theory paper).\n\n        *   `causal_claim`: 1 if \"stated\" or \"design\".\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `stated`: Uses \"cause\" or \"causal\" to describe their own findings.\n        *   `design`: Uses experiment, diff-in-diff, IV, or RD to identify effect/impact.\n        *   Ignore: \"effect\", \"impact\", \"influence\" without the design; \"cause\" used for topic/hypothesis or other papers.\n\n    *   *Abstract/Introduction:* Mentions \"two case studies\". One is an \"ethnographic study of transmen... in the workplace\" and the other is a \"textual analysis of media narratives about the killings... of transwomen\".\n    *   *Methods Section:*\n        *   Case Study 1: \"Between 2003 and 2007, Schilt conducted in-depth interviews with 54 transmen... Fourteen coworkers... were interviewed.\" $\\rightarrow$ This fits `qualitative_interviews`. (Note: The intro calls it \"ethnographic\", but the methods section explicitly describes \"in-depth interviews\". Ethnography usually involves observation/participation. Let's check if there's observation. The text says \"conducted in-depth interviews\". It doesn't describe spending time in the workplace observing, though it mentions \"ethnographic study\" in the intro. However, the actual data described are interviews. Wait, looking closer at the \"Methods\" section: \"Schilt conducted in-depth interviews...\". I will list `qualitative_interviews`.)\n        *   Case Study 2: \"Westbrook systematically collected all the available nonfiction texts produced by the mainstream news media... analyzed 7,183 individual news stories... analyzed texts using the qualitative data analysis software Atlas.ti. Coding focused on how each news story explained the act of violence...\". $\\rightarrow$ This fits `document_or_content_analysis`.\n    *   *Results Sections:*\n        *   \"Doing Gender and Heteronormativity in Public Relationships\": Reports findings from the interviews (quotes from Jake, Kelly, Ken, etc.).\n        *   \"Doing Gender and Heteronormativity in Private Relationships\": Reports findings from the media analysis (percentages like \"33 percent\", \"67 percent\", \"56 percent\", \"6 percent\", \"95 percent\").\n    *   *Method check:*\n        *   Interviews $\\rightarrow$ `qualitative_interviews`.\n        *   Media analysis $\\rightarrow$ `document_or_content_analysis`.\n        *   Wait, the intro says \"ethnographic study\". Does it use ethnography? The methods section only describes interviews. Usually, if they only do interviews, it's `qualitative_interviews`. If they did observation, it's `ethnography`. The text describes the *process* as interviews. I'll stick with `qualitative_interviews`.\n        *   Wait, the media analysis reports percentages (e.g., \"56 percent, journalists depict violence as resulting from private...\"). Is this `descriptive_quantitative`?\n            *   Rule: \"descriptive_quantitative: counts, percentages... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method, but it can be listed with qualitative methods\".\n            *   The percentages are derived from the content analysis of 7,183 stories. This is a quantitative content analysis.\n            *   Does `document_or_content_analysis` cover this? \"the researchers themselves read and interpret existing documents... without quantitative analysis\".\n            *   Since the authors report percentages (counts), it *is* quantitative analysis of documents.\n            *   Therefore, the media analysis part is both `document_or_content_analysis` (interpreting frames) and `descriptive_quantitative` (reporting the percentages of those frames).\n            *   Wait, if they use percentages to describe the results of their content analysis, is it `descriptive_quantitative`? The rule says \"never list it together with another quantitative method\". It doesn't say it can't be listed with qualitative methods.\n            *   Let's re-read `document_or_content_analysis`: \"...without quantitative analysis\".\n            *   The authors *did* quantitative analysis (percentages of 7,183 stories).\n            *   So, the media analysis is `descriptive_quantitative` (for the counts/percentages) and potentially `document_or_content_analysis` if there's purely qualitative interpretation. But the rule for `document_or_content_analysis` explicitly says \"without quantitative analysis\".\n            *   Actually, looking at the \"Methods\" section for the second study: \"Westbrook analyzed texts using the qualitative data analysis software Atlas.ti. Coding focused on how each news story explained...\". This is content analysis. Then they report the percentages.\n            *   If I have to choose: the percentages make it quantitative. But the core method is content analysis.\n            *   Let's look at the labels again. `descriptive_quantitative` is for when counts/percentages are the *only* quantitative results. Here, they are.\n            *   However, the primary activity was reading and coding documents.\n            *   Let's check if `document_or_content_analysis` is the better fit. \"the researchers themselves read and interpret existing documents... without quantitative analysis\".\n            *   Since they *did* quantitative analysis (percentages), it doesn't fit the strict definition of `document_or_content_analysis`.\n            *   But it's definitely content analysis.\n            *   Maybe `other`? No, `descriptive_quantitative` fits the \"counts, percentages\" part.\n            *   Let's re-evaluate. The paper uses interviews (Qualitative) and a large-scale content analysis of news stories (Quantitative/Qualitative mix).\n            *   Method 1: `qualitative_interviews`.\n            *   Method 2: `descriptive_quantitative` (because they report percentages and no regressions).\n            *   Method 3: `document_or_content_analysis`? If I list `descriptive_quantitative`, can I list `document_or_content_analysis`? The rule says \"without quantitative analysis\". This is a contradiction if the content analysis *is* the source of the quantitative data.\n            *   Actually, the most accurate description of the second study is a quantitative content analysis. Since \"quantitative content analysis\" isn't a label, and `document_or_content_analysis` excludes quantitative analysis, and `descriptive_quantitative` covers percentages, I will use `descriptive_quantitative` and `qualitative_interviews`.\n            *   Wait, let's look at the \"ethnography\" mention again. \"We draw on two case studies: an ethnographic study of transmen... and a textual analysis of media narratives...\".\n            *   In the methods section: \"Schilt conducted in-depth interviews with 54 transmen... Fourteen coworkers... were interviewed.\"\n            *   There is no mention of participant observation or field notes. It's just interviews. I'll use `qualitative_interviews`.\n\n    *   *Causal Claim Search:*\n        *   \"Journalists frame a minority of the murders... as caused by reasons wholly, or mostly, unrelated to their membership in the group 'transgender'.\" $\\rightarrow$ This is about how *journalists* frame it, not the authors' own causal claim about their findings.\n        *   \"Articles describe homophobia or transphobia as the primary cause of violence...\" $\\rightarrow$ Again, describing the *articles*.\n        *   \"Articles explain the resulting violence as caused by the perpetrators feeling deceived...\" $\\rightarrow$ Describing the *articles*.\n        *   \"the discovery of the transgender status of a sexual partner, men and women respond differently.\" $\\rightarrow$ Correlation/Observation.\n        *   \"the combined threat... can result in hypergendered responses by cisgender men.\" $\\rightarrow$ \"can result in\" is not \"cause\" or \"causal\".\n        *   \"the punishment for attempting to 'trick' someone into homosexuality is death\" $\\rightarrow$ Descriptive.\n        *   \"the discovery of the transgender status... led to chaos\" $\\rightarrow$ This is a quote from a news story.\n        *   Looking for \"cause\", \"causal\", \"identify the effect\", \"estimate the impact\".\n        *   The authors argue that certain factors *explain* the violence or *illuminate* the relationship, but they don't use the word \"cause\" or \"causal\" to describe their own results, nor do they use a causal design (experiment, DiD, IV, RD).\n        *   They use words like \"demonstrate\", \"show\", \"reveal\", \"explain\", \"result in\".\n        *   Example: \"the combined threat to both gender and sexuality posed by transgender bodies in private, sexual relationships can result in hypergendered responses by cisgender men.\" $\\rightarrow$ \"result in\" is not on the \"stated\" list.\n        *   Conclusion: `causal_claim`: 0.\n\n    *   Method 1: `qualitative_interviews`. Quote: \"Between 2003 and 2007, Schilt conducted in-depth interviews with 54 transmen in Southern California and Central Texas.\"\n    *   Method 2: `descriptive_quantitative`. Quote: \"Journalists attribute the other 67 percent to reasons more closely related to being transgender.\" (This shows they are reporting percentages from their data).\n    *   Wait, is the media analysis `document_or_content_analysis`? The rule says \"without quantitative analysis\". Since they have percentages, it's quantitative. I will use `descriptive_quantitative`.\n    *   Wait, is it possible they did `document_or_content_analysis` *and* `descriptive_quantitative`? The rule says \"never list [descriptive_quantitative] together with another quantitative method\". It doesn't forbid listing it with a qualitative one. But is `document_or_content_analysis` qualitative? Yes.\n    *   However, the definition of `document_or_content_analysis` says \"without quantitative analysis\". If the authors did quantitative analysis on the documents, then the method used on those documents is *not* `document_or_content_analysis` by that definition. It is quantitative content analysis. Since that's not a label, and the results are percentages, `descriptive_quantitative` is the only fit for the quantitative part.\n    *   What about the qualitative part of the media analysis? They \"analyzed texts using the qualitative data analysis software Atlas.ti\" and \"Coding focused on how each news story explained the act of violence\". This is qualitative interpretation.\n    *   But the rule for `document_or_content_analysis` is very strict: \"without quantitative analysis\".\n    *   This is a tricky one. If I list `descriptive_quantitative`, I can't list `document_or_content_analysis` because the latter requires *no* quantitative analysis.\n    *   Let's check if there's another label. `other`? \"quantitative content analysis\"?\n    *   Actually, the most prominent quantitative results are the percentages. The qualitative part is the \"framing\" analysis.\n    *   Let's look at the \"Methods\" section again. \"Westbrook analyzed texts using the qualitative data analysis software Atlas.ti.\"\n    *   I will list `qualitative_interviews` and `descriptive_quantitative`.\n    *   Wait, the prompt says \"List the main method first\". Which one is main? They are \"two case studies\". I'll list interviews first as they are discussed extensively.\n\n    *   `methods`:\n        1.  `qualitative_interviews`: \"Between 2003 and 2007, Schilt conducted in-depth interviews with 54 transmen in Southern California and Central Texas.\"\n        2.  `descriptive_quantitative`: \"Journalists attribute the other 67 percent to reasons more closely related to being transgender.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"The media analysis includes both qualitative coding and quantitative percentages; descriptive_quantitative is used as document_or_content_analysis excludes quantitative analysis.\"\n\n    *   Is there any other method?\n    *   \"ethnographic study\": The authors call it that in the intro, but the methods section only describes interviews. I'll stick with `qualitative_interviews`.\n    *   \"textual analysis\": This is the media study.\n    *   Any regressions? No.\n    *   Any experiments? No.\n    *   Any network analysis? No.\n    *   Any computational text analysis? They used Atlas.ti, which is a tool for manual coding, not an algorithm for automated measurement (like LDA or sentiment analysis). So not `computational_text_analysis`.\n    *   Any causal claims?\n        *   \"the combined threat... can result in hypergendered responses\" $\\rightarrow$ Not \"cause\".\n        *   \"the discovery of the transgender status... led to chaos\" $\\rightarrow$ Quote.\n        *   \"the punishment... is death\" $\\rightarrow$ Descriptive.\n        *   \"the discovery... can result in hypergendered responses\" $\\rightarrow$ Not \"cause\".\n        *   \"the discovery... led to chaos\" $\\rightarrow$ Quote.\n        *   \"the discovery of the transgender status... led to chaos\" $\\rightarrow$ Quote.\n        *   The authors use \"explain\" and \"demonstrate\", but not \"cause\" or \"causal\" for their own findings.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 14450,
+   "completion_tokens": 3327,
+   "total_tokens": 17777,
+   "cost": 0.00220806,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 14336,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00220806,
+    "upstream_inference_prompt_cost": 0.00087726,
+    "upstream_inference_completions_cost": 0.0013308
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3127,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

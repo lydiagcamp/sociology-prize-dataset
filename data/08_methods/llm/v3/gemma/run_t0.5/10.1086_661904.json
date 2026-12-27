@@ -1,0 +1,170 @@
+{
+ "key": "10.1086_661904",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "32481b685f1d9d7bc43ea75cb62809b9d38e345bc64f3aff1449df02e6c0f46b",
+ "sent_at_utc": "2026-12-27T18:08:58+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394864-mRqhgV2cOOkUhiqzhEeU",
+  "object": "chat.completion",
+  "created": 1798394864,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The analysis of occupational status, earnings, and income mobility utilizes a regression formulation in which children\\u2019s outcome is regressed on the parental attribute and a cubic-formulation of age to control for lifecycle effects on socioeconomic attainment.\"\n    }\n  ],\n  \"causal_claim\": 0,\n  \"causal_basis\": \"\",\n  \"causal_quote\": \"\",\n  \"note\": \"The author uses both OLS regressions and a log-multiplicative layer effect (unidiff) model, both of which fall under observational_regression.\"\n}",
+     "refusal": null,
+     "reasoning": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, results \"not shown\", and cited papers' methods.\n        *   Judge by action, not just words.\n        *   List main method first.\n        *   Use specific labels provided.\n        *   If no empirical results, return empty list.\n\n        *   `causal_claim`: 1 if \"cause/causal\" is used for own findings OR if a specific design (experiment, DiD, IV, RD) is used to identify/estimate effect/impact.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: Exact sentence.\n\n    *   *Abstract/Intro:* Mentions analyzing intergenerational mobility using five longitudinal data sets. Mentions \"U-shaped pattern of parental influence\".\n    *   *Background:* Discusses trends in college attainment (Table 1 - descriptive).\n    *   *Variables/Data:* Uses GSS, NLSY79, PSID, NLS, B&B.\n    *   *Methods Section:*\n        *   \"The analysis of class mobility across levels of schooling uses the log-multiplicative layer effect model, also known as uniform-difference (unidiff) model... for the three-way table of class of origin by class of destination by education.\" -> This is a form of regression/modeling on observational data.\n        *   \"The analysis of occupational status, earnings, and income mobility utilizes a regression formulation in which children’s outcome is regressed on the parental attribute and a cubic-formulation of age...\" -> This is `observational_regression`.\n        *   \"In the case of earnings and total family income mobility... the regression coefficients are elasticities...\"\n    *   *Findings - Social Class Mobility:* Uses the unidiff model (Table 2).\n    *   *Findings - Occupational Status Mobility:* Uses regression (Table 3).\n    *   *Findings - Earnings Mobility:* Uses regression (Table 4).\n    *   *Findings - Family Income Mobility:* Uses regression (Table 5).\n    *   *Findings - Change/Stability:* Uses regression/analysis on older data (Table 6).\n    *   *Findings - Mechanisms (Horizontal Stratification):*\n        *   \"The top part of table 7 examines central dimensions of horizontal stratification... based on the restricted-access B&B data set... I classify institutions into three ordinal selectivity categories... Field of study distinguishes nine areas...\" -> This is descriptive quantitative (percentages/distributions).\n        *   \"The bottom part of table 7 examines whether BA holders of different social backgrounds display unequal labor market outcomes... evaluates occupational allocation... and within-occupation earnings...\" -> This is descriptive quantitative (percentages and means).\n        *   Table 8 does the same for advanced-degree holders.\n\n    *   *Method 1: Observational Regression.* The paper primarily uses regressions to analyze the association between parental attributes and children's outcomes across educational levels.\n    *   *Method 2: Descriptive Quantitative.* Tables 7 and 8 report percentages and mean earnings across groups without regression. Table 1 reports percentages. (Wait, rule 5: \"never list [descriptive_quantitative] together with another quantitative method\").\n    *   *Re-evaluating Descriptive Quantitative:* The rule says \"never list it together with another quantitative method\". Since the paper uses regressions (observational_regression), I cannot list `descriptive_quantitative`.\n    *   *Wait, is the \"unidiff model\" something else?* It's a log-linear model for contingency tables. In the provided labels, this fits `observational_regression` (any regression on non-experimental data... including... matching or weighting models). Log-linear models are essentially regressions on counts.\n    *   *Is there anything else?*\n        *   `panel_fixed_effects`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `experiment`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   *Search for \"cause\", \"causal\", \"causality\", \"causation\":*\n        *   \"the causes of inequality\" (Topic/Question - exclude)\n        *   \"the causes of... (etc)\"\n        *   Scanning the text...\n        *   \"the causes of inequality\" appears in the context of \"the causes of inequality\" as a general topic.\n        *   Looking for claims about *own* findings.\n        *   \"The findings indicate that the intergenerational association is strong...\"\n        *   \"Educational and labor market factors explain these differences...\"\n        *   \"a college degree erases the influence of social origins...\"\n        *   \"the direct influence of parental resources... is much weaker\"\n        *   \"the intergenerational association among college graduates is only 12% as large...\"\n        *   \"this pattern is similar across data sets...\"\n        *   \"horizontal stratification and labor market allocative and reward inequalities account for the pronounced intergenerational reproduction...\"\n    *   *Search for \"identify\", \"estimate\", \"test the effect/impact\" using specific designs:*\n        *   The paper uses observational regressions. It does NOT use an experiment, DiD, IV, or RD.\n        *   It uses the word \"identify\" in \"identify change or stability over time\", but not in the context of a causal design.\n    *   *Conclusion on Causal Claim:* The author uses words like \"explain\", \"influence\", \"account for\", \"erases\", but does not use the word \"cause/causal\" to describe their own results, nor do they use a causal design.\n\n    *   `methods`: `observational_regression`.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"The author uses several types of regression (unidiff and OLS), which fall under observational_regression.\"\n\n    *   *Method:* \"The analysis of occupational status, earnings, and income mobility utilizes a regression formulation in which children’s outcome is regressed on the parental attribute and a cubic-formulation of age to control for lifecycle effects on socioeconomic attainment.\"\n    *   *Causal check again:* \"the factors accounting for the weak intergenerational association... have not been examined\". \"Educational and labor market factors explain these differences\". \"account for\". None of these are \"cause/causal\" or the specific designs.\n\n    *   Wait, did I miss any other methods?\n    *   The \"unidiff\" model is used for class mobility. \"The analysis of class mobility across levels of schooling uses the log-multiplicative layer effect model, also known as uniform-difference (unidiff) model\". This is definitely a quantitative regression-like model on observational data.\n    *   The analysis of horizontal stratification (Tables 7 & 8) is descriptive (means and percentages). As per rule 5, `descriptive_quantitative` is not listed if another quantitative method is present.\n\n    *   *Causal Claim check again:*\n        *   \"the causes of inequality\" (used in general context).\n        *   \"the causes of... (etc)\".\n        *   Searching for \"caus\" in the text...\n        *   \"the causes of inequality\" (mentioned in the context of the literature or general topic).\n        *   \"the causes of... (etc)\".\n        *   I don't see the author claiming *their own* results are causal using the word \"cause\" or \"causal\".\n\n    *   *Final Method check:*\n        *   Observational regression: Yes.\n        *   Panel fixed effects: No.\n        *   DiD: No.\n        *   IV: No.\n        *   RD: No.\n        *   Experiment: No.\n        *   Network: No.\n        *   Text analysis: No.\n        *   Cluster/Dimension: No.\n        *   Simulation: No.\n        *   Descriptive: Yes, but suppressed.\n        *   Qualitative: No.\n\n    *   *Wait, let me double-check the \"unidiff\" model.* It's a log-linear model. Log-linear models are a type of generalized linear model (regression). So `observational_regression` is correct.\n\n    *   *Double-checking Causal Claim:*\n        *   \"The findings indicate that the intergenerational association is strong...\"\n        *   \"Educational and labor market factors explain these differences...\"\n        *   \"a college degree erases the influence of social origins...\"\n        *   \"account for the pronounced intergenerational reproduction...\"\n        *   None of these meet the strict criteria (word \"cause/causal\" for own results OR specific design).\n\n    *   *One last check on \"design\":* Did the author say they \"identify the effect\" or \"estimate the impact\" using one of the four designs?\n        *   No. They used observational regression.\n\n    *   *One last check on \"stated\":* Did they use \"cause\" or \"causal\" for their own results?\n        *   Searching for \"caus\"...\n        *   \"the causes of inequality\" (in the context of \"The current focus on gender and race... This research suggests, however, that social origins may be a powerful source of advantage... and urges further inquiry into the specific class-based sources of advantage... resulting in a strong influence of social origins on economic attainment.\") -> This is a suggestion for future research/general discussion, not a claim that *their* results are causal.\n        *   \"the causes of inequality\" (mentioned in the context of \"the causes of inequality\" generally).\n        *   No.\n\n    *   `methods`: `observational_regression`.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *Self-Correction on \"descriptive_quantitative\":*\n    The rule says: \"never list it together with another quantitative method\".\n    The paper has:\n    1. Unidiff model (Regression)\n    2. OLS regressions\n    3. Descriptive tables (means/percentages)\n    Since 1 and 2 are `observational_regression`, I must exclude `descriptive_quantitative`.\n\n    *Self-Correction on \"unidiff\":*\n    Is it `observational_regression`?\n    \"any regression on non-experimental data that is not one of the designs below, including multilevel, event-history, structural equation, lagged dependent variable and matching or weighting models\"\n    Log-linear models (unidiff) are regressions.\n\n    *Check if any other labels fit:*\n    `cluster_or_dimension_analysis`? No.\n    `panel_fixed_effects`? The data is longitudinal (PSID, NLSY79), but the author uses \"averages over several years\" and \"cluster-robust standard errors\", not fixed effects for units. \"Cluster-robust standard errors account for the clustering of children within households.\" This is not the same as fixed effects.\n\n    *Final confirmation of labels:*\n    `observational_regression` is the only one.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods and causal claims of a sociology article.\n\n        *   Report every method used to produce results in the main text.\n        *   Ignore appendices, footnotes, robustness checks, results \"not shown\", and cited papers' methods.\n        *   Judge by action, not just words.\n        *   List main method first.\n        *   Use specific labels provided.\n        *   If no empirical results, return empty list.\n\n        *   `causal_claim`: 1 if \"cause/causal\" is used for own findings OR if a specific design (experiment, DiD, IV, RD) is used to identify/estimate effect/impact.\n        *   `causal_basis`: \"stated\", \"design\", or \"both\".\n        *   `causal_quote`: Exact sentence.\n\n    *   *Abstract/Intro:* Mentions analyzing intergenerational mobility using five longitudinal data sets. Mentions \"U-shaped pattern of parental influence\".\n    *   *Background:* Discusses trends in college attainment (Table 1 - descriptive).\n    *   *Variables/Data:* Uses GSS, NLSY79, PSID, NLS, B&B.\n    *   *Methods Section:*\n        *   \"The analysis of class mobility across levels of schooling uses the log-multiplicative layer effect model, also known as uniform-difference (unidiff) model... for the three-way table of class of origin by class of destination by education.\" -> This is a form of regression/modeling on observational data.\n        *   \"The analysis of occupational status, earnings, and income mobility utilizes a regression formulation in which children’s outcome is regressed on the parental attribute and a cubic-formulation of age...\" -> This is `observational_regression`.\n        *   \"In the case of earnings and total family income mobility... the regression coefficients are elasticities...\"\n    *   *Findings - Social Class Mobility:* Uses the unidiff model (Table 2).\n    *   *Findings - Occupational Status Mobility:* Uses regression (Table 3).\n    *   *Findings - Earnings Mobility:* Uses regression (Table 4).\n    *   *Findings - Family Income Mobility:* Uses regression (Table 5).\n    *   *Findings - Change/Stability:* Uses regression/analysis on older data (Table 6).\n    *   *Findings - Mechanisms (Horizontal Stratification):*\n        *   \"The top part of table 7 examines central dimensions of horizontal stratification... based on the restricted-access B&B data set... I classify institutions into three ordinal selectivity categories... Field of study distinguishes nine areas...\" -> This is descriptive quantitative (percentages/distributions).\n        *   \"The bottom part of table 7 examines whether BA holders of different social backgrounds display unequal labor market outcomes... evaluates occupational allocation... and within-occupation earnings...\" -> This is descriptive quantitative (percentages and means).\n        *   Table 8 does the same for advanced-degree holders.\n\n    *   *Method 1: Observational Regression.* The paper primarily uses regressions to analyze the association between parental attributes and children's outcomes across educational levels.\n    *   *Method 2: Descriptive Quantitative.* Tables 7 and 8 report percentages and mean earnings across groups without regression. Table 1 reports percentages. (Wait, rule 5: \"never list [descriptive_quantitative] together with another quantitative method\").\n    *   *Re-evaluating Descriptive Quantitative:* The rule says \"never list it together with another quantitative method\". Since the paper uses regressions (observational_regression), I cannot list `descriptive_quantitative`.\n    *   *Wait, is the \"unidiff model\" something else?* It's a log-linear model for contingency tables. In the provided labels, this fits `observational_regression` (any regression on non-experimental data... including... matching or weighting models). Log-linear models are essentially regressions on counts.\n    *   *Is there anything else?*\n        *   `panel_fixed_effects`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `experiment`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   *Search for \"cause\", \"causal\", \"causality\", \"causation\":*\n        *   \"the causes of inequality\" (Topic/Question - exclude)\n        *   \"the causes of... (etc)\"\n        *   Scanning the text...\n        *   \"the causes of inequality\" appears in the context of \"the causes of inequality\" as a general topic.\n        *   Looking for claims about *own* findings.\n        *   \"The findings indicate that the intergenerational association is strong...\"\n        *   \"Educational and labor market factors explain these differences...\"\n        *   \"a college degree erases the influence of social origins...\"\n        *   \"the direct influence of parental resources... is much weaker\"\n        *   \"the intergenerational association among college graduates is only 12% as large...\"\n        *   \"this pattern is similar across data sets...\"\n        *   \"horizontal stratification and labor market allocative and reward inequalities account for the pronounced intergenerational reproduction...\"\n    *   *Search for \"identify\", \"estimate\", \"test the effect/impact\" using specific designs:*\n        *   The paper uses observational regressions. It does NOT use an experiment, DiD, IV, or RD.\n        *   It uses the word \"identify\" in \"identify change or stability over time\", but not in the context of a causal design.\n    *   *Conclusion on Causal Claim:* The author uses words like \"explain\", \"influence\", \"account for\", \"erases\", but does not use the word \"cause/causal\" to describe their own results, nor do they use a causal design.\n\n    *   `methods`: `observational_regression`.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"The author uses several types of regression (unidiff and OLS), which fall under observational_regression.\"\n\n    *   *Method:* \"The analysis of occupational status, earnings, and income mobility utilizes a regression formulation in which children’s outcome is regressed on the parental attribute and a cubic-formulation of age to control for lifecycle effects on socioeconomic attainment.\"\n    *   *Causal check again:* \"the factors accounting for the weak intergenerational association... have not been examined\". \"Educational and labor market factors explain these differences\". \"account for\". None of these are \"cause/causal\" or the specific designs.\n\n    *   Wait, did I miss any other methods?\n    *   The \"unidiff\" model is used for class mobility. \"The analysis of class mobility across levels of schooling uses the log-multiplicative layer effect model, also known as uniform-difference (unidiff) model\". This is definitely a quantitative regression-like model on observational data.\n    *   The analysis of horizontal stratification (Tables 7 & 8) is descriptive (means and percentages). As per rule 5, `descriptive_quantitative` is not listed if another quantitative method is present.\n\n    *   *Causal Claim check again:*\n        *   \"the causes of inequality\" (used in general context).\n        *   \"the causes of... (etc)\".\n        *   Searching for \"caus\" in the text...\n        *   \"the causes of inequality\" (mentioned in the context of the literature or general topic).\n        *   \"the causes of... (etc)\".\n        *   I don't see the author claiming *their own* results are causal using the word \"cause\" or \"causal\".\n\n    *   *Final Method check:*\n        *   Observational regression: Yes.\n        *   Panel fixed effects: No.\n        *   DiD: No.\n        *   IV: No.\n        *   RD: No.\n        *   Experiment: No.\n        *   Network: No.\n        *   Text analysis: No.\n        *   Cluster/Dimension: No.\n        *   Simulation: No.\n        *   Descriptive: Yes, but suppressed.\n        *   Qualitative: No.\n\n    *   *Wait, let me double-check the \"unidiff\" model.* It's a log-linear model. Log-linear models are a type of generalized linear model (regression). So `observational_regression` is correct.\n\n    *   *Double-checking Causal Claim:*\n        *   \"The findings indicate that the intergenerational association is strong...\"\n        *   \"Educational and labor market factors explain these differences...\"\n        *   \"a college degree erases the influence of social origins...\"\n        *   \"account for the pronounced intergenerational reproduction...\"\n        *   None of these meet the strict criteria (word \"cause/causal\" for own results OR specific design).\n\n    *   *One last check on \"design\":* Did the author say they \"identify the effect\" or \"estimate the impact\" using one of the four designs?\n        *   No. They used observational regression.\n\n    *   *One last check on \"stated\":* Did they use \"cause\" or \"causal\" for their own results?\n        *   Searching for \"caus\"...\n        *   \"the causes of inequality\" (in the context of \"The current focus on gender and race... This research suggests, however, that social origins may be a powerful source of advantage... and urges further inquiry into the specific class-based sources of advantage... resulting in a strong influence of social origins on economic attainment.\") -> This is a suggestion for future research/general discussion, not a claim that *their* results are causal.\n        *   \"the causes of inequality\" (mentioned in the context of \"the causes of inequality\" generally).\n        *   No.\n\n    *   `methods`: `observational_regression`.\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *Self-Correction on \"descriptive_quantitative\":*\n    The rule says: \"never list it together with another quantitative method\".\n    The paper has:\n    1. Unidiff model (Regression)\n    2. OLS regressions\n    3. Descriptive tables (means/percentages)\n    Since 1 and 2 are `observational_regression`, I must exclude `descriptive_quantitative`.\n\n    *Self-Correction on \"unidiff\":*\n    Is it `observational_regression`?\n    \"any regression on non-experimental data that is not one of the designs below, including multilevel, event-history, structural equation, lagged dependent variable and matching or weighting models\"\n    Log-linear models (unidiff) are regressions.\n\n    *Check if any other labels fit:*\n    `cluster_or_dimension_analysis`? No.\n    `panel_fixed_effects`? The data is longitudinal (PSID, NLSY79), but the author uses \"averages over several years\" and \"cluster-robust standard errors\", not fixed effects for units. \"Cluster-robust standard errors account for the clustering of children within households.\" This is not the same as fixed effects.\n\n    *Final confirmation of labels:*\n    `observational_regression` is the only one.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 29420,
+   "completion_tokens": 2776,
+   "total_tokens": 32196,
+   "cost": 0.00543124,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00543124,
+    "upstream_inference_prompt_cost": 0.00432084,
+    "upstream_inference_completions_cost": 0.0011104
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2606,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

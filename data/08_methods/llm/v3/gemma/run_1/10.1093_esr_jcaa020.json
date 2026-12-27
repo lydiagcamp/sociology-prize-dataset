@@ -1,0 +1,170 @@
+{
+ "key": "10.1093_esr_jcaa020",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "07bc59186507f54804e8725baf8fdc0af100a0e905cf050e26562ee480b820de",
+ "sent_at_utc": "2026-12-27T18:12:51+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395147-25fV9zf3tDgu2EdfzD89",
+  "object": "chat.completion",
+  "created": 1798395147,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we carried out an online FS experiment with in-firm vocational trainers involved in hiring apprentices (we refer to them as employers) in Switzerland in 2017.\"\n    }\n  ],\n  \"causal_claim\": 1,\n  \"causal_basis\": \"design\",\n  \"causal_quote\": \"We analysed the impact of nine dimensions that provide key information on candidates’ educational and socio-economic backgrounds and vary these values randomly (Table 1 and Supplementary Table S2).\",\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and identify any causal claims in the provided sociology article.\n\n    *   *Title:* \"What Signals Do Employers Use When Hiring? Evidence from a Survey Experiment in the Apprenticeship Market\"\n    *   *Abstract:* Mentions a \"survey experiment in Switzerland\".\n    *   *Introduction:* Discusses direct and probabilistic signals. Mentions \"we rely on a survey experiment simulating a hiring process\".\n    *   *Data and Method (Section 3):*\n        *   \"we carried out an online FS [factorial survey] experiment with in-firm vocational trainers\".\n        *   \"In FS, participants are given fictitious descriptions of situations (vignettes), which respondents are asked to evaluate, and which are randomly assigned to them.\"\n        *   \"We analysed the impact of nine dimensions... and vary these values randomly.\"\n        *   \"We relied on a D-efficient... sample of 325 vignettes... to maximize the orthogonality of the dimensions.\"\n        *   \"we estimated multilevel linear models... that accounted for correlation in the error terms\".\n    *   *Results:*\n        *   Reports results from a \"general multilevel model\" (Table 2).\n        *   Reports results from \"interaction models\" for uncertainty conditions (Figure 1, Table A2).\n\n    *   *Experiment:* The authors used a factorial survey experiment. They randomly assigned vignettes (fictitious CVs) to participants. This fits the `experiment` label.\n    *   *Observational Regression:* They used multilevel linear models to analyze the experimental data. According to the rules: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\" Multilevel models on experimental data are still regressions. However, the prompt says `observational_regression` is \"any regression on non-experimental data\". Since this is experimental data, does it fit?\n        *   Wait, the definition of `observational_regression` says \"any regression on non-experimental data\".\n        *   The definition of `experiment` says \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n        *   The analysis is a regression, but the data is experimental. Therefore, it is an `experiment`.\n        *   Is there any other method? They mention \"preparatory interviews\" in the notes (Note 4, 5, 6, 13) and \"qualitative evidence\" (Note 16). However, the rules say: \"Report every method the key paper itself uses to produce results reported in its main text. Ignore methods that appear only in appendices, footnotes or robustness checks...\". The interviews are mentioned in footnotes and the supplementary material, but not as a primary method producing results in the main text. The main results are purely from the survey experiment.\n    *   *Main Method:* `experiment`.\n\n    *   *Stated:* Do they use the word \"cause\" or \"causal\" to describe their own findings?\n        *   Searching for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"Whichever the cause, assessments based on probabilistic signals are likely to be imperfect...\" (Referring to theories, not their own results).\n        *   \"the causes of inequality\" (Not used here, but checking).\n        *   I don't see the authors claiming their specific results are \"causal\" using those words.\n    *   *Design:* Do they say they \"identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity\"?\n        *   \"We analysed the impact of nine dimensions...\"\n        *   \"to highlight the impact of probabilistic ones.\"\n        *   \"to test the influence of uncertainty...\"\n        *   \"the effect of grades in French is greater than that of those in math.\"\n        *   \"having an excellent AT score (60 points) has the biggest impact on employers’ evaluation.\"\n        *   \"to assess if indeed these signals gain importance when uncertainty is high.\"\n        *   The authors are using an *experiment* (factorial survey) to estimate the *impact* or *effect* of specific variables (signals) on hiring preferences.\n        *   The rule says: \"design: they say they identify, estimate or test the effect or impact of X using an experiment...\".\n        *   Quote: \"We analysed the impact of nine dimensions that provide key information on candidates’ educational and socio-economic backgrounds and vary these values randomly\". This fits the \"design\" criteria perfectly.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we carried out an online FS experiment with in-firm vocational trainers involved in hiring apprentices (we refer to them as employers) in Switzerland in 2017.\"}]`\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"design\"\n    *   `causal_quote`: \"We analysed the impact of nine dimensions that provide key information on candidates’ educational and socio-economic backgrounds and vary these values randomly (Table 1 and Supplementary Table S2).\"\n\n    *   Did I miss any other methods?\n        *   Multilevel regression is used, but it's on experimental data. The label `observational_regression` is specifically for \"non-experimental data\".\n        *   The interviews are in footnotes/supplementary, so they are ignored.\n    *   Is the causal claim correct?\n        *   They use an experiment to measure \"impact\". This is the definition of \"design\" in the prompt.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and identify any causal claims in the provided sociology article.\n\n    *   *Title:* \"What Signals Do Employers Use When Hiring? Evidence from a Survey Experiment in the Apprenticeship Market\"\n    *   *Abstract:* Mentions a \"survey experiment in Switzerland\".\n    *   *Introduction:* Discusses direct and probabilistic signals. Mentions \"we rely on a survey experiment simulating a hiring process\".\n    *   *Data and Method (Section 3):*\n        *   \"we carried out an online FS [factorial survey] experiment with in-firm vocational trainers\".\n        *   \"In FS, participants are given fictitious descriptions of situations (vignettes), which respondents are asked to evaluate, and which are randomly assigned to them.\"\n        *   \"We analysed the impact of nine dimensions... and vary these values randomly.\"\n        *   \"We relied on a D-efficient... sample of 325 vignettes... to maximize the orthogonality of the dimensions.\"\n        *   \"we estimated multilevel linear models... that accounted for correlation in the error terms\".\n    *   *Results:*\n        *   Reports results from a \"general multilevel model\" (Table 2).\n        *   Reports results from \"interaction models\" for uncertainty conditions (Figure 1, Table A2).\n\n    *   *Experiment:* The authors used a factorial survey experiment. They randomly assigned vignettes (fictitious CVs) to participants. This fits the `experiment` label.\n    *   *Observational Regression:* They used multilevel linear models to analyze the experimental data. According to the rules: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\" Multilevel models on experimental data are still regressions. However, the prompt says `observational_regression` is \"any regression on non-experimental data\". Since this is experimental data, does it fit?\n        *   Wait, the definition of `observational_regression` says \"any regression on non-experimental data\".\n        *   The definition of `experiment` says \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n        *   The analysis is a regression, but the data is experimental. Therefore, it is an `experiment`.\n        *   Is there any other method? They mention \"preparatory interviews\" in the notes (Note 4, 5, 6, 13) and \"qualitative evidence\" (Note 16). However, the rules say: \"Report every method the key paper itself uses to produce results reported in its main text. Ignore methods that appear only in appendices, footnotes or robustness checks...\". The interviews are mentioned in footnotes and the supplementary material, but not as a primary method producing results in the main text. The main results are purely from the survey experiment.\n    *   *Main Method:* `experiment`.\n\n    *   *Stated:* Do they use the word \"cause\" or \"causal\" to describe their own findings?\n        *   Searching for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   \"Whichever the cause, assessments based on probabilistic signals are likely to be imperfect...\" (Referring to theories, not their own results).\n        *   \"the causes of inequality\" (Not used here, but checking).\n        *   I don't see the authors claiming their specific results are \"causal\" using those words.\n    *   *Design:* Do they say they \"identify, estimate or test the effect or impact of X using an experiment, difference-in-differences, an instrumental variable or a regression discontinuity\"?\n        *   \"We analysed the impact of nine dimensions...\"\n        *   \"to highlight the impact of probabilistic ones.\"\n        *   \"to test the influence of uncertainty...\"\n        *   \"the effect of grades in French is greater than that of those in math.\"\n        *   \"having an excellent AT score (60 points) has the biggest impact on employers’ evaluation.\"\n        *   \"to assess if indeed these signals gain importance when uncertainty is high.\"\n        *   The authors are using an *experiment* (factorial survey) to estimate the *impact* or *effect* of specific variables (signals) on hiring preferences.\n        *   The rule says: \"design: they say they identify, estimate or test the effect or impact of X using an experiment...\".\n        *   Quote: \"We analysed the impact of nine dimensions that provide key information on candidates’ educational and socio-economic backgrounds and vary these values randomly\". This fits the \"design\" criteria perfectly.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we carried out an online FS experiment with in-firm vocational trainers involved in hiring apprentices (we refer to them as employers) in Switzerland in 2017.\"}]`\n    *   `causal_claim`: 1\n    *   `causal_basis`: \"design\"\n    *   `causal_quote`: \"We analysed the impact of nine dimensions that provide key information on candidates’ educational and socio-economic backgrounds and vary these values randomly (Table 1 and Supplementary Table S2).\"\n\n    *   Did I miss any other methods?\n        *   Multilevel regression is used, but it's on experimental data. The label `observational_regression` is specifically for \"non-experimental data\".\n        *   The interviews are in footnotes/supplementary, so they are ignored.\n    *   Is the causal claim correct?\n        *   They use an experiment to measure \"impact\". This is the definition of \"design\" in the prompt.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 20180,
+   "completion_tokens": 1391,
+   "total_tokens": 21571,
+   "cost": 0.00177476,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 20096,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00177476,
+    "upstream_inference_prompt_cost": 0.00121836,
+    "upstream_inference_completions_cost": 0.0005564
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1233,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

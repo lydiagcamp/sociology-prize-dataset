@@ -1,0 +1,170 @@
+{
+ "key": "10.1177_15365042211035330",
+ "promptbook": "v3_reworded_b",
+ "promptbook_sha256": "bb192b9290c0e9375bd61e1309381fdc46c1fe665cf56abbd685814dd9e8cf8b",
+ "text_sha256": "629c0376ce4dbd84b391868f54aed5b68393849aa148a7d8c965414412516151",
+ "sent_at_utc": "2026-12-27T18:14:23+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798395240-PyYotAGnkwUe9Jr7ebEO",
+  "object": "chat.completion",
+  "created": 1798395240,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In late 2018, we drew from LALDEF\\u2019s community networks to interview 21 immigrants about their experiences and challenges living in New Jersey, focusing on the role that (the lack of) documentation plays in their daily lives.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used by the key paper and reported in the main text.\n        *   No appendices, footnotes, robustness checks, \"not shown\" results, or cited papers.\n        *   Go by what was done, not just the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The specific sentence.\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal. Exclude words like \"effect\", \"impact\", \"influence\" unless the design is one of the four specific ones.\n\n    *   The authors mention a \"community action research partnership\".\n    *   They state: \"In late 2018, we drew from LALDEF’s community networks to interview 21 immigrants about their experiences and challenges living in New Jersey...\"\n    *   They report findings based on these interviews (quotes from Beatriz, Claudia, Hector, Rosa, Mariana, Raul, Jimmy, Manuel).\n    *   They explicitly call them \"qualitative findings\" in the conclusion: \"Our qualitative findings suggest that expanding access to obtaining a driver’s license is beneficial...\"\n    *   They also mention \"original qualitative interviews\" in the \"data accessibility\" section.\n    *   Method: `qualitative_interviews`.\n\n    *   Are there other methods?\n        *   They mention a figure from the New Jersey Policy Perspective thinktank (cited, not their own method).\n        *   They mention research by the National Immigration Law Center (cited).\n        *   They mention findings by Lueders, Hainmueller, and Lawrence (cited).\n        *   They mention research by Barranco and Shihadeh (cited).\n        *   No other methods used by the authors themselves are reported in the text.\n\n    *   Do they use \"cause\" or \"causal\" to describe their own findings?\n        *   Scanning for \"cause\", \"causal\", \"causation\", \"causality\".\n        *   \"constant uncertainty and disruption caused by her transportation limitations\" -> This is describing a specific person's (Rafaela's) experience, not a general finding of the study.\n        *   \"the causes of inequality\" (not present).\n        *   \"causal\" (not present).\n        *   \"causation\" (not present).\n    *   Do they use one of the four designs (experiment, diff-in-diff, IV, RD)?\n        *   No. They used qualitative interviews.\n    *   Do they use words like \"impact\", \"effect\", \"influence\"?\n        *   Yes: \"investigate what a driver’s license would mean\", \"impacts of access to a driver’s license\", \"multiple negative impacts on the lived experiences\", \"great impact on my life\" (quote from participant), \"negatively impacts the growth\".\n        *   However, the rules state: \"Set it to 0 when the authors... use none of the four designs above and only words that hint at causality, such as effect, impact, influence...\"\n    *   Conclusion: `causal_claim` = 0.\n\n    *   `methods`: `[{\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In late 2018, we drew from LALDEF’s community networks to interview 21 immigrants about their experiences and challenges living in New Jersey, focusing on the role that (the lack of) documentation plays in their daily lives.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Method check: `qualitative_interviews` is correct. The quote is direct.\n    *   Causal check: No \"causal\" or \"cause\" used to describe the study's general findings. No experimental/quasi-experimental design. \"Impact\" is used, but that's explicitly excluded unless the design is one of the four.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and causal claims in the provided sociology article.\n    *   Rules for Methods:\n        *   Must be used by the key paper and reported in the main text.\n        *   No appendices, footnotes, robustness checks, \"not shown\" results, or cited papers.\n        *   Go by what was done, not just the words used.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels (Qualitative: `document_or_content_analysis`, `ethnography`, `qualitative_interviews`; Quantitative: `descriptive_quantitative`, `simulation`, `cluster_or_dimension_analysis`, `computational_text_analysis`, `network_analysis`, `experiment`, `regression_discontinuity`, `instrumental_variable`, `difference_in_differences`, `panel_fixed_effects`, `observational_regression`; Other: `other`).\n        *   Theory papers (no empirical results) = empty list.\n    *   Rules for Causal Claims:\n        *   `causal_claim`: 1 if design-based (experiment, diff-in-diff, IV, RD) or stated (uses \"cause\" or \"causal\" to describe their own findings).\n        *   `causal_basis`: \"design\", \"stated\", or \"both\".\n        *   `causal_quote`: The specific sentence.\n        *   Exclude: \"cause\" used for other papers, general theory, or saying findings are *not* causal. Exclude words like \"effect\", \"impact\", \"influence\" unless the design is one of the four specific ones.\n\n    *   The authors mention a \"community action research partnership\".\n    *   They state: \"In late 2018, we drew from LALDEF’s community networks to interview 21 immigrants about their experiences and challenges living in New Jersey...\"\n    *   They report findings based on these interviews (quotes from Beatriz, Claudia, Hector, Rosa, Mariana, Raul, Jimmy, Manuel).\n    *   They explicitly call them \"qualitative findings\" in the conclusion: \"Our qualitative findings suggest that expanding access to obtaining a driver’s license is beneficial...\"\n    *   They also mention \"original qualitative interviews\" in the \"data accessibility\" section.\n    *   Method: `qualitative_interviews`.\n\n    *   Are there other methods?\n        *   They mention a figure from the New Jersey Policy Perspective thinktank (cited, not their own method).\n        *   They mention research by the National Immigration Law Center (cited).\n        *   They mention findings by Lueders, Hainmueller, and Lawrence (cited).\n        *   They mention research by Barranco and Shihadeh (cited).\n        *   No other methods used by the authors themselves are reported in the text.\n\n    *   Do they use \"cause\" or \"causal\" to describe their own findings?\n        *   Scanning for \"cause\", \"causal\", \"causation\", \"causality\".\n        *   \"constant uncertainty and disruption caused by her transportation limitations\" -> This is describing a specific person's (Rafaela's) experience, not a general finding of the study.\n        *   \"the causes of inequality\" (not present).\n        *   \"causal\" (not present).\n        *   \"causation\" (not present).\n    *   Do they use one of the four designs (experiment, diff-in-diff, IV, RD)?\n        *   No. They used qualitative interviews.\n    *   Do they use words like \"impact\", \"effect\", \"influence\"?\n        *   Yes: \"investigate what a driver’s license would mean\", \"impacts of access to a driver’s license\", \"multiple negative impacts on the lived experiences\", \"great impact on my life\" (quote from participant), \"negatively impacts the growth\".\n        *   However, the rules state: \"Set it to 0 when the authors... use none of the four designs above and only words that hint at causality, such as effect, impact, influence...\"\n    *   Conclusion: `causal_claim` = 0.\n\n    *   `methods`: `[{\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In late 2018, we drew from LALDEF’s community networks to interview 21 immigrants about their experiences and challenges living in New Jersey, focusing on the role that (the lack of) documentation plays in their daily lives.\"}]`\n    *   `causal_claim`: 0\n    *   `causal_basis`: \"\"\n    *   `causal_quote`: \"\"\n    *   `note`: \"\"\n\n    *   Method check: `qualitative_interviews` is correct. The quote is direct.\n    *   Causal check: No \"causal\" or \"cause\" used to describe the study's general findings. No experimental/quasi-experimental design. \"Impact\" is used, but that's explicitly excluded unless the design is one of the four.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 6094,
+   "completion_tokens": 1236,
+   "total_tokens": 7330,
+   "cost": 0.00130482,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1152,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00130482,
+    "upstream_inference_prompt_cost": 0.00081042,
+    "upstream_inference_completions_cost": 0.0004944
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1120,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

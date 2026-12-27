@@ -1,0 +1,170 @@
+{
+ "key": "10.1016_j.socscimed.2018.05.051",
+ "promptbook": "v3",
+ "promptbook_sha256": "78d784dd1faa376a5a3b8b22740716fc35e3b345ff856f0e86ec823ad5b7ea07",
+ "text_sha256": "59467800b5147fcd2ece060b3efe04db0345dc509824d13e244de74db7532361",
+ "sent_at_utc": "2026-12-27T18:00:01+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "causal_claim": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "causal_basis": {
+       "type": "string",
+       "enum": [
+        "stated",
+        "design",
+        "both",
+        ""
+       ]
+      },
+      "causal_quote": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "causal_claim",
+      "causal_basis",
+      "causal_quote",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798394363-420dfuMnKYhVujo5dZqK",
+  "object": "chat.completion",
+  "created": 1798394363,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Given the various levels of analysis and a binary outcome, we use multilevel logistic regression models, also known as mixed effects models, to estimate the effects of policy and denormalization on young adult smoking.\"}], \"causal_claim\": 0, \"causal_basis\": \"\", \"causal_quote\": \"\", \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Data Sources:* NLSY97 (individual level), ANRF (policy data), TUS-CPS (denormalization data), US Census (city-level controls).\n    *   *Analysis:*\n        *   \"Given the various levels of analysis and a binary outcome, we use multilevel logistic regression models, also known as mixed effects models...\"\n        *   \"Our three level model thus includes random intercepts for both individual-level (Level 2) and city-level (Level 3).\"\n        *   \"All models were fit in Stata 14.2 using the 'xtmelogit' procedure.\"\n        *   They are using non-experimental data (surveys and policy databases).\n        *   They are using a multilevel model (random intercepts for individuals and cities).\n    *   *Method Mapping:*\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\"\n        *   The paper specifically mentions \"multilevel logistic regression models\". This fits `observational_regression`.\n        *   Does it fit `panel_fixed_effects`? They use random intercepts, not fixed effects for units observed repeatedly over time (though it's longitudinal data, they explicitly say \"random-effects hierarchical models\" and \"random intercepts\").\n        *   Does it fit `difference_in_differences`? No.\n        *   Does it fit `instrumental_variable`? No.\n        *   Does it fit `regression_discontinuity`? No.\n        *   Does it fit `experiment`? No.\n        *   Does it fit `network_analysis`? No.\n        *   Does it fit `computational_text_analysis`? No.\n        *   Does it fit `cluster_or_dimension_analysis`? No.\n        *   Does it fit `simulation`? No.\n        *   Does it fit `descriptive_quantitative`? They have descriptive stats (Table 1, Figure 1), but they *do* report regressions, so `descriptive_quantitative` should not be listed.\n\n    *   *Causal Claim Check:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" in conjunction with an experiment, DiD, IV, or RD.\n    *   *Findings:*\n        *   \"Smoke-free air laws and the denormalization of smoking are important contributors to reductions in smoking...\" (Contributor $\\neq$ cause/causal).\n        *   \"...their influence on any smoking...\" (Influence $\\neq$ cause/causal).\n        *   \"...whether smoking bans and denormalization have independent effects on smoking...\" (Effect $\\neq$ cause/causal).\n        *   \"...whether denormalization mediates the influence of smoking bans on smoking...\" (Influence $\\neq$ cause/causal).\n        *   \"...whether denormalization moderates the impact of smoking bans on smoking.\" (Impact $\\neq$ cause/causal).\n        *   \"This research identifies that the intersection of denormalization and smoking bans plays an important role in lowering smoking...\" (Role $\\neq$ cause/causal).\n        *   \"Hypothesis 1: Denormalization reduces smoking beyond the effect produced by smoking bans.\" (Reduces/effect $\\neq$ cause/causal).\n        *   \"Hypothesis 2: Denormalization mediates the relationship between smoking bans and smoking.\" (Mediates $\\neq$ cause/causal).\n        *   \"Hypothesis 3: Smoking bans will have greater effects on smoking...\" (Effect $\\neq$ cause/causal).\n        *   \"We found support for this hypothesis... denormalization has an effect on any smoking beyond that produced by smoking ban implementation.\"\n        *   \"This indicates that smoking bans likely influence heavy smoking via the process of denormalization.\"\n    *   *Evaluation:*\n        *   The authors use words like \"effect\", \"impact\", \"influence\", \"reduces\", \"mediates\".\n        *   Do they use \"cause\" or \"causal\"? Let's scan again.\n        *   Scanning... no instances of \"cause\", \"causal\", \"causality\", or \"causation\" used to describe their own results.\n        *   Do they use a \"design\" (Experiment, DiD, IV, RD)? No, they use multilevel logistic regression on observational data.\n    *   *Conclusion on Causal Claim:* `causal_claim` = 0.\n\n    *   `methods`: `observational_regression`.\n    *   `quote`: \"Given the various levels of analysis and a binary outcome, we use multilevel logistic regression models, also known as mixed effects models, to estimate the effects of policy and denormalization on young adult smoking.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *   Rule 1: Report every method. (Only one found: multilevel regression).\n    *   Rule 2: Judge what authors did. (Multilevel logistic regression).\n    *   Rule 3: Main method first. (Only one).\n    *   Rule 4: List all. (Only one).\n    *   Rule 5: Use labels. (`observational_regression` covers multilevel).\n    *   Rule 6: Empirical results? Yes.\n    *   Causal Claim: No \"cause/causal\" words for their results; no design-based claim (no Exp, DiD, IV, RD).\n\n    *   Wait, they mention \"random-effects hierarchical models\". This is exactly what `observational_regression` covers (\"including multilevel\").\n    *   They use \"xtmelogit\" in Stata. This is a multilevel logistic regression.\n    *   Check for any other methods:\n        *   They merged datasets (data preparation, not a method).\n        *   They calculated percentages/means (descriptive, but not listed since regression is present).\n        *   They used a binary version of an opinion question (measurement, not a method).\n        *   They used \"linear interpolation\" for years (data cleaning).\n        *   They did \"robustness checks\" (ignored per Rule 1).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods and causal claims of the provided sociology article.\n\n    *   *Data Sources:* NLSY97 (individual level), ANRF (policy data), TUS-CPS (denormalization data), US Census (city-level controls).\n    *   *Analysis:*\n        *   \"Given the various levels of analysis and a binary outcome, we use multilevel logistic regression models, also known as mixed effects models...\"\n        *   \"Our three level model thus includes random intercepts for both individual-level (Level 2) and city-level (Level 3).\"\n        *   \"All models were fit in Stata 14.2 using the 'xtmelogit' procedure.\"\n        *   They are using non-experimental data (surveys and policy databases).\n        *   They are using a multilevel model (random intercepts for individuals and cities).\n    *   *Method Mapping:*\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\"\n        *   The paper specifically mentions \"multilevel logistic regression models\". This fits `observational_regression`.\n        *   Does it fit `panel_fixed_effects`? They use random intercepts, not fixed effects for units observed repeatedly over time (though it's longitudinal data, they explicitly say \"random-effects hierarchical models\" and \"random intercepts\").\n        *   Does it fit `difference_in_differences`? No.\n        *   Does it fit `instrumental_variable`? No.\n        *   Does it fit `regression_discontinuity`? No.\n        *   Does it fit `experiment`? No.\n        *   Does it fit `network_analysis`? No.\n        *   Does it fit `computational_text_analysis`? No.\n        *   Does it fit `cluster_or_dimension_analysis`? No.\n        *   Does it fit `simulation`? No.\n        *   Does it fit `descriptive_quantitative`? They have descriptive stats (Table 1, Figure 1), but they *do* report regressions, so `descriptive_quantitative` should not be listed.\n\n    *   *Causal Claim Check:*\n        *   Search for \"cause\", \"causal\", \"causality\", \"causation\".\n        *   Search for \"identify\", \"estimate\", \"test the effect/impact\" in conjunction with an experiment, DiD, IV, or RD.\n    *   *Findings:*\n        *   \"Smoke-free air laws and the denormalization of smoking are important contributors to reductions in smoking...\" (Contributor $\\neq$ cause/causal).\n        *   \"...their influence on any smoking...\" (Influence $\\neq$ cause/causal).\n        *   \"...whether smoking bans and denormalization have independent effects on smoking...\" (Effect $\\neq$ cause/causal).\n        *   \"...whether denormalization mediates the influence of smoking bans on smoking...\" (Influence $\\neq$ cause/causal).\n        *   \"...whether denormalization moderates the impact of smoking bans on smoking.\" (Impact $\\neq$ cause/causal).\n        *   \"This research identifies that the intersection of denormalization and smoking bans plays an important role in lowering smoking...\" (Role $\\neq$ cause/causal).\n        *   \"Hypothesis 1: Denormalization reduces smoking beyond the effect produced by smoking bans.\" (Reduces/effect $\\neq$ cause/causal).\n        *   \"Hypothesis 2: Denormalization mediates the relationship between smoking bans and smoking.\" (Mediates $\\neq$ cause/causal).\n        *   \"Hypothesis 3: Smoking bans will have greater effects on smoking...\" (Effect $\\neq$ cause/causal).\n        *   \"We found support for this hypothesis... denormalization has an effect on any smoking beyond that produced by smoking ban implementation.\"\n        *   \"This indicates that smoking bans likely influence heavy smoking via the process of denormalization.\"\n    *   *Evaluation:*\n        *   The authors use words like \"effect\", \"impact\", \"influence\", \"reduces\", \"mediates\".\n        *   Do they use \"cause\" or \"causal\"? Let's scan again.\n        *   Scanning... no instances of \"cause\", \"causal\", \"causality\", or \"causation\" used to describe their own results.\n        *   Do they use a \"design\" (Experiment, DiD, IV, RD)? No, they use multilevel logistic regression on observational data.\n    *   *Conclusion on Causal Claim:* `causal_claim` = 0.\n\n    *   `methods`: `observational_regression`.\n    *   `quote`: \"Given the various levels of analysis and a binary outcome, we use multilevel logistic regression models, also known as mixed effects models, to estimate the effects of policy and denormalization on young adult smoking.\"\n    *   `causal_claim`: 0.\n    *   `causal_basis`: \"\".\n    *   `causal_quote`: \"\".\n    *   `note`: \"\".\n\n    *   Rule 1: Report every method. (Only one found: multilevel regression).\n    *   Rule 2: Judge what authors did. (Multilevel logistic regression).\n    *   Rule 3: Main method first. (Only one).\n    *   Rule 4: List all. (Only one).\n    *   Rule 5: Use labels. (`observational_regression` covers multilevel).\n    *   Rule 6: Empirical results? Yes.\n    *   Causal Claim: No \"cause/causal\" words for their results; no design-based claim (no Exp, DiD, IV, RD).\n\n    *   Wait, they mention \"random-effects hierarchical models\". This is exactly what `observational_regression` covers (\"including multilevel\").\n    *   They use \"xtmelogit\" in Stata. This is a multilevel logistic regression.\n    *   Check for any other methods:\n        *   They merged datasets (data preparation, not a method).\n        *   They calculated percentages/means (descriptive, but not listed since regression is present).\n        *   They used a binary version of an opinion question (measurement, not a method).\n        *   They used \"linear interpolation\" for years (data cleaning).\n        *   They did \"robustness checks\" (ignored per Rule 1).",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 15415,
+   "completion_tokens": 1515,
+   "total_tokens": 16930,
+   "cost": 0.00282609,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00282609,
+    "upstream_inference_prompt_cost": 0.00222009,
+    "upstream_inference_completions_cost": 0.000606
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1416,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}
