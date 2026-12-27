@@ -38,7 +38,12 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       Agreement: all methods 9 of 10, type of paper 9 of 10, only theory 10 of 10
       Before the run, one of my codes was changed to follow v4: Johnson 2024, factor analysis only checks a scale
 - [x] 11i. Drafted two rewordings of v4 for round 2 (2026-12-27)
-- [ ] 11j. Read, approve and freeze the two rewordings
+- [x] 11j. Wrote and froze v5: v4 plus one sentence, so that the counts of a content analysis are not left out (2026-12-27)
+- [x] 11k. Ran v4 and v5 twice each on the 20 coded articles, with the same settings (2026-12-27)
+      Agreement on all methods: v4 18 and 16 of 20, v5 17 and 18 of 20
+      The new sentence worked (Lei 2016, both times). Two identical runs gave different methods for 2 (v4) and 3 (v5) of the
+      20 articles, so a difference of 1 or 2 articles between versions means little
+- [ ] 11l. Read, approve and freeze the two rewordings of v5
 - [ ] 12. Round 2: 10 more
 - [ ] 13. Round 3: 10 more
 - [ ] 14. Compare models on the 40 hand-coded articles and choose one

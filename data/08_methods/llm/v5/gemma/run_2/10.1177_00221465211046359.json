@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00221465211046359",
+ "promptbook": "v5",
+ "promptbook_sha256": "5436b22911cd947ad307a9c1460d50231a1b73b458d34bbdb5165d0ec1ffd992",
+ "text_sha256": "31e15bc6501d7717d0bf6f1d1d0c861e7c11ba5028dcbe88164cb94a4c284786",
+ "sent_at_utc": "2026-12-27T21:48:46+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408084-l4V4iElvMqD9HkkPimuw",
+  "object": "chat.completion",
+  "created": 1798408084,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Beliefs about Legality and Benefits for Mental Health\").\n\n    *   *Abstract:* Mentions \"structural equation models of longitudinal data\".\n    *   *Data section:* Describes a longitudinal survey (Wave 1 in 1999, Wave 2 in 2008).\n    *   *Analysis section:*\n        *   \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n        *   \"we used a lagged dependent variable (LDV) approach.\"\n        *   \"Estimates for the SEM analysis were obtained through full-information maximum likelihood (FIML).\"\n        *   \"we conducted a binary logistic regression analysis predicting inclusion in the sample at Wave 2\" (This is for attrition analysis, but the rules say \"Report every method the authors use to produce the key paper's results... Do not report methods used only for robustness checks\"). Wait, attrition analysis is usually a diagnostic/robustness check for missing data, but let's see if it's a \"result\". The paper says \"Full results of our attrition analyses can be found in Appendix 3.\" This is a result.\n        *   \"We also conducted an exploratory principal components factor analysis to determine whether our three beliefs about legality formed a scale.\" (Results \"not shown\" - Rule 1 says \"Do not report... results described as 'not shown'\").\n        *   \"Pairwise correlations revealed...\" (Descriptive quantitative).\n        *   \"Appendix 4 thus shows results from a series of ordinal logistic analyses predicting each legality belief in turn.\" (This is a result).\n    *   *Results section:*\n        *   Table 2 shows SEM results.\n        *   \"Equation 1 of Table 2 considers all predictors thought to influence depression at the first time point... Equation 2 specifies the paths leading to depression at the second time point.\"\n        *   \"we describe results from three separate models... with only one of the three legality beliefs included at a time\" (These are the main results).\n        *   \"change scores in just world beliefs and change in depression... (not shown)\" (Rule 1: ignore \"not shown\").\n\n    *   *Structural Equation Modeling (SEM):* This is a form of regression on non-experimental data. According to the labels: `observational_regression` includes \"structural equation\".\n    *   *Lagged Dependent Variable (LDV):* This is also a form of `observational_regression`.\n    *   *Binary Logistic Regression (Attrition):* This is `observational_regression`.\n    *   *Ordinal Logistic Regression (Appendix 4):* This is `observational_regression`.\n    *   *Pairwise Correlations/Descriptive Stats (Table 1):* This is `descriptive_quantitative`. However, Rule 4 says \"never list it together with another quantitative method\". Since SEM/Regression is used, `descriptive_quantitative` should be omitted.\n    *   *Principal Components Analysis (PCA):* This is `cluster_or_dimension_analysis`. But the authors explicitly state \"Results from this analysis (not shown)\". Rule 1 says \"Do not report... results described as 'not shown'\". So, omit this.\n\n    *   Main method: SEM (Structural Equation Modeling).\n    *   Label: `observational_regression`.\n    *   Quote: \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n\n    *   Are there any other methods?\n        *   `panel_fixed_effects`? No, they used LDV in an SEM framework, not unit fixed effects.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `experiment`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   Wait, is SEM distinct from `observational_regression`? The prompt says: \"`observational_regression`: any regression on non-experimental data that is not one of the designs below, including... structural equation\". So yes, it's `observational_regression`.\n\n    *   What about the logistic regressions? They are also `observational_regression`. Since they fall under the same label, I only need to list the label once or list the different applications? The rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". But here, SEM and Logistic Regression are both `observational_regression`. Usually, if they are the same label, one entry suffices unless they are distinct \"designs\". SEM and Logistic Regression are both general observational regressions.\n\n    *   Let's double-check the \"LDV\" part. LDV is a specific approach to handle longitudinal data. Is it a separate label? No. It falls under `observational_regression`.\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`: `observational_regression`.\n\n    *   Wait, let me re-read the \"descriptive_quantitative\" rule: \"never list it together with another quantitative method\". Since I have `observational_regression`, I cannot list `descriptive_quantitative`.\n\n    *   Let me re-read the \"cluster_or_dimension_analysis\" rule: \"not when it only checks that the items of a scale belong together\". The PCA was used to \"determine whether our three beliefs about legality formed a scale\". This fits the exception. Also, the results were \"not shown\". So definitely omit.\n\n    *   Final check on methods:\n        1. SEM (Observational Regression)\n        2. Binary Logistic Regression (Observational Regression)\n        3. Ordinal Logistic Regression (Observational Regression)\n\n    Since all these are `observational_regression`, I will provide one entry for the main method (SEM).\n\n    *   Label: `observational_regression`\n    *   Quote: \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n\n    *   Wait, is there any other method?\n        *   \"longitudinal data\" - this is the data type, not the method.\n        *   \"full-information maximum likelihood (FIML)\" - this is an estimation method for the SEM.\n\n    *   One more look at the labels. Is there anything else? No.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, the prompt says \"If the paper uses two or more methods, list them all, even when they are related\". Does this mean if they use SEM and Logistic Regression, I should list `observational_regression` twice? Usually, the labels are the categories. If both are the same label, one entry is sufficient unless the prompt implies listing every *instance* of a method. However, \"list them all\" usually refers to different labels (like DiD and observational_regression). Let's stick to one entry for the label `observational_regression` as it covers all the regression techniques used.\n\n    *   Actually, looking at the example \"difference_in_differences and observational_regression\", these are two *different* labels. SEM and Logistic Regression are both the *same* label (`observational_regression`).\n\n    *   One last check: Did they do any qualitative work? No. They cite Ewick and Silbey's qualitative work, but they use survey data.\n\n    *   Final check on \"results not shown\":\n        *   PCA: \"Results from this analysis (not shown)\" -> Ignore.\n        *   Change scores: \"These analyses (not shown)\" -> Ignore.\n        *   Reverse causality: \"Additional analyses (not shown)\" -> Ignore.\n\n    *   The binary logistic regression for attrition is in Appendix 3. The ordinal logistic regression is in Appendix 4. Both are `observational_regression`.\n\n    *   Result: `observational_regression`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Beliefs about Legality and Benefits for Mental Health\").\n\n    *   *Abstract:* Mentions \"structural equation models of longitudinal data\".\n    *   *Data section:* Describes a longitudinal survey (Wave 1 in 1999, Wave 2 in 2008).\n    *   *Analysis section:*\n        *   \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n        *   \"we used a lagged dependent variable (LDV) approach.\"\n        *   \"Estimates for the SEM analysis were obtained through full-information maximum likelihood (FIML).\"\n        *   \"we conducted a binary logistic regression analysis predicting inclusion in the sample at Wave 2\" (This is for attrition analysis, but the rules say \"Report every method the authors use to produce the key paper's results... Do not report methods used only for robustness checks\"). Wait, attrition analysis is usually a diagnostic/robustness check for missing data, but let's see if it's a \"result\". The paper says \"Full results of our attrition analyses can be found in Appendix 3.\" This is a result.\n        *   \"We also conducted an exploratory principal components factor analysis to determine whether our three beliefs about legality formed a scale.\" (Results \"not shown\" - Rule 1 says \"Do not report... results described as 'not shown'\").\n        *   \"Pairwise correlations revealed...\" (Descriptive quantitative).\n        *   \"Appendix 4 thus shows results from a series of ordinal logistic analyses predicting each legality belief in turn.\" (This is a result).\n    *   *Results section:*\n        *   Table 2 shows SEM results.\n        *   \"Equation 1 of Table 2 considers all predictors thought to influence depression at the first time point... Equation 2 specifies the paths leading to depression at the second time point.\"\n        *   \"we describe results from three separate models... with only one of the three legality beliefs included at a time\" (These are the main results).\n        *   \"change scores in just world beliefs and change in depression... (not shown)\" (Rule 1: ignore \"not shown\").\n\n    *   *Structural Equation Modeling (SEM):* This is a form of regression on non-experimental data. According to the labels: `observational_regression` includes \"structural equation\".\n    *   *Lagged Dependent Variable (LDV):* This is also a form of `observational_regression`.\n    *   *Binary Logistic Regression (Attrition):* This is `observational_regression`.\n    *   *Ordinal Logistic Regression (Appendix 4):* This is `observational_regression`.\n    *   *Pairwise Correlations/Descriptive Stats (Table 1):* This is `descriptive_quantitative`. However, Rule 4 says \"never list it together with another quantitative method\". Since SEM/Regression is used, `descriptive_quantitative` should be omitted.\n    *   *Principal Components Analysis (PCA):* This is `cluster_or_dimension_analysis`. But the authors explicitly state \"Results from this analysis (not shown)\". Rule 1 says \"Do not report... results described as 'not shown'\". So, omit this.\n\n    *   Main method: SEM (Structural Equation Modeling).\n    *   Label: `observational_regression`.\n    *   Quote: \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n\n    *   Are there any other methods?\n        *   `panel_fixed_effects`? No, they used LDV in an SEM framework, not unit fixed effects.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `experiment`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   Wait, is SEM distinct from `observational_regression`? The prompt says: \"`observational_regression`: any regression on non-experimental data that is not one of the designs below, including... structural equation\". So yes, it's `observational_regression`.\n\n    *   What about the logistic regressions? They are also `observational_regression`. Since they fall under the same label, I only need to list the label once or list the different applications? The rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". But here, SEM and Logistic Regression are both `observational_regression`. Usually, if they are the same label, one entry suffices unless they are distinct \"designs\". SEM and Logistic Regression are both general observational regressions.\n\n    *   Let's double-check the \"LDV\" part. LDV is a specific approach to handle longitudinal data. Is it a separate label? No. It falls under `observational_regression`.\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`: `observational_regression`.\n\n    *   Wait, let me re-read the \"descriptive_quantitative\" rule: \"never list it together with another quantitative method\". Since I have `observational_regression`, I cannot list `descriptive_quantitative`.\n\n    *   Let me re-read the \"cluster_or_dimension_analysis\" rule: \"not when it only checks that the items of a scale belong together\". The PCA was used to \"determine whether our three beliefs about legality formed a scale\". This fits the exception. Also, the results were \"not shown\". So definitely omit.\n\n    *   Final check on methods:\n        1. SEM (Observational Regression)\n        2. Binary Logistic Regression (Observational Regression)\n        3. Ordinal Logistic Regression (Observational Regression)\n\n    Since all these are `observational_regression`, I will provide one entry for the main method (SEM).\n\n    *   Label: `observational_regression`\n    *   Quote: \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n\n    *   Wait, is there any other method?\n        *   \"longitudinal data\" - this is the data type, not the method.\n        *   \"full-information maximum likelihood (FIML)\" - this is an estimation method for the SEM.\n\n    *   One more look at the labels. Is there anything else? No.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, the prompt says \"If the paper uses two or more methods, list them all, even when they are related\". Does this mean if they use SEM and Logistic Regression, I should list `observational_regression` twice? Usually, the labels are the categories. If both are the same label, one entry is sufficient unless the prompt implies listing every *instance* of a method. However, \"list them all\" usually refers to different labels (like DiD and observational_regression). Let's stick to one entry for the label `observational_regression` as it covers all the regression techniques used.\n\n    *   Actually, looking at the example \"difference_in_differences and observational_regression\", these are two *different* labels. SEM and Logistic Regression are both the *same* label (`observational_regression`).\n\n    *   One last check: Did they do any qualitative work? No. They cite Ewick and Silbey's qualitative work, but they use survey data.\n\n    *   Final check on \"results not shown\":\n        *   PCA: \"Results from this analysis (not shown)\" -> Ignore.\n        *   Change scores: \"These analyses (not shown)\" -> Ignore.\n        *   Reverse causality: \"Additional analyses (not shown)\" -> Ignore.\n\n    *   The binary logistic regression for attrition is in Appendix 3. The ordinal logistic regression is in Appendix 4. Both are `observational_regression`.\n\n    *   Result: `observational_regression`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18205,
+   "completion_tokens": 1922,
+   "total_tokens": 20127,
+   "cost": 0.00186371,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 18176,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00186371,
+    "upstream_inference_prompt_cost": 0.00109491,
+    "upstream_inference_completions_cost": 0.0007688
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1862,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

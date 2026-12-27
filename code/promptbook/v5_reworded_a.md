@@ -24,7 +24,7 @@ Quantitative
 Qualitative
 - qualitative_interviews: interviews that are open-ended or semi-structured, or focus groups; survey interviews with fixed answers do not count
 - ethnography: the researchers observe or take part in a setting over time
-- document_or_content_analysis: documents, historical records, texts, images, media or existing recordings are read and interpreted by the researchers themselves, whether or not they also count what they find; this covers conversation analysis (except of the researchers' own interviews) and the content of open-ended written answers to a survey; coding their own interviews or field notes does not count
+- document_or_content_analysis: documents, historical records, texts, images, media or existing recordings are read and interpreted by the researchers themselves, whether or not they also count what they find (when counts or percentages are presented as results, record descriptive_quantitative as well, unless another quantitative method is recorded); this covers conversation analysis (except of the researchers' own interviews) and the content of open-ended written answers to a survey; coding their own interviews or field notes does not count
 Other
 - other: a method that yields results but matches none of the labels above; this is the label for qualitative comparative analysis (QCA), with qualitative as other_kind
 

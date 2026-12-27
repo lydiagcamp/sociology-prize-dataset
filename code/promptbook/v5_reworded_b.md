@@ -10,7 +10,7 @@ RULES
 
 METHODS
 Qualitative
-- document_or_content_analysis: the researchers themselves read and interpret documents, historical records, texts, images, media or existing recordings, even if they also count what they find; includes open-ended written survey answers analyzed for their content, and conversation analysis (unless the conversations are the researchers' own interviews); not the coding of their own interviews or field notes
+- document_or_content_analysis: the researchers themselves read and interpret documents, historical records, texts, images, media or existing recordings, even if they also count what they find (if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed); includes open-ended written survey answers analyzed for their content, and conversation analysis (unless the conversations are the researchers' own interviews); not the coding of their own interviews or field notes
 - ethnography: observation or participation in a setting over time
 - qualitative_interviews: open-ended or semi-structured interviews or focus groups; not survey interviews with fixed answers
 Quantitative
