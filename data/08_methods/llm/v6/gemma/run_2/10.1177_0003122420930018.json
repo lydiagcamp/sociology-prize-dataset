@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122420930018",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "b01a2c174845206e6c351df97733764058f0c2f4810c01671a2945bbe5a4365b",
+ "sent_at_utc": "2026-12-27T22:55:39+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798412100-c8qC2bdLFgVevvF6KRPd",
+  "object": "chat.completion",
+  "created": 1798412100,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"What Explains Racial/Ethnic Inequality in Job Quality in the Service Sector?\").\n\n    *   *Data Source:* \"The Shift Project\" - survey data of retail and food-service workers.\n    *   *Sample:* 32,056 respondents nested within 123 firms.\n    *   *Dependent Variables:* Canceled shifts, On-call, Involuntary part-time, Get time off, Clopening, and a Precarious schedule scale.\n    *   *Independent Variables:* Race/ethnicity (Non-white), Gender, Employer (fixed effects), Discordant race/ethnicity (worker-manager), Demographics, Human Capital, Labor market characteristics, Occupation.\n    *   *Analytic Approach:*\n        *   \"We estimate a series of linear probability models...\" (Regression on non-experimental data).\n        *   \"To account for this sorting in our models, we introduce a set of employer fixed-effects...\" (This is a regression with fixed effects for units observed repeatedly - in this case, employees nested within firms).\n        *   \"We next conduct an Oaxaca-Blinder decomposition of the racial/ethnic gap.\" (This is a specific type of regression-based decomposition).\n        *   \"In these models, we cluster standard errors by employer.\"\n        *   \"For the binary schedule characteristics, we also present logit and probit decompositions in Appendix Table A4.\"\n        *   \"Table 1 presents descriptive statistics...\" (Counts, means).\n\n    *   *observational_regression:* Yes. The authors use linear probability models, logit, and probit regressions on survey data.\n    *   *panel_fixed_effects:* Yes. The authors use \"employer fixed-effects\" to isolate within-firm variation. The rule says: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members...\". Here, employees are nested within firms. While not a panel over time for the *same* person, the fixed effects are for the *firm* (the unit). Wait, let me re-read the rule: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". In this paper, they have multiple employees per firm. This is a nested/clustered structure. Is it \"observed repeatedly over time\"? No, it's cross-sectional. However, the rule also says \"or for pairs of twins, siblings or family members\". This suggests it covers fixed effects for groups. But usually, \"panel\" implies time. Let's look at `observational_regression`: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\". Fixed effects for firms in a cross-sectional dataset is essentially a multilevel model or a fixed-effects model. If it's not a panel (time), does it fit `panel_fixed_effects`? The rule says \"units observed repeatedly over time\". This is not a panel. It's a cross-section. Therefore, it's `observational_regression`.\n    *   *difference_in_differences:* No.\n    *   *instrumental_variable:* No.\n    *   *regression_discontinuity:* No.\n    *   *experiment:* No.\n    *   *network_analysis:* No.\n    *   *computational_text_analysis:* No.\n    *   *cluster_or_dimension_analysis:* No.\n    *   *simulation:* No.\n    *   *descriptive_quantitative:* They report descriptive statistics (Table 1), but they also report regressions. The rule says: \"never list it together with another quantitative method\". So, I cannot list this.\n    *   *qualitative_interviews:* No.\n    *   *ethnography:* No.\n    *   *document_or_content_analysis:* No.\n\n    *   Main method: `observational_regression`.\n    *   The authors use linear probability models, logit, and probit.\n    *   They use Oaxaca-Blinder decomposition (which is a regression-based method).\n    *   They use employer fixed effects.\n\n    *   `observational_regression`: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`: `observational_regression`.\n\n    *   Wait, is \"employer fixed effects\" in a cross-sectional study `panel_fixed_effects`?\n    *   Rule: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members\".\n    *   The data is cross-sectional (collected between March 2017 and April 2019, but analyzed as a snapshot). They are not observing the *same* firm over multiple time points to see changes; they are observing *different* employees within the same firm. This is a standard fixed-effects approach for nested data, but not a \"panel\" in the temporal sense.\n    *   Therefore, it stays as `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Did they use any other methods?\n    *   They mention \"multiple imputation\" - that's a data cleaning step, not a result-producing method.\n    *   They mention \"Oaxaca-Blinder decomposition\" - this is a regression technique.\n    *   They mention \"F-test\" - this is a statistical test within the regression.\n    *   They mention \"Clogg test\" - this is a statistical test.\n    *   None of these are separate labels from the list.\n\n    *   Wait, let me double-check the `panel_fixed_effects` definition again. \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   In this paper: \"To account for this sorting in our models, we introduce a set of employer fixed-effects that isolate within-firm variation from between-firm variation.\"\n    *   Since the units (firms) are not observed \"repeatedly over time\" (it's one observation per employee, nested in a firm), it doesn't fit the \"repeatedly over time\" part. It's a cross-sectional fixed effects model.\n    *   `observational_regression` includes \"multilevel\", and fixed effects for groups in a cross-section is a form of multilevel modeling.\n\n    *   Final check on `descriptive_quantitative`: \"never list it together with another quantitative method\". Correct.\n\n    *   Final check on `only_theory`: 0. Correct.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"What Explains Racial/Ethnic Inequality in Job Quality in the Service Sector?\").\n\n    *   *Data Source:* \"The Shift Project\" - survey data of retail and food-service workers.\n    *   *Sample:* 32,056 respondents nested within 123 firms.\n    *   *Dependent Variables:* Canceled shifts, On-call, Involuntary part-time, Get time off, Clopening, and a Precarious schedule scale.\n    *   *Independent Variables:* Race/ethnicity (Non-white), Gender, Employer (fixed effects), Discordant race/ethnicity (worker-manager), Demographics, Human Capital, Labor market characteristics, Occupation.\n    *   *Analytic Approach:*\n        *   \"We estimate a series of linear probability models...\" (Regression on non-experimental data).\n        *   \"To account for this sorting in our models, we introduce a set of employer fixed-effects...\" (This is a regression with fixed effects for units observed repeatedly - in this case, employees nested within firms).\n        *   \"We next conduct an Oaxaca-Blinder decomposition of the racial/ethnic gap.\" (This is a specific type of regression-based decomposition).\n        *   \"In these models, we cluster standard errors by employer.\"\n        *   \"For the binary schedule characteristics, we also present logit and probit decompositions in Appendix Table A4.\"\n        *   \"Table 1 presents descriptive statistics...\" (Counts, means).\n\n    *   *observational_regression:* Yes. The authors use linear probability models, logit, and probit regressions on survey data.\n    *   *panel_fixed_effects:* Yes. The authors use \"employer fixed-effects\" to isolate within-firm variation. The rule says: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members...\". Here, employees are nested within firms. While not a panel over time for the *same* person, the fixed effects are for the *firm* (the unit). Wait, let me re-read the rule: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". In this paper, they have multiple employees per firm. This is a nested/clustered structure. Is it \"observed repeatedly over time\"? No, it's cross-sectional. However, the rule also says \"or for pairs of twins, siblings or family members\". This suggests it covers fixed effects for groups. But usually, \"panel\" implies time. Let's look at `observational_regression`: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\". Fixed effects for firms in a cross-sectional dataset is essentially a multilevel model or a fixed-effects model. If it's not a panel (time), does it fit `panel_fixed_effects`? The rule says \"units observed repeatedly over time\". This is not a panel. It's a cross-section. Therefore, it's `observational_regression`.\n    *   *difference_in_differences:* No.\n    *   *instrumental_variable:* No.\n    *   *regression_discontinuity:* No.\n    *   *experiment:* No.\n    *   *network_analysis:* No.\n    *   *computational_text_analysis:* No.\n    *   *cluster_or_dimension_analysis:* No.\n    *   *simulation:* No.\n    *   *descriptive_quantitative:* They report descriptive statistics (Table 1), but they also report regressions. The rule says: \"never list it together with another quantitative method\". So, I cannot list this.\n    *   *qualitative_interviews:* No.\n    *   *ethnography:* No.\n    *   *document_or_content_analysis:* No.\n\n    *   Main method: `observational_regression`.\n    *   The authors use linear probability models, logit, and probit.\n    *   They use Oaxaca-Blinder decomposition (which is a regression-based method).\n    *   They use employer fixed effects.\n\n    *   `observational_regression`: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`: `observational_regression`.\n\n    *   Wait, is \"employer fixed effects\" in a cross-sectional study `panel_fixed_effects`?\n    *   Rule: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members\".\n    *   The data is cross-sectional (collected between March 2017 and April 2019, but analyzed as a snapshot). They are not observing the *same* firm over multiple time points to see changes; they are observing *different* employees within the same firm. This is a standard fixed-effects approach for nested data, but not a \"panel\" in the temporal sense.\n    *   Therefore, it stays as `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Did they use any other methods?\n    *   They mention \"multiple imputation\" - that's a data cleaning step, not a result-producing method.\n    *   They mention \"Oaxaca-Blinder decomposition\" - this is a regression technique.\n    *   They mention \"F-test\" - this is a statistical test within the regression.\n    *   They mention \"Clogg test\" - this is a statistical test.\n    *   None of these are separate labels from the list.\n\n    *   Wait, let me double-check the `panel_fixed_effects` definition again. \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   In this paper: \"To account for this sorting in our models, we introduce a set of employer fixed-effects that isolate within-firm variation from between-firm variation.\"\n    *   Since the units (firms) are not observed \"repeatedly over time\" (it's one observation per employee, nested in a firm), it doesn't fit the \"repeatedly over time\" part. It's a cross-sectional fixed effects model.\n    *   `observational_regression` includes \"multilevel\", and fixed effects for groups in a cross-section is a form of multilevel modeling.\n\n    *   Final check on `descriptive_quantitative`: \"never list it together with another quantitative method\". Correct.\n\n    *   Final check on `only_theory`: 0. Correct.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 34600,
+   "completion_tokens": 1626,
+   "total_tokens": 36226,
+   "cost": 0.0058404,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0058404,
+    "upstream_inference_prompt_cost": 0.00519,
+    "upstream_inference_completions_cost": 0.0006504
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1537,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

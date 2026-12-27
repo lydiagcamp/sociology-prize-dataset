@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_13634607221085485",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "9fcd7edf1cf4294c9c50d68168bcf72c0bc2e004e557314d61fadfd3a5206602",
+ "sent_at_utc": "2026-12-27T22:55:43+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798412124-XhhtCHHxMdayiR20cbuh",
+  "object": "chat.completion",
+  "created": 1798412124,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"descriptive_quantitative\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"To test these hypotheses, we relied on descriptive statistics that identified proportions of asexual-spectrum respondents with connections to bi-/pansexual identities.\"}, {\"label\": \"document_or_content_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In this paper, we explore the relationship between bi-/pansexuality and asexuality through quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"}], \"only_theory\": 0, \"note\": \"OLS regressions were mentioned but results were not shown, so they are excluded per rule 1.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"I Didn’t Know Ace Was a Thing\").\n\n    *   *Abstract:* Mentions \"Quantitative data suggests...\" and \"Qualitative data supports these findings...\".\n    *   *Introduction:* Mentions \"quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"\n    *   *Methods Section:*\n        *   *Quantitative:* Uses data from the 2018 Asexual Community Survey (ACS).\n            *   \"To test these hypotheses, we relied on descriptive statistics that identified proportions...\"\n            *   \"We also ran t-tests to examine differences...\"\n            *   \"T-tests were supported by OLS regressions (not shown) to account for spuriousness.\" -> *Rule 1: Do not report methods used only for robustness checks, results described as \"not shown\".* So, OLS regression is excluded.\n        *   *Qualitative:* \"Qualitative content analysis of posts collected from online asexual spaces.\"\n            *   Data sources: Reddit (r/asexual, r/asexuality) and AVEN discussion forum.\n            *   Process: \"Following grounded theory techniques... Winer first used initial coding... focused coding... wrote memos... until reaching saturation.\"\n            *   \"Yang did an additional round of coding independently... to ensure inter-rater reliability.\"\n            *   This is clearly `document_or_content_analysis`.\n\n    *   *Quantitative:*\n        *   The authors used descriptive statistics (proportions) and t-tests.\n        *   They explicitly state: \"To test these hypotheses, we relied on descriptive statistics... We also ran t-tests...\".\n        *   They did *not* report results from the OLS regressions (they said \"not shown\").\n        *   According to the labels: `descriptive_quantitative` covers \"counts, percentages, trends, cross-tabulations, t-tests... are the only quantitative results, and the authors report no regression results\".\n        *   Since the regressions were \"not shown\", the reported quantitative results are only descriptive statistics and t-tests.\n        *   Therefore, `descriptive_quantitative` is the correct label.\n\n    *   *Qualitative:*\n        *   The authors performed \"qualitative content analysis\" on forum posts.\n        *   Label: `document_or_content_analysis`.\n        *   Quote: \"Qualitative content analysis is especially useful for answering these questions because of its strengths in identifying patterns and processes in text-based data and in personal accounts/statements\". Or \"the qualitative content analysis of posts collected from online asexual spaces.\"\n\n    *   *Main Method:* The paper uses a mixed-methods approach. The quantitative part (ACS) provides the broad patterns, and the qualitative part (content analysis) provides the \"how\" and \"why\". Usually, the one mentioned first or the one providing the primary evidence is listed first. The abstract mentions quantitative first.\n    *   *Only Theory:* No, it reports results from data. `only_theory = 0`.\n\n    *   Method 1: `descriptive_quantitative`. Quote: \"To test these hypotheses, we relied on descriptive statistics that identified proportions of asexual-spectrum respondents with connections to bi-/pansexual identities.\"\n    *   Method 2: `document_or_content_analysis`. Quote: \"In this paper, we explore the relationship between bi-/pansexuality and asexuality through quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"\n\n    *   Wait, did they use `observational_regression`? They mentioned OLS regressions, but said they were \"not shown\". Rule 1 says: \"Do not report methods used only for robustness checks, results described as 'not shown'\". So, OLS is out.\n    *   Is it `descriptive_quantitative`? Yes, because t-tests and proportions are the only quantitative results reported.\n    *   Is it `document_or_content_analysis`? Yes, they analyzed posts from Reddit and AVEN.\n\n    *   `methods`:\n        1.  `descriptive_quantitative`\n        2.  `document_or_content_analysis`\n    *   `only_theory`: 0\n    *   `note`: \"OLS regressions were mentioned but results were not shown, so they are excluded per rules.\"\n\n    *   `descriptive_quantitative`: \"To test these hypotheses, we relied on descriptive statistics that identified proportions of asexual-spectrum respondents with connections to bi-/pansexual identities.\"\n    *   `document_or_content_analysis`: \"In this paper, we explore the relationship between bi-/pansexuality and asexuality through quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"I Didn’t Know Ace Was a Thing\").\n\n    *   *Abstract:* Mentions \"Quantitative data suggests...\" and \"Qualitative data supports these findings...\".\n    *   *Introduction:* Mentions \"quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"\n    *   *Methods Section:*\n        *   *Quantitative:* Uses data from the 2018 Asexual Community Survey (ACS).\n            *   \"To test these hypotheses, we relied on descriptive statistics that identified proportions...\"\n            *   \"We also ran t-tests to examine differences...\"\n            *   \"T-tests were supported by OLS regressions (not shown) to account for spuriousness.\" -> *Rule 1: Do not report methods used only for robustness checks, results described as \"not shown\".* So, OLS regression is excluded.\n        *   *Qualitative:* \"Qualitative content analysis of posts collected from online asexual spaces.\"\n            *   Data sources: Reddit (r/asexual, r/asexuality) and AVEN discussion forum.\n            *   Process: \"Following grounded theory techniques... Winer first used initial coding... focused coding... wrote memos... until reaching saturation.\"\n            *   \"Yang did an additional round of coding independently... to ensure inter-rater reliability.\"\n            *   This is clearly `document_or_content_analysis`.\n\n    *   *Quantitative:*\n        *   The authors used descriptive statistics (proportions) and t-tests.\n        *   They explicitly state: \"To test these hypotheses, we relied on descriptive statistics... We also ran t-tests...\".\n        *   They did *not* report results from the OLS regressions (they said \"not shown\").\n        *   According to the labels: `descriptive_quantitative` covers \"counts, percentages, trends, cross-tabulations, t-tests... are the only quantitative results, and the authors report no regression results\".\n        *   Since the regressions were \"not shown\", the reported quantitative results are only descriptive statistics and t-tests.\n        *   Therefore, `descriptive_quantitative` is the correct label.\n\n    *   *Qualitative:*\n        *   The authors performed \"qualitative content analysis\" on forum posts.\n        *   Label: `document_or_content_analysis`.\n        *   Quote: \"Qualitative content analysis is especially useful for answering these questions because of its strengths in identifying patterns and processes in text-based data and in personal accounts/statements\". Or \"the qualitative content analysis of posts collected from online asexual spaces.\"\n\n    *   *Main Method:* The paper uses a mixed-methods approach. The quantitative part (ACS) provides the broad patterns, and the qualitative part (content analysis) provides the \"how\" and \"why\". Usually, the one mentioned first or the one providing the primary evidence is listed first. The abstract mentions quantitative first.\n    *   *Only Theory:* No, it reports results from data. `only_theory = 0`.\n\n    *   Method 1: `descriptive_quantitative`. Quote: \"To test these hypotheses, we relied on descriptive statistics that identified proportions of asexual-spectrum respondents with connections to bi-/pansexual identities.\"\n    *   Method 2: `document_or_content_analysis`. Quote: \"In this paper, we explore the relationship between bi-/pansexuality and asexuality through quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"\n\n    *   Wait, did they use `observational_regression`? They mentioned OLS regressions, but said they were \"not shown\". Rule 1 says: \"Do not report methods used only for robustness checks, results described as 'not shown'\". So, OLS is out.\n    *   Is it `descriptive_quantitative`? Yes, because t-tests and proportions are the only quantitative results reported.\n    *   Is it `document_or_content_analysis`? Yes, they analyzed posts from Reddit and AVEN.\n\n    *   `methods`:\n        1.  `descriptive_quantitative`\n        2.  `document_or_content_analysis`\n    *   `only_theory`: 0\n    *   `note`: \"OLS regressions were mentioned but results were not shown, so they are excluded per rules.\"\n\n    *   `descriptive_quantitative`: \"To test these hypotheses, we relied on descriptive statistics that identified proportions of asexual-spectrum respondents with connections to bi-/pansexual identities.\"\n    *   `document_or_content_analysis`: \"In this paper, we explore the relationship between bi-/pansexuality and asexuality through quantitative analysis of the 2018 Asexual Community Survey (ACS) and qualitative content analysis of posts collected from online asexual spaces.\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17896,
+   "completion_tokens": 1229,
+   "total_tokens": 19125,
+   "cost": 0.00309536,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00309536,
+    "upstream_inference_prompt_cost": 0.00260376,
+    "upstream_inference_completions_cost": 0.0004916
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1063,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "key": "10.1007_s13524-020-00892-6",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "3f05d87dce7b10d3610d201e612fdb912509829bd0577176ee38927c49b5db20",
+ "sent_at_utc": "2026-12-27T22:55:29+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798412100-4FWqQor6MmWa8xSHOR3o",
+  "object": "chat.completion",
+  "created": 1798412100,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we use a standard fixed effects specification for within-pair estimation\"\n    },\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we can estimate “unpaired” OLS models of age at death for our subsample of unrelated males who live in different neighborhoods\"\n    },\n    {\n      \"label\": \"simulation\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To evaluate the risk that such bias poses for our analyses, we carried out a simple Monte Carlo-style simulation study.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Effects of Education on Mortality: Evidence from Linked U.S. Census and Administrative Mortality Data\").\n\n    *   *Data Source:* Linked U.S. Census (1920, 1940) and administrative mortality data (NUMIDENT, SSDMF).\n    *   *Sample Groups:* Male-male twins, non-twin siblings, unrelated neighbors, and unrelated non-neighbors.\n    *   *Analysis 1 (Unpaired Models):* \"we can estimate 'unpaired' OLS models of age at death... we include covariates for family socioeconomic origins, race, family structure and composition, nativity status, and geography.\" -> This is `observational_regression`.\n    *   *Analysis 2 (Within-pair/Fixed Effects Models):*\n        *   \"we use a standard fixed effects specification for within-pair estimation\"\n        *   \"In a within-twin-pair model, the unobserved components in Eq. (2) are 'controlled away' by modeling differences within pairs of twins\"\n        *   \"we can estimate within-neighborhood fixed effects models for our sample of unrelated pairs of males who lived in the same neighborhood.\"\n        *   \"we can estimate within-family fixed effects models for our sample of pairs of male-male non-twin siblings.\"\n        *   This is `panel_fixed_effects` (even though it's not a panel in the sense of observing the same person multiple times, the rules state: \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins, siblings or family members\").\n    *   *Analysis 3 (Interaction/Heterogeneity):* \"we fit an augmented version of our within-pair model that included an interaction between the respondent’s completed education... and a measure of their parents’ occupational standing\". This is still part of the regression analysis.\n    *   *Analysis 4 (Simulation):* \"To evaluate the risk that such bias poses for our analyses, we carried out a simple Monte Carlo-style simulation study.\" -> This is `simulation`.\n    *   *Other techniques mentioned:*\n        *   Record linkage using a probit regression/machine learning algorithm. Is this a \"method to produce results\"? The results of the paper are the effects of education on mortality, not the accuracy of the linkage. The linkage is a data preparation step. However, the prompt says \"Report every method the authors use to produce the key paper's results\". The linkage is essential, but usually, data cleaning/merging isn't listed as a research method unless the paper is *about* the linkage.\n        *   Weighting (inverse probability of successful linkage). This is part of the regression process.\n        *   Descriptive statistics (Table 2). The rules say: \"never list [descriptive_quantitative] together with another quantitative method\". Since regressions are used, `descriptive_quantitative` is excluded.\n\n    *   `panel_fixed_effects`: Used for twins, siblings, and neighbors. (Main method).\n    *   `observational_regression`: Used for the unpaired OLS models.\n    *   `simulation`: Used for the Monte Carlo sensitivity analysis.\n\n    *   *Main Method:* The paper emphasizes the within-pair (fixed effects) approach to address causality.\n    *   *Panel Fixed Effects:* \"we use a standard fixed effects specification for within-pair estimation\"\n    *   *Observational Regression:* \"we can estimate 'unpaired' OLS models of age at death for our subsample of unrelated males\"\n    *   *Simulation:* \"we carried out a simple Monte Carlo-style simulation study.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `panel_fixed_effects`\n        2.  `observational_regression`\n        3.  `simulation`\n\n    *   *Wait, is the record linkage a method?* The authors use a probit regression to link records. But the *results* of the paper are the mortality estimates. The linkage is the *way* they got the data. Usually, in these classification tasks, data construction is not a \"method\" unless it's the focus.\n    *   *Is it `panel_fixed_effects`?* The rule says: \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins, siblings or family members\". Yes, this fits perfectly.\n    *   *Is it `observational_regression`?* Yes, the unpaired OLS models fit this.\n    *   *Is it `simulation`?* Yes, the Monte Carlo study is explicitly called a simulation.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Effects of Education on Mortality: Evidence from Linked U.S. Census and Administrative Mortality Data\").\n\n    *   *Data Source:* Linked U.S. Census (1920, 1940) and administrative mortality data (NUMIDENT, SSDMF).\n    *   *Sample Groups:* Male-male twins, non-twin siblings, unrelated neighbors, and unrelated non-neighbors.\n    *   *Analysis 1 (Unpaired Models):* \"we can estimate 'unpaired' OLS models of age at death... we include covariates for family socioeconomic origins, race, family structure and composition, nativity status, and geography.\" -> This is `observational_regression`.\n    *   *Analysis 2 (Within-pair/Fixed Effects Models):*\n        *   \"we use a standard fixed effects specification for within-pair estimation\"\n        *   \"In a within-twin-pair model, the unobserved components in Eq. (2) are 'controlled away' by modeling differences within pairs of twins\"\n        *   \"we can estimate within-neighborhood fixed effects models for our sample of unrelated pairs of males who lived in the same neighborhood.\"\n        *   \"we can estimate within-family fixed effects models for our sample of pairs of male-male non-twin siblings.\"\n        *   This is `panel_fixed_effects` (even though it's not a panel in the sense of observing the same person multiple times, the rules state: \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins, siblings or family members\").\n    *   *Analysis 3 (Interaction/Heterogeneity):* \"we fit an augmented version of our within-pair model that included an interaction between the respondent’s completed education... and a measure of their parents’ occupational standing\". This is still part of the regression analysis.\n    *   *Analysis 4 (Simulation):* \"To evaluate the risk that such bias poses for our analyses, we carried out a simple Monte Carlo-style simulation study.\" -> This is `simulation`.\n    *   *Other techniques mentioned:*\n        *   Record linkage using a probit regression/machine learning algorithm. Is this a \"method to produce results\"? The results of the paper are the effects of education on mortality, not the accuracy of the linkage. The linkage is a data preparation step. However, the prompt says \"Report every method the authors use to produce the key paper's results\". The linkage is essential, but usually, data cleaning/merging isn't listed as a research method unless the paper is *about* the linkage.\n        *   Weighting (inverse probability of successful linkage). This is part of the regression process.\n        *   Descriptive statistics (Table 2). The rules say: \"never list [descriptive_quantitative] together with another quantitative method\". Since regressions are used, `descriptive_quantitative` is excluded.\n\n    *   `panel_fixed_effects`: Used for twins, siblings, and neighbors. (Main method).\n    *   `observational_regression`: Used for the unpaired OLS models.\n    *   `simulation`: Used for the Monte Carlo sensitivity analysis.\n\n    *   *Main Method:* The paper emphasizes the within-pair (fixed effects) approach to address causality.\n    *   *Panel Fixed Effects:* \"we use a standard fixed effects specification for within-pair estimation\"\n    *   *Observational Regression:* \"we can estimate 'unpaired' OLS models of age at death for our subsample of unrelated males\"\n    *   *Simulation:* \"we carried out a simple Monte Carlo-style simulation study.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `panel_fixed_effects`\n        2.  `observational_regression`\n        3.  `simulation`\n\n    *   *Wait, is the record linkage a method?* The authors use a probit regression to link records. But the *results* of the paper are the mortality estimates. The linkage is the *way* they got the data. Usually, in these classification tasks, data construction is not a \"method\" unless it's the focus.\n    *   *Is it `panel_fixed_effects`?* The rule says: \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins, siblings or family members\". Yes, this fits perfectly.\n    *   *Is it `observational_regression`?* Yes, the unpaired OLS models fit this.\n    *   *Is it `simulation`?* Yes, the Monte Carlo study is explicitly called a simulation.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 23994,
+   "completion_tokens": 1226,
+   "total_tokens": 25220,
+   "cost": 0.00400886,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00400886,
+    "upstream_inference_prompt_cost": 0.00351846,
+    "upstream_inference_completions_cost": 0.0004904
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1016,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

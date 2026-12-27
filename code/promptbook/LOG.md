@@ -56,9 +56,13 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       are in round_2_v6_codes.csv
       The model's 3 clear mistakes appeared in only 1 or 2 of its 5 sets of answers, and the rules already cover them
 - [x] 12e. Wrote a draft of v6 (two additions) (2026-12-27)
-- [ ] 12f. Read, approve and freeze v6, and run it on the coded articles
-- [ ] 13. Round 3: 10 more
-- [ ] 14. Compare models on the 40 hand-coded articles and choose one
+- [x] 12f. Read, approved and froze v6 (2026-12-27)
+- [x] 13. Stopped after two rounds instead of three (2026-12-27): most remaining mistakes break rules that already exist,
+      so more rules were unlikely to help
+- [x] 14. Compared models on the 30 hand-coded articles, with v6, three runs each (2026-12-27)
+      Agreement on all methods: Gemma 22, 19 and 25 of 30 (majority of the three: 22), Luna 19, 18 and 17 (majority: 18)
+      The promptbook was written from Gemma's mistakes on these articles, which favors Gemma
+- [ ] 14b. Choose the model and the number of runs
 - [ ] 15. Freeze the final promptbook and model
 - [ ] 16. Hand-code the 60 held-out articles
 - [ ] 17. Run the final promptbook on the held-out articles once, and report the accuracy

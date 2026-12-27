@@ -142,6 +142,14 @@ def call(body, key, tries=5):
     raise RuntimeError(f"no answer after {tries} tries ({code})")
 
 
+def cost_of(data):
+    """Dollars for one answer. With a provider's own key linked to the OpenRouter account ("byok"), OpenRouter reports
+    0 and the provider bills the owner of that key, so the provider's price is counted too."""
+    usage = data.get("usage") or {}
+    linked = (usage.get("cost_details") or {}).get("upstream_inference_cost") if usage.get("is_byok") else 0
+    return (usage.get("cost") or 0) + (linked or 0)
+
+
 def chosen_keys(sample):
     with open(DATA / "coding_samples.csv", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -234,7 +242,7 @@ def main():
                   "sent_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                   "request": {k: v for k, v in body.items() if k != "messages"}, "response": data}
         with lock:
-            state["cost"] += (data.get("usage") or {}).get("cost") or 0
+            state["cost"] += cost_of(data)
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%f")
         path = folder / "invalid" / f"{key}.{stamp}.json" if wrong else folder / f"{key}.json"
         path.parent.mkdir(exist_ok=True)

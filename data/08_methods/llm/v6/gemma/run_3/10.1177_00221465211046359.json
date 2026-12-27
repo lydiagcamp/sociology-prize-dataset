@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00221465211046359",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "31e15bc6501d7717d0bf6f1d1d0c861e7c11ba5028dcbe88164cb94a4c284786",
+ "sent_at_utc": "2026-12-27T22:55:31+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798412100-BQH4Q8rN4E4A8nh8CLRz",
+  "object": "chat.completion",
+  "created": 1798412100,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Beliefs about Legality and Benefits for Mental Health\").\n\n    *   *Abstract:* Mentions \"structural equation models of longitudinal data\".\n    *   *Data section:*\n        *   Sample: Greater Toronto Area, longitudinal (Wave 1 in 1999, Wave 2 in 2008).\n        *   Method of collection: In-person survey questionnaires.\n    *   *Analysis section:*\n        *   \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n        *   \"we used a lagged dependent variable (LDV) approach.\"\n        *   \"Estimates for the SEM analysis were obtained through full-information maximum likelihood (FIML).\"\n        *   \"we conducted a binary logistic regression analysis predicting inclusion in the sample at Wave 2\" (This is for attrition analysis, but the rules say \"Report every method the authors use to produce the key paper's results... Do not report methods used only for robustness checks\"). Wait, attrition analysis is usually part of the data quality/validity check, but is it a \"result\" of the paper? The paper reports the results of this logistic regression in Appendix 3.\n        *   \"exploratory principal components factor analysis\" (Results \"not shown\" - Rule 1 says \"Do not report... results described as 'not shown'\").\n        *   \"Pairwise correlations\" (Descriptive).\n        *   \"ordinal logistic analyses predicting each legality belief\" (Reported in Appendix 4).\n    *   *Results section:*\n        *   Table 1: Descriptive statistics.\n        *   Table 2: Structural Equation Results (Regression coefficients).\n        *   Appendix 3: Binary Logistic Regression (Attrition).\n        *   Appendix 4: Ordinal Logistic Regression.\n\n    *   *Structural Equation Modeling (SEM):* This is a form of regression on non-experimental data. It fits under `observational_regression`.\n    *   *Lagged Dependent Variable (LDV):* This is a specific regression technique. It also fits under `observational_regression`.\n    *   *Binary Logistic Regression (Attrition):* This is a regression on non-experimental data. Fits under `observational_regression`.\n    *   *Ordinal Logistic Regression (Appendix 4):* This is a regression on non-experimental data. Fits under `observational_regression`.\n    *   *Principal Components Analysis (PCA):* This is `cluster_or_dimension_analysis`. However, the authors explicitly state \"Results from this analysis (not shown)\". Rule 1 says: \"Do not report... results described as 'not shown'\". So, exclude PCA.\n    *   *Correlations/Descriptives:* These are `descriptive_quantitative`. However, Rule 1 says \"never list it together with another quantitative method\". Since `observational_regression` is used, `descriptive_quantitative` must be omitted.\n\n    *   The main method is SEM (Structural Equation Modeling).\n    *   SEM is a type of `observational_regression`.\n    *   The paper uses longitudinal data with a lagged dependent variable, but it's not `panel_fixed_effects` (which requires fixed effects for units) or `difference_in_differences`. It's a standard regression approach to longitudinal data.\n\n    *   `observational_regression`: \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\" (Or \"Through structural equation models of longitudinal data, our findings suggest...\")\n\n    *   `only_theory`: 0 (The paper reports empirical results).\n    *   `methods`: `observational_regression`.\n\n    *   Wait, is SEM always `observational_regression`? Yes, according to the provided labels: \"any regression on non-experimental data that is not one of the designs below, including... structural equation...\".\n    *   Are there any other methods?\n        *   Logistic regression (binary and ordinal) is also `observational_regression`.\n        *   The data is longitudinal, but they didn't use fixed effects (they used a lagged dependent variable in an SEM).\n    *   Is there any qualitative work? No.\n    *   Is there any experiment? No.\n    *   Is there any network analysis? No.\n    *   Is there any text analysis? No.\n\n    *   Label: `observational_regression`\n    *   Quote: \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n\n    *   Rule 1: Report every method. SEM, Logistic Regression. Both are `observational_regression`.\n    *   Rule 3: Main method first. SEM is the main one.\n    *   Rule 4: List all. Since they all fall under one label, I only list the label once.\n    *   Rule 5: Use labels. `observational_regression` is correct.\n    *   Rule 6: `only_theory` = 0.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Beliefs about Legality and Benefits for Mental Health\").\n\n    *   *Abstract:* Mentions \"structural equation models of longitudinal data\".\n    *   *Data section:*\n        *   Sample: Greater Toronto Area, longitudinal (Wave 1 in 1999, Wave 2 in 2008).\n        *   Method of collection: In-person survey questionnaires.\n    *   *Analysis section:*\n        *   \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n        *   \"we used a lagged dependent variable (LDV) approach.\"\n        *   \"Estimates for the SEM analysis were obtained through full-information maximum likelihood (FIML).\"\n        *   \"we conducted a binary logistic regression analysis predicting inclusion in the sample at Wave 2\" (This is for attrition analysis, but the rules say \"Report every method the authors use to produce the key paper's results... Do not report methods used only for robustness checks\"). Wait, attrition analysis is usually part of the data quality/validity check, but is it a \"result\" of the paper? The paper reports the results of this logistic regression in Appendix 3.\n        *   \"exploratory principal components factor analysis\" (Results \"not shown\" - Rule 1 says \"Do not report... results described as 'not shown'\").\n        *   \"Pairwise correlations\" (Descriptive).\n        *   \"ordinal logistic analyses predicting each legality belief\" (Reported in Appendix 4).\n    *   *Results section:*\n        *   Table 1: Descriptive statistics.\n        *   Table 2: Structural Equation Results (Regression coefficients).\n        *   Appendix 3: Binary Logistic Regression (Attrition).\n        *   Appendix 4: Ordinal Logistic Regression.\n\n    *   *Structural Equation Modeling (SEM):* This is a form of regression on non-experimental data. It fits under `observational_regression`.\n    *   *Lagged Dependent Variable (LDV):* This is a specific regression technique. It also fits under `observational_regression`.\n    *   *Binary Logistic Regression (Attrition):* This is a regression on non-experimental data. Fits under `observational_regression`.\n    *   *Ordinal Logistic Regression (Appendix 4):* This is a regression on non-experimental data. Fits under `observational_regression`.\n    *   *Principal Components Analysis (PCA):* This is `cluster_or_dimension_analysis`. However, the authors explicitly state \"Results from this analysis (not shown)\". Rule 1 says: \"Do not report... results described as 'not shown'\". So, exclude PCA.\n    *   *Correlations/Descriptives:* These are `descriptive_quantitative`. However, Rule 1 says \"never list it together with another quantitative method\". Since `observational_regression` is used, `descriptive_quantitative` must be omitted.\n\n    *   The main method is SEM (Structural Equation Modeling).\n    *   SEM is a type of `observational_regression`.\n    *   The paper uses longitudinal data with a lagged dependent variable, but it's not `panel_fixed_effects` (which requires fixed effects for units) or `difference_in_differences`. It's a standard regression approach to longitudinal data.\n\n    *   `observational_regression`: \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\" (Or \"Through structural equation models of longitudinal data, our findings suggest...\")\n\n    *   `only_theory`: 0 (The paper reports empirical results).\n    *   `methods`: `observational_regression`.\n\n    *   Wait, is SEM always `observational_regression`? Yes, according to the provided labels: \"any regression on non-experimental data that is not one of the designs below, including... structural equation...\".\n    *   Are there any other methods?\n        *   Logistic regression (binary and ordinal) is also `observational_regression`.\n        *   The data is longitudinal, but they didn't use fixed effects (they used a lagged dependent variable in an SEM).\n    *   Is there any qualitative work? No.\n    *   Is there any experiment? No.\n    *   Is there any network analysis? No.\n    *   Is there any text analysis? No.\n\n    *   Label: `observational_regression`\n    *   Quote: \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"\n\n    *   Rule 1: Report every method. SEM, Logistic Regression. Both are `observational_regression`.\n    *   Rule 3: Main method first. SEM is the main one.\n    *   Rule 4: List all. Since they all fall under one label, I only list the label once.\n    *   Rule 5: Use labels. `observational_regression` is correct.\n    *   Rule 6: `only_theory` = 0.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Models were fit using structural equation modeling (SEM) with clustered robust standard errors.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18241,
+   "completion_tokens": 1224,
+   "total_tokens": 19465,
+   "cost": 0.00158991,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 18176,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00158991,
+    "upstream_inference_prompt_cost": 0.00110031,
+    "upstream_inference_completions_cost": 0.0004896
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1164,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}
