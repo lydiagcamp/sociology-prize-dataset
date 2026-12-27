@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_esr_jcaa007",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "4855cc679d1dc4acc703f6682d6905c7ecfda800446efaafa7a79519a8ad30a6",
+ "sent_at_utc": "2026-12-27T23:09:51+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798412971-ri4ggOu7ZgpSk5YmYyZ3",
+  "object": "chat.completion",
+  "created": 1798412971,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To answer these two questions, this study employs a logistic regression model at the district-day level.\"\n    },\n    {\n      \"label\": \"regression_discontinuity\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Finally, I run a series of separate country-level regression discontinuity models for each threatening event across varying bandwidths, where I calculate the immediate impact of each event on the daily rate of anti-refugee attacks in the country.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"‘Cologne Changed Everything’—The Effect of Threatening Events on the Frequency and Distribution of Intergroup Conflict in Germany\").\n\n    *   *Data Source:* The author uses a list of attacks against asylum seekers and housing (2014-2016) from the Amadeu Antonio Foundation and PRO ASYL. He updated this via web scraping.\n    *   *Analysis 1 (Main):* \"To answer these two questions, this study employs a logistic regression model at the district-day level.\" He mentions \"multi-level logistic regression\" in the abstract and notes.\n    *   *Analysis 2 (Comparison):* He compares the effect of the NYE event to terrorist attacks using the same multi-level logistic regression.\n    *   *Analysis 3 (Distribution):* He uses a logistic regression model with interaction terms (NYE dummy interacted with time trend, and interacted with a \"hostile\" district dummy).\n    *   *Analysis 4 (Additional):* \"Finally, I run a series of separate country-level regression discontinuity models for each threatening event across varying bandwidths...\"\n    *   *Analysis 5 (Descriptive):* Figure 1 shows the number of attacks before and after the event. However, the rules say \"never list [descriptive_quantitative] together with another quantitative method.\" Since regression is used, `descriptive_quantitative` is excluded.\n\n    *   *Multi-level logistic regression:* This is a regression on non-experimental data. It fits `observational_regression`.\n    *   *Regression Discontinuity:* The author explicitly states: \"I run a series of separate country-level regression discontinuity models for each threatening event across varying bandwidths\". This fits `regression_discontinuity`.\n    *   *Panel Fixed Effects?* The author mentions \"district-level random intercepts\" (multi-level model). He also mentions in Note 21 that he repeated the analysis using \"district fixed effects\" as a *robustness check*. The rules say: \"Do not report methods used only for robustness checks\". So, `panel_fixed_effects` is excluded.\n    *   *Difference-in-Differences?* The author compares changes over time between groups (hostile vs. non-hostile) using interaction terms in a regression. While this looks like a DiD logic, the specific label `difference_in_differences` usually refers to a specific design. However, the author describes it as a logistic regression with interaction terms. Let's check if it's a formal DiD. He uses a dummy for the event and interacts it with a group dummy. This is essentially a DiD approach. But he calls it a \"logistic regression model\". Let's see if `observational_regression` covers it. Yes. Does it fit `difference_in_differences`? \"compares changes over time between treated and untreated groups\". The \"treated\" group here is the \"hostile\" vs \"non-hostile\" districts relative to the event. However, the primary method is the multi-level logistic regression.\n    *   *Wait, let's re-read the RD part:* \"I run a series of separate country-level regression discontinuity models... Results in Supplementary Table SA4 confirm the findings above\". This is a result reported in the paper (even if in a supplement), so it counts.\n\n    *   Main method: `observational_regression` (Multi-level logistic regression).\n    *   Secondary method: `regression_discontinuity`.\n\n    *   `observational_regression`: \"To answer these two questions, this study employs a logistic regression model at the district-day level.\" or \"Results of the multi-level logistic regression reveal that, net of structural determinants, contagion dynamics, and seasonal fluctuations, violence increased most following the New Year’s Eve sexual assaults.\"\n    *   `regression_discontinuity`: \"Finally, I run a series of separate country-level regression discontinuity models for each threatening event across varying bandwidths, where I calculate the immediate impact of each event on the daily rate of anti-refugee attacks in the country.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `regression_discontinuity`\n\n    *   Did I include robustness checks? No (excluded district fixed effects).\n    *   Did I include descriptive quantitative? No (excluded because regression is present).\n    *   Did I include other papers' methods? No.\n    *   Is the main method first? Yes.\n    *   Are the labels correct? Yes.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"‘Cologne Changed Everything’—The Effect of Threatening Events on the Frequency and Distribution of Intergroup Conflict in Germany\").\n\n    *   *Data Source:* The author uses a list of attacks against asylum seekers and housing (2014-2016) from the Amadeu Antonio Foundation and PRO ASYL. He updated this via web scraping.\n    *   *Analysis 1 (Main):* \"To answer these two questions, this study employs a logistic regression model at the district-day level.\" He mentions \"multi-level logistic regression\" in the abstract and notes.\n    *   *Analysis 2 (Comparison):* He compares the effect of the NYE event to terrorist attacks using the same multi-level logistic regression.\n    *   *Analysis 3 (Distribution):* He uses a logistic regression model with interaction terms (NYE dummy interacted with time trend, and interacted with a \"hostile\" district dummy).\n    *   *Analysis 4 (Additional):* \"Finally, I run a series of separate country-level regression discontinuity models for each threatening event across varying bandwidths...\"\n    *   *Analysis 5 (Descriptive):* Figure 1 shows the number of attacks before and after the event. However, the rules say \"never list [descriptive_quantitative] together with another quantitative method.\" Since regression is used, `descriptive_quantitative` is excluded.\n\n    *   *Multi-level logistic regression:* This is a regression on non-experimental data. It fits `observational_regression`.\n    *   *Regression Discontinuity:* The author explicitly states: \"I run a series of separate country-level regression discontinuity models for each threatening event across varying bandwidths\". This fits `regression_discontinuity`.\n    *   *Panel Fixed Effects?* The author mentions \"district-level random intercepts\" (multi-level model). He also mentions in Note 21 that he repeated the analysis using \"district fixed effects\" as a *robustness check*. The rules say: \"Do not report methods used only for robustness checks\". So, `panel_fixed_effects` is excluded.\n    *   *Difference-in-Differences?* The author compares changes over time between groups (hostile vs. non-hostile) using interaction terms in a regression. While this looks like a DiD logic, the specific label `difference_in_differences` usually refers to a specific design. However, the author describes it as a logistic regression with interaction terms. Let's check if it's a formal DiD. He uses a dummy for the event and interacts it with a group dummy. This is essentially a DiD approach. But he calls it a \"logistic regression model\". Let's see if `observational_regression` covers it. Yes. Does it fit `difference_in_differences`? \"compares changes over time between treated and untreated groups\". The \"treated\" group here is the \"hostile\" vs \"non-hostile\" districts relative to the event. However, the primary method is the multi-level logistic regression.\n    *   *Wait, let's re-read the RD part:* \"I run a series of separate country-level regression discontinuity models... Results in Supplementary Table SA4 confirm the findings above\". This is a result reported in the paper (even if in a supplement), so it counts.\n\n    *   Main method: `observational_regression` (Multi-level logistic regression).\n    *   Secondary method: `regression_discontinuity`.\n\n    *   `observational_regression`: \"To answer these two questions, this study employs a logistic regression model at the district-day level.\" or \"Results of the multi-level logistic regression reveal that, net of structural determinants, contagion dynamics, and seasonal fluctuations, violence increased most following the New Year’s Eve sexual assaults.\"\n    *   `regression_discontinuity`: \"Finally, I run a series of separate country-level regression discontinuity models for each threatening event across varying bandwidths, where I calculate the immediate impact of each event on the daily rate of anti-refugee attacks in the country.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `regression_discontinuity`\n\n    *   Did I include robustness checks? No (excluded district fixed effects).\n    *   Did I include descriptive quantitative? No (excluded because regression is present).\n    *   Did I include other papers' methods? No.\n    *   Is the main method first? Yes.\n    *   Are the labels correct? Yes.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17382,
+   "completion_tokens": 1182,
+   "total_tokens": 18564,
+   "cost": 0.00299946,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00299946,
+    "upstream_inference_prompt_cost": 0.00252666,
+    "upstream_inference_completions_cost": 0.0004728
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1006,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

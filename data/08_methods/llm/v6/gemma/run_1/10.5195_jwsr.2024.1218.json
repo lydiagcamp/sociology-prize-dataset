@@ -1,0 +1,156 @@
+{
+ "key": "10.5195_jwsr.2024.1218",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "def8a1fd69e670bb6497775b16e533018ed276871ddd890e991fd85b7be86bcd",
+ "sent_at_utc": "2026-12-27T23:21:21+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413661-fHlNDXKv1qUOTRUKzU4Y",
+  "object": "chat.completion",
+  "created": 1798413661,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"This paper uses a multilevel model (MLM) with random slopes and unstructured covariance using World Bank Development Indicators and data aggregated by Our World in Data from 1960\\u2013 2021\"}], \"only_theory\": 0, \"note\": \"The author mentions running fixed-effects panel regressions, but describes them as a check to ensure findings were substantively the same as the MLM, so they are treated as robustness checks.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Where are Fossil Fuels Displaced by Alternatives? World-Systems and Energy Transitions\").\n\n    *   *Abstract:* Mentions \"multilevel modeling techniques\", \"World Bank data\", \"data aggregated by Our World in Data for 146 nations from 1960–2021\".\n    *   *Introduction/Theory:* Discusses world-systems position, ecological modernization, treadmill of production.\n    *   *Data and Methods section:*\n        *   \"This paper uses a two-level multilevel model (MLM) with random slopes...\"\n        *   \"The models presented in the Results section were also run using fixed-effects panel regression with robust standard errors, and the findings were substantively the same.\" (Wait, the rules say: \"Do not report methods used only for robustness checks\". Is this a robustness check? The author says \"The models presented in the Results section were also run using... and the findings were substantively the same.\" This sounds like a robustness check to justify the use of MLM).\n        *   \"STATA was used for analysis using the command mixed.\"\n        *   \"Data for this project was retrieved through the World Bank Development Indicators and data aggregated by Our World in Data for 1960–2021.\"\n        *   Dependent variable: fossil fuel-generated electricity in megawatts per capita.\n        *   Independent variable: non-fossil fuel generation of electricity in megawatts per capita.\n        *   Controls: GDP per capita, urbanization, age dependency ratio.\n        *   World-systems position (Core, Semiperiphery, Periphery) is used as a level 2 variable and in cross-level interactions.\n    *   *Results section:*\n        *   Model 1: Overall displacement (MLM).\n        *   Model 2: Adds world-systems position (MLM).\n        *   Model 3: Adds cross-level interaction (MLM).\n        *   Supplementary analysis: Interaction with decade (MLM).\n    *   *Other mentions:*\n        *   \"Table 1: Descriptive Statistics by World-Systems Position\" (Means, SDs).\n        *   \"Figure 3 illustrates the distribution of predicted displacement coefficient...\"\n        *   \"Figure 4 presents the estimated displacement coefficient... with 95 percent confidence intervals.\"\n\n    *   *Multilevel Modeling (MLM):* This is a form of regression on non-experimental data. According to the labels:\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\".\n    *   *Fixed-effects panel regression:* The author mentions running these, but explicitly says they were used to show findings were \"substantively the same\" as the MLM. This fits the definition of a robustness check.\n    *   *Descriptive Statistics:* Table 1 provides means and standard deviations. However, the rules say: \"never list [descriptive_quantitative] together with another quantitative method\". Since `observational_regression` is the main method, `descriptive_quantitative` should not be listed.\n    *   *World-Systems Position:* This is a classification used as a variable. The author cites Clark (2012) for the classification. The author does not perform the network analysis themselves; they use the resulting labels. Therefore, `network_analysis` is not a method of *this* paper.\n\n    *   Main method: `observational_regression` (specifically Multilevel Modeling).\n    *   Quote: \"This paper uses a multilevel model (MLM) with random slopes and unstructured covariance using World Bank Development Indicators and data aggregated by Our World in Data from 1960– 2021\" or \"I use multilevel modeling (MLM) techniques to tease out the variation in national-level displacement of fossil fuels\".\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`: `observational_regression`.\n\n    *   Did I include robustness checks? No (excluded the fixed-effects panel regression).\n    *   Did I include cited methods? No (excluded Clark's network analysis).\n    *   Did I include descriptive stats with regression? No.\n    *   Is the label correct? Yes, `observational_regression` covers multilevel models.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Where are Fossil Fuels Displaced by Alternatives? World-Systems and Energy Transitions\").\n\n    *   *Abstract:* Mentions \"multilevel modeling techniques\", \"World Bank data\", \"data aggregated by Our World in Data for 146 nations from 1960–2021\".\n    *   *Introduction/Theory:* Discusses world-systems position, ecological modernization, treadmill of production.\n    *   *Data and Methods section:*\n        *   \"This paper uses a two-level multilevel model (MLM) with random slopes...\"\n        *   \"The models presented in the Results section were also run using fixed-effects panel regression with robust standard errors, and the findings were substantively the same.\" (Wait, the rules say: \"Do not report methods used only for robustness checks\". Is this a robustness check? The author says \"The models presented in the Results section were also run using... and the findings were substantively the same.\" This sounds like a robustness check to justify the use of MLM).\n        *   \"STATA was used for analysis using the command mixed.\"\n        *   \"Data for this project was retrieved through the World Bank Development Indicators and data aggregated by Our World in Data for 1960–2021.\"\n        *   Dependent variable: fossil fuel-generated electricity in megawatts per capita.\n        *   Independent variable: non-fossil fuel generation of electricity in megawatts per capita.\n        *   Controls: GDP per capita, urbanization, age dependency ratio.\n        *   World-systems position (Core, Semiperiphery, Periphery) is used as a level 2 variable and in cross-level interactions.\n    *   *Results section:*\n        *   Model 1: Overall displacement (MLM).\n        *   Model 2: Adds world-systems position (MLM).\n        *   Model 3: Adds cross-level interaction (MLM).\n        *   Supplementary analysis: Interaction with decade (MLM).\n    *   *Other mentions:*\n        *   \"Table 1: Descriptive Statistics by World-Systems Position\" (Means, SDs).\n        *   \"Figure 3 illustrates the distribution of predicted displacement coefficient...\"\n        *   \"Figure 4 presents the estimated displacement coefficient... with 95 percent confidence intervals.\"\n\n    *   *Multilevel Modeling (MLM):* This is a form of regression on non-experimental data. According to the labels:\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\".\n    *   *Fixed-effects panel regression:* The author mentions running these, but explicitly says they were used to show findings were \"substantively the same\" as the MLM. This fits the definition of a robustness check.\n    *   *Descriptive Statistics:* Table 1 provides means and standard deviations. However, the rules say: \"never list [descriptive_quantitative] together with another quantitative method\". Since `observational_regression` is the main method, `descriptive_quantitative` should not be listed.\n    *   *World-Systems Position:* This is a classification used as a variable. The author cites Clark (2012) for the classification. The author does not perform the network analysis themselves; they use the resulting labels. Therefore, `network_analysis` is not a method of *this* paper.\n\n    *   Main method: `observational_regression` (specifically Multilevel Modeling).\n    *   Quote: \"This paper uses a multilevel model (MLM) with random slopes and unstructured covariance using World Bank Development Indicators and data aggregated by Our World in Data from 1960– 2021\" or \"I use multilevel modeling (MLM) techniques to tease out the variation in national-level displacement of fossil fuels\".\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`: `observational_regression`.\n\n    *   Did I include robustness checks? No (excluded the fixed-effects panel regression).\n    *   Did I include cited methods? No (excluded Clark's network analysis).\n    *   Did I include descriptive stats with regression? No.\n    *   Is the label correct? Yes, `observational_regression` covers multilevel models.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17953,
+   "completion_tokens": 1074,
+   "total_tokens": 19027,
+   "cost": 0.00304191,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00304191,
+    "upstream_inference_prompt_cost": 0.00261231,
+    "upstream_inference_completions_cost": 0.0004296
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 946,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

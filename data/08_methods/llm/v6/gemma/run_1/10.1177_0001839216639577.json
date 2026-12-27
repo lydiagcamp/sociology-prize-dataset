@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0001839216639577",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "518aa8b0a0c3e8875841d51bfd4664addc18048a833b5475ddbdcca31ea27ac5",
+ "sent_at_utc": "2026-12-27T23:14:13+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413191-PM2z5gpWOu1HiW9nHOil",
+  "object": "chat.completion",
+  "created": 1798413191,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Using interviews, a laboratory experiment, and a re\\u00e9sume\\u00e9 audit study, we examine racial minorities\\u2019 attempts to avoid anticipated discrimination in labor markets by concealing or downplaying racial cues in job applications, a practice known as \\u201cre\\u00e9sume\\u00e9 whitening.\\u201d\"}, {\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In the first phase of our investigation, we explored re\\u00e9sume\\u00e9 whitening through interviews, focusing on black and Asian university students who were actively searching for jobs or internships.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Whitened Résumés: Race and Self-Presentation in the Labor Market\").\n\n    *   *Abstract:* Mentions \"interviews, a laboratory experiment, and a résumé audit study.\"\n    *   *Study 1 (Interviews):*\n        *   \"conducted 59 in-depth interviews with 29 black and 30 Asian university students.\"\n        *   \"semi-structured protocol and was tape-recorded and transcribed verbatim.\"\n        *   \"inductively developing a list of first-order codes... organized our first-order codes into second-order conceptual categories.\"\n        *   Method: `qualitative_interviews`.\n    *   *Study 2 (Laboratory Experiment):*\n        *   \"conducted this study in the controlled setting of a laboratory.\"\n        *   \"Participants were randomly assigned to one of two conditions.\" (Treatment: pro-diversity statement/image; Control: generic).\n        *   Measured \"proportion of participants who excluded racial minority indicators.\"\n        *   Statistical test: \"z = 2.11, p < .05, two-tailed test of proportions.\"\n        *   Method: `experiment`.\n    *   *Study 3 (Résumé Audit Study):*\n        *   \"conducted a randomized résumé audit study... This field experimental method... involves sending applications from fictitious but realistic job seekers.\"\n        *   \"2 x 4 (race x degree of whitening) between-subjects factorial design.\"\n        *   \"randomly assigned vacancies within each of these blocks to one of the eight experimental conditions.\"\n        *   Analysis: \"linear probability models in table 5... linear probability models in table 6 indicate that our main results... were robust to location, job type, and industry fixed effects.\"\n        *   Method: `experiment` (audit studies are field experiments).\n        *   Method: `observational_regression`? Wait, the linear probability models are regressions on experimental data. The rules say \"any regression on non-experimental data that is not one of the designs below\". Since this is experimental data, it falls under `experiment`. However, the rules also say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". But `observational_regression` is specifically for *non-experimental* data.\n        *   Let's re-read the `experiment` label: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n        *   Let's re-read `observational_regression`: \"any regression on non-experimental data\".\n        *   The audit study is a field experiment. The linear probability models are regressions on that experimental data. Therefore, it's an `experiment`.\n\n    *   `qualitative_interviews`: Yes (Study 1).\n    *   `experiment`: Yes (Study 2 - lab, Study 3 - audit/field).\n    *   `observational_regression`: No (the regressions are on experimental data).\n    *   `panel_fixed_effects`: No.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `descriptive_quantitative`: No (they use regressions/z-tests, so `descriptive_quantitative` is excluded per rule \"never list it together with another quantitative method\").\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No (they analyzed their own interview transcripts, which is part of `qualitative_interviews`, not `document_or_content_analysis` per rule \"not the coding of their own interviews or field notes\").\n\n    *   Main method: The paper uses a multi-method approach. The abstract lists interviews, lab experiment, and audit study. The audit study (Study 3) seems to be the \"capstone\" providing the labor market consequences, but the interviews (Study 1) provided the foundation. Usually, the most \"rigorous\" or \"final\" result is the main one, or the one that takes up the most space. The audit study is quite extensive. However, the authors present them as complementary. I will list `experiment` first as it covers both the lab and field studies and provides the causal results.\n\n    *   *Experiment:* \"Using interviews, a laboratory experiment, and a résumé audit study, we examine racial minorities’ attempts to avoid anticipated discrimination in labor markets...\" or \"We conduct a lab study to examine how racial minority job seekers change their re´sume´s in response to different job postings.\" or \"we conducted a randomized re´sume´ audit study\".\n    *   *Qualitative Interviews:* \"In the first phase of our investigation, we explored re´sume´ whitening through interviews, focusing on black and Asian university students who were actively searching for jobs or internships.\"\n\n    *   `methods`:\n        1.  `label`: \"experiment\", `quote`: \"Using interviews, a laboratory experiment, and a résumé audit study, we examine racial minorities’ attempts to avoid anticipated discrimination in labor markets by concealing or downplaying racial cues in job applications, a practice known as ‘‘re´sume´ whitening.’’\"\n        2.  `label`: \"qualitative_interviews\", `quote`: \"In the first phase of our investigation, we explored re´sume´ whitening through interviews, focusing on black and Asian university students who were actively searching for jobs or internships.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\".\n\n    *   Did I miss any?\n        *   Study 1: Interviews -> `qualitative_interviews`.\n        *   Study 2: Lab experiment -> `experiment`.\n        *   Study 3: Audit study (field experiment) -> `experiment`.\n        *   Regressions in Study 3: Linear probability models on experimental data -> still `experiment`.\n    *   Are there any other methods?\n        *   They mention \"inductively developing a list of first-order codes\" for interviews. This is part of the interview analysis.\n        *   They mention \"linear probability models\" and \"fixed effects\" (location, job type, industry). Fixed effects in a regression on *experimental* data are still part of the experimental analysis, not `panel_fixed_effects` (which requires units observed repeatedly over time).\n    *   Check `descriptive_quantitative`: They report percentages and z-tests. But they also report regressions (linear probability models). Rule: \"never list it together with another quantitative method\". So `descriptive_quantitative` is out.\n\n    *   `experiment` (covers lab and audit).\n    *   `qualitative_interviews`.\n\n    *   Wait, the prompt says \"List the main method first when one is clearly the main one.\" The paper is presented as a multi-method study. The audit study is the most substantial in terms of data (1,600 applications) and analysis (regressions). I'll put `experiment` first.\n\n    *   Wait, let me double check the `observational_regression` definition: \"any regression on non-experimental data\". The audit study is a \"randomized résumé audit study\", which is a field experiment. So the regressions are on experimental data.\n\n    *   One more check on `document_or_content_analysis`: \"the researchers themselves read and interpret documents... not the coding of their own interviews or field notes\". They coded interview transcripts. So that's not it.\n\n    *   Final check on `only_theory`: 0.\n\n    *   JSON structure:\n        ```json\n        {\n          \"methods\": [\n            {\n              \"label\": \"experiment\",\n              \"other_name\": \"\",\n              \"other_kind\": \"\",\n              \"quote\": \"Using interviews, a laboratory experiment, and a résumé audit study, we examine racial minorities’ attempts to avoid anticipated discrimination in labor markets by concealing or downplaying racial cues in job applications, a practice known as ‘‘re´sume´ whitening.’’\"\n            },\n            {\n              \"label\": \"qualitative_interviews\",\n              \"other_name\": \"\",\n              \"other_kind\": \"\",\n              \"quote\": \"In the first phase of our investigation, we explored re´sume´ whitening through interviews, focusing on black and Asian university students who were actively searching for jobs or internships.\"\n            }\n          ],\n          \"only_theory\": 0,\n          \"note\": \"\"\n        }\n        ```",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Whitened Résumés: Race and Self-Presentation in the Labor Market\").\n\n    *   *Abstract:* Mentions \"interviews, a laboratory experiment, and a résumé audit study.\"\n    *   *Study 1 (Interviews):*\n        *   \"conducted 59 in-depth interviews with 29 black and 30 Asian university students.\"\n        *   \"semi-structured protocol and was tape-recorded and transcribed verbatim.\"\n        *   \"inductively developing a list of first-order codes... organized our first-order codes into second-order conceptual categories.\"\n        *   Method: `qualitative_interviews`.\n    *   *Study 2 (Laboratory Experiment):*\n        *   \"conducted this study in the controlled setting of a laboratory.\"\n        *   \"Participants were randomly assigned to one of two conditions.\" (Treatment: pro-diversity statement/image; Control: generic).\n        *   Measured \"proportion of participants who excluded racial minority indicators.\"\n        *   Statistical test: \"z = 2.11, p < .05, two-tailed test of proportions.\"\n        *   Method: `experiment`.\n    *   *Study 3 (Résumé Audit Study):*\n        *   \"conducted a randomized résumé audit study... This field experimental method... involves sending applications from fictitious but realistic job seekers.\"\n        *   \"2 x 4 (race x degree of whitening) between-subjects factorial design.\"\n        *   \"randomly assigned vacancies within each of these blocks to one of the eight experimental conditions.\"\n        *   Analysis: \"linear probability models in table 5... linear probability models in table 6 indicate that our main results... were robust to location, job type, and industry fixed effects.\"\n        *   Method: `experiment` (audit studies are field experiments).\n        *   Method: `observational_regression`? Wait, the linear probability models are regressions on experimental data. The rules say \"any regression on non-experimental data that is not one of the designs below\". Since this is experimental data, it falls under `experiment`. However, the rules also say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". But `observational_regression` is specifically for *non-experimental* data.\n        *   Let's re-read the `experiment` label: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n        *   Let's re-read `observational_regression`: \"any regression on non-experimental data\".\n        *   The audit study is a field experiment. The linear probability models are regressions on that experimental data. Therefore, it's an `experiment`.\n\n    *   `qualitative_interviews`: Yes (Study 1).\n    *   `experiment`: Yes (Study 2 - lab, Study 3 - audit/field).\n    *   `observational_regression`: No (the regressions are on experimental data).\n    *   `panel_fixed_effects`: No.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `descriptive_quantitative`: No (they use regressions/z-tests, so `descriptive_quantitative` is excluded per rule \"never list it together with another quantitative method\").\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No (they analyzed their own interview transcripts, which is part of `qualitative_interviews`, not `document_or_content_analysis` per rule \"not the coding of their own interviews or field notes\").\n\n    *   Main method: The paper uses a multi-method approach. The abstract lists interviews, lab experiment, and audit study. The audit study (Study 3) seems to be the \"capstone\" providing the labor market consequences, but the interviews (Study 1) provided the foundation. Usually, the most \"rigorous\" or \"final\" result is the main one, or the one that takes up the most space. The audit study is quite extensive. However, the authors present them as complementary. I will list `experiment` first as it covers both the lab and field studies and provides the causal results.\n\n    *   *Experiment:* \"Using interviews, a laboratory experiment, and a résumé audit study, we examine racial minorities’ attempts to avoid anticipated discrimination in labor markets...\" or \"We conduct a lab study to examine how racial minority job seekers change their re´sume´s in response to different job postings.\" or \"we conducted a randomized re´sume´ audit study\".\n    *   *Qualitative Interviews:* \"In the first phase of our investigation, we explored re´sume´ whitening through interviews, focusing on black and Asian university students who were actively searching for jobs or internships.\"\n\n    *   `methods`:\n        1.  `label`: \"experiment\", `quote`: \"Using interviews, a laboratory experiment, and a résumé audit study, we examine racial minorities’ attempts to avoid anticipated discrimination in labor markets by concealing or downplaying racial cues in job applications, a practice known as ‘‘re´sume´ whitening.’’\"\n        2.  `label`: \"qualitative_interviews\", `quote`: \"In the first phase of our investigation, we explored re´sume´ whitening through interviews, focusing on black and Asian university students who were actively searching for jobs or internships.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\".\n\n    *   Did I miss any?\n        *   Study 1: Interviews -> `qualitative_interviews`.\n        *   Study 2: Lab experiment -> `experiment`.\n        *   Study 3: Audit study (field experiment) -> `experiment`.\n        *   Regressions in Study 3: Linear probability models on experimental data -> still `experiment`.\n    *   Are there any other methods?\n        *   They mention \"inductively developing a list of first-order codes\" for interviews. This is part of the interview analysis.\n        *   They mention \"linear probability models\" and \"fixed effects\" (location, job type, industry). Fixed effects in a regression on *experimental* data are still part of the experimental analysis, not `panel_fixed_effects` (which requires units observed repeatedly over time).\n    *   Check `descriptive_quantitative`: They report percentages and z-tests. But they also report regressions (linear probability models). Rule: \"never list it together with another quantitative method\". So `descriptive_quantitative` is out.\n\n    *   `experiment` (covers lab and audit).\n    *   `qualitative_interviews`.\n\n    *   Wait, the prompt says \"List the main method first when one is clearly the main one.\" The paper is presented as a multi-method study. The audit study is the most substantial in terms of data (1,600 applications) and analysis (regressions). I'll put `experiment` first.\n\n    *   Wait, let me double check the `observational_regression` definition: \"any regression on non-experimental data\". The audit study is a \"randomized résumé audit study\", which is a field experiment. So the regressions are on experimental data.\n\n    *   One more check on `document_or_content_analysis`: \"the researchers themselves read and interpret documents... not the coding of their own interviews or field notes\". They coded interview transcripts. So that's not it.\n\n    *   Final check on `only_theory`: 0.\n\n    *   JSON structure:\n        ```json\n        {\n          \"methods\": [\n            {\n              \"label\": \"experiment\",\n              \"other_name\": \"\",\n              \"other_kind\": \"\",\n              \"quote\": \"Using interviews, a laboratory experiment, and a résumé audit study, we examine racial minorities’ attempts to avoid anticipated discrimination in labor markets by concealing or downplaying racial cues in job applications, a practice known as ‘‘re´sume´ whitening.’’\"\n            },\n            {\n              \"label\": \"qualitative_interviews\",\n              \"other_name\": \"\",\n              \"other_kind\": \"\",\n              \"quote\": \"In the first phase of our investigation, we explored re´sume´ whitening through interviews, focusing on black and Asian university students who were actively searching for jobs or internships.\"\n            }\n          ],\n          \"only_theory\": 0,\n          \"note\": \"\"\n        }\n        ```",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 24496,
+   "completion_tokens": 2124,
+   "total_tokens": 26620,
+   "cost": 0.00444336,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00444336,
+    "upstream_inference_prompt_cost": 0.00359376,
+    "upstream_inference_completions_cost": 0.0008496
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1924,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

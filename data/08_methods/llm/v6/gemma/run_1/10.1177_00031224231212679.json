@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00031224231212679",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "e19d85158dc36760b064722d8997107bc8f1a5bbd9dbce83cf90ebb702f608d8",
+ "sent_at_utc": "2026-12-27T23:16:43+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413362-NDIDjlqzulfcII2wbYTk",
+  "object": "chat.completion",
+  "created": 1798413362,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"network_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Using valued temporal exponential-family random graph models, we model the network of intercounty migration flows from 2011 to 2015.\"}, {\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We probe this mechanism using an in silico \\u201cknockout experiment,\\u201d which suggests that in a counterfactual world without segmented immobility (but holding all other factors constant), we would expect to have seen approximately 4.6 million (27%) more intercounty migrants in the United States each year.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Rooted America: Immobility and Segregation of the Intercounty Migration Network\").\n\n    *   *Abstract:* Mentions \"valued temporal exponential-family random graph models\" (VTERGMs) to model intercounty migration flows (2011-2015). Mentions \"knockout experiments\" to probe the model.\n    *   *Theory Section:* Discusses theoretical frameworks (MST, homophily, etc.).\n    *   *Data and Methods Section:*\n        *   \"We use the valued temporal exponential-family random graph models (valued TERGMs) to study the intercounty migration-flow network...\"\n        *   \"Knockout Experiments\": \"we perform in silico 'knockout experiments' to show the impact of modelled social mechanisms... The counterfactual scenario was simulated by the Markov chain Monte Carlo (MCMC) algorithm...\"\n        *   \"Data\": Uses American Community Survey (ACS) data for migration flows, 2010 Census, etc.\n    *   *Results Section:*\n        *   \"Bivariate Analyses\": \"we first perform bivariate analyses between intercounty migration and political division... The lines are fitted bivariate linear regression lines.\" (Wait, are these results or just descriptive? The text says \"The lines are fitted bivariate linear regression lines\" in Figure 4C. However, the main results come from the VTERGMs).\n        *   \"Segmented Immobility\": Reports results from VTERGMs (Table 1).\n        *   \"Knockout Experiments\": Reports results in Table 2.\n        *   \"Model-Adequacy Checks\": \"we simulate networks based on Model 2... using MCMC algorithms.\"\n\n    *   *VTERGMs (Valued Temporal Exponential-family Random Graph Models):* This is a network analysis method. It models ties (migration flows) between actors (counties).\n        *   Label: `network_analysis`.\n    *   *Knockout Experiments / Simulation:* The authors explicitly call these \"in silico 'knockout experiments'\" and use \"MCMC algorithm\" to simulate counterfactual scenarios.\n        *   Label: `simulation`.\n    *   *Bivariate Analyses (Figure 4):* The authors use scatterplots and \"fitted bivariate linear regression lines.\" However, the rules say: \"never list [descriptive_quantitative] together with another quantitative method.\" Since `network_analysis` and `simulation` are present, `descriptive_quantitative` is excluded.\n    *   *Observational Regression?* The VTERGM is a type of regression on network data. Does it fit `observational_regression`? The rules for `network_analysis` say \"measures or models ties between actors as a network.\" VTERGM fits this perfectly. The rules for `observational_regression` say \"any regression on non-experimental data that is not one of the designs below.\" Since `network_analysis` is a specific label and the model is specifically a network model, `network_analysis` is the most accurate.\n\n    *   Main method: `network_analysis` (VTERGMs).\n    *   Secondary method: `simulation` (Knockout experiments).\n\n    *   `network_analysis`: \"Using valued temporal exponential-family random graph models, we model the network of intercounty migration flows from 2011 to 2015.\"\n    *   `simulation`: \"We probe this mechanism using an in silico “knockout experiment,” which suggests that in a counterfactual world without segmented immobility (but holding all other factors constant), we would expect to have seen approximately 4.6 million (27%) more intercounty migrants in the United States each year.\"\n\n    *   `only_theory`: 0 (The paper reports empirical results from data).\n    *   `methods`:\n        1.  `network_analysis`\n        2.  `simulation`\n\n    *   Rule 1: Report every method. (VTERGM and Simulation are the core).\n    *   Rule 3: Main method first. (Network analysis is the primary tool).\n    *   Rule 4: List all related methods. (Network analysis and simulation are distinct enough).\n    *   Rule 5: Use labels. (`network_analysis`, `simulation`).\n    *   Rule 6: `only_theory` = 0.\n\n    *   Is VTERGM `observational_regression`? It's a regression-like model, but it's specifically for networks. The label `network_analysis` is provided for exactly this purpose.\n    *   Is the \"knockout experiment\" an `experiment`? No, the authors explicitly say it is \"in silico\" and a \"model-based thought experiment\" using simulation.\n\n    *   `methods`:\n        *   `label`: \"network_analysis\", `quote`: \"Using valued temporal exponential-family random graph models, we model the network of intercounty migration flows from 2011 to 2015.\"\n        *   `label`: \"simulation\", `quote`: \"We probe this mechanism using an in silico “knockout experiment,” which suggests that in a counterfactual world without segmented immobility (but holding all other factors constant), we would expect to have seen approximately 4.6 million (27%) more intercounty migrants in the United States each year.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\".",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Rooted America: Immobility and Segregation of the Intercounty Migration Network\").\n\n    *   *Abstract:* Mentions \"valued temporal exponential-family random graph models\" (VTERGMs) to model intercounty migration flows (2011-2015). Mentions \"knockout experiments\" to probe the model.\n    *   *Theory Section:* Discusses theoretical frameworks (MST, homophily, etc.).\n    *   *Data and Methods Section:*\n        *   \"We use the valued temporal exponential-family random graph models (valued TERGMs) to study the intercounty migration-flow network...\"\n        *   \"Knockout Experiments\": \"we perform in silico 'knockout experiments' to show the impact of modelled social mechanisms... The counterfactual scenario was simulated by the Markov chain Monte Carlo (MCMC) algorithm...\"\n        *   \"Data\": Uses American Community Survey (ACS) data for migration flows, 2010 Census, etc.\n    *   *Results Section:*\n        *   \"Bivariate Analyses\": \"we first perform bivariate analyses between intercounty migration and political division... The lines are fitted bivariate linear regression lines.\" (Wait, are these results or just descriptive? The text says \"The lines are fitted bivariate linear regression lines\" in Figure 4C. However, the main results come from the VTERGMs).\n        *   \"Segmented Immobility\": Reports results from VTERGMs (Table 1).\n        *   \"Knockout Experiments\": Reports results in Table 2.\n        *   \"Model-Adequacy Checks\": \"we simulate networks based on Model 2... using MCMC algorithms.\"\n\n    *   *VTERGMs (Valued Temporal Exponential-family Random Graph Models):* This is a network analysis method. It models ties (migration flows) between actors (counties).\n        *   Label: `network_analysis`.\n    *   *Knockout Experiments / Simulation:* The authors explicitly call these \"in silico 'knockout experiments'\" and use \"MCMC algorithm\" to simulate counterfactual scenarios.\n        *   Label: `simulation`.\n    *   *Bivariate Analyses (Figure 4):* The authors use scatterplots and \"fitted bivariate linear regression lines.\" However, the rules say: \"never list [descriptive_quantitative] together with another quantitative method.\" Since `network_analysis` and `simulation` are present, `descriptive_quantitative` is excluded.\n    *   *Observational Regression?* The VTERGM is a type of regression on network data. Does it fit `observational_regression`? The rules for `network_analysis` say \"measures or models ties between actors as a network.\" VTERGM fits this perfectly. The rules for `observational_regression` say \"any regression on non-experimental data that is not one of the designs below.\" Since `network_analysis` is a specific label and the model is specifically a network model, `network_analysis` is the most accurate.\n\n    *   Main method: `network_analysis` (VTERGMs).\n    *   Secondary method: `simulation` (Knockout experiments).\n\n    *   `network_analysis`: \"Using valued temporal exponential-family random graph models, we model the network of intercounty migration flows from 2011 to 2015.\"\n    *   `simulation`: \"We probe this mechanism using an in silico “knockout experiment,” which suggests that in a counterfactual world without segmented immobility (but holding all other factors constant), we would expect to have seen approximately 4.6 million (27%) more intercounty migrants in the United States each year.\"\n\n    *   `only_theory`: 0 (The paper reports empirical results from data).\n    *   `methods`:\n        1.  `network_analysis`\n        2.  `simulation`\n\n    *   Rule 1: Report every method. (VTERGM and Simulation are the core).\n    *   Rule 3: Main method first. (Network analysis is the primary tool).\n    *   Rule 4: List all related methods. (Network analysis and simulation are distinct enough).\n    *   Rule 5: Use labels. (`network_analysis`, `simulation`).\n    *   Rule 6: `only_theory` = 0.\n\n    *   Is VTERGM `observational_regression`? It's a regression-like model, but it's specifically for networks. The label `network_analysis` is provided for exactly this purpose.\n    *   Is the \"knockout experiment\" an `experiment`? No, the authors explicitly say it is \"in silico\" and a \"model-based thought experiment\" using simulation.\n\n    *   `methods`:\n        *   `label`: \"network_analysis\", `quote`: \"Using valued temporal exponential-family random graph models, we model the network of intercounty migration flows from 2011 to 2015.\"\n        *   `label`: \"simulation\", `quote`: \"We probe this mechanism using an in silico “knockout experiment,” which suggests that in a counterfactual world without segmented immobility (but holding all other factors constant), we would expect to have seen approximately 4.6 million (27%) more intercounty migrants in the United States each year.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\".",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 39391,
+   "completion_tokens": 1355,
+   "total_tokens": 40746,
+   "cost": 0.00637001,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00637001,
+    "upstream_inference_prompt_cost": 0.00582801,
+    "upstream_inference_completions_cost": 0.000542
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1186,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

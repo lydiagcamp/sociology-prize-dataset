@@ -1,0 +1,156 @@
+{
+ "key": "10.1525_sp.2013.60.1.50",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "169fd38ee1284df597906155146ec98e6d3581ff7328e9e12ec2d1e78714476c",
+ "sent_at_utc": "2026-12-27T23:21:13+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413602-JoCkdDkpq1TKcuOStObw",
+  "object": "chat.completion",
+  "created": 1798413602,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we completed 120 face-to-face interviews with prisoners\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"a separate sample of 459 written grievances filed by California prisoners in 2005–2006\"\n    },\n    {\n      \"label\": \"descriptive_quantitative\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we found that only .2 percent were granted in full; 4.5 percent were granted in part; and more than 95 percent were denied.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The authors use both qualitative interpretation and quantitative counting of the same grievance sample.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Inside the Pyramid of Disputes: Naming Problems and Filing Grievances in California Prisons\").\n\n    *   *Abstract:* Mentions \"interviews with a random sample of 120 men in three California prisons.\"\n    *   *Research Site, Data, and Methods of Analysis section:*\n        *   \"face-to-face interviews with a random sample of 120 prisoners in three men’s prisons in California\"\n        *   \"official CDCR data on these prisoners from the Offender Based Information System (OBIS)\" (used for Table 1, descriptive stats).\n        *   \"a separate sample of 459 written grievances filed by California prisoners in 2005–2006\" (analyzed for grant rates).\n        *   \"face-to-face interviews with 23 key CDCR personnel, including grievance examiners.\"\n        *   \"official data on inmate grievances.\"\n    *   *Analysis details:*\n        *   Interviews: \"The interview instrument was semistructured in format... coding process began with the authors keeping notes... 'focused coding' (Charmaz 2006) of all the transcribed interviews.\" -> This is `qualitative_interviews`.\n        *   Grievances: \"Our random sample of 459 formal grievances... we found that only .2 percent were granted in full; 4.5 percent were granted in part; and more than 95 percent were denied.\" -> This is `document_or_content_analysis` (reading and interpreting grievances) and `descriptive_quantitative` (reporting percentages). However, the rules say \"never list [descriptive_quantitative] together with another quantitative method.\" Is there another quantitative method?\n        *   Wait, let's check for regressions. The authors mention \"statistically significant (at the .01 level) positive correlation between years incarcerated and having filed a grievance\" and \"statistically significant negative correlation between the belief that one has been treated fairly... and filing a grievance.\"\n        *   Correlation is generally considered `descriptive_quantitative` unless it's part of a regression. The rules for `observational_regression` include \"any regression on non-experimental data... including... matching or weighting models.\" A simple correlation is not a regression.\n        *   Let's re-read the `descriptive_quantitative` definition: \"counts, percentages, trends, cross-tabulations, t-tests, decompositions of rates or percentages, or curves fitted to a distribution are the only quantitative results, and the authors report no regression results.\"\n        *   Are there regressions? I see correlations and percentages. I don't see any regression tables or mentions of \"regression,\" \"coefficient,\" \"beta,\" \"p-value\" (except for the correlation significance).\n        *   Wait, \"statistically significant (at the .01 level) positive correlation\" is a t-test or similar.\n        *   Let's look at the grievance analysis again. They took a sample of 459 grievances and calculated percentages. This is `descriptive_quantitative`.\n        *   They read the grievances to understand the \"symbolic nature of partial grants.\" This is `document_or_content_analysis`.\n        *   They interviewed prisoners and staff. This is `qualitative_interviews`.\n\n    *   `qualitative_interviews`: Yes. \"face-to-face interviews with a random sample of 120 prisoners in three men’s prisons in California\" and \"face-to-face interviews with 23 key CDCR personnel\".\n    *   `document_or_content_analysis`: Yes. They analyzed a sample of 459 written grievances. \"Our random sample of 459 formal grievances... provides our best empirically derived estimate of grant rates\" and they interpret the content of these grievances (e.g., \"in several of these grievances inmates requested that there be no retaliation... the 'granted in part' they received was based on the CDCR response that there would be no retaliation\").\n    *   `descriptive_quantitative`: Yes. They report percentages of prisoners who filed grievances, grant rates from the grievance sample, and correlations. Since there are no regressions, this fits.\n\n    *   Main method: The paper focuses heavily on the interviews to explore the \"paradox.\" The abstract says \"we draw on an unprecedented data set comprised of interviews.\"\n    *   Order: `qualitative_interviews`, `document_or_content_analysis`, `descriptive_quantitative`.\n\n    *   `qualitative_interviews`: \"we completed 120 face-to-face interviews with prisoners\"\n    *   `document_or_content_analysis`: \"a separate sample of 459 written grievances filed by California prisoners in 2005–2006\"\n    *   `descriptive_quantitative`: \"Our random sample of 459 formal grievances... we found that only .2 percent were granted in full; 4.5 percent were granted in part; and more than 95 percent were denied.\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `note`: The paper uses both qualitative analysis of grievances and quantitative counts of them.\n\n    *   Did I miss any regressions? I searched for \"regression\", \"model\", \"coefficient\", \"OLS\", \"logit\", \"probit\". None found.\n    *   Did I miss any other methods? They used official CDCR data (OBIS), but that was used for the descriptive table (Table 1).\n    *   Is `document_or_content_analysis` correct for the grievances? Yes, they read and interpret them.\n    *   Is `descriptive_quantitative` correct? Yes, they report percentages and correlations but no regressions.\n\n    *   `qualitative_interviews`\n    *   `document_or_content_analysis`\n    *   `descriptive_quantitative`\n\n    *Self-Correction on `descriptive_quantitative`:* The rule says \"never list it together with another quantitative method\". It *can* be listed with qualitative methods. Since there are no other quantitative methods (like regression), it's allowed.\n\n    *Wait, let's double check the \"correlation\" part.* \"There is a statistically significant (at the .01 level) positive correlation between years incarcerated and having filed a grievance.\" Correlation is a descriptive statistic (or a simple bivariate test), not a regression.\n\n    *Wait, let's check the grievance analysis again.* \"Our random sample of 459 formal grievances... we found that only .2 percent were granted in full; 4.5 percent were granted in part; and more than 95 percent were denied.\" This is definitely descriptive quantitative.\n\n    *Wait, let's check the interviews again.* \"face-to-face interviews with a random sample of 120 prisoners\" and \"face-to-face interviews with 23 key CDCR personnel\". Definitely `qualitative_interviews`.\n\n    *Wait, let's check the document analysis again.* \"a separate sample of 459 written grievances filed by California prisoners in 2005–2006\". They read these to determine grant rates and the nature of the grants. This is `document_or_content_analysis`.\n\n    *Final check on labels:*\n    - `qualitative_interviews`\n    - `document_or_content_analysis`\n    - `descriptive_quantitative`\n\n    *Wait, is there any `observational_regression`?* I've scanned the text multiple times. No regression tables, no mention of controlling for variables in a model. Just correlations and percentages.\n\n    *One more check on `document_or_content_analysis`:* \"the researchers themselves read and interpret documents... even if they also count what they find (if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed)\". This perfectly describes the grievance analysis.\n\n    *Main method:* The authors state \"we draw primarily on the prisoner interview data\". So `qualitative_interviews` goes first.\n\n    *JSON construction:*\n    - Method 1: `qualitative_interviews`, quote: \"we completed 120 face-to-face interviews with prisoners\"\n    - Method 2: `document_or_content_analysis`, quote: \"a separate sample of 459 written grievances filed by California prisoners in 2005–2006\"\n    - Method 3: `descriptive_quantitative`, quote: \"Our random sample of 459 formal grievances... we found that only .2 percent were granted in full; 4.5 percent were granted in part; and more than 95 percent were denied.\"\n\n    *Wait, the quote for `document_or_content_analysis` should show the *use* of the method (reading/interpreting).*\n    Quote for `document_or_content_analysis`: \"Our random sample of 459 formal grievances... provides our best empirically derived estimate of grant rates\" (This shows they analyzed the sample). Or better: \"in several of these grievances inmates requested that there be no retaliation for their filing; the 'granted in part' they received was based on the CDCR response that there would be no retaliation.\" (This shows interpretation). Let's use the one about the sample of 459 grievances.\n\n    *Wait, the quote for `descriptive_quantitative` should be the percentages.*\n    Quote: \"we found that only .2 percent were granted in full; 4.5 percent were granted in part; and more than 95 percent were denied.\"\n\n    *Wait, the quote for `qualitative_interviews`.*\n    Quote: \"we completed 120 face-to-face interviews with prisoners\"\n\n    *Final check on `only_theory`:* 0.\n\n    *Final check on `note`:* \"The authors use both qualitative interpretation and quantitative counting of the same grievance sample.\" (Optional, but helpful).\n\n    *Wait, one more look at the \"correlation\" part.* \"There is a statistically significant (at the .01 level) positive correlation between years incarcerated and having filed a grievance.\" This is a quantitative result. Since no regression is used, `descriptive_quantitative` is the correct label.\n\n    *Wait, let's check if they did any `cluster_or_dimension_analysis`.* No.\n    *Any `network_analysis`?* No.\n    *Any `experiment`?* No.\n    *Any `ethnography`?* They mention \"ethnographic quality\" in the literature review, but they didn't do ethnography themselves; they did random sample interviews.\n\n    *Final Method List:*\n    1. `qualitative_interviews`\n    2. `document_or_content_analysis`\n    3. `descriptive_quantitative`",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Inside the Pyramid of Disputes: Naming Problems and Filing Grievances in California Prisons\").\n\n    *   *Abstract:* Mentions \"interviews with a random sample of 120 men in three California prisons.\"\n    *   *Research Site, Data, and Methods of Analysis section:*\n        *   \"face-to-face interviews with a random sample of 120 prisoners in three men’s prisons in California\"\n        *   \"official CDCR data on these prisoners from the Offender Based Information System (OBIS)\" (used for Table 1, descriptive stats).\n        *   \"a separate sample of 459 written grievances filed by California prisoners in 2005–2006\" (analyzed for grant rates).\n        *   \"face-to-face interviews with 23 key CDCR personnel, including grievance examiners.\"\n        *   \"official data on inmate grievances.\"\n    *   *Analysis details:*\n        *   Interviews: \"The interview instrument was semistructured in format... coding process began with the authors keeping notes... 'focused coding' (Charmaz 2006) of all the transcribed interviews.\" -> This is `qualitative_interviews`.\n        *   Grievances: \"Our random sample of 459 formal grievances... we found that only .2 percent were granted in full; 4.5 percent were granted in part; and more than 95 percent were denied.\" -> This is `document_or_content_analysis` (reading and interpreting grievances) and `descriptive_quantitative` (reporting percentages). However, the rules say \"never list [descriptive_quantitative] together with another quantitative method.\" Is there another quantitative method?\n        *   Wait, let's check for regressions. The authors mention \"statistically significant (at the .01 level) positive correlation between years incarcerated and having filed a grievance\" and \"statistically significant negative correlation between the belief that one has been treated fairly... and filing a grievance.\"\n        *   Correlation is generally considered `descriptive_quantitative` unless it's part of a regression. The rules for `observational_regression` include \"any regression on non-experimental data... including... matching or weighting models.\" A simple correlation is not a regression.\n        *   Let's re-read the `descriptive_quantitative` definition: \"counts, percentages, trends, cross-tabulations, t-tests, decompositions of rates or percentages, or curves fitted to a distribution are the only quantitative results, and the authors report no regression results.\"\n        *   Are there regressions? I see correlations and percentages. I don't see any regression tables or mentions of \"regression,\" \"coefficient,\" \"beta,\" \"p-value\" (except for the correlation significance).\n        *   Wait, \"statistically significant (at the .01 level) positive correlation\" is a t-test or similar.\n        *   Let's look at the grievance analysis again. They took a sample of 459 grievances and calculated percentages. This is `descriptive_quantitative`.\n        *   They read the grievances to understand the \"symbolic nature of partial grants.\" This is `document_or_content_analysis`.\n        *   They interviewed prisoners and staff. This is `qualitative_interviews`.\n\n    *   `qualitative_interviews`: Yes. \"face-to-face interviews with a random sample of 120 prisoners in three men’s prisons in California\" and \"face-to-face interviews with 23 key CDCR personnel\".\n    *   `document_or_content_analysis`: Yes. They analyzed a sample of 459 written grievances. \"Our random sample of 459 formal grievances... provides our best empirically derived estimate of grant rates\" and they interpret the content of these grievances (e.g., \"in several of these grievances inmates requested that there be no retaliation... the 'granted in part' they received was based on the CDCR response that there would be no retaliation\").\n    *   `descriptive_quantitative`: Yes. They report percentages of prisoners who filed grievances, grant rates from the grievance sample, and correlations. Since there are no regressions, this fits.\n\n    *   Main method: The paper focuses heavily on the interviews to explore the \"paradox.\" The abstract says \"we draw on an unprecedented data set comprised of interviews.\"\n    *   Order: `qualitative_interviews`, `document_or_content_analysis`, `descriptive_quantitative`.\n\n    *   `qualitative_interviews`: \"we completed 120 face-to-face interviews with prisoners\"\n    *   `document_or_content_analysis`: \"a separate sample of 459 written grievances filed by California prisoners in 2005–2006\"\n    *   `descriptive_quantitative`: \"Our random sample of 459 formal grievances... we found that only .2 percent were granted in full; 4.5 percent were granted in part; and more than 95 percent were denied.\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `note`: The paper uses both qualitative analysis of grievances and quantitative counts of them.\n\n    *   Did I miss any regressions? I searched for \"regression\", \"model\", \"coefficient\", \"OLS\", \"logit\", \"probit\". None found.\n    *   Did I miss any other methods? They used official CDCR data (OBIS), but that was used for the descriptive table (Table 1).\n    *   Is `document_or_content_analysis` correct for the grievances? Yes, they read and interpret them.\n    *   Is `descriptive_quantitative` correct? Yes, they report percentages and correlations but no regressions.\n\n    *   `qualitative_interviews`\n    *   `document_or_content_analysis`\n    *   `descriptive_quantitative`\n\n    *Self-Correction on `descriptive_quantitative`:* The rule says \"never list it together with another quantitative method\". It *can* be listed with qualitative methods. Since there are no other quantitative methods (like regression), it's allowed.\n\n    *Wait, let's double check the \"correlation\" part.* \"There is a statistically significant (at the .01 level) positive correlation between years incarcerated and having filed a grievance.\" Correlation is a descriptive statistic (or a simple bivariate test), not a regression.\n\n    *Wait, let's check the grievance analysis again.* \"Our random sample of 459 formal grievances... we found that only .2 percent were granted in full; 4.5 percent were granted in part; and more than 95 percent were denied.\" This is definitely descriptive quantitative.\n\n    *Wait, let's check the interviews again.* \"face-to-face interviews with a random sample of 120 prisoners\" and \"face-to-face interviews with 23 key CDCR personnel\". Definitely `qualitative_interviews`.\n\n    *Wait, let's check the document analysis again.* \"a separate sample of 459 written grievances filed by California prisoners in 2005–2006\". They read these to determine grant rates and the nature of the grants. This is `document_or_content_analysis`.\n\n    *Final check on labels:*\n    - `qualitative_interviews`\n    - `document_or_content_analysis`\n    - `descriptive_quantitative`\n\n    *Wait, is there any `observational_regression`?* I've scanned the text multiple times. No regression tables, no mention of controlling for variables in a model. Just correlations and percentages.\n\n    *One more check on `document_or_content_analysis`:* \"the researchers themselves read and interpret documents... even if they also count what they find (if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed)\". This perfectly describes the grievance analysis.\n\n    *Main method:* The authors state \"we draw primarily on the prisoner interview data\". So `qualitative_interviews` goes first.\n\n    *JSON construction:*\n    - Method 1: `qualitative_interviews`, quote: \"we completed 120 face-to-face interviews with prisoners\"\n    - Method 2: `document_or_content_analysis`, quote: \"a separate sample of 459 written grievances filed by California prisoners in 2005–2006\"\n    - Method 3: `descriptive_quantitative`, quote: \"Our random sample of 459 formal grievances... we found that only .2 percent were granted in full; 4.5 percent were granted in part; and more than 95 percent were denied.\"\n\n    *Wait, the quote for `document_or_content_analysis` should show the *use* of the method (reading/interpreting).*\n    Quote for `document_or_content_analysis`: \"Our random sample of 459 formal grievances... provides our best empirically derived estimate of grant rates\" (This shows they analyzed the sample). Or better: \"in several of these grievances inmates requested that there be no retaliation for their filing; the 'granted in part' they received was based on the CDCR response that there would be no retaliation.\" (This shows interpretation). Let's use the one about the sample of 459 grievances.\n\n    *Wait, the quote for `descriptive_quantitative` should be the percentages.*\n    Quote: \"we found that only .2 percent were granted in full; 4.5 percent were granted in part; and more than 95 percent were denied.\"\n\n    *Wait, the quote for `qualitative_interviews`.*\n    Quote: \"we completed 120 face-to-face interviews with prisoners\"\n\n    *Final check on `only_theory`:* 0.\n\n    *Final check on `note`:* \"The authors use both qualitative interpretation and quantitative counting of the same grievance sample.\" (Optional, but helpful).\n\n    *Wait, one more look at the \"correlation\" part.* \"There is a statistically significant (at the .01 level) positive correlation between years incarcerated and having filed a grievance.\" This is a quantitative result. Since no regression is used, `descriptive_quantitative` is the correct label.\n\n    *Wait, let's check if they did any `cluster_or_dimension_analysis`.* No.\n    *Any `network_analysis`?* No.\n    *Any `experiment`?* No.\n    *Any `ethnography`?* They mention \"ethnographic quality\" in the literature review, but they didn't do ethnography themselves; they did random sample interviews.\n\n    *Final Method List:*\n    1. `qualitative_interviews`\n    2. `document_or_content_analysis`\n    3. `descriptive_quantitative`",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 32254,
+   "completion_tokens": 2617,
+   "total_tokens": 34871,
+   "cost": 0.00580426,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00580426,
+    "upstream_inference_prompt_cost": 0.00475746,
+    "upstream_inference_completions_cost": 0.0010468
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2377,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

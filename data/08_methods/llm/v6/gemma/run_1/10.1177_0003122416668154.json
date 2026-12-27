@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122416668154",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "066ce40abf52d96e9d92724c4d33b8b8bfaa3349fb16de918724c1cb85fa27a4",
+ "sent_at_utc": "2026-12-27T23:15:25+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413285-5tfQngfn0mFuruJSTYJU",
+  "object": "chat.completion",
+  "created": 1798413285,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We conducted a randomized résumé audit study... by sending fictitious applications to large law firms and examining how signals of social class background and gender affected the chances of receiving an invitation to a job interview (i.e., a “callback”).\"\n    },\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we interviewed 20 attorneys who had direct experience with hiring at large law firms in our audit study sample.\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We coded these responses by inductively identifying different categories of reasons for and against interviewing applicants (e.g., academic performance, extracurricular experience, work experience, work ethic, fit, etc.).\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Class Advantage, Commitment Penalty: The Gendered Effect of Social Class Signals in an Elite Labor Market\").\n\n    *   *Abstract:* Mentions a \"résumé audit study\", a \"survey experiment\", and \"interviews with lawyers\".\n    *   *Résumé Audit Study:*\n        *   \"We conducted a randomized résumé audit study... by sending fictitious applications to large law firms...\"\n        *   \"Our experiment used a 2 x 2 between-subjects factorial design...\"\n        *   \"The regression models in Table 3 further examine the interaction between gender and social class signals.\" (Probit, PML logistic, exact logistic, linear probability model).\n        *   \"For robustness, we also ran a two-stage Heckman selection model.\" (Rule 1: Ignore robustness checks).\n    *   *Survey Experiment:*\n        *   \"we conducted a survey experiment with a sample of U.S. lawyers.\"\n        *   \"Like the résumé audit study, the survey experiment used a 2 x 2 factorial design...\"\n        *   \"Table 6 displays OLS models predicting interview recommendations...\"\n        *   \"we used structural equation modeling to examine whether the commitment and fit ratings mediated the higher-class male advantage...\"\n        *   \"We then examined survey participants’ responses to the open-ended question... We coded these responses by inductively identifying different categories...\" (This is content analysis of open-ended survey answers).\n    *   *Interviews:*\n        *   \"we interviewed 20 attorneys who had direct experience with hiring at large law firms...\"\n        *   \"Interviews were semi-structured...\"\n        *   \"We coded transcripts for criteria and mechanisms of candidate evaluation...\"\n\n    *   *Résumé Audit Study:* This is a field experiment. Label: `experiment`.\n    *   *Survey Experiment:* This is a survey experiment. Label: `experiment`.\n    *   *Structural Equation Modeling (SEM):* The rules say `observational_regression` includes \"structural equation\". However, this SEM is applied to data from an *experiment*. Does it count as `observational_regression` or `experiment`? Usually, if the data is experimental, the method is `experiment`. But the rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". SEM is a specific regression technique. Let's check the `observational_regression` definition: \"any regression on non-experimental data\". Since the SEM is on *experimental* data, it doesn't fit `observational_regression`. It falls under `experiment`.\n    *   *Open-ended survey answers analysis:* \"document_or_content_analysis: ... includes ... open-ended written survey answers analyzed for their content\". Label: `document_or_content_analysis`.\n    *   *Interviews:* \"qualitative_interviews: open-ended or semi-structured interviews or focus groups\". Label: `qualitative_interviews`.\n\n    *   Main method: The résumé audit study is the primary focus.\n    *   Method 1: `experiment` (Audit study and Survey experiment).\n    *   Method 2: `qualitative_interviews` (Interviews with 20 attorneys).\n    *   Method 3: `document_or_content_analysis` (Coding open-ended survey responses).\n\n    *   *Experiment:* \"We conducted a randomized résumé audit study... by sending fictitious applications to large law firms and examining how signals of social class background and gender affected the chances of receiving an invitation to a job interview (i.e., a “callback”).\"\n    *   *Qualitative Interviews:* \"we interviewed 20 attorneys who had direct experience with hiring at large law firms in our audit study sample.\"\n    *   *Document or Content Analysis:* \"We coded these responses by inductively identifying different categories of reasons for and against interviewing applicants (e.g., academic performance, extracurricular experience, work experience, work ethic, fit, etc.).\" (Referring to open-ended survey responses).\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `experiment`\n        2.  `qualitative_interviews`\n        3.  `document_or_content_analysis`\n\n    *   Wait, the authors used Probit, Logistic, and OLS regressions. Are these `observational_regression`?\n    *   Rule for `observational_regression`: \"any regression on **non-experimental data**\".\n    *   The data for the audit study is experimental.\n    *   The data for the survey experiment is experimental.\n    *   Therefore, these regressions are part of the `experiment` method, not `observational_regression`.\n\n    *   What about the pretests?\n    *   \"we surveyed 610 full-time employed U.S. residents... about the extent to which they agreed with five statements regarding a fictitious job applicant’s social class background\". This is another experiment/survey.\n    *   \"we surveyed 400 full-time employed U.S. residents... randomly assigned each of the 4 résumés to 100 participants\". Another experiment.\n    *   All these fall under `experiment`.\n\n    *   What about the coding of interview transcripts?\n    *   \"We coded transcripts for criteria and mechanisms of candidate evaluation\".\n    *   Rule for `document_or_content_analysis`: \"not the coding of their own interviews or field notes\".\n    *   So the interview coding is part of `qualitative_interviews`, not `document_or_content_analysis`.\n\n    *   What about the open-ended survey answers?\n    *   \"We coded these responses by inductively identifying different categories...\".\n    *   Rule for `document_or_content_analysis`: \"includes... open-ended written survey answers analyzed for their content\".\n    *   This fits.\n\n    *   `experiment`: \"We conducted a randomized résumé audit study... by sending fictitious applications to large law firms and examining how signals of social class background and gender affected the chances of receiving an invitation to a job interview (i.e., a “callback”).\"\n    *   `qualitative_interviews`: \"we interviewed 20 attorneys who had direct experience with hiring at large law firms in our audit study sample.\"\n    *   `document_or_content_analysis`: \"We coded these responses by inductively identifying different categories of reasons for and against interviewing applicants (e.g., academic performance, extracurricular experience, work experience, work ethic, fit, etc.).\"\n\n    *   Main method first? Yes (Experiment).\n    *   All methods reported? Yes.\n    *   No robustness checks? Yes (Heckman model ignored).\n    *   No other papers' methods? Yes.\n    *   Only labels from list? Yes.\n    *   `only_theory` correct? Yes (0).\n    *   JSON format? Yes.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Class Advantage, Commitment Penalty: The Gendered Effect of Social Class Signals in an Elite Labor Market\").\n\n    *   *Abstract:* Mentions a \"résumé audit study\", a \"survey experiment\", and \"interviews with lawyers\".\n    *   *Résumé Audit Study:*\n        *   \"We conducted a randomized résumé audit study... by sending fictitious applications to large law firms...\"\n        *   \"Our experiment used a 2 x 2 between-subjects factorial design...\"\n        *   \"The regression models in Table 3 further examine the interaction between gender and social class signals.\" (Probit, PML logistic, exact logistic, linear probability model).\n        *   \"For robustness, we also ran a two-stage Heckman selection model.\" (Rule 1: Ignore robustness checks).\n    *   *Survey Experiment:*\n        *   \"we conducted a survey experiment with a sample of U.S. lawyers.\"\n        *   \"Like the résumé audit study, the survey experiment used a 2 x 2 factorial design...\"\n        *   \"Table 6 displays OLS models predicting interview recommendations...\"\n        *   \"we used structural equation modeling to examine whether the commitment and fit ratings mediated the higher-class male advantage...\"\n        *   \"We then examined survey participants’ responses to the open-ended question... We coded these responses by inductively identifying different categories...\" (This is content analysis of open-ended survey answers).\n    *   *Interviews:*\n        *   \"we interviewed 20 attorneys who had direct experience with hiring at large law firms...\"\n        *   \"Interviews were semi-structured...\"\n        *   \"We coded transcripts for criteria and mechanisms of candidate evaluation...\"\n\n    *   *Résumé Audit Study:* This is a field experiment. Label: `experiment`.\n    *   *Survey Experiment:* This is a survey experiment. Label: `experiment`.\n    *   *Structural Equation Modeling (SEM):* The rules say `observational_regression` includes \"structural equation\". However, this SEM is applied to data from an *experiment*. Does it count as `observational_regression` or `experiment`? Usually, if the data is experimental, the method is `experiment`. But the rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". SEM is a specific regression technique. Let's check the `observational_regression` definition: \"any regression on non-experimental data\". Since the SEM is on *experimental* data, it doesn't fit `observational_regression`. It falls under `experiment`.\n    *   *Open-ended survey answers analysis:* \"document_or_content_analysis: ... includes ... open-ended written survey answers analyzed for their content\". Label: `document_or_content_analysis`.\n    *   *Interviews:* \"qualitative_interviews: open-ended or semi-structured interviews or focus groups\". Label: `qualitative_interviews`.\n\n    *   Main method: The résumé audit study is the primary focus.\n    *   Method 1: `experiment` (Audit study and Survey experiment).\n    *   Method 2: `qualitative_interviews` (Interviews with 20 attorneys).\n    *   Method 3: `document_or_content_analysis` (Coding open-ended survey responses).\n\n    *   *Experiment:* \"We conducted a randomized résumé audit study... by sending fictitious applications to large law firms and examining how signals of social class background and gender affected the chances of receiving an invitation to a job interview (i.e., a “callback”).\"\n    *   *Qualitative Interviews:* \"we interviewed 20 attorneys who had direct experience with hiring at large law firms in our audit study sample.\"\n    *   *Document or Content Analysis:* \"We coded these responses by inductively identifying different categories of reasons for and against interviewing applicants (e.g., academic performance, extracurricular experience, work experience, work ethic, fit, etc.).\" (Referring to open-ended survey responses).\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `experiment`\n        2.  `qualitative_interviews`\n        3.  `document_or_content_analysis`\n\n    *   Wait, the authors used Probit, Logistic, and OLS regressions. Are these `observational_regression`?\n    *   Rule for `observational_regression`: \"any regression on **non-experimental data**\".\n    *   The data for the audit study is experimental.\n    *   The data for the survey experiment is experimental.\n    *   Therefore, these regressions are part of the `experiment` method, not `observational_regression`.\n\n    *   What about the pretests?\n    *   \"we surveyed 610 full-time employed U.S. residents... about the extent to which they agreed with five statements regarding a fictitious job applicant’s social class background\". This is another experiment/survey.\n    *   \"we surveyed 400 full-time employed U.S. residents... randomly assigned each of the 4 résumés to 100 participants\". Another experiment.\n    *   All these fall under `experiment`.\n\n    *   What about the coding of interview transcripts?\n    *   \"We coded transcripts for criteria and mechanisms of candidate evaluation\".\n    *   Rule for `document_or_content_analysis`: \"not the coding of their own interviews or field notes\".\n    *   So the interview coding is part of `qualitative_interviews`, not `document_or_content_analysis`.\n\n    *   What about the open-ended survey answers?\n    *   \"We coded these responses by inductively identifying different categories...\".\n    *   Rule for `document_or_content_analysis`: \"includes... open-ended written survey answers analyzed for their content\".\n    *   This fits.\n\n    *   `experiment`: \"We conducted a randomized résumé audit study... by sending fictitious applications to large law firms and examining how signals of social class background and gender affected the chances of receiving an invitation to a job interview (i.e., a “callback”).\"\n    *   `qualitative_interviews`: \"we interviewed 20 attorneys who had direct experience with hiring at large law firms in our audit study sample.\"\n    *   `document_or_content_analysis`: \"We coded these responses by inductively identifying different categories of reasons for and against interviewing applicants (e.g., academic performance, extracurricular experience, work experience, work ethic, fit, etc.).\"\n\n    *   Main method first? Yes (Experiment).\n    *   All methods reported? Yes.\n    *   No robustness checks? Yes (Heckman model ignored).\n    *   No other papers' methods? Yes.\n    *   Only labels from list? Yes.\n    *   `only_theory` correct? Yes (0).\n    *   JSON format? Yes.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 32004,
+   "completion_tokens": 1786,
+   "total_tokens": 33790,
+   "cost": 0.00543436,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00543436,
+    "upstream_inference_prompt_cost": 0.00471996,
+    "upstream_inference_completions_cost": 0.0007144
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1530,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

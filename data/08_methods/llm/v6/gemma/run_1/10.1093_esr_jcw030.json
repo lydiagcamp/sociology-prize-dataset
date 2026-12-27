@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_esr_jcw030",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "5f7511b1846eb60275cf3ce63c39b9806e4f5efe5f13f6fd54e564b041cf66d1",
+ "sent_at_utc": "2026-12-27T23:10:58+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413002-6djq8BCf74XtwkQTWUi8",
+  "object": "chat.completion",
+  "created": 1798413002,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Randomized field experiments provide unbiased causal estimates of the treatment effects, and we have conducted an experiment with two treatment variables: ethnicity (majority vs. second-generation immigrants) and unemployment (employed vs. unemployed) to measure the effect of ethnicity and unemployment on employers’ hiring decisions.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Additive or Multiplicative Disadvantage? The Scarring Effects of Unemployment for Ethnic Minorities\").\n\n    *   *Abstract:* Mentions \"experimental data from two waves of a randomized field experiment.\"\n    *   *Introduction:* \"Randomized field experiments provide unbiased causal estimates... we have conducted an experiment with two treatment variables: ethnicity... and unemployment... We sent 1,188 fictitious job applications...\"\n    *   *Randomized Field Experiments section:* Describes the design in detail. Wave 1 (TE) measured ethnic discrimination (majority vs. minority names). Wave 2 (TU) measured the effect of unemployment (both groups unemployed).\n    *   *Findings section:*\n        *   Reports call-back rates (percentages).\n        *   Mentions \"linear probability regression including ethnicity, employment status, and controls (see Table 3).\"\n        *   Mentions \"occupational fixed effects\" in Model 5 of Table 3.\n        *   Mentions \"Pearson Chi Square tests of call-backs\" in Table 4.\n    *   *Appendix:* Tables A1, A2, A3 show \"Linear probability models.\"\n\n    *   *Experiment:* The authors conducted a randomized field experiment (correspondence test) by sending fictitious applications. This is clearly the main method.\n    *   *Observational Regression:* The authors used linear probability regressions to analyze the experimental data. Wait, the rules say: \"observational_regression: any regression on non-experimental data that is not one of the designs below\". Since the data is *experimental*, this label does not apply.\n    *   *Panel Fixed Effects:* They mention \"occupational fixed effects,\" but these are not fixed effects for units observed repeatedly over time (like people or firms). They are just control variables for categories. So, not `panel_fixed_effects`.\n    *   *Difference-in-Differences:* They compare two waves, but they are not comparing changes over time between a treated and untreated group in the way DiD is typically defined (they are comparing different experimental conditions across waves). The analysis is presented as a regression with an interaction term.\n    *   *Instrumental Variable / Regression Discontinuity:* Not used.\n    *   *Network Analysis / Computational Text Analysis / Cluster Analysis / Simulation:* Not used.\n    *   *Descriptive Quantitative:* They report counts, percentages, and Chi-square tests. However, the rules say: \"never list it together with another quantitative method\". Since they used regression (even if it's on experimental data), `descriptive_quantitative` should not be listed.\n    *   *Qualitative Methods:* No interviews, ethnography, or document analysis.\n\n    *   The authors used a randomized field experiment.\n    *   They analyzed the results using linear probability regressions.\n    *   Does \"linear probability regression\" on experimental data fall under `observational_regression`? No, because the label specifically says \"regression on *non-experimental* data\".\n    *   Is there a specific label for regression on experimental data? No. The label `experiment` covers the design.\n    *   Wait, let's re-read the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below\".\n    *   Let's check the other labels. `experiment` is for when \"the researchers randomly assign conditions\". This is exactly what they did.\n    *   Do I need to list the regression separately? The rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". But `observational_regression` is explicitly for *non-experimental* data.\n    *   Therefore, the only applicable label from the list is `experiment`.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Randomized field experiments provide unbiased causal estimates of the treatment effects, and we have conducted an experiment with two treatment variables: ethnicity (majority vs. second-generation immigrants) and unemployment (employed vs. unemployed) to measure the effect of ethnicity and unemployment on employers’ hiring decisions.\"}]`\n    *   `only_theory`: 0 (they have data).\n    *   `note`: \"\" (The regression is on experimental data, so it's part of the experiment analysis, not observational regression).\n\n    *   Did they use any other method?\n    *   Chi-square tests? (Descriptive quantitative, but excluded when another quant method is present).\n    *   Fixed effects for occupations? (Not panel fixed effects).\n    *   Document analysis? No.\n    *   Interviews? No.\n    *   The core of the paper is the randomized field experiment.\n\n    *   Label: `experiment`\n    *   Quote: \"Randomized field experiments provide unbiased causal estimates of the treatment effects, and we have conducted an experiment with two treatment variables: ethnicity (majority vs. second-generation immigrants) and unemployment (employed vs. unemployed) to measure the effect of ethnicity and unemployment on employers’ hiring decisions.\"\n    *   `only_theory`: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Additive or Multiplicative Disadvantage? The Scarring Effects of Unemployment for Ethnic Minorities\").\n\n    *   *Abstract:* Mentions \"experimental data from two waves of a randomized field experiment.\"\n    *   *Introduction:* \"Randomized field experiments provide unbiased causal estimates... we have conducted an experiment with two treatment variables: ethnicity... and unemployment... We sent 1,188 fictitious job applications...\"\n    *   *Randomized Field Experiments section:* Describes the design in detail. Wave 1 (TE) measured ethnic discrimination (majority vs. minority names). Wave 2 (TU) measured the effect of unemployment (both groups unemployed).\n    *   *Findings section:*\n        *   Reports call-back rates (percentages).\n        *   Mentions \"linear probability regression including ethnicity, employment status, and controls (see Table 3).\"\n        *   Mentions \"occupational fixed effects\" in Model 5 of Table 3.\n        *   Mentions \"Pearson Chi Square tests of call-backs\" in Table 4.\n    *   *Appendix:* Tables A1, A2, A3 show \"Linear probability models.\"\n\n    *   *Experiment:* The authors conducted a randomized field experiment (correspondence test) by sending fictitious applications. This is clearly the main method.\n    *   *Observational Regression:* The authors used linear probability regressions to analyze the experimental data. Wait, the rules say: \"observational_regression: any regression on non-experimental data that is not one of the designs below\". Since the data is *experimental*, this label does not apply.\n    *   *Panel Fixed Effects:* They mention \"occupational fixed effects,\" but these are not fixed effects for units observed repeatedly over time (like people or firms). They are just control variables for categories. So, not `panel_fixed_effects`.\n    *   *Difference-in-Differences:* They compare two waves, but they are not comparing changes over time between a treated and untreated group in the way DiD is typically defined (they are comparing different experimental conditions across waves). The analysis is presented as a regression with an interaction term.\n    *   *Instrumental Variable / Regression Discontinuity:* Not used.\n    *   *Network Analysis / Computational Text Analysis / Cluster Analysis / Simulation:* Not used.\n    *   *Descriptive Quantitative:* They report counts, percentages, and Chi-square tests. However, the rules say: \"never list it together with another quantitative method\". Since they used regression (even if it's on experimental data), `descriptive_quantitative` should not be listed.\n    *   *Qualitative Methods:* No interviews, ethnography, or document analysis.\n\n    *   The authors used a randomized field experiment.\n    *   They analyzed the results using linear probability regressions.\n    *   Does \"linear probability regression\" on experimental data fall under `observational_regression`? No, because the label specifically says \"regression on *non-experimental* data\".\n    *   Is there a specific label for regression on experimental data? No. The label `experiment` covers the design.\n    *   Wait, let's re-read the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below\".\n    *   Let's check the other labels. `experiment` is for when \"the researchers randomly assign conditions\". This is exactly what they did.\n    *   Do I need to list the regression separately? The rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". But `observational_regression` is explicitly for *non-experimental* data.\n    *   Therefore, the only applicable label from the list is `experiment`.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Randomized field experiments provide unbiased causal estimates of the treatment effects, and we have conducted an experiment with two treatment variables: ethnicity (majority vs. second-generation immigrants) and unemployment (employed vs. unemployed) to measure the effect of ethnicity and unemployment on employers’ hiring decisions.\"}]`\n    *   `only_theory`: 0 (they have data).\n    *   `note`: \"\" (The regression is on experimental data, so it's part of the experiment analysis, not observational regression).\n\n    *   Did they use any other method?\n    *   Chi-square tests? (Descriptive quantitative, but excluded when another quant method is present).\n    *   Fixed effects for occupations? (Not panel fixed effects).\n    *   Document analysis? No.\n    *   Interviews? No.\n    *   The core of the paper is the randomized field experiment.\n\n    *   Label: `experiment`\n    *   Quote: \"Randomized field experiments provide unbiased causal estimates of the treatment effects, and we have conducted an experiment with two treatment variables: ethnicity (majority vs. second-generation immigrants) and unemployment (employed vs. unemployed) to measure the effect of ethnicity and unemployment on employers’ hiring decisions.\"\n    *   `only_theory`: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 13900,
+   "completion_tokens": 1247,
+   "total_tokens": 15147,
+   "cost": 0.00250316,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00250316,
+    "upstream_inference_prompt_cost": 0.00200436,
+    "upstream_inference_completions_cost": 0.0004988
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1124,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_699652",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "ed066909d5a76299afcb5eb169b5f700769dec5ae4fce2818dd8ccd414f8c569",
+ "sent_at_utc": "2026-12-27T23:09:29+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798412843-HUdEVqV3fTBpuWuveJaT",
+  "object": "chat.completion",
+  "created": 1798412843,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\"\n    },\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\"\n    },\n    {\n      \"label\": \"regression_discontinuity\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"World Citizens on the Periphery: Threat and Identification with Global Society\").\n\n    *   *Abstract:* Mentions (1) global identification in weaker/repressive states, (2) repressed minority groups, and (3) residents of Lebanon after a terrorist attack.\n    *   *Introduction:* Confirms three sets of analyses.\n    *   *Analysis 1 (Cross-national):*\n        *   Data: ISSP (International Social Survey Programme) and WVS (World Values Survey).\n        *   Merged with: State Fragility Index and Matrix, Minorities at Risk (MAR), Ethnic Power Relations (EPR).\n        *   Method: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\".\n        *   Labels: `observational_regression` (ordinal logistic regression on non-experimental data) and `panel_fixed_effects` (fixed effects for countries). Wait, the prompt says \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins... with time fixed effects only... use observational_regression\". Here, the units are countries, but are they observed repeatedly over time? The ISSP and WVS are cross-sectional surveys (though WVS has waves). The text says \"country-level random and fixed effects\". In sociology, fixed effects for countries in a cross-national survey are often treated as `panel_fixed_effects` if it's a panel, but if it's just a way to control for country-level heterogeneity in a pooled cross-section, it's often `observational_regression`. However, the rule for `panel_fixed_effects` says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The WVS has waves (5th and 6th). The ISSP has waves. This looks like it fits `panel_fixed_effects`.\n        *   Wait, let's look closer: \"ordinal logistic regressions with country-level random and fixed effects\". This is a standard regression on survey data.\n    *   *Analysis 2 (Within countries):*\n        *   Data: Same surveys (ISSP, WVS) merged with MAR and EPR.\n        *   Method: Same ordinal logistic regressions.\n    *   *Analysis 3 (Lebanon Case):*\n        *   Data: Arab Barometer survey (pre- and post-attack).\n        *   Method: \"we treat this case as a regression discontinuity analysis\".\n        *   Quote: \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\".\n        *   Label: `regression_discontinuity`.\n\n    *   *Observational Regression:* The main cross-national analysis uses ordinal logistic regressions.\n    *   *Panel Fixed Effects:* The authors use \"country-level random and fixed effects\". Since they use data from different waves of surveys (WVS 5 and 6, ISSP waves), and the units are countries, this fits the definition of `panel_fixed_effects`.\n    *   *Regression Discontinuity:* Explicitly mentioned for the Lebanon case.\n\n    *   *Main Method:* The cross-national regression is the primary evidence for H1 and H2.\n    *   *Secondary Method:* The Lebanon case (RD design) for H3 and H4.\n\n    *   *observational_regression:* \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\"\n    *   *panel_fixed_effects:* \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\" (The fixed effects are for countries).\n    *   *regression_discontinuity:* \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\"\n\n    *   *only_theory:* 0 (The paper reports results from data).\n    *   *Note:* The use of fixed effects in a cross-national survey context often bridges `observational_regression` and `panel_fixed_effects`. I will list both as per rule 4.\n\n    *   `observational_regression`: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\"\n    *   `panel_fixed_effects`: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\"\n    *   `regression_discontinuity`: \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\"\n\n    *Self-Correction on `panel_fixed_effects`:* The rule says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The WVS and ISSP data are used. WVS 5 and 6 are different time periods. ISSP waves are different time periods. Thus, countries are observed repeatedly over time. This fits.\n\n    *Wait, is it `observational_regression` or `panel_fixed_effects`?* Rule 4 says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". Since they use both random effects (observational) and fixed effects (panel), and the fixed effects are for countries over time, both apply.\n\n    *Wait, let's check the Lebanon case again.* Is it a \"true\" RD? The authors say \"we treat this case as a regression discontinuity analysis\". The prompt says \"Judge what the authors did, not which words appear.\" They are comparing pre- and post-attack samples. This is essentially a pre-post comparison (which could be DiD if there were a control group, but here they compare different regions). However, they explicitly call it an RD design based on a \"discontinuity in the experience of threat\". In sociology classification tasks, if the authors explicitly use the RD framework and logic (cutoff = time of attack), it's usually labeled as such.\n\n    *Let's double check the labels.*\n    - `observational_regression`: Yes.\n    - `panel_fixed_effects`: Yes.\n    - `regression_discontinuity`: Yes.\n\n    *Order:* Main method first. The cross-national analysis is the bulk of the paper.\n\n    *Refining quotes:*\n    - `observational_regression`: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\"\n    - `panel_fixed_effects`: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\"\n    - `regression_discontinuity`: \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\"\n\n    *Wait, is there any other method?*\n    - Descriptive quantitative? They have tables of means (Table 1, 2) and figures of means (Figure 2, 5, 6, 7, 8). But the rule says \"never list it together with another quantitative method\". Since they have regressions, `descriptive_quantitative` is excluded.\n    - Qualitative? No interviews, ethnography, or content analysis.\n\n    *Final check on `panel_fixed_effects`:* \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The data are ISSP and WVS. These are cross-sectional surveys. Even if they use multiple waves, the *individuals* are not observed repeatedly. The *countries* are. The fixed effects are at the country level. This fits the definition.\n\n    *Final check on `regression_discontinuity`:* \"compares cases just above and below a cutoff\". The cutoff is the time of the attack. Pre-attack vs post-attack. This is a temporal RD.\n\n    *JSON structure:*\n    `methods`: [\n      {`label`: `observational_regression`, ...},\n      {`label`: `panel_fixed_effects`, ...},\n      {`label`: `regression_discontinuity`, ...}\n    ]\n    `only_theory`: 0\n    `note`: \"\"\n\n    *Wait, one more look at the Lebanon analysis.* They compare Mount Lebanon and Southern Lebanon. They compare pre- and post-attack. This is a \"difference-in-differences\" style logic (comparing the change in one group vs the change in another). However, they explicitly call it \"regression discontinuity analysis\". I will stick with `regression_discontinuity` as they explicitly name it and use the logic of a sharp discontinuity. Actually, looking at the results, they run regressions on the \"Beirut Attack\" dummy. This is a standard pre-post regression. But the prompt says \"Judge what the authors did\". They are using the attack as a cutoff.\n\n    *Wait, let's re-read the DiD definition:* \"compares changes over time between treated and untreated groups\".\n    Treated: Mount Lebanon (site of attack).\n    Untreated/Comparison: Southern Lebanon.\n    They compare the change in global identification in Mount Lebanon vs Southern Lebanon.\n    This is *exactly* a Difference-in-Differences design.\n    However, they call it RD.\n    In many cases, a pre-post comparison with a control group is DiD.\n    But they say: \"we treat this case as a regression discontinuity analysis\".\n    If I have to choose, and they explicitly call it RD, I'll use RD, but DiD is also very applicable.\n    Actually, the prompt says \"Judge what the authors did, not which words appear.\"\n    What they did:\n    1. Group A (Mount Lebanon) pre vs post.\n    2. Group B (Southern Lebanon) pre vs post.\n    3. Compare the results.\n    This is DiD.\n    But they don't have a \"treatment\" and \"control\" in the traditional sense of random assignment; it's a natural experiment.\n    Let's look at the RD definition: \"compares cases just above and below a cutoff\".\n    The cutoff is the time of the attack.\n    The \"cases\" are the survey respondents.\n    Respondents interviewed before the attack vs respondents interviewed after the attack.\n    This is a temporal RD.\n    Given the authors' explicit framing, `regression_discontinuity` is the safer bet for the label, although the structure is DiD-like. I will provide `regression_discontinuity`.\n\n    *Wait, let's check the `observational_regression` vs `panel_fixed_effects` again.*\n    The authors use \"country-level random and fixed effects\".\n    Random effects = `observational_regression`.\n    Fixed effects = `panel_fixed_effects`.\n    Since they do both, I list both.\n\n    *Final Method List:*\n    1. `observational_regression`\n    2. `panel_fixed_effects`\n    3. `regression_discontinuity`",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"World Citizens on the Periphery: Threat and Identification with Global Society\").\n\n    *   *Abstract:* Mentions (1) global identification in weaker/repressive states, (2) repressed minority groups, and (3) residents of Lebanon after a terrorist attack.\n    *   *Introduction:* Confirms three sets of analyses.\n    *   *Analysis 1 (Cross-national):*\n        *   Data: ISSP (International Social Survey Programme) and WVS (World Values Survey).\n        *   Merged with: State Fragility Index and Matrix, Minorities at Risk (MAR), Ethnic Power Relations (EPR).\n        *   Method: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\".\n        *   Labels: `observational_regression` (ordinal logistic regression on non-experimental data) and `panel_fixed_effects` (fixed effects for countries). Wait, the prompt says \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins... with time fixed effects only... use observational_regression\". Here, the units are countries, but are they observed repeatedly over time? The ISSP and WVS are cross-sectional surveys (though WVS has waves). The text says \"country-level random and fixed effects\". In sociology, fixed effects for countries in a cross-national survey are often treated as `panel_fixed_effects` if it's a panel, but if it's just a way to control for country-level heterogeneity in a pooled cross-section, it's often `observational_regression`. However, the rule for `panel_fixed_effects` says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The WVS has waves (5th and 6th). The ISSP has waves. This looks like it fits `panel_fixed_effects`.\n        *   Wait, let's look closer: \"ordinal logistic regressions with country-level random and fixed effects\". This is a standard regression on survey data.\n    *   *Analysis 2 (Within countries):*\n        *   Data: Same surveys (ISSP, WVS) merged with MAR and EPR.\n        *   Method: Same ordinal logistic regressions.\n    *   *Analysis 3 (Lebanon Case):*\n        *   Data: Arab Barometer survey (pre- and post-attack).\n        *   Method: \"we treat this case as a regression discontinuity analysis\".\n        *   Quote: \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\".\n        *   Label: `regression_discontinuity`.\n\n    *   *Observational Regression:* The main cross-national analysis uses ordinal logistic regressions.\n    *   *Panel Fixed Effects:* The authors use \"country-level random and fixed effects\". Since they use data from different waves of surveys (WVS 5 and 6, ISSP waves), and the units are countries, this fits the definition of `panel_fixed_effects`.\n    *   *Regression Discontinuity:* Explicitly mentioned for the Lebanon case.\n\n    *   *Main Method:* The cross-national regression is the primary evidence for H1 and H2.\n    *   *Secondary Method:* The Lebanon case (RD design) for H3 and H4.\n\n    *   *observational_regression:* \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\"\n    *   *panel_fixed_effects:* \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\" (The fixed effects are for countries).\n    *   *regression_discontinuity:* \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\"\n\n    *   *only_theory:* 0 (The paper reports results from data).\n    *   *Note:* The use of fixed effects in a cross-national survey context often bridges `observational_regression` and `panel_fixed_effects`. I will list both as per rule 4.\n\n    *   `observational_regression`: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\"\n    *   `panel_fixed_effects`: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\"\n    *   `regression_discontinuity`: \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\"\n\n    *Self-Correction on `panel_fixed_effects`:* The rule says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The WVS and ISSP data are used. WVS 5 and 6 are different time periods. ISSP waves are different time periods. Thus, countries are observed repeatedly over time. This fits.\n\n    *Wait, is it `observational_regression` or `panel_fixed_effects`?* Rule 4 says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". Since they use both random effects (observational) and fixed effects (panel), and the fixed effects are for countries over time, both apply.\n\n    *Wait, let's check the Lebanon case again.* Is it a \"true\" RD? The authors say \"we treat this case as a regression discontinuity analysis\". The prompt says \"Judge what the authors did, not which words appear.\" They are comparing pre- and post-attack samples. This is essentially a pre-post comparison (which could be DiD if there were a control group, but here they compare different regions). However, they explicitly call it an RD design based on a \"discontinuity in the experience of threat\". In sociology classification tasks, if the authors explicitly use the RD framework and logic (cutoff = time of attack), it's usually labeled as such.\n\n    *Let's double check the labels.*\n    - `observational_regression`: Yes.\n    - `panel_fixed_effects`: Yes.\n    - `regression_discontinuity`: Yes.\n\n    *Order:* Main method first. The cross-national analysis is the bulk of the paper.\n\n    *Refining quotes:*\n    - `observational_regression`: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\"\n    - `panel_fixed_effects`: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\"\n    - `regression_discontinuity`: \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\"\n\n    *Wait, is there any other method?*\n    - Descriptive quantitative? They have tables of means (Table 1, 2) and figures of means (Figure 2, 5, 6, 7, 8). But the rule says \"never list it together with another quantitative method\". Since they have regressions, `descriptive_quantitative` is excluded.\n    - Qualitative? No interviews, ethnography, or content analysis.\n\n    *Final check on `panel_fixed_effects`:* \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The data are ISSP and WVS. These are cross-sectional surveys. Even if they use multiple waves, the *individuals* are not observed repeatedly. The *countries* are. The fixed effects are at the country level. This fits the definition.\n\n    *Final check on `regression_discontinuity`:* \"compares cases just above and below a cutoff\". The cutoff is the time of the attack. Pre-attack vs post-attack. This is a temporal RD.\n\n    *JSON structure:*\n    `methods`: [\n      {`label`: `observational_regression`, ...},\n      {`label`: `panel_fixed_effects`, ...},\n      {`label`: `regression_discontinuity`, ...}\n    ]\n    `only_theory`: 0\n    `note`: \"\"\n\n    *Wait, one more look at the Lebanon analysis.* They compare Mount Lebanon and Southern Lebanon. They compare pre- and post-attack. This is a \"difference-in-differences\" style logic (comparing the change in one group vs the change in another). However, they explicitly call it \"regression discontinuity analysis\". I will stick with `regression_discontinuity` as they explicitly name it and use the logic of a sharp discontinuity. Actually, looking at the results, they run regressions on the \"Beirut Attack\" dummy. This is a standard pre-post regression. But the prompt says \"Judge what the authors did\". They are using the attack as a cutoff.\n\n    *Wait, let's re-read the DiD definition:* \"compares changes over time between treated and untreated groups\".\n    Treated: Mount Lebanon (site of attack).\n    Untreated/Comparison: Southern Lebanon.\n    They compare the change in global identification in Mount Lebanon vs Southern Lebanon.\n    This is *exactly* a Difference-in-Differences design.\n    However, they call it RD.\n    In many cases, a pre-post comparison with a control group is DiD.\n    But they say: \"we treat this case as a regression discontinuity analysis\".\n    If I have to choose, and they explicitly call it RD, I'll use RD, but DiD is also very applicable.\n    Actually, the prompt says \"Judge what the authors did, not which words appear.\"\n    What they did:\n    1. Group A (Mount Lebanon) pre vs post.\n    2. Group B (Southern Lebanon) pre vs post.\n    3. Compare the results.\n    This is DiD.\n    But they don't have a \"treatment\" and \"control\" in the traditional sense of random assignment; it's a natural experiment.\n    Let's look at the RD definition: \"compares cases just above and below a cutoff\".\n    The cutoff is the time of the attack.\n    The \"cases\" are the survey respondents.\n    Respondents interviewed before the attack vs respondents interviewed after the attack.\n    This is a temporal RD.\n    Given the authors' explicit framing, `regression_discontinuity` is the safer bet for the label, although the structure is DiD-like. I will provide `regression_discontinuity`.\n\n    *Wait, let's check the `observational_regression` vs `panel_fixed_effects` again.*\n    The authors use \"country-level random and fixed effects\".\n    Random effects = `observational_regression`.\n    Fixed effects = `panel_fixed_effects`.\n    Since they do both, I list both.\n\n    *Final Method List:*\n    1. `observational_regression`\n    2. `panel_fixed_effects`\n    3. `regression_discontinuity`",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 38224,
+   "completion_tokens": 2571,
+   "total_tokens": 40795,
+   "cost": 0.00668136,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00668136,
+    "upstream_inference_prompt_cost": 0.00565296,
+    "upstream_inference_completions_cost": 0.0010284
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2366,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

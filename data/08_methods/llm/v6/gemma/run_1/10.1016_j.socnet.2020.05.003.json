@@ -1,0 +1,156 @@
+{
+ "key": "10.1016_j.socnet.2020.05.003",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "ba3b63497874d2f15309024a4c3b3b0ead416a25aa4a644812c1d62d59086263",
+ "sent_at_utc": "2026-12-27T23:03:22+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798412559-8quISCFWn7rwH8E4zIrA",
+  "object": "chat.completion",
+  "created": 1798412559,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we design a behavioral experiment to test how people cooperate with a person of the same and a rival country in triadic networks.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The authors use regressions to analyze behavioral and fMRI data, but since the data is experimental, it is categorized under experiment rather than observational_regression.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Triadic balance in the brain: Seeking brain evidence for Heider’s structural balance theory\").\n\n    *   *Abstract:* Mentions \"neuroimaging technique\" to test the argument. Brain activation differences between unbalanced and balanced triads.\n    *   *Introduction:* \"we design a behavioral experiment to test how people cooperate... neuroimaging data show that people’s brain activate differently...\"\n    *   *Theory and Hypotheses:* Discusses the \"prisoner dilemma game\" (PD game) and hypotheses about brain activation (cognitive dissonance).\n    *   *The Experiment (Design):* \"We created a series of three-person interaction scenarios... Ego was instructed to play the 'prisoner dilemma game' (PD game)...\" This is a controlled behavioral experiment.\n    *   *The Experiment (Procedure):* \"We recruited a total of 40 participants... for our functional magnetic resonance imaging (fMRI) study.\"\n    *   *Analyses (Brain regions):* \"Statistical analyses of the fMRI data were performed using SPM12... A two-stage general linear model was used... voxel-by-voxel multiple regression analysis... pair-wise t-test...\"\n    *   *Analyses (Correlation):* \"ROI analysis... correlated the probability of unbalance with the estimated activation strength of a brain area... Pearson correlation coefficients...\"\n    *   *Results (Behavioral):* \"Using the paired t-test... we also ran a logistic regression on participants’ choice of cooperation or defection... clustered the standard errors... Binomial test... McNemar’s test... logistic regression on the final choice...\"\n\n    *   *Experiment:* The authors explicitly state they designed a \"behavioral experiment\" using a \"prisoner dilemma game\" and \"randomly matched\" decisions (though the matching was for payout, the core is a controlled experimental setup with manipulated conditions). They used fMRI to measure brain activity. This fits the `experiment` label.\n    *   *Observational Regression:* They used logistic regressions to analyze behavioral results (e.g., \"ran a logistic regression on participants’ choice of cooperation or defection\"). While the data came from an experiment, the analysis of the behavioral choices using regression is a quantitative method. However, the rules say \"If a method fits none of them, use other\". Wait, `observational_regression` is for \"non-experimental data\". Since this data is from an experiment, it's not \"observational\".\n    *   *Descriptive Quantitative:* They report percentages, t-tests, and binomial tests. But they also report regressions. The rule for `descriptive_quantitative` says \"never list it together with another quantitative method\".\n    *   *Other:* The fMRI analysis (GLM, voxel-by-voxel regression, t-tests on brain images) is a specific neuroimaging method. Does it fit `observational_regression`? No, it's experimental. Does it fit `experiment`? Yes, the overall design is an experiment. Is the fMRI analysis itself a separate method? Usually, in these classifications, the experimental design is the primary method. However, the fMRI analysis is the core of the \"results\".\n    *   *Wait, let's look at the labels again:*\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This fits perfectly.\n        *   `observational_regression`: \"any regression on non-experimental data\". The logistic regressions were on experimental data. So this is NOT `observational_regression`.\n        *   `descriptive_quantitative`: \"counts, percentages... t-tests... are the only quantitative results\". Not the case here.\n\n    *   The main method is an `experiment` (behavioral game + fMRI).\n    *   The analysis of the brain data involves regression (GLM), but it's part of the experimental analysis.\n    *   The analysis of behavioral data involves logistic regression, but again, it's part of the experimental analysis.\n    *   Is there any other method?\n        *   `network_analysis`? They talk about triads and structural balance, but they aren't analyzing a network of ties in the way `network_analysis` usually implies (measuring ties between actors as a network). They are manipulating a triadic structure in an experiment.\n        *   `computational_text_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   The paper is primarily an experiment.\n    *   The fMRI analysis is the specific tool used within the experiment.\n    *   The behavioral analysis uses regressions, but since the data is experimental, it doesn't fit `observational_regression`.\n    *   Therefore, the only label that fits is `experiment`.\n\n    *   *Wait*, let me double-check the `observational_regression` definition: \"any regression on non-experimental data\". The data here is experimental.\n    *   What about the fMRI analysis? It's a \"voxel-by-voxel multiple regression analysis\". But it's on experimental data.\n    *   Is there any other method? No.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we design a behavioral experiment to test how people cooperate with a person of the same and a rival country in triadic networks.\"}]`\n    *   `only_theory`: 0 (they have data).\n    *   `note`: The behavioral analysis uses regressions, but since the data is experimental, it's categorized under `experiment` rather than `observational_regression`.\n\n    *   \"Report every method... including the abstract, a footnote or an appendix.\"\n    *   \"Judge what the authors did, not which words appear.\"\n    *   \"Use only the labels below.\"\n    *   \"Set only_theory to 1 if the paper reports no results of its own from data or a simulation... Otherwise set only_theory to 0.\"\n\n    The authors used a behavioral experiment combined with fMRI. The analysis of the fMRI data and the behavioral data (t-tests, logistic regressions) are all part of the experimental process.\n\n    *Self-Correction on `observational_regression`:* The prompt says \"any regression on non-experimental data\". Since the data is from a controlled experiment (randomized scenarios, controlled environment), it is experimental data. Thus, `observational_regression` is excluded.\n\n    *Self-Correction on `descriptive_quantitative`:* They use t-tests and percentages, but they also use regressions. The rule says \"never list it together with another quantitative method\". Since `experiment` is a quantitative method (in this context), and they use regressions, `descriptive_quantitative` is not the right fit.\n\n    *Final check on `experiment`:* \"the researchers randomly assign conditions\". They manipulated the triadic patterns (balanced vs unbalanced) and presented them to participants. This is a laboratory experiment.\n\n    *Quote selection:* \"we design a behavioral experiment to test how people cooperate with a person of the same and a rival country in triadic networks.\" (Found in Introduction). Or \"We recruited a total of 40 participants... for our functional magnetic resonance imaging (fMRI) study.\"\n\n    Let's use the one that explicitly mentions the experiment design.\n\n    *Wait, is fMRI a separate method?* In some schemas, it might be, but here the labels are limited. `experiment` is the best fit.\n\n    *One more check:* Did they do any `network_analysis`? They discuss structural balance theory (a network theory), but they don't analyze a network dataset. They analyze individual responses to triadic stimuli. So, no `network_analysis`.\n\n    *One more check:* Did they do `document_or_content_analysis`? No.\n\n    *One more check:* Did they do `simulation`? No.\n\n    *One more check:* Did they do `cluster_or_dimension_analysis`? No.\n\n    *One more check:* Did they do `computational_text_analysis`? No.\n\n    *One more check:* Did they do `panel_fixed_effects`? No.\n\n    *One more check:* Did they do `difference_in_differences`? No.\n\n    *One more check:* Did they do `instrumental_variable`? No.\n\n    *One more check:* Did they do `regression_discontinuity`? No.\n\n    *Result:* Only `experiment`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Triadic balance in the brain: Seeking brain evidence for Heider’s structural balance theory\").\n\n    *   *Abstract:* Mentions \"neuroimaging technique\" to test the argument. Brain activation differences between unbalanced and balanced triads.\n    *   *Introduction:* \"we design a behavioral experiment to test how people cooperate... neuroimaging data show that people’s brain activate differently...\"\n    *   *Theory and Hypotheses:* Discusses the \"prisoner dilemma game\" (PD game) and hypotheses about brain activation (cognitive dissonance).\n    *   *The Experiment (Design):* \"We created a series of three-person interaction scenarios... Ego was instructed to play the 'prisoner dilemma game' (PD game)...\" This is a controlled behavioral experiment.\n    *   *The Experiment (Procedure):* \"We recruited a total of 40 participants... for our functional magnetic resonance imaging (fMRI) study.\"\n    *   *Analyses (Brain regions):* \"Statistical analyses of the fMRI data were performed using SPM12... A two-stage general linear model was used... voxel-by-voxel multiple regression analysis... pair-wise t-test...\"\n    *   *Analyses (Correlation):* \"ROI analysis... correlated the probability of unbalance with the estimated activation strength of a brain area... Pearson correlation coefficients...\"\n    *   *Results (Behavioral):* \"Using the paired t-test... we also ran a logistic regression on participants’ choice of cooperation or defection... clustered the standard errors... Binomial test... McNemar’s test... logistic regression on the final choice...\"\n\n    *   *Experiment:* The authors explicitly state they designed a \"behavioral experiment\" using a \"prisoner dilemma game\" and \"randomly matched\" decisions (though the matching was for payout, the core is a controlled experimental setup with manipulated conditions). They used fMRI to measure brain activity. This fits the `experiment` label.\n    *   *Observational Regression:* They used logistic regressions to analyze behavioral results (e.g., \"ran a logistic regression on participants’ choice of cooperation or defection\"). While the data came from an experiment, the analysis of the behavioral choices using regression is a quantitative method. However, the rules say \"If a method fits none of them, use other\". Wait, `observational_regression` is for \"non-experimental data\". Since this data is from an experiment, it's not \"observational\".\n    *   *Descriptive Quantitative:* They report percentages, t-tests, and binomial tests. But they also report regressions. The rule for `descriptive_quantitative` says \"never list it together with another quantitative method\".\n    *   *Other:* The fMRI analysis (GLM, voxel-by-voxel regression, t-tests on brain images) is a specific neuroimaging method. Does it fit `observational_regression`? No, it's experimental. Does it fit `experiment`? Yes, the overall design is an experiment. Is the fMRI analysis itself a separate method? Usually, in these classifications, the experimental design is the primary method. However, the fMRI analysis is the core of the \"results\".\n    *   *Wait, let's look at the labels again:*\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This fits perfectly.\n        *   `observational_regression`: \"any regression on non-experimental data\". The logistic regressions were on experimental data. So this is NOT `observational_regression`.\n        *   `descriptive_quantitative`: \"counts, percentages... t-tests... are the only quantitative results\". Not the case here.\n\n    *   The main method is an `experiment` (behavioral game + fMRI).\n    *   The analysis of the brain data involves regression (GLM), but it's part of the experimental analysis.\n    *   The analysis of behavioral data involves logistic regression, but again, it's part of the experimental analysis.\n    *   Is there any other method?\n        *   `network_analysis`? They talk about triads and structural balance, but they aren't analyzing a network of ties in the way `network_analysis` usually implies (measuring ties between actors as a network). They are manipulating a triadic structure in an experiment.\n        *   `computational_text_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   The paper is primarily an experiment.\n    *   The fMRI analysis is the specific tool used within the experiment.\n    *   The behavioral analysis uses regressions, but since the data is experimental, it doesn't fit `observational_regression`.\n    *   Therefore, the only label that fits is `experiment`.\n\n    *   *Wait*, let me double-check the `observational_regression` definition: \"any regression on non-experimental data\". The data here is experimental.\n    *   What about the fMRI analysis? It's a \"voxel-by-voxel multiple regression analysis\". But it's on experimental data.\n    *   Is there any other method? No.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we design a behavioral experiment to test how people cooperate with a person of the same and a rival country in triadic networks.\"}]`\n    *   `only_theory`: 0 (they have data).\n    *   `note`: The behavioral analysis uses regressions, but since the data is experimental, it's categorized under `experiment` rather than `observational_regression`.\n\n    *   \"Report every method... including the abstract, a footnote or an appendix.\"\n    *   \"Judge what the authors did, not which words appear.\"\n    *   \"Use only the labels below.\"\n    *   \"Set only_theory to 1 if the paper reports no results of its own from data or a simulation... Otherwise set only_theory to 0.\"\n\n    The authors used a behavioral experiment combined with fMRI. The analysis of the fMRI data and the behavioral data (t-tests, logistic regressions) are all part of the experimental process.\n\n    *Self-Correction on `observational_regression`:* The prompt says \"any regression on non-experimental data\". Since the data is from a controlled experiment (randomized scenarios, controlled environment), it is experimental data. Thus, `observational_regression` is excluded.\n\n    *Self-Correction on `descriptive_quantitative`:* They use t-tests and percentages, but they also use regressions. The rule says \"never list it together with another quantitative method\". Since `experiment` is a quantitative method (in this context), and they use regressions, `descriptive_quantitative` is not the right fit.\n\n    *Final check on `experiment`:* \"the researchers randomly assign conditions\". They manipulated the triadic patterns (balanced vs unbalanced) and presented them to participants. This is a laboratory experiment.\n\n    *Quote selection:* \"we design a behavioral experiment to test how people cooperate with a person of the same and a rival country in triadic networks.\" (Found in Introduction). Or \"We recruited a total of 40 participants... for our functional magnetic resonance imaging (fMRI) study.\"\n\n    Let's use the one that explicitly mentions the experiment design.\n\n    *Wait, is fMRI a separate method?* In some schemas, it might be, but here the labels are limited. `experiment` is the best fit.\n\n    *One more check:* Did they do any `network_analysis`? They discuss structural balance theory (a network theory), but they don't analyze a network dataset. They analyze individual responses to triadic stimuli. So, no `network_analysis`.\n\n    *One more check:* Did they do `document_or_content_analysis`? No.\n\n    *One more check:* Did they do `simulation`? No.\n\n    *One more check:* Did they do `cluster_or_dimension_analysis`? No.\n\n    *One more check:* Did they do `computational_text_analysis`? No.\n\n    *One more check:* Did they do `panel_fixed_effects`? No.\n\n    *One more check:* Did they do `difference_in_differences`? No.\n\n    *One more check:* Did they do `instrumental_variable`? No.\n\n    *One more check:* Did they do `regression_discontinuity`? No.\n\n    *Result:* Only `experiment`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 15096,
+   "completion_tokens": 2008,
+   "total_tokens": 17104,
+   "cost": 0.00298696,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00298696,
+    "upstream_inference_prompt_cost": 0.00218376,
+    "upstream_inference_completions_cost": 0.0008032
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1886,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00221465211067209",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "95fcf077221af9fd46aae4f9dc2b7a4fd899ea2102deca13095263a63eda0a63",
+ "sent_at_utc": "2026-12-27T23:17:17+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413407-DMEBvn3FQcLlEqvLItVX",
+  "object": "chat.completion",
+  "created": 1798413407,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We used fixed effects models to determine the effect of PDMPs on overdose mortality\"\n    },\n    {\n      \"label\": \"difference_in_differences\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The authors use a two-way fixed effects model to implement a difference-in-differences design, as evidenced by their explicit test of the parallel trends assumption.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Surveillance, Self-Governance, and Mortality: The Impact of Prescription Drug Monitoring Programs on U.S. Overdose Mortality, 2000–2016\").\n\n    *   *Abstract:* Mentions testing whether PDMPs reduced overdose mortality.\n    *   *Data and Methods - Overdose Mortality Data:* Uses CDC restricted access mortality files (2000-2016), aggregated to the county level.\n    *   *Data and Methods - Policy Data:* Uses Prescription Drug Abuse Policy System for state-level policy passage.\n    *   *Data and Methods - County and State-Level Covariates:* Uses US Census Bureau (ACS), decennial censuses, and Bureau of Labor Statistics.\n    *   *Analysis:* \"We used fixed effects models to determine the effect of PDMPs on overdose mortality.\"\n    *   *Analysis (continued):* \"The method’s strength is the elimination of unobserved heterogeneity by differencing all predictors and the outcome from its county-specific average.\"\n    *   *Analysis (continued):* \"all models included fixed effects for year.\"\n    *   *Analysis (continued):* \"we took advantage of the fact that all U.S. states but one (Missouri) implemented a PDMP prior to 2016 to recode the measure of the policy as centered around the year of implementation.\" (This describes a lead/lag structure often used in event study or difference-in-differences contexts, but the authors explicitly call it \"fixed effects models\").\n    *   *Results - Descriptive Statistics:* Reports counts, percentages, and trends (Table 1, Figure 2).\n    *   *Results - Presence of a PDMP:* Reports coefficients from the fixed effects models (Figure 3, 4, 5).\n    *   *Results - PDMPs with Prescriber/Dispenser Access or Requirements to Check:* Reports results from \"Fixed Effects Panel Models\" (Table 2).\n\n    *   *observational_regression:* The paper uses regressions on non-experimental data.\n    *   *panel_fixed_effects:* The authors explicitly state: \"We used fixed effects models to determine the effect of PDMPs on overdose mortality\" and \"The method’s strength is the elimination of unobserved heterogeneity by differencing all predictors and the outcome from its county-specific average.\" They use county-level data observed repeatedly over time (2000-2016). This fits the definition of `panel_fixed_effects` perfectly.\n    *   *difference_in_differences:* While the lead/lag structure and the comparison of treated (PDMP states) vs untreated (pre-PDMP or non-PDMP) resembles DiD, the authors describe their approach as \"fixed effects models\" and \"fixed effects panel models.\" In sociology/econometrics, a two-way fixed effects (TWFE) model is often the estimator for DiD. However, the rules say \"list them all, even when they are related.\" Does this count as DiD? The authors compare changes over time between treated and untreated groups (states implementing PDMPs vs those that haven't yet). Yes, this is a DiD design.\n    *   *descriptive_quantitative:* The paper reports descriptive statistics (Table 1, Figure 2). However, the rules state: \"never list it together with another quantitative method.\" Since `panel_fixed_effects` is used, `descriptive_quantitative` must be excluded.\n    *   *Other methods:* No interviews, ethnography, experiments, etc.\n\n    *   Main method: `panel_fixed_effects`.\n    *   Secondary method: `difference_in_differences` (the lead/lag structure and the comparison of treated/untreated over time is the essence of DiD).\n\n    *Wait, let me double-check the DiD definition:* \"compares changes over time between treated and untreated groups.\"\n    The authors say: \"we took advantage of the fact that all U.S. states but one (Missouri) implemented a PDMP prior to 2016 to recode the measure of the policy as centered around the year of implementation.\" and \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\" The \"parallel trends\" assumption is the hallmark of Difference-in-Differences.\n\n    *   `panel_fixed_effects`: \"We used fixed effects models to determine the effect of PDMPs on overdose mortality\"\n    *   `difference_in_differences`: \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\" (Parallel trends is the defining assumption of DiD).\n\n    *   `only_theory`: 0 (The paper reports empirical results).\n\n    *   `methods`:\n        1.  `panel_fixed_effects`\n        2.  `difference_in_differences`\n    *   `only_theory`: 0\n    *   `note`: \"The authors use a two-way fixed effects model to implement a difference-in-differences design, as evidenced by their test of the parallel trends assumption.\"\n\n    *   Rule 1: Report every method. (Fixed effects and DiD identified).\n    *   Rule 3: Main method first. (Panel fixed effects is the primary estimator).\n    *   Rule 4: List all related methods. (Fixed effects and DiD).\n    *   Rule 5: Use labels. (Labels used).\n    *   Rule 6: `only_theory` = 0.\n\n    *Self-Correction on DiD:* Is it definitely DiD?\n    \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\"\n    The \"parallel trends\" assumption is almost exclusively associated with DiD in this context. The structure (treatment onset varying by state, comparing pre- and post-treatment relative to a control/pre-period) is a classic DiD setup.\n\n    *Refining the quote for `panel_fixed_effects`:* \"We used fixed effects models to determine the effect of PDMPs on overdose mortality\"\n    *Refining the quote for `difference_in_differences`:* \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Surveillance, Self-Governance, and Mortality: The Impact of Prescription Drug Monitoring Programs on U.S. Overdose Mortality, 2000–2016\").\n\n    *   *Abstract:* Mentions testing whether PDMPs reduced overdose mortality.\n    *   *Data and Methods - Overdose Mortality Data:* Uses CDC restricted access mortality files (2000-2016), aggregated to the county level.\n    *   *Data and Methods - Policy Data:* Uses Prescription Drug Abuse Policy System for state-level policy passage.\n    *   *Data and Methods - County and State-Level Covariates:* Uses US Census Bureau (ACS), decennial censuses, and Bureau of Labor Statistics.\n    *   *Analysis:* \"We used fixed effects models to determine the effect of PDMPs on overdose mortality.\"\n    *   *Analysis (continued):* \"The method’s strength is the elimination of unobserved heterogeneity by differencing all predictors and the outcome from its county-specific average.\"\n    *   *Analysis (continued):* \"all models included fixed effects for year.\"\n    *   *Analysis (continued):* \"we took advantage of the fact that all U.S. states but one (Missouri) implemented a PDMP prior to 2016 to recode the measure of the policy as centered around the year of implementation.\" (This describes a lead/lag structure often used in event study or difference-in-differences contexts, but the authors explicitly call it \"fixed effects models\").\n    *   *Results - Descriptive Statistics:* Reports counts, percentages, and trends (Table 1, Figure 2).\n    *   *Results - Presence of a PDMP:* Reports coefficients from the fixed effects models (Figure 3, 4, 5).\n    *   *Results - PDMPs with Prescriber/Dispenser Access or Requirements to Check:* Reports results from \"Fixed Effects Panel Models\" (Table 2).\n\n    *   *observational_regression:* The paper uses regressions on non-experimental data.\n    *   *panel_fixed_effects:* The authors explicitly state: \"We used fixed effects models to determine the effect of PDMPs on overdose mortality\" and \"The method’s strength is the elimination of unobserved heterogeneity by differencing all predictors and the outcome from its county-specific average.\" They use county-level data observed repeatedly over time (2000-2016). This fits the definition of `panel_fixed_effects` perfectly.\n    *   *difference_in_differences:* While the lead/lag structure and the comparison of treated (PDMP states) vs untreated (pre-PDMP or non-PDMP) resembles DiD, the authors describe their approach as \"fixed effects models\" and \"fixed effects panel models.\" In sociology/econometrics, a two-way fixed effects (TWFE) model is often the estimator for DiD. However, the rules say \"list them all, even when they are related.\" Does this count as DiD? The authors compare changes over time between treated and untreated groups (states implementing PDMPs vs those that haven't yet). Yes, this is a DiD design.\n    *   *descriptive_quantitative:* The paper reports descriptive statistics (Table 1, Figure 2). However, the rules state: \"never list it together with another quantitative method.\" Since `panel_fixed_effects` is used, `descriptive_quantitative` must be excluded.\n    *   *Other methods:* No interviews, ethnography, experiments, etc.\n\n    *   Main method: `panel_fixed_effects`.\n    *   Secondary method: `difference_in_differences` (the lead/lag structure and the comparison of treated/untreated over time is the essence of DiD).\n\n    *Wait, let me double-check the DiD definition:* \"compares changes over time between treated and untreated groups.\"\n    The authors say: \"we took advantage of the fact that all U.S. states but one (Missouri) implemented a PDMP prior to 2016 to recode the measure of the policy as centered around the year of implementation.\" and \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\" The \"parallel trends\" assumption is the hallmark of Difference-in-Differences.\n\n    *   `panel_fixed_effects`: \"We used fixed effects models to determine the effect of PDMPs on overdose mortality\"\n    *   `difference_in_differences`: \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\" (Parallel trends is the defining assumption of DiD).\n\n    *   `only_theory`: 0 (The paper reports empirical results).\n\n    *   `methods`:\n        1.  `panel_fixed_effects`\n        2.  `difference_in_differences`\n    *   `only_theory`: 0\n    *   `note`: \"The authors use a two-way fixed effects model to implement a difference-in-differences design, as evidenced by their test of the parallel trends assumption.\"\n\n    *   Rule 1: Report every method. (Fixed effects and DiD identified).\n    *   Rule 3: Main method first. (Panel fixed effects is the primary estimator).\n    *   Rule 4: List all related methods. (Fixed effects and DiD).\n    *   Rule 5: Use labels. (Labels used).\n    *   Rule 6: `only_theory` = 0.\n\n    *Self-Correction on DiD:* Is it definitely DiD?\n    \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\"\n    The \"parallel trends\" assumption is almost exclusively associated with DiD in this context. The structure (treatment onset varying by state, comparing pre- and post-treatment relative to a control/pre-period) is a classic DiD setup.\n\n    *Refining the quote for `panel_fixed_effects`:* \"We used fixed effects models to determine the effect of PDMPs on overdose mortality\"\n    *Refining the quote for `difference_in_differences`:* \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 20866,
+   "completion_tokens": 1539,
+   "total_tokens": 22405,
+   "cost": 0.00366486,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00366486,
+    "upstream_inference_prompt_cost": 0.00304926,
+    "upstream_inference_completions_cost": 0.0006156
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1360,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

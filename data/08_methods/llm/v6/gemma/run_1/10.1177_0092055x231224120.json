@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0092055x231224120",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "8de2db288dbe8252c3864491d86addd4a33fa85737c4eb1d356e037c898390c6",
+ "sent_at_utc": "2026-12-27T23:17:49+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413449-cV5Qo4h7Uzjq54r8Q4bu",
+  "object": "chat.completion",
+  "created": 1798413449,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we then use ordinary least squares (OLS) regression with clustering on university to further evaluate SAS significance.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Sociological Animal Studies Courses Are More Effective Than Human-Centered Sociology Courses in Enhancing Empathy\").\n\n    *   *Abstract:* Mentions assessing if SAS compared to non-SAS courses impact affective and cognitive empathy. Mentions controlling for precourse levels.\n    *   *Data and Methods:*\n        *   Sample: 756 undergraduate students at three universities.\n        *   Data collection: Pre- and postcourse surveys in 21 sociology courses (5 SAS, 16 non-SAS).\n        *   Dependent Variables: Basic Empathy Scale (BES) for humans (20 items) and a modified version for animals (BEAS).\n        *   Independent Variable: \"Taken SAS course\" (binary: 1 or 0).\n        *   Control Variables: Race, gender, LGBTQ+ identity, political ideology, political orientation, religiosity, environmental values.\n    *   *Analysis:*\n        *   \"we first use t tests to compare mean empathy scores\" -> `descriptive_quantitative` (but wait, the rules say \"never list it together with another quantitative method\").\n        *   \"we then use ordinary least squares (OLS) regression with clustering on university\" -> `observational_regression`.\n        *   Two modeling approaches:\n            1.  Postcourse empathy scores as DV, prescore as predictor.\n            2.  Change score model (gain score) as DV.\n        *   \"To further determine causal inference, we use the 'KonFound-it' program... which assesses the percentage of data that would need to be replaced to invalidate inference.\" (This is a robustness/sensitivity analysis tool, but the prompt says \"Do not report methods used only for robustness checks\". However, the authors present the results of this as a primary part of their causal inference claim. Let's check if it fits a label. It doesn't fit the specific labels. It's a statistical test for robustness. I'll stick to the main regression).\n    *   *Results:*\n        *   Reports t-test results (p-values for mean differences).\n        *   Reports OLS regression coefficients and standard errors (Tables 3 and 4).\n        *   Reports R-squared values.\n\n    *   `observational_regression`: Yes. They used OLS regression on non-experimental data (students were not randomly assigned to courses; they enrolled in them).\n    *   `panel_fixed_effects`: No. They used clustering on university, but not fixed effects for individuals over time in the regression sense (though they have pre/post data, they used a change score or a control variable, not a fixed-effects model).\n    *   `difference_in_differences`: No. While they have pre/post and treated/untreated, they didn't use a DiD regression model; they used OLS with pre-scores as controls or change scores.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No. Students were not randomly assigned.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: They mentioned \"Confirmatory factor analysis\" and \"Factor analysis\" to validate the scales. However, the rules say \"not when it only checks that the items of a scale belong together\". This is exactly what they did (validating the BES and BEAS scales). So, no.\n    *   `simulation`: No.\n    *   `descriptive_quantitative`: They used t-tests and means. But they also used regression. Rule: \"never list it together with another quantitative method\". Since they used regression, I omit `descriptive_quantitative`.\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"we then use ordinary least squares (OLS) regression with clustering on university to further evaluate SAS significance.\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`: `observational_regression`.\n\n    *   Did they use any other method?\n    *   They used \"KonFound-it\". Is that a separate method? It's a robustness check for the regression. The rules say \"Do not report methods used only for robustness checks\".\n    *   They used t-tests. Rule: \"never list [descriptive_quantitative] together with another quantitative method\".\n    *   They used factor analysis. Rule: \"not when it only checks that the items of a scale belong together\".\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we then use ordinary least squares (OLS) regression with clustering on university to further evaluate SAS significance.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Sociological Animal Studies Courses Are More Effective Than Human-Centered Sociology Courses in Enhancing Empathy\").\n\n    *   *Abstract:* Mentions assessing if SAS compared to non-SAS courses impact affective and cognitive empathy. Mentions controlling for precourse levels.\n    *   *Data and Methods:*\n        *   Sample: 756 undergraduate students at three universities.\n        *   Data collection: Pre- and postcourse surveys in 21 sociology courses (5 SAS, 16 non-SAS).\n        *   Dependent Variables: Basic Empathy Scale (BES) for humans (20 items) and a modified version for animals (BEAS).\n        *   Independent Variable: \"Taken SAS course\" (binary: 1 or 0).\n        *   Control Variables: Race, gender, LGBTQ+ identity, political ideology, political orientation, religiosity, environmental values.\n    *   *Analysis:*\n        *   \"we first use t tests to compare mean empathy scores\" -> `descriptive_quantitative` (but wait, the rules say \"never list it together with another quantitative method\").\n        *   \"we then use ordinary least squares (OLS) regression with clustering on university\" -> `observational_regression`.\n        *   Two modeling approaches:\n            1.  Postcourse empathy scores as DV, prescore as predictor.\n            2.  Change score model (gain score) as DV.\n        *   \"To further determine causal inference, we use the 'KonFound-it' program... which assesses the percentage of data that would need to be replaced to invalidate inference.\" (This is a robustness/sensitivity analysis tool, but the prompt says \"Do not report methods used only for robustness checks\". However, the authors present the results of this as a primary part of their causal inference claim. Let's check if it fits a label. It doesn't fit the specific labels. It's a statistical test for robustness. I'll stick to the main regression).\n    *   *Results:*\n        *   Reports t-test results (p-values for mean differences).\n        *   Reports OLS regression coefficients and standard errors (Tables 3 and 4).\n        *   Reports R-squared values.\n\n    *   `observational_regression`: Yes. They used OLS regression on non-experimental data (students were not randomly assigned to courses; they enrolled in them).\n    *   `panel_fixed_effects`: No. They used clustering on university, but not fixed effects for individuals over time in the regression sense (though they have pre/post data, they used a change score or a control variable, not a fixed-effects model).\n    *   `difference_in_differences`: No. While they have pre/post and treated/untreated, they didn't use a DiD regression model; they used OLS with pre-scores as controls or change scores.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No. Students were not randomly assigned.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: They mentioned \"Confirmatory factor analysis\" and \"Factor analysis\" to validate the scales. However, the rules say \"not when it only checks that the items of a scale belong together\". This is exactly what they did (validating the BES and BEAS scales). So, no.\n    *   `simulation`: No.\n    *   `descriptive_quantitative`: They used t-tests and means. But they also used regression. Rule: \"never list it together with another quantitative method\". Since they used regression, I omit `descriptive_quantitative`.\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"we then use ordinary least squares (OLS) regression with clustering on university to further evaluate SAS significance.\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`: `observational_regression`.\n\n    *   Did they use any other method?\n    *   They used \"KonFound-it\". Is that a separate method? It's a robustness check for the regression. The rules say \"Do not report methods used only for robustness checks\".\n    *   They used t-tests. Rule: \"never list [descriptive_quantitative] together with another quantitative method\".\n    *   They used factor analysis. Rule: \"not when it only checks that the items of a scale belong together\".\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we then use ordinary least squares (OLS) regression with clustering on university to further evaluate SAS significance.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 15998,
+   "completion_tokens": 1206,
+   "total_tokens": 17204,
+   "cost": 0.00280146,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00280146,
+    "upstream_inference_prompt_cost": 0.00231906,
+    "upstream_inference_completions_cost": 0.0004824
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1116,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

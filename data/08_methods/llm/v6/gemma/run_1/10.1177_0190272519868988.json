@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0190272519868988",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "d5368309330136af5fdff1e8d9a67167f020ca4cebe9b36747d8c642a74b6f33",
+ "sent_at_utc": "2026-12-27T23:18:09+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413455-pO1JwxfHhv1E9KwGs7jT",
+  "object": "chat.completion",
+  "created": 1798413455,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To test the three hypotheses we have laid out, we conducted an experimental study.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Cracking the Black Box: Capturing the Role of Expectation States in Status Processes\").\n\n    *   *Abstract:* Mentions an \"experimental study\" and \"neurological measurement\" (EEG).\n    *   *Method Section:*\n        *   \"To test the three hypotheses we have laid out, we conducted an experimental study.\"\n        *   \"The experiment was a completely randomized 2 x 3 x 2 factorial design...\"\n        *   \"A total of 80 undergraduate students... took part...\"\n        *   \"participants were fitted with an EEG cap for measuring brainwaves.\"\n        *   \"We used EEG 'spectral analysis' to compute power in the alpha band...\"\n        *   \"We used 'ERP analysis' to extract the FRN...\"\n    *   *Results Section:*\n        *   \"An independent-samples t test reveals a highly significant difference...\" (This is descriptive/basic quantitative, but usually subsumed by the main method if it's an experiment).\n        *   \"To test Hypothesis 1, we estimated a path model using the KHB method.\" (This is a regression-based mediation analysis on experimental data).\n        *   \"We estimated a linear model with generalized estimating equations (GEEs) to examine the between-subjects effect... and their interaction on choice uncertainty...\" (This is a regression on experimental data).\n        *   \"An ANOVA comparing the four means produces a significant result...\" (This is a standard experimental analysis).\n\n    *   *Experiment:* Yes. The authors explicitly state they conducted an experimental study with a randomized factorial design.\n    *   *Observational Regression:* No. The regressions (KHB, GEE) are performed on data generated from an experiment, not non-experimental/observational data.\n    *   *Panel Fixed Effects:* No.\n    *   *Difference-in-Differences:* No.\n    *   *Instrumental Variable:* No.\n    *   *Regression Discontinuity:* No.\n    *   *Network Analysis:* No.\n    *   *Computational Text Analysis:* No.\n    *   *Cluster/Dimension Analysis:* No.\n    *   *Simulation:* No. (The *partner* was simulated, but the *research method* to produce results was an experiment on humans).\n    *   *Descriptive Quantitative:* They use t-tests and means, but they also use regressions (KHB, GEE, ANOVA). According to the rules: \"never list it together with another quantitative method\". Since they use regressions/ANOVA, `descriptive_quantitative` is excluded.\n    *   *Qualitative Methods:* None.\n\n    *   The main method is an `experiment`.\n    *   The authors use regressions (KHB method for mediation, GEE for linear models) to analyze the experimental data.\n    *   Wait, the rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Is a regression on experimental data `observational_regression`?\n        *   Definition of `observational_regression`: \"any regression on **non-experimental data** that is not one of the designs below\".\n        *   Since the data is experimental, it does *not* fit `observational_regression`.\n    *   Is there another label for regression on experimental data?\n        *   The `experiment` label covers the design. Usually, in these classification tasks, if the regression is just the analysis of the experiment, `experiment` is the primary label.\n        *   Let's check if any other label fits. No.\n    *   What about the EEG part? Is that a separate method?\n        *   EEG is the *measurement tool* used within the experiment. It's not a separate \"method\" like \"ethnography\" or \"network analysis\" in the provided list. It's part of the experimental procedure.\n\n    *   Main method: `experiment`.\n    *   Quote: \"To test the three hypotheses we have laid out, we conducted an experimental study.\"\n\n    *   `only_theory`: 0 (they report results from data).\n    *   `methods`: `experiment`.\n\n    *   Did they use any other method?\n    *   They used a \"path model using the KHB method\" and \"generalized estimating equations (GEEs)\". Both are regression techniques. However, the data is experimental. The `observational_regression` label specifically excludes experimental data.\n    *   They used ANOVA. ANOVA is a standard part of experimental analysis.\n    *   They used t-tests.\n    *   None of these are \"observational_regression\".\n    *   Is there any \"other\"? No, the core is an experiment.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"To test the three hypotheses we have laid out, we conducted an experimental study.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, let me double-check the `observational_regression` definition again: \"any regression on non-experimental data\".\n    *   The data here is definitely experimental (randomized factorial design).\n    *   Therefore, only `experiment` applies.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Cracking the Black Box: Capturing the Role of Expectation States in Status Processes\").\n\n    *   *Abstract:* Mentions an \"experimental study\" and \"neurological measurement\" (EEG).\n    *   *Method Section:*\n        *   \"To test the three hypotheses we have laid out, we conducted an experimental study.\"\n        *   \"The experiment was a completely randomized 2 x 3 x 2 factorial design...\"\n        *   \"A total of 80 undergraduate students... took part...\"\n        *   \"participants were fitted with an EEG cap for measuring brainwaves.\"\n        *   \"We used EEG 'spectral analysis' to compute power in the alpha band...\"\n        *   \"We used 'ERP analysis' to extract the FRN...\"\n    *   *Results Section:*\n        *   \"An independent-samples t test reveals a highly significant difference...\" (This is descriptive/basic quantitative, but usually subsumed by the main method if it's an experiment).\n        *   \"To test Hypothesis 1, we estimated a path model using the KHB method.\" (This is a regression-based mediation analysis on experimental data).\n        *   \"We estimated a linear model with generalized estimating equations (GEEs) to examine the between-subjects effect... and their interaction on choice uncertainty...\" (This is a regression on experimental data).\n        *   \"An ANOVA comparing the four means produces a significant result...\" (This is a standard experimental analysis).\n\n    *   *Experiment:* Yes. The authors explicitly state they conducted an experimental study with a randomized factorial design.\n    *   *Observational Regression:* No. The regressions (KHB, GEE) are performed on data generated from an experiment, not non-experimental/observational data.\n    *   *Panel Fixed Effects:* No.\n    *   *Difference-in-Differences:* No.\n    *   *Instrumental Variable:* No.\n    *   *Regression Discontinuity:* No.\n    *   *Network Analysis:* No.\n    *   *Computational Text Analysis:* No.\n    *   *Cluster/Dimension Analysis:* No.\n    *   *Simulation:* No. (The *partner* was simulated, but the *research method* to produce results was an experiment on humans).\n    *   *Descriptive Quantitative:* They use t-tests and means, but they also use regressions (KHB, GEE, ANOVA). According to the rules: \"never list it together with another quantitative method\". Since they use regressions/ANOVA, `descriptive_quantitative` is excluded.\n    *   *Qualitative Methods:* None.\n\n    *   The main method is an `experiment`.\n    *   The authors use regressions (KHB method for mediation, GEE for linear models) to analyze the experimental data.\n    *   Wait, the rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Is a regression on experimental data `observational_regression`?\n        *   Definition of `observational_regression`: \"any regression on **non-experimental data** that is not one of the designs below\".\n        *   Since the data is experimental, it does *not* fit `observational_regression`.\n    *   Is there another label for regression on experimental data?\n        *   The `experiment` label covers the design. Usually, in these classification tasks, if the regression is just the analysis of the experiment, `experiment` is the primary label.\n        *   Let's check if any other label fits. No.\n    *   What about the EEG part? Is that a separate method?\n        *   EEG is the *measurement tool* used within the experiment. It's not a separate \"method\" like \"ethnography\" or \"network analysis\" in the provided list. It's part of the experimental procedure.\n\n    *   Main method: `experiment`.\n    *   Quote: \"To test the three hypotheses we have laid out, we conducted an experimental study.\"\n\n    *   `only_theory`: 0 (they report results from data).\n    *   `methods`: `experiment`.\n\n    *   Did they use any other method?\n    *   They used a \"path model using the KHB method\" and \"generalized estimating equations (GEEs)\". Both are regression techniques. However, the data is experimental. The `observational_regression` label specifically excludes experimental data.\n    *   They used ANOVA. ANOVA is a standard part of experimental analysis.\n    *   They used t-tests.\n    *   None of these are \"observational_regression\".\n    *   Is there any \"other\"? No, the core is an experiment.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"To test the three hypotheses we have laid out, we conducted an experimental study.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, let me double-check the `observational_regression` definition again: \"any regression on non-experimental data\".\n    *   The data here is definitely experimental (randomized factorial design).\n    *   Therefore, only `experiment` applies.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17234,
+   "completion_tokens": 1251,
+   "total_tokens": 18485,
+   "cost": 0.00300486,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00300486,
+    "upstream_inference_prompt_cost": 0.00250446,
+    "upstream_inference_completions_cost": 0.0005004
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1168,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

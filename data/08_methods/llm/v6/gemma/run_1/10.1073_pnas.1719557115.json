@@ -1,0 +1,156 @@
+{
+ "key": "10.1073_pnas.1719557115",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "58c18a0638dfdd06d14754070ba160c8815ebf9a2f9dfd2823652f115e5de94c",
+ "sent_at_utc": "2026-12-27T23:04:43+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798412626-9hNe570Kq7zFbETFP1hc",
+  "object": "chat.completion",
+  "created": 1798412626,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"regression_discontinuity\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"First, we address the causal inference problem using a regression-discontinuity approach.\"\n  },\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Parametric estimation (SI Appendix) identifies an effect of the same magnitude and significance.\"\n  }\n], \"only_theory\": 0, \"note\": \"Parametric estimation in the context of RD is a form of observational regression.\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Classify research methods of a sociology article (the KEY PAPER).\n    *   Rules:\n        1.  Report every method used to produce results.\n        2.  Judge by action, not just words.\n        3.  Main method first.\n        4.  List all methods, even related ones.\n        5.  Use specific labels provided.\n        6.  `only_theory` = 1 if no data/simulation results; otherwise 0.\n    *   Labels:\n        *   Quantitative: `observational_regression`, `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`, `experiment`, `network_analysis`, `computational_text_analysis`, `cluster_or_dimension_analysis`, `simulation`, `descriptive_quantitative`.\n        *   Qualitative: `qualitative_interviews`, `ethnography`, `document_or_content_analysis`.\n        *   Other: `other` (with `other_name` and `other_kind`).\n\n    *   *Abstract:* Mentions \"regression discontinuity\" and \"dataset containing all review scores and funding decisions\".\n    *   *Introduction:* \"we address the causal inference problem using a regression-discontinuity approach.\"\n    *   *Data Section:* \"We exploit the feature of the program that funding decisions are made using a hard threshold in evaluation scores... This policy makes a regression discontinuity design possible...\"\n    *   *Results Section:*\n        *   \"we calculate the percentage of midcareer grant winners among early career grant applicants at different ranks away from the early career funding threshold (Fig. 1, Left).\" -> This is the RD analysis.\n        *   \"Parametric estimation (SI Appendix) identifies an effect of the same magnitude and significance.\" -> Parametric estimation in the context of RD usually involves regression.\n        *   \"we calculate the probability that early career grant applicants of different application ranks submit a proposal to the midcareer competition (Fig. 1, Right).\" -> RD analysis.\n        *   \"we compare the number of publications, citations, and H-index of early career applicants of different ranks (Fig. 2).\" -> RD analysis.\n        *   \"we pool the scientists’ overall success in four major grant competitions... we find that the head start given to early career grantees produces a widening gap... (rank-sum test; P < 0.01)\" -> This is comparing groups based on the RD threshold.\n        *   \"In Fig. 4, we find that being awarded an early career grant raises long-term prospects of a full professorship by 47% [i.e., from 19 to 28% (P < 0.05)].\" -> RD analysis.\n\n    *   The primary method is clearly `regression_discontinuity`.\n    *   The authors use \"parametric estimation\" in the SI Appendix. In the context of RD, this is typically a regression (e.g., linear regression of the outcome on the treatment indicator and the running variable). This falls under `observational_regression` (since it's a regression on non-experimental data, though it's part of an RD design). Rule 4 says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\".\n    *   They use \"rank-sum tests\" and \"exact tests\" for comparing percentages/means at the threshold. These are essentially `descriptive_quantitative` (t-tests, counts, percentages), but the rule says \"never list it [descriptive_quantitative] together with another quantitative method\". Since `regression_discontinuity` is present, `descriptive_quantitative` should not be listed.\n\n    *   `regression_discontinuity`: \"First, we address the causal inference problem using a regression-discontinuity approach.\"\n    *   `observational_regression`: \"Parametric estimation (SI Appendix) identifies an effect of the same magnitude and significance.\" (Parametric estimation in RD is a regression).\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1.  `regression_discontinuity`\n        2.  `observational_regression`\n\n    *   Wait, is \"parametric estimation\" definitely `observational_regression`? Yes, in the context of RD, parametric estimation refers to fitting a regression model to the data.\n    *   Is there any other method?\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n        *   `panel_fixed_effects`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   Qualitative methods? No.\n\n    *   Main method: `regression_discontinuity`.\n    *   Secondary method: `observational_regression`.\n\n    *   `regression_discontinuity`: \"First, we address the causal inference problem using a regression-discontinuity approach.\"\n    *   `observational_regression`: \"Parametric estimation (SI Appendix) identifies an effect of the same magnitude and significance.\"\n\n    *   `only_theory`: 0.\n    *   `note`: \"Parametric estimation in the context of RD is a form of observational regression.\"\n\n    *   Rule 1: Report every method.\n    *   Rule 3: Main method first.\n    *   Rule 4: List all, even related.\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.\n\n    *Self-Correction on `descriptive_quantitative`:* The rule says \"never list it together with another quantitative method\". Since RD is a quantitative method, I omit `descriptive_quantitative`.\n\n    *Self-Correction on `observational_regression`:* The prompt says \"any regression on non-experimental data that is not one of the designs below\". RD is \"below\". However, Rule 4 explicitly says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". This implies that if a specific design (like DiD) is used *and* a general regression is used, both should be listed. In RD, the \"parametric estimation\" is the regression part of the RD design.\n\n    Let's double check the \"parametric estimation\" quote. \"Parametric estimation (SI Appendix) identifies an effect of the same magnitude and significance.\" This refers to the RD effect.\n\n    Is there any other method?\n    \"rank-sum test\" -> descriptive/non-parametric test.\n    \"exact test\" -> descriptive/non-parametric test.\n    These are covered by `descriptive_quantitative` but excluded because RD is present.\n\n    Final check on labels:\n    `regression_discontinuity` - Yes.\n    `observational_regression` - Yes (for the parametric estimation).\n\n    Wait, looking at the example in Rule 4: \"difference_in_differences and observational_regression\". DiD is a specific type of regression. RD is also a specific type of design often implemented via regression.\n\n    Let's refine the quotes.\n    RD: \"First, we address the causal inference problem using a regression-discontinuity approach.\"\n    Regression: \"Parametric estimation (SI Appendix) identifies an effect of the same magnitude and significance.\"\n\n    One more check: Did they do any other analysis?\n    - \"calculate the percentage... at different ranks\" (RD)\n    - \"calculate the probability... submit a proposal\" (RD)\n    - \"compare the number of publications... of early career applicants of different ranks\" (RD)\n    - \"pool the scientists’ overall success... rank-sum test\" (RD/Descriptive)\n    - \"raises long-term prospects of a full professorship by 47%\" (RD)\n\n    Everything is RD or the regression used to estimate the RD.\n\n    JSON structure:\n    ```json\n    {\n      \"methods\": [\n        {\n          \"label\": \"regression_discontinuity\",\n          \"other_name\": \"\",\n          \"other_kind\": \"\",\n          \"quote\": \"First, we address the causal inference problem using a regression-discontinuity approach.\"\n        },\n        {\n          \"label\": \"observational_regression\",\n          \"other_name\": \"\",\n          \"other_kind\": \"\",\n          \"quote\": \"Parametric estimation (SI Appendix) identifies an effect of the same magnitude and significance.\"\n        }\n      ],\n      \"only_theory\": 0,\n      \"note\": \"Parametric estimation in the context of RD is a form of observational regression.\"\n    }\n    ```",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Classify research methods of a sociology article (the KEY PAPER).\n    *   Rules:\n        1.  Report every method used to produce results.\n        2.  Judge by action, not just words.\n        3.  Main method first.\n        4.  List all methods, even related ones.\n        5.  Use specific labels provided.\n        6.  `only_theory` = 1 if no data/simulation results; otherwise 0.\n    *   Labels:\n        *   Quantitative: `observational_regression`, `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`, `experiment`, `network_analysis`, `computational_text_analysis`, `cluster_or_dimension_analysis`, `simulation`, `descriptive_quantitative`.\n        *   Qualitative: `qualitative_interviews`, `ethnography`, `document_or_content_analysis`.\n        *   Other: `other` (with `other_name` and `other_kind`).\n\n    *   *Abstract:* Mentions \"regression discontinuity\" and \"dataset containing all review scores and funding decisions\".\n    *   *Introduction:* \"we address the causal inference problem using a regression-discontinuity approach.\"\n    *   *Data Section:* \"We exploit the feature of the program that funding decisions are made using a hard threshold in evaluation scores... This policy makes a regression discontinuity design possible...\"\n    *   *Results Section:*\n        *   \"we calculate the percentage of midcareer grant winners among early career grant applicants at different ranks away from the early career funding threshold (Fig. 1, Left).\" -> This is the RD analysis.\n        *   \"Parametric estimation (SI Appendix) identifies an effect of the same magnitude and significance.\" -> Parametric estimation in the context of RD usually involves regression.\n        *   \"we calculate the probability that early career grant applicants of different application ranks submit a proposal to the midcareer competition (Fig. 1, Right).\" -> RD analysis.\n        *   \"we compare the number of publications, citations, and H-index of early career applicants of different ranks (Fig. 2).\" -> RD analysis.\n        *   \"we pool the scientists’ overall success in four major grant competitions... we find that the head start given to early career grantees produces a widening gap... (rank-sum test; P < 0.01)\" -> This is comparing groups based on the RD threshold.\n        *   \"In Fig. 4, we find that being awarded an early career grant raises long-term prospects of a full professorship by 47% [i.e., from 19 to 28% (P < 0.05)].\" -> RD analysis.\n\n    *   The primary method is clearly `regression_discontinuity`.\n    *   The authors use \"parametric estimation\" in the SI Appendix. In the context of RD, this is typically a regression (e.g., linear regression of the outcome on the treatment indicator and the running variable). This falls under `observational_regression` (since it's a regression on non-experimental data, though it's part of an RD design). Rule 4 says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\".\n    *   They use \"rank-sum tests\" and \"exact tests\" for comparing percentages/means at the threshold. These are essentially `descriptive_quantitative` (t-tests, counts, percentages), but the rule says \"never list it [descriptive_quantitative] together with another quantitative method\". Since `regression_discontinuity` is present, `descriptive_quantitative` should not be listed.\n\n    *   `regression_discontinuity`: \"First, we address the causal inference problem using a regression-discontinuity approach.\"\n    *   `observational_regression`: \"Parametric estimation (SI Appendix) identifies an effect of the same magnitude and significance.\" (Parametric estimation in RD is a regression).\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1.  `regression_discontinuity`\n        2.  `observational_regression`\n\n    *   Wait, is \"parametric estimation\" definitely `observational_regression`? Yes, in the context of RD, parametric estimation refers to fitting a regression model to the data.\n    *   Is there any other method?\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n        *   `panel_fixed_effects`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   Qualitative methods? No.\n\n    *   Main method: `regression_discontinuity`.\n    *   Secondary method: `observational_regression`.\n\n    *   `regression_discontinuity`: \"First, we address the causal inference problem using a regression-discontinuity approach.\"\n    *   `observational_regression`: \"Parametric estimation (SI Appendix) identifies an effect of the same magnitude and significance.\"\n\n    *   `only_theory`: 0.\n    *   `note`: \"Parametric estimation in the context of RD is a form of observational regression.\"\n\n    *   Rule 1: Report every method.\n    *   Rule 3: Main method first.\n    *   Rule 4: List all, even related.\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.\n\n    *Self-Correction on `descriptive_quantitative`:* The rule says \"never list it together with another quantitative method\". Since RD is a quantitative method, I omit `descriptive_quantitative`.\n\n    *Self-Correction on `observational_regression`:* The prompt says \"any regression on non-experimental data that is not one of the designs below\". RD is \"below\". However, Rule 4 explicitly says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". This implies that if a specific design (like DiD) is used *and* a general regression is used, both should be listed. In RD, the \"parametric estimation\" is the regression part of the RD design.\n\n    Let's double check the \"parametric estimation\" quote. \"Parametric estimation (SI Appendix) identifies an effect of the same magnitude and significance.\" This refers to the RD effect.\n\n    Is there any other method?\n    \"rank-sum test\" -> descriptive/non-parametric test.\n    \"exact test\" -> descriptive/non-parametric test.\n    These are covered by `descriptive_quantitative` but excluded because RD is present.\n\n    Final check on labels:\n    `regression_discontinuity` - Yes.\n    `observational_regression` - Yes (for the parametric estimation).\n\n    Wait, looking at the example in Rule 4: \"difference_in_differences and observational_regression\". DiD is a specific type of regression. RD is also a specific type of design often implemented via regression.\n\n    Let's refine the quotes.\n    RD: \"First, we address the causal inference problem using a regression-discontinuity approach.\"\n    Regression: \"Parametric estimation (SI Appendix) identifies an effect of the same magnitude and significance.\"\n\n    One more check: Did they do any other analysis?\n    - \"calculate the percentage... at different ranks\" (RD)\n    - \"calculate the probability... submit a proposal\" (RD)\n    - \"compare the number of publications... of early career applicants of different ranks\" (RD)\n    - \"pool the scientists’ overall success... rank-sum test\" (RD/Descriptive)\n    - \"raises long-term prospects of a full professorship by 47%\" (RD)\n\n    Everything is RD or the regression used to estimate the RD.\n\n    JSON structure:\n    ```json\n    {\n      \"methods\": [\n        {\n          \"label\": \"regression_discontinuity\",\n          \"other_name\": \"\",\n          \"other_kind\": \"\",\n          \"quote\": \"First, we address the causal inference problem using a regression-discontinuity approach.\"\n        },\n        {\n          \"label\": \"observational_regression\",\n          \"other_name\": \"\",\n          \"other_kind\": \"\",\n          \"quote\": \"Parametric estimation (SI Appendix) identifies an effect of the same magnitude and significance.\"\n        }\n      ],\n      \"only_theory\": 0,\n      \"note\": \"Parametric estimation in the context of RD is a form of observational regression.\"\n    }\n    ```",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 7051,
+   "completion_tokens": 2106,
+   "total_tokens": 9157,
+   "cost": 0.00181941,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00181941,
+    "upstream_inference_prompt_cost": 0.00097701,
+    "upstream_inference_completions_cost": 0.0008424
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1958,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

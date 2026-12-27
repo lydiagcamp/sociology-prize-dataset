@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_esr_jcaf004",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "70121f233a1724e63102bb57dd34f4823aa7ecfed68a9621963c9985b282595e",
+ "sent_at_utc": "2026-12-27T23:10:25+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798412998-kna64PB9cNL16sB99RKk",
+  "object": "chat.completion",
+  "created": 1798412998,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"instrumental_variable\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"By using due date from the Medical Birth Registry of Norway (MBRN) as an instrumental variable for SSA, and register data covering the entire Norwegian population, I show that a one-year increase in SSA led to a 59 per cent lower risk of being diagnosed with ADHD and significantly higher national test scores in 5th and 9th grade.\"\n    },\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The two-stage least squares (2SLS) regression is used as the main specification, with estimates from ordinary least squares (OLS) regression provided for comparison.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The later the better? A novel approach to estimating the effect of school starting age on ADHD and academic skills\").\n\n    *   *Main Goal 1:* Estimate the effect of school starting age (SSA) on ADHD diagnosis and academic skills.\n    *   *Main Goal 2:* Quantify the shifting of births around the school entry cut-off in Norway.\n\n    *   *Method for Goal 1 (SSA effect):*\n        *   The author uses \"due date from the Medical Birth Registry of Norway (MBRN) as an instrumental variable for SSA\".\n        *   Specifically, \"The two-stage least squares (2SLS) regression is used as the main specification, with estimates from ordinary least squares (OLS) regression provided for comparison.\"\n        *   This fits `instrumental_variable`.\n        *   The OLS part is `observational_regression`.\n\n    *   *Method for Goal 2 (Birth shifting):*\n        *   The author uses a regression equation: $Y_{dy} = \\alpha + \\beta_1 \\text{January}_{dy} + \\beta_{Y} \\text{YoBt} + \\beta_{D} \\text{DoWt} + \\beta_{Y} \\text{Holiday}_t + \\epsilon_{dy}$.\n        *   This is a regression on non-experimental data.\n        *   It includes fixed effects for year of birth, day of week, and holidays.\n        *   Wait, is it `panel_fixed_effects`? The units are days ($dy$). The fixed effects are for year, day of week, and holiday. The units (days) are not observed repeatedly over time in the way a person or firm is. It's a cross-sectional count of births per day.\n        *   Actually, the rule for `panel_fixed_effects` says: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)... with time fixed effects only (such as year or month), use observational_regression\".\n        *   Here, the fixed effects are for year, day of week, and holiday. These are time-related fixed effects. The unit is the \"day\".\n        *   Therefore, this part is `observational_regression`.\n\n    *   *Other mentions:*\n        *   The author mentions RDD (Regression Discontinuity Design) in the context of previous literature and in Appendix D (\"Appendix D estimates this effect... using OLS regression, RDD, and 2SLS regression... to compare the effect estimates\").\n        *   Rule 1: \"Do not report methods used only for robustness checks...\".\n        *   Is Appendix D a robustness check or a main result? The main results are the IV and OLS. Appendix D is used to \"compare the effect estimates from these different methods\". This sounds like a robustness check or a comparison to validate the main approach.\n        *   However, the prompt says \"Report every method the authors use to produce the key paper's results... including... an appendix.\"\n        *   But it also says \"Do not report methods used only for robustness checks\".\n        *   Usually, comparing a new method (IV) to a standard method (RDD) in an appendix to show why the new method is better/different is a robustness/validation step.\n        *   Let's look at the main text: \"This method avoids bias... which may bias estimates obtained through a regression discontinuity design (RDD).\"\n        *   The main results are presented in Tables 1, 2, 3, 4, 5.\n        *   Table 1 & 2: OLS and IV (2SLS).\n        *   Table 3, 4, 5: Regression for birth shifting.\n        *   The RDD is only in Appendix D for comparison. I will exclude RDD as it's a comparison/robustness check.\n\n    *   *Main Method:* Instrumental Variable (2SLS).\n    *   *Secondary Method:* Observational Regression (OLS for SSA, and the regression for birth shifting).\n\n    *   `instrumental_variable`: \"By using due date from the Medical Birth Registry of Norway (MBRN) as an instrumental variable for SSA, and register data covering the entire Norwegian population, I show that a one-year increase in SSA led to a 59 per cent lower risk of being diagnosed with ADHD and significantly higher national test scores in 5th and 9th grade.\"\n    *   `observational_regression`: \"The two-stage least squares (2SLS) regression is used as the main specification, with estimates from ordinary least squares (OLS) regression provided for comparison.\" (Or the birth shifting regression: \"The regression equation estimated is: $Y_{dy} = \\alpha + \\beta_1 \\text{January}_{dy} + \\beta_{Y} \\text{YoBt} + \\beta_{D} \\text{DoWt} + \\beta_{Y} \\text{Holiday}_t + \\epsilon_{dy}$\").\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `instrumental_variable`\n        2.  `observational_regression`\n\n    *   Is the birth shifting regression `observational_regression`? Yes.\n    *   Is the OLS part `observational_regression`? Yes.\n    *   Is the IV part `instrumental_variable`? Yes.\n    *   Is there any `panel_fixed_effects`? No, the fixed effects are for time/categories (year, day of week), not for units observed over time.\n    *   Is there any `descriptive_quantitative`? The paper reports percentages and counts, but it also reports regressions. Rule: \"never list it together with another quantitative method\". So, no.\n\n    *   `instrumental_variable`: \"By using due date from the Medical Birth Registry of Norway (MBRN) as an instrumental variable for SSA, and register data covering the entire Norwegian population, I show that a one-year increase in SSA led to a 59 per cent lower risk of being diagnosed with ADHD and significantly higher national test scores in 5th and 9th grade.\"\n    *   `observational_regression`: \"The two-stage least squares (2SLS) regression is used as the main specification, with estimates from ordinary least squares (OLS) regression provided for comparison.\"\n\n    *   Main method first? Yes (IV).\n    *   All methods listed? Yes.\n    *   Correct labels? Yes.\n    *   `only_theory` correct? Yes.\n    *   JSON format? Yes.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The later the better? A novel approach to estimating the effect of school starting age on ADHD and academic skills\").\n\n    *   *Main Goal 1:* Estimate the effect of school starting age (SSA) on ADHD diagnosis and academic skills.\n    *   *Main Goal 2:* Quantify the shifting of births around the school entry cut-off in Norway.\n\n    *   *Method for Goal 1 (SSA effect):*\n        *   The author uses \"due date from the Medical Birth Registry of Norway (MBRN) as an instrumental variable for SSA\".\n        *   Specifically, \"The two-stage least squares (2SLS) regression is used as the main specification, with estimates from ordinary least squares (OLS) regression provided for comparison.\"\n        *   This fits `instrumental_variable`.\n        *   The OLS part is `observational_regression`.\n\n    *   *Method for Goal 2 (Birth shifting):*\n        *   The author uses a regression equation: $Y_{dy} = \\alpha + \\beta_1 \\text{January}_{dy} + \\beta_{Y} \\text{YoBt} + \\beta_{D} \\text{DoWt} + \\beta_{Y} \\text{Holiday}_t + \\epsilon_{dy}$.\n        *   This is a regression on non-experimental data.\n        *   It includes fixed effects for year of birth, day of week, and holidays.\n        *   Wait, is it `panel_fixed_effects`? The units are days ($dy$). The fixed effects are for year, day of week, and holiday. The units (days) are not observed repeatedly over time in the way a person or firm is. It's a cross-sectional count of births per day.\n        *   Actually, the rule for `panel_fixed_effects` says: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)... with time fixed effects only (such as year or month), use observational_regression\".\n        *   Here, the fixed effects are for year, day of week, and holiday. These are time-related fixed effects. The unit is the \"day\".\n        *   Therefore, this part is `observational_regression`.\n\n    *   *Other mentions:*\n        *   The author mentions RDD (Regression Discontinuity Design) in the context of previous literature and in Appendix D (\"Appendix D estimates this effect... using OLS regression, RDD, and 2SLS regression... to compare the effect estimates\").\n        *   Rule 1: \"Do not report methods used only for robustness checks...\".\n        *   Is Appendix D a robustness check or a main result? The main results are the IV and OLS. Appendix D is used to \"compare the effect estimates from these different methods\". This sounds like a robustness check or a comparison to validate the main approach.\n        *   However, the prompt says \"Report every method the authors use to produce the key paper's results... including... an appendix.\"\n        *   But it also says \"Do not report methods used only for robustness checks\".\n        *   Usually, comparing a new method (IV) to a standard method (RDD) in an appendix to show why the new method is better/different is a robustness/validation step.\n        *   Let's look at the main text: \"This method avoids bias... which may bias estimates obtained through a regression discontinuity design (RDD).\"\n        *   The main results are presented in Tables 1, 2, 3, 4, 5.\n        *   Table 1 & 2: OLS and IV (2SLS).\n        *   Table 3, 4, 5: Regression for birth shifting.\n        *   The RDD is only in Appendix D for comparison. I will exclude RDD as it's a comparison/robustness check.\n\n    *   *Main Method:* Instrumental Variable (2SLS).\n    *   *Secondary Method:* Observational Regression (OLS for SSA, and the regression for birth shifting).\n\n    *   `instrumental_variable`: \"By using due date from the Medical Birth Registry of Norway (MBRN) as an instrumental variable for SSA, and register data covering the entire Norwegian population, I show that a one-year increase in SSA led to a 59 per cent lower risk of being diagnosed with ADHD and significantly higher national test scores in 5th and 9th grade.\"\n    *   `observational_regression`: \"The two-stage least squares (2SLS) regression is used as the main specification, with estimates from ordinary least squares (OLS) regression provided for comparison.\" (Or the birth shifting regression: \"The regression equation estimated is: $Y_{dy} = \\alpha + \\beta_1 \\text{January}_{dy} + \\beta_{Y} \\text{YoBt} + \\beta_{D} \\text{DoWt} + \\beta_{Y} \\text{Holiday}_t + \\epsilon_{dy}$\").\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `instrumental_variable`\n        2.  `observational_regression`\n\n    *   Is the birth shifting regression `observational_regression`? Yes.\n    *   Is the OLS part `observational_regression`? Yes.\n    *   Is the IV part `instrumental_variable`? Yes.\n    *   Is there any `panel_fixed_effects`? No, the fixed effects are for time/categories (year, day of week), not for units observed over time.\n    *   Is there any `descriptive_quantitative`? The paper reports percentages and counts, but it also reports regressions. Rule: \"never list it together with another quantitative method\". So, no.\n\n    *   `instrumental_variable`: \"By using due date from the Medical Birth Registry of Norway (MBRN) as an instrumental variable for SSA, and register data covering the entire Norwegian population, I show that a one-year increase in SSA led to a 59 per cent lower risk of being diagnosed with ADHD and significantly higher national test scores in 5th and 9th grade.\"\n    *   `observational_regression`: \"The two-stage least squares (2SLS) regression is used as the main specification, with estimates from ordinary least squares (OLS) regression provided for comparison.\"\n\n    *   Main method first? Yes (IV).\n    *   All methods listed? Yes.\n    *   Correct labels? Yes.\n    *   `only_theory` correct? Yes.\n    *   JSON format? Yes.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 15831,
+   "completion_tokens": 1671,
+   "total_tokens": 17502,
+   "cost": 0.00296241,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00296241,
+    "upstream_inference_prompt_cost": 0.00229401,
+    "upstream_inference_completions_cost": 0.0006684
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1457,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

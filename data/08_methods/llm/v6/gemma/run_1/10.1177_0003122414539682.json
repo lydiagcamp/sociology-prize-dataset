@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122414539682",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "59bed294665316c49ef84ab24e7616f384fc31a0dc738345154fcc07b0b31854",
+ "sent_at_utc": "2026-12-27T23:14:50+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413262-a7nAdWKJZUCw9Vic2BK1",
+  "object": "chat.completion",
+  "created": 1798413262,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We use Cox proportional hazard models to examine the changing association between spouses' relative education and marital dissolution\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Reversal of the Gender Gap in Education and Trends in Marital Dissolution\").\n\n    *   *Abstract:* Mentions using data on marriages formed between 1950 and 2004 in the US. Evaluates the association between spouses' relative education and marital dissolution.\n    *   *Data Sources:*\n        *   National Survey of Family Growth (NSFG)\n        *   Panel Study of Income Dynamics (PSID)\n        *   June Current Population Survey (CPS)\n        *   U.S. Decennial Census\n    *   *Analysis Part 1 (Descriptive):* \"The first part of our study uses data from multiple sources... to describe the characteristics of couples in which wives have more education than their husbands... among marriages formed between 1950 and 2009.\" (This involves counts, percentages, trends - descriptive quantitative).\n    *   *Analysis Part 2 (Hazard Models):* \"This part of the analysis uses hazard models and data from the NSFG and the PSID to examine the changing risk of dissolution for couples married between 1950 and 2004.\"\n    *   *Specific Model:* \"We use Cox proportional hazard models to examine the changing association between spouses' relative education and marital dissolution...\"\n    *   *Variables:* Relative education (hypogamy, homogamy, hypergamy), controls (age, race, marriage number, education categories).\n    *   *Robustness/Sensitivity:* Mentions sensitivity tests using PSID for earnings/employment. (Rule 1: Do not report methods used *only* for robustness checks, but the main analysis is the hazard model).\n\n    *   *Cox Proportional Hazard Model:* This is a type of regression used for time-to-event data (survival analysis). It is performed on non-experimental data.\n    *   *Labeling:* Does it fit `observational_regression`? Yes. It's a regression on non-experimental data. It's not a panel fixed effects (it's a hazard model for dissolution, not tracking the same unit's state changes over time in the way FE does), not DiD, not IV, not RD, not an experiment.\n    *   *Descriptive Analysis:* The authors report percentages and trends (Figure 1, Table 2).\n    *   *Labeling:* `descriptive_quantitative`. However, Rule 5 says: \"never list it together with another quantitative method\". Since `observational_regression` (via the hazard model) is used and is the main method, `descriptive_quantitative` should be omitted.\n\n    *   Main method: `observational_regression` (Cox proportional hazard model).\n    *   Quote: \"We use Cox proportional hazard models to examine the changing association between spouses' relative education and marital dissolution\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        *   Label: `observational_regression`\n        *   Other name: \"\"\n        *   Other kind: \"\"\n        *   Quote: \"We use Cox proportional hazard models to examine the changing association between spouses' relative education and marital dissolution\"\n\n    *   Did I miss any qualitative methods? No.\n    *   Did I miss any other quantitative methods? No.\n    *   Is it `panel_fixed_effects`? No, the PSID is a panel, but they are using it for a hazard model of a single event (dissolution), not using fixed effects to control for time-invariant unit characteristics.\n    *   Is it `descriptive_quantitative`? They do it, but they also do regression, so it's excluded per rules.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Reversal of the Gender Gap in Education and Trends in Marital Dissolution\").\n\n    *   *Abstract:* Mentions using data on marriages formed between 1950 and 2004 in the US. Evaluates the association between spouses' relative education and marital dissolution.\n    *   *Data Sources:*\n        *   National Survey of Family Growth (NSFG)\n        *   Panel Study of Income Dynamics (PSID)\n        *   June Current Population Survey (CPS)\n        *   U.S. Decennial Census\n    *   *Analysis Part 1 (Descriptive):* \"The first part of our study uses data from multiple sources... to describe the characteristics of couples in which wives have more education than their husbands... among marriages formed between 1950 and 2009.\" (This involves counts, percentages, trends - descriptive quantitative).\n    *   *Analysis Part 2 (Hazard Models):* \"This part of the analysis uses hazard models and data from the NSFG and the PSID to examine the changing risk of dissolution for couples married between 1950 and 2004.\"\n    *   *Specific Model:* \"We use Cox proportional hazard models to examine the changing association between spouses' relative education and marital dissolution...\"\n    *   *Variables:* Relative education (hypogamy, homogamy, hypergamy), controls (age, race, marriage number, education categories).\n    *   *Robustness/Sensitivity:* Mentions sensitivity tests using PSID for earnings/employment. (Rule 1: Do not report methods used *only* for robustness checks, but the main analysis is the hazard model).\n\n    *   *Cox Proportional Hazard Model:* This is a type of regression used for time-to-event data (survival analysis). It is performed on non-experimental data.\n    *   *Labeling:* Does it fit `observational_regression`? Yes. It's a regression on non-experimental data. It's not a panel fixed effects (it's a hazard model for dissolution, not tracking the same unit's state changes over time in the way FE does), not DiD, not IV, not RD, not an experiment.\n    *   *Descriptive Analysis:* The authors report percentages and trends (Figure 1, Table 2).\n    *   *Labeling:* `descriptive_quantitative`. However, Rule 5 says: \"never list it together with another quantitative method\". Since `observational_regression` (via the hazard model) is used and is the main method, `descriptive_quantitative` should be omitted.\n\n    *   Main method: `observational_regression` (Cox proportional hazard model).\n    *   Quote: \"We use Cox proportional hazard models to examine the changing association between spouses' relative education and marital dissolution\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        *   Label: `observational_regression`\n        *   Other name: \"\"\n        *   Other kind: \"\"\n        *   Quote: \"We use Cox proportional hazard models to examine the changing association between spouses' relative education and marital dissolution\"\n\n    *   Did I miss any qualitative methods? No.\n    *   Did I miss any other quantitative methods? No.\n    *   Is it `panel_fixed_effects`? No, the PSID is a panel, but they are using it for a hazard model of a single event (dissolution), not using fixed effects to control for time-invariant unit characteristics.\n    *   Is it `descriptive_quantitative`? They do it, but they also do regression, so it's excluded per rules.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 26349,
+   "completion_tokens": 876,
+   "total_tokens": 27225,
+   "cost": 0.00422211,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00422211,
+    "upstream_inference_prompt_cost": 0.00387171,
+    "upstream_inference_completions_cost": 0.0003504
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 812,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

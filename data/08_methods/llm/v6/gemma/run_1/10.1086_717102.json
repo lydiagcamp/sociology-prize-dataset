@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_717102",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "15b4e7d65da0b0f6114a00fae2acb6aa1425820838435141fb3b2903ff015c43",
+ "sent_at_utc": "2026-12-27T23:08:44+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798412885-uggGvRNLGjkK5Pw9acsW",
+  "object": "chat.completion",
+  "created": 1798412885,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To estimate these effects, we use a linear regression model with individual fixed effects.\"\n    },\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"the first author and research assistants conducted ethnographic observations at 28 group meetings and interviewed 105 group participants and facilitators.\"\n    },\n    {\n      \"label\": \"ethnography\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"the first author and research assistants conducted ethnographic observations at 28 group meetings\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Time and Punishment: How Individuals Respond to Being Sanctioned in Voluntary Associations\").\n\n    *   *Abstract:* Mentions \"qualitative data to flesh out the proposed mechanism and longitudinal, quantitative records to test our hypothesis.\"\n    *   *Introduction:* Mentions \"fine-grained qualitative data and longitudinal quantitative data from microsavings groups in Colombia.\"\n    *   *Qualitative Section:*\n        *   \"Our qualitative data consist of field notes from group meetings and interviews with members collected between 2016 and 2018.\"\n        *   \"the first author and research assistants conducted ethnographic observations at 28 group meetings and interviewed 105 group participants and facilitators.\"\n        *   Appendix A confirms: \"Interviews were conducted in Spanish... All interviews were recorded and transcribed... ethnographic observations offered important insights... applied codes to all transcripts and field notes using Dedoose.\"\n    *   *Quantitative Section:*\n        *   \"We estimate how being sanctioned influences a member’s proportional contribution to the collective fund over time.\"\n        *   \"To estimate these effects, we use a linear regression model with individual fixed effects.\"\n        *   \"We also model and present the results without individual fixed effects to demonstrate their consistency.\"\n        *   \"The results are robust to using a generalized linear model with the logit link function.\"\n        *   \"we interact absence fine with group duration.\"\n        *   \"We include individual fixed effects to account for time-invariant personal characteristics.\"\n        *   \"We use a linear regression model with individual fixed effects.\" (This is a classic `panel_fixed_effects` setup: units observed repeatedly over time).\n    *   *Other analyses:*\n        *   T-tests for status characteristics (Table 5).\n        *   Descriptive statistics (Table 1).\n        *   Robustness checks (excluded from reporting per Rule 1).\n\n    *   *Quantitative:*\n        *   The authors use a linear regression with individual fixed effects on longitudinal data (participant-meeting observations). This fits `panel_fixed_effects`.\n        *   They also use t-tests and descriptive stats, but since they use a regression, `descriptive_quantitative` is not listed (Rule: \"never list it together with another quantitative method\").\n\n    *   *Qualitative:*\n        *   They conducted semi-structured interviews with 105 participants. This fits `qualitative_interviews`.\n        *   They conducted ethnographic observations at 28 meetings. This fits `ethnography`.\n        *   They analyzed field notes and interview transcripts. While they coded them, the coding of their own interviews/field notes is explicitly excluded from `document_or_content_analysis` (Rule: \"not the coding of their own interviews or field notes\").\n\n    *   *Main Method:* The quantitative analysis (panel regression) is the primary test of the hypothesis.\n    *   *Order:* `panel_fixed_effects`, `qualitative_interviews`, `ethnography`.\n\n    *   `panel_fixed_effects`: \"To estimate these effects, we use a linear regression model with individual fixed effects.\"\n    *   `qualitative_interviews`: \"Our qualitative data consist of field notes from group meetings and interviews with members collected between 2016 and 2018.\" (Or \"interviewed 105 group participants and facilitators\").\n    *   `ethnography`: \"the first author and research assistants conducted ethnographic observations at 28 group meetings\".\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `note`: The paper uses a mixed-methods approach.\n\n    *   Rule 1: Report every method. (Panel regression, interviews, ethnography).\n    *   Rule 2: Judge what they did. (They did panel regression, interviews, and ethnography).\n    *   Rule 3: Main method first. (Quantitative test is the core).\n    *   Rule 4: List all. (Done).\n    *   Rule 5: Use labels. (Done).\n    *   Rule 6: `only_theory` = 0. (Done).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Time and Punishment: How Individuals Respond to Being Sanctioned in Voluntary Associations\").\n\n    *   *Abstract:* Mentions \"qualitative data to flesh out the proposed mechanism and longitudinal, quantitative records to test our hypothesis.\"\n    *   *Introduction:* Mentions \"fine-grained qualitative data and longitudinal quantitative data from microsavings groups in Colombia.\"\n    *   *Qualitative Section:*\n        *   \"Our qualitative data consist of field notes from group meetings and interviews with members collected between 2016 and 2018.\"\n        *   \"the first author and research assistants conducted ethnographic observations at 28 group meetings and interviewed 105 group participants and facilitators.\"\n        *   Appendix A confirms: \"Interviews were conducted in Spanish... All interviews were recorded and transcribed... ethnographic observations offered important insights... applied codes to all transcripts and field notes using Dedoose.\"\n    *   *Quantitative Section:*\n        *   \"We estimate how being sanctioned influences a member’s proportional contribution to the collective fund over time.\"\n        *   \"To estimate these effects, we use a linear regression model with individual fixed effects.\"\n        *   \"We also model and present the results without individual fixed effects to demonstrate their consistency.\"\n        *   \"The results are robust to using a generalized linear model with the logit link function.\"\n        *   \"we interact absence fine with group duration.\"\n        *   \"We include individual fixed effects to account for time-invariant personal characteristics.\"\n        *   \"We use a linear regression model with individual fixed effects.\" (This is a classic `panel_fixed_effects` setup: units observed repeatedly over time).\n    *   *Other analyses:*\n        *   T-tests for status characteristics (Table 5).\n        *   Descriptive statistics (Table 1).\n        *   Robustness checks (excluded from reporting per Rule 1).\n\n    *   *Quantitative:*\n        *   The authors use a linear regression with individual fixed effects on longitudinal data (participant-meeting observations). This fits `panel_fixed_effects`.\n        *   They also use t-tests and descriptive stats, but since they use a regression, `descriptive_quantitative` is not listed (Rule: \"never list it together with another quantitative method\").\n\n    *   *Qualitative:*\n        *   They conducted semi-structured interviews with 105 participants. This fits `qualitative_interviews`.\n        *   They conducted ethnographic observations at 28 meetings. This fits `ethnography`.\n        *   They analyzed field notes and interview transcripts. While they coded them, the coding of their own interviews/field notes is explicitly excluded from `document_or_content_analysis` (Rule: \"not the coding of their own interviews or field notes\").\n\n    *   *Main Method:* The quantitative analysis (panel regression) is the primary test of the hypothesis.\n    *   *Order:* `panel_fixed_effects`, `qualitative_interviews`, `ethnography`.\n\n    *   `panel_fixed_effects`: \"To estimate these effects, we use a linear regression model with individual fixed effects.\"\n    *   `qualitative_interviews`: \"Our qualitative data consist of field notes from group meetings and interviews with members collected between 2016 and 2018.\" (Or \"interviewed 105 group participants and facilitators\").\n    *   `ethnography`: \"the first author and research assistants conducted ethnographic observations at 28 group meetings\".\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `note`: The paper uses a mixed-methods approach.\n\n    *   Rule 1: Report every method. (Panel regression, interviews, ethnography).\n    *   Rule 2: Judge what they did. (They did panel regression, interviews, and ethnography).\n    *   Rule 3: Main method first. (Quantitative test is the core).\n    *   Rule 4: List all. (Done).\n    *   Rule 5: Use labels. (Done).\n    *   Rule 6: `only_theory` = 0. (Done).",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 33906,
+   "completion_tokens": 1117,
+   "total_tokens": 35023,
+   "cost": 0.00545206,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00545206,
+    "upstream_inference_prompt_cost": 0.00500526,
+    "upstream_inference_completions_cost": 0.0004468
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 911,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

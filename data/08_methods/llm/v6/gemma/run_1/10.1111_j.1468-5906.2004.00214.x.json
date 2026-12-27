@@ -1,0 +1,156 @@
+{
+ "key": "10.1111_j.1468-5906.2004.00214.x",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "169a39dc9051eb3b1fa569c7c3c7ef92a737bb16be18dff2fe688e5dd5da0a62",
+ "sent_at_utc": "2026-12-27T23:13:27+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413143-cmmeGa04OWMizkRt6VFO",
+  "object": "chat.completion",
+  "created": 1798413143,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"For mean effectiveness and mean trust scores, we computed ordinary least squares regression models differing in terms of how many of the independent variables were included.\"\n    },\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The Lehigh Valley was selected as part of a national study of community organizations initiated in 1995 when qualitative interviews with directors of approximately a dozen service agencies in the area and an equal number of recipients were completed.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"Qualitative interviews were used to classify the organizations analyzed in the quantitative models.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Effectiveness and Trustworthiness of Faith-Based and Other Service Organizations: A Study of Recipients’ Perceptions\").\n\n    *   *Abstract:* Mentions a \"new community study of more than 2,000 residents of low-income neighborhoods.\" Compares contact and perceptions of various organizations.\n    *   *Data and Methods section:*\n        *   \"We analyze data from the Lehigh Valley Trust Survey... among 2,077 respondents.\"\n        *   \"The field research was conducted by Schulman, Ronca, and Bucuvalas Inc... interviews in Spanish as well as in English.\"\n        *   \"Households with listed telephone numbers were contacted and the 'last birthday' method was used for random selection...\"\n        *   \"The interviews averaged 21 minutes in length and included questions about personal and household needs...\"\n        *   \"The Lehigh Valley was selected as part of a national study... when qualitative interviews with directors of approximately a dozen service agencies in the area and an equal number of recipients were completed. Further interviews with agency directors were conducted in 1997 and in 1999, at which time interviews were also conducted with a random sample of clergy in the area.\" -> *Wait, are these results reported in this paper?* The text says \"The Lehigh Valley was selected as part of a national study... when qualitative interviews... were completed.\" It then says \"The classification of organizations into these categories was based on interviews with agency directors.\" This suggests the qualitative interviews were used for *setup* (selecting the site, classifying organizations) rather than producing the *results* of this specific paper. However, the rules say \"Report every method the authors use to produce the key paper's results... A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\"\n        *   Let's look at the results. The results are based on the survey data (Tables 2, 3, 4, 5, 6).\n        *   *Quantitative Analysis:*\n            *   \"we calculated log-odds ratios from logistic regression models for the questions about contact with organizations\" -> `observational_regression`.\n            *   \"For mean effectiveness and mean trust scores, we computed ordinary least squares regression models\" -> `observational_regression`.\n            *   \"Descriptive information on the variables used in the analysis is shown in Table 1.\" -> `descriptive_quantitative` (but the rules say \"never list it together with another quantitative method\"). Since they use regressions, `descriptive_quantitative` is excluded.\n\n    *   *Qualitative Analysis:*\n        *   The authors mention qualitative interviews with agency directors and recipients in 1995, 1997, and 1999.\n        *   \"The classification of organizations into these categories was based on interviews with agency directors.\"\n        *   Does this count as a method used to produce the results? The classification of the independent variables (FBO, NSO, etc.) is a crucial part of the analysis. Without these interviews, they couldn't have categorized the organizations.\n        *   However, the results reported in the tables are purely quantitative. The qualitative interviews were used for the *operationalization* of the variables.\n        *   Let's re-read Rule 1: \"Report every method the authors use to produce the key paper's results... A newspaper, document or study quoted only as background or as an example is not a method.\"\n        *   The interviews with directors were used to classify the 25 organizations. This is a step in the data production process for the quantitative results.\n        *   Is it `qualitative_interviews`? Yes, they are described as \"qualitative interviews with directors... and an equal number of recipients.\"\n        *   Is it `document_or_content_analysis`? No.\n\n    *   *Main Method:* The core of the paper is the survey and the subsequent regressions.\n    *   *Method 1:* `observational_regression`. (Logistic regression and OLS regression).\n    *   *Method 2:* `qualitative_interviews`. (Interviews with agency directors and recipients used to classify organizations and select the site).\n\n    *   `observational_regression`: \"we calculated log-odds ratios from logistic regression models for the questions about contact with organizations\" or \"we computed ordinary least squares regression models\".\n    *   `qualitative_interviews`: \"qualitative interviews with directors of approximately a dozen service agencies in the area and an equal number of recipients were completed.\"\n\n    *   `only_theory`: 0 (it has data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `qualitative_interviews`\n\n    *   *Wait, is the qualitative part just background?* The authors say \"The classification of organizations into these categories was based on interviews with agency directors.\" This means the qualitative data was analyzed to create the categories used in the quantitative models. This is a method used to produce the results.\n\n    *   *Check for other methods:*\n        *   `panel_fixed_effects`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `experiment`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `descriptive_quantitative`? They have descriptive stats (Table 1), but they have regressions, so this is excluded per rules.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   *Refining the quote for `observational_regression`:* \"For mean effectiveness and mean trust scores, we computed ordinary least squares regression models differing in terms of how many of the independent variables were included.\"\n    *   *Refining the quote for `qualitative_interviews`:* \"The Lehigh Valley was selected as part of a national study of community organizations initiated in 1995 when qualitative interviews with directors of approximately a dozen service agencies in the area and an equal number of recipients were completed.\"\n\n    *   Main method first: `observational_regression`.\n    *   Second method: `qualitative_interviews`.\n    *   `only_theory`: 0.\n\n    *   *Self-Correction on `qualitative_interviews`:* The prompt says \"Report every method the authors use to produce the key paper's results... A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\" The authors collected these interviews as part of the larger study and used them specifically to classify the organizations for this paper's analysis. This fits.\n\n    *   *Wait, let me double check the \"descriptive_quantitative\" rule:* \"never list it together with another quantitative method\". Since I have `observational_regression`, I cannot list `descriptive_quantitative`.\n\n    *   *Final check on labels:*\n        *   `observational_regression` - Correct.\n        *   `qualitative_interviews` - Correct.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Effectiveness and Trustworthiness of Faith-Based and Other Service Organizations: A Study of Recipients’ Perceptions\").\n\n    *   *Abstract:* Mentions a \"new community study of more than 2,000 residents of low-income neighborhoods.\" Compares contact and perceptions of various organizations.\n    *   *Data and Methods section:*\n        *   \"We analyze data from the Lehigh Valley Trust Survey... among 2,077 respondents.\"\n        *   \"The field research was conducted by Schulman, Ronca, and Bucuvalas Inc... interviews in Spanish as well as in English.\"\n        *   \"Households with listed telephone numbers were contacted and the 'last birthday' method was used for random selection...\"\n        *   \"The interviews averaged 21 minutes in length and included questions about personal and household needs...\"\n        *   \"The Lehigh Valley was selected as part of a national study... when qualitative interviews with directors of approximately a dozen service agencies in the area and an equal number of recipients were completed. Further interviews with agency directors were conducted in 1997 and in 1999, at which time interviews were also conducted with a random sample of clergy in the area.\" -> *Wait, are these results reported in this paper?* The text says \"The Lehigh Valley was selected as part of a national study... when qualitative interviews... were completed.\" It then says \"The classification of organizations into these categories was based on interviews with agency directors.\" This suggests the qualitative interviews were used for *setup* (selecting the site, classifying organizations) rather than producing the *results* of this specific paper. However, the rules say \"Report every method the authors use to produce the key paper's results... A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\"\n        *   Let's look at the results. The results are based on the survey data (Tables 2, 3, 4, 5, 6).\n        *   *Quantitative Analysis:*\n            *   \"we calculated log-odds ratios from logistic regression models for the questions about contact with organizations\" -> `observational_regression`.\n            *   \"For mean effectiveness and mean trust scores, we computed ordinary least squares regression models\" -> `observational_regression`.\n            *   \"Descriptive information on the variables used in the analysis is shown in Table 1.\" -> `descriptive_quantitative` (but the rules say \"never list it together with another quantitative method\"). Since they use regressions, `descriptive_quantitative` is excluded.\n\n    *   *Qualitative Analysis:*\n        *   The authors mention qualitative interviews with agency directors and recipients in 1995, 1997, and 1999.\n        *   \"The classification of organizations into these categories was based on interviews with agency directors.\"\n        *   Does this count as a method used to produce the results? The classification of the independent variables (FBO, NSO, etc.) is a crucial part of the analysis. Without these interviews, they couldn't have categorized the organizations.\n        *   However, the results reported in the tables are purely quantitative. The qualitative interviews were used for the *operationalization* of the variables.\n        *   Let's re-read Rule 1: \"Report every method the authors use to produce the key paper's results... A newspaper, document or study quoted only as background or as an example is not a method.\"\n        *   The interviews with directors were used to classify the 25 organizations. This is a step in the data production process for the quantitative results.\n        *   Is it `qualitative_interviews`? Yes, they are described as \"qualitative interviews with directors... and an equal number of recipients.\"\n        *   Is it `document_or_content_analysis`? No.\n\n    *   *Main Method:* The core of the paper is the survey and the subsequent regressions.\n    *   *Method 1:* `observational_regression`. (Logistic regression and OLS regression).\n    *   *Method 2:* `qualitative_interviews`. (Interviews with agency directors and recipients used to classify organizations and select the site).\n\n    *   `observational_regression`: \"we calculated log-odds ratios from logistic regression models for the questions about contact with organizations\" or \"we computed ordinary least squares regression models\".\n    *   `qualitative_interviews`: \"qualitative interviews with directors of approximately a dozen service agencies in the area and an equal number of recipients were completed.\"\n\n    *   `only_theory`: 0 (it has data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `qualitative_interviews`\n\n    *   *Wait, is the qualitative part just background?* The authors say \"The classification of organizations into these categories was based on interviews with agency directors.\" This means the qualitative data was analyzed to create the categories used in the quantitative models. This is a method used to produce the results.\n\n    *   *Check for other methods:*\n        *   `panel_fixed_effects`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `experiment`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `descriptive_quantitative`? They have descriptive stats (Table 1), but they have regressions, so this is excluded per rules.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   *Refining the quote for `observational_regression`:* \"For mean effectiveness and mean trust scores, we computed ordinary least squares regression models differing in terms of how many of the independent variables were included.\"\n    *   *Refining the quote for `qualitative_interviews`:* \"The Lehigh Valley was selected as part of a national study of community organizations initiated in 1995 when qualitative interviews with directors of approximately a dozen service agencies in the area and an equal number of recipients were completed.\"\n\n    *   Main method first: `observational_regression`.\n    *   Second method: `qualitative_interviews`.\n    *   `only_theory`: 0.\n\n    *   *Self-Correction on `qualitative_interviews`:* The prompt says \"Report every method the authors use to produce the key paper's results... A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\" The authors collected these interviews as part of the larger study and used them specifically to classify the organizations for this paper's analysis. This fits.\n\n    *   *Wait, let me double check the \"descriptive_quantitative\" rule:* \"never list it together with another quantitative method\". Since I have `observational_regression`, I cannot list `descriptive_quantitative`.\n\n    *   *Final check on labels:*\n        *   `observational_regression` - Correct.\n        *   `qualitative_interviews` - Correct.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17933,
+   "completion_tokens": 1810,
+   "total_tokens": 19743,
+   "cost": 0.00333331,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00333331,
+    "upstream_inference_prompt_cost": 0.00260931,
+    "upstream_inference_completions_cost": 0.000724
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1613,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

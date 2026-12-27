@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_sf_sox061",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "0ee326e97b277431beeeb1d91f230ab6970a8c11600ac41200dc0e7842530ab1",
+ "sent_at_utc": "2026-12-27T23:11:48+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413070-bFa8RHDmEOyYvhR4Sbe6",
+  "object": "chat.completion",
+  "created": 1798413070,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"$\\u03b3_s$ and $\\u03b8_t$ specify full sets of indicators for the state and the year (i.e., two-way fixed effects)\"\n    },\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We estimate a linear regression model of the amount of daily time spent on housework based on a number of individual-and state-level covariates.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Income Inequality and Household Labor\").\n\n    *   *Abstract:* Mentions combining microdata from the 2003–2013 American Time Use Survey (ATUS) with area-level data on income inequality. Mentions combining micro-data from the 2003–2013 Consumer Expenditure Survey (CEX) with area-level data on income inequality.\n    *   *Introduction:* Confirms the use of ATUS and CEX data. Mentions merging state-level data on income inequality (IRS tax data) with time-diary data (ATUS).\n    *   *Data and Methods (ATUS):* \"We estimate a linear regression model of the amount of daily time spent on housework based on a number of individual-and state-level covariates.\"\n    *   *Analytical Methods (ATUS):* The equation provided is $\\text{HW}_{ist} = \\beta_0 + \\beta_1 \\text{INEQ}_{st} + \\beta_2 \\text{SES}_{ist} + \\beta_3 (\\text{INEQ}_{st} \\times \\text{SES}_{ist}) + \\dots + \\gamma_s + \\theta_t + \\epsilon_{ist}$.\n    *   *Fixed Effects:* \"$\\gamma_s$ and $\\theta_t$ specify full sets of indicators for the state and the year (i.e., two-way fixed effects)\".\n    *   *Data and Methods (CEX):* \"We estimate a linear regression model of quarterly expenditures dedicated to replacing housework.\" \"All models include household- and state-level covariates as well as state and year fixed effects.\"\n    *   *Results:* Reports coefficients for interaction terms, main effects, and uses predicted values.\n\n    *   *Observational Regression:* The authors use linear regression on non-experimental data.\n    *   *Panel Fixed Effects:* The authors explicitly state they use \"state and year fixed effects\" (two-way fixed effects) on data where states are observed repeatedly over time (2003-2013). This fits the definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   *Difference-in-Differences:* While they look at changes over time and groups, they describe it as a two-way fixed effects model with an interaction term. Usually, a two-way fixed effects model is the generalized version of DiD, but the prompt asks to list both if they are related. However, they don't explicitly call it \"difference-in-differences\"; they call it a \"two-way fixed-effects model\". Let's check if it fits the \"compares changes over time between treated and untreated groups\" logic. They are comparing the *change* in the class gap as inequality changes. This is essentially a DiD-style logic, but the label `panel_fixed_effects` is more precise for the described model.\n    *   *Other Quantitative Methods:* They use descriptive statistics (Figure 1, Figure 2), but the rules say \"never list [descriptive_quantitative] together with another quantitative method\". Since they use regression, `descriptive_quantitative` is excluded.\n\n    *   Main method: `panel_fixed_effects` (since they use state and year fixed effects on a panel of states).\n    *   Is it also `observational_regression`? The rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". A panel fixed effects model is a type of observational regression.\n\n    *   *Method 1: panel_fixed_effects*\n        *   Quote: \"$\\gamma_s$ and $\\theta_t$ specify full sets of indicators for the state and the year (i.e., two-way fixed effects)\"\n    *   *Method 2: observational_regression*\n        *   Quote: \"We estimate a linear regression model of the amount of daily time spent on housework based on a number of individual-and state-level covariates.\"\n\n    *   `only_theory`: 0 (they report results from data).\n    *   `note`: The paper uses a two-way fixed effects model, which is a specific form of observational regression.\n\n    *   Did I miss any other methods?\n        *   Network analysis? No.\n        *   Computational text analysis? No.\n        *   Experiment? No.\n        *   Instrumental variable? No.\n        *   Regression discontinuity? No.\n        *   Cluster/Dimension analysis? No.\n        *   Simulation? No.\n        *   Qualitative methods? No.\n    *   Check the \"two-way fixed effects\" part again. The definition for `panel_fixed_effects` is \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". States are observed from 2003-2013. This fits perfectly.\n\n    *   `methods`:\n        1. `panel_fixed_effects`\n        2. `observational_regression`\n    *   `only_theory`: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Income Inequality and Household Labor\").\n\n    *   *Abstract:* Mentions combining microdata from the 2003–2013 American Time Use Survey (ATUS) with area-level data on income inequality. Mentions combining micro-data from the 2003–2013 Consumer Expenditure Survey (CEX) with area-level data on income inequality.\n    *   *Introduction:* Confirms the use of ATUS and CEX data. Mentions merging state-level data on income inequality (IRS tax data) with time-diary data (ATUS).\n    *   *Data and Methods (ATUS):* \"We estimate a linear regression model of the amount of daily time spent on housework based on a number of individual-and state-level covariates.\"\n    *   *Analytical Methods (ATUS):* The equation provided is $\\text{HW}_{ist} = \\beta_0 + \\beta_1 \\text{INEQ}_{st} + \\beta_2 \\text{SES}_{ist} + \\beta_3 (\\text{INEQ}_{st} \\times \\text{SES}_{ist}) + \\dots + \\gamma_s + \\theta_t + \\epsilon_{ist}$.\n    *   *Fixed Effects:* \"$\\gamma_s$ and $\\theta_t$ specify full sets of indicators for the state and the year (i.e., two-way fixed effects)\".\n    *   *Data and Methods (CEX):* \"We estimate a linear regression model of quarterly expenditures dedicated to replacing housework.\" \"All models include household- and state-level covariates as well as state and year fixed effects.\"\n    *   *Results:* Reports coefficients for interaction terms, main effects, and uses predicted values.\n\n    *   *Observational Regression:* The authors use linear regression on non-experimental data.\n    *   *Panel Fixed Effects:* The authors explicitly state they use \"state and year fixed effects\" (two-way fixed effects) on data where states are observed repeatedly over time (2003-2013). This fits the definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   *Difference-in-Differences:* While they look at changes over time and groups, they describe it as a two-way fixed effects model with an interaction term. Usually, a two-way fixed effects model is the generalized version of DiD, but the prompt asks to list both if they are related. However, they don't explicitly call it \"difference-in-differences\"; they call it a \"two-way fixed-effects model\". Let's check if it fits the \"compares changes over time between treated and untreated groups\" logic. They are comparing the *change* in the class gap as inequality changes. This is essentially a DiD-style logic, but the label `panel_fixed_effects` is more precise for the described model.\n    *   *Other Quantitative Methods:* They use descriptive statistics (Figure 1, Figure 2), but the rules say \"never list [descriptive_quantitative] together with another quantitative method\". Since they use regression, `descriptive_quantitative` is excluded.\n\n    *   Main method: `panel_fixed_effects` (since they use state and year fixed effects on a panel of states).\n    *   Is it also `observational_regression`? The rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". A panel fixed effects model is a type of observational regression.\n\n    *   *Method 1: panel_fixed_effects*\n        *   Quote: \"$\\gamma_s$ and $\\theta_t$ specify full sets of indicators for the state and the year (i.e., two-way fixed effects)\"\n    *   *Method 2: observational_regression*\n        *   Quote: \"We estimate a linear regression model of the amount of daily time spent on housework based on a number of individual-and state-level covariates.\"\n\n    *   `only_theory`: 0 (they report results from data).\n    *   `note`: The paper uses a two-way fixed effects model, which is a specific form of observational regression.\n\n    *   Did I miss any other methods?\n        *   Network analysis? No.\n        *   Computational text analysis? No.\n        *   Experiment? No.\n        *   Instrumental variable? No.\n        *   Regression discontinuity? No.\n        *   Cluster/Dimension analysis? No.\n        *   Simulation? No.\n        *   Qualitative methods? No.\n    *   Check the \"two-way fixed effects\" part again. The definition for `panel_fixed_effects` is \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". States are observed from 2003-2013. This fits perfectly.\n\n    *   `methods`:\n        1. `panel_fixed_effects`\n        2. `observational_regression`\n    *   `only_theory`: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17264,
+   "completion_tokens": 1304,
+   "total_tokens": 18568,
+   "cost": 0.00303056,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00303056,
+    "upstream_inference_prompt_cost": 0.00250896,
+    "upstream_inference_completions_cost": 0.0005216
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1125,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

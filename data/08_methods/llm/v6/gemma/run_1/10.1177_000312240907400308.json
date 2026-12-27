@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_000312240907400308",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "72962300d1e1c46f0e307d3d82153e5ddb7494784a980c556ce32f249a84f850",
+ "sent_at_utc": "2026-12-27T23:14:16+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413233-Xp4Hi7T6GKJ5N2M9uQkt",
+  "object": "chat.completion",
+  "created": 1798413233,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"instrumental_variable\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I combine a natural experiment with an instrumental variable approach to provide a consistent estimate of the effect of moving to a different parish (i.e., the treatment) on re-incarceration.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The author also uses descriptive statistics and chi-square tests for Hypothesis 1, but these are not listed because the rules prohibit listing descriptive_quantitative alongside other quantitative methods.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"A Natural Experiment on Residential Change and Recidivism: Lessons from Hurricane Katrina\" by David S. Kirk).\n\n    *   *Abstract/Introduction:* Mentions using a \"natural experiment\" to address selection bias and examine if migration away from former residence leads to lower recidivism.\n    *   *Data and Research Design:*\n        *   Sample: Prisoners released from Louisiana correctional facilities (Orleans Parish and four adjacent parishes).\n        *   Cohorts: 2001-2002, 2003-2004, and post-Katrina (2005-2006).\n        *   Data sources: Individual-level data (DPS&C, DPP), zip code/parish characteristics (HUD, Dept of Labor, ESRI), and criminal justice system data (Supreme Court of Louisiana, etc.).\n    *   *Analytic Strategy:*\n        *   Hypothesis 1: Geographic distribution changed post-Katrina. Method: Geocoding, mapping, and cross-tabulations (Chi-Square).\n        *   Hypothesis 2: Residential change reduces recidivism. Method: Instrumental Variable (IV) approach.\n        *   Specifics of IV:\n            *   Treatment ($S_i$): Different parish from conviction.\n            *   Instrument ($Z_i$): Post-Katrina release.\n            *   Model: Two-stage estimation process (ivprobit in Stata).\n            *   Controls: Individual, contextual, and criminal justice system variables.\n    *   *Results:*\n        *   Hypothesis 1: Figure 1 (mapping), Table 1 (cross-tabulation/Chi-Square).\n        *   Hypothesis 2: Table 2 (IV probit results).\n        *   Sensitivity Analyses: Table 4 (Alternative outcome, alternative treatment [distance], alternate sample, alternate IV).\n    *   *Discussion/Appendix:* Further details on the IV framework (Hansen's J statistic, F-test).\n\n    *   *Instrumental Variable:* The author explicitly states, \"I combine a natural experiment with an instrumental variable approach to provide a consistent estimate of the the effect of moving to a different parish... on re-incarceration.\" This is the core method.\n    *   *Descriptive Quantitative:* The author uses cross-tabulations and Chi-Square tests to test Hypothesis 1 (\"Table 1 contrasts the place of residence across the three cohorts through a cross-tabulation... Chi-Square = 286.65, p < .001\"). However, the rules state: \"never list it [descriptive_quantitative] together with another quantitative method\". Since `instrumental_variable` is used, `descriptive_quantitative` should not be listed.\n    *   *Observational Regression:* The IV approach is a form of regression on non-experimental data. However, the rules list `instrumental_variable` as a specific design. Usually, if a specific design like IV is used, we list that. Does the author use *other* observational regressions? The IV probit is the primary tool. The first stage is a linear regression, and the second stage is a probit. Both are part of the IV process.\n    *   *Experiment:* The author calls it a \"natural experiment,\" but the rules define `experiment` as \"the researchers randomly assign conditions.\" A natural experiment is not a researcher-assigned experiment; it's an observational study that mimics an experiment. Therefore, it's not `experiment`.\n    *   *Other methods:* No ethnography, interviews, content analysis, network analysis, etc.\n\n    *   Main method: `instrumental_variable`.\n    *   Quote for `instrumental_variable`: \"I combine a natural experiment with an instrumental variable approach to provide a consistent estimate of the effect of moving to a different parish (i.e., the treatment) on re-incarceration.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`: `[{\"label\": \"instrumental_variable\", ...}]`.\n\n    *   Rule 1: Report every method. (IV is the only one that fits the specific labels and isn't excluded by the \"no descriptive with other quant\" rule).\n    *   Rule 4: List all methods. (Only IV is a distinct quantitative method here).\n    *   Rule 5: Use labels. (`instrumental_variable` is on the list).\n    *   Rule 6: `only_theory` = 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"A Natural Experiment on Residential Change and Recidivism: Lessons from Hurricane Katrina\" by David S. Kirk).\n\n    *   *Abstract/Introduction:* Mentions using a \"natural experiment\" to address selection bias and examine if migration away from former residence leads to lower recidivism.\n    *   *Data and Research Design:*\n        *   Sample: Prisoners released from Louisiana correctional facilities (Orleans Parish and four adjacent parishes).\n        *   Cohorts: 2001-2002, 2003-2004, and post-Katrina (2005-2006).\n        *   Data sources: Individual-level data (DPS&C, DPP), zip code/parish characteristics (HUD, Dept of Labor, ESRI), and criminal justice system data (Supreme Court of Louisiana, etc.).\n    *   *Analytic Strategy:*\n        *   Hypothesis 1: Geographic distribution changed post-Katrina. Method: Geocoding, mapping, and cross-tabulations (Chi-Square).\n        *   Hypothesis 2: Residential change reduces recidivism. Method: Instrumental Variable (IV) approach.\n        *   Specifics of IV:\n            *   Treatment ($S_i$): Different parish from conviction.\n            *   Instrument ($Z_i$): Post-Katrina release.\n            *   Model: Two-stage estimation process (ivprobit in Stata).\n            *   Controls: Individual, contextual, and criminal justice system variables.\n    *   *Results:*\n        *   Hypothesis 1: Figure 1 (mapping), Table 1 (cross-tabulation/Chi-Square).\n        *   Hypothesis 2: Table 2 (IV probit results).\n        *   Sensitivity Analyses: Table 4 (Alternative outcome, alternative treatment [distance], alternate sample, alternate IV).\n    *   *Discussion/Appendix:* Further details on the IV framework (Hansen's J statistic, F-test).\n\n    *   *Instrumental Variable:* The author explicitly states, \"I combine a natural experiment with an instrumental variable approach to provide a consistent estimate of the the effect of moving to a different parish... on re-incarceration.\" This is the core method.\n    *   *Descriptive Quantitative:* The author uses cross-tabulations and Chi-Square tests to test Hypothesis 1 (\"Table 1 contrasts the place of residence across the three cohorts through a cross-tabulation... Chi-Square = 286.65, p < .001\"). However, the rules state: \"never list it [descriptive_quantitative] together with another quantitative method\". Since `instrumental_variable` is used, `descriptive_quantitative` should not be listed.\n    *   *Observational Regression:* The IV approach is a form of regression on non-experimental data. However, the rules list `instrumental_variable` as a specific design. Usually, if a specific design like IV is used, we list that. Does the author use *other* observational regressions? The IV probit is the primary tool. The first stage is a linear regression, and the second stage is a probit. Both are part of the IV process.\n    *   *Experiment:* The author calls it a \"natural experiment,\" but the rules define `experiment` as \"the researchers randomly assign conditions.\" A natural experiment is not a researcher-assigned experiment; it's an observational study that mimics an experiment. Therefore, it's not `experiment`.\n    *   *Other methods:* No ethnography, interviews, content analysis, network analysis, etc.\n\n    *   Main method: `instrumental_variable`.\n    *   Quote for `instrumental_variable`: \"I combine a natural experiment with an instrumental variable approach to provide a consistent estimate of the effect of moving to a different parish (i.e., the treatment) on re-incarceration.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`: `[{\"label\": \"instrumental_variable\", ...}]`.\n\n    *   Rule 1: Report every method. (IV is the only one that fits the specific labels and isn't excluded by the \"no descriptive with other quant\" rule).\n    *   Rule 4: List all methods. (Only IV is a distinct quantitative method here).\n    *   Rule 5: Use labels. (`instrumental_variable` is on the list).\n    *   Rule 6: `only_theory` = 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 20777,
+   "completion_tokens": 1139,
+   "total_tokens": 21916,
+   "cost": 0.00357215,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00357215,
+    "upstream_inference_prompt_cost": 0.00311655,
+    "upstream_inference_completions_cost": 0.0004556
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 996,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

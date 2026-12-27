@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_esr_jcz030",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "9e18de2d05672015d19b9bddc317255e9040fb2b09625390965be1e5ef1062b5",
+ "sent_at_utc": "2026-12-27T23:10:42+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413008-jOo71B2TGND0qQhDLQjA",
+  "object": "chat.completion",
+  "created": 1798413008,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"experiment\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We present a direct test of this proposition in a ﬁeld experiment involving native-immigrant interactions in Zurich\\u2019s Central Train Station.\"\n  },\n  {\n    \"label\": \"panel_fixed_effects\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We also estimate regression models of the likelihood of receiving help with actor-fixed effects\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Prosocial Behaviour in Interethnic Encounters...\").\n\n    *   *Abstract:* Mentions a \"field experiment involving native-immigrant interactions in Zurich’s Central Train Station.\"\n    *   *Introduction:* Confirms a \"field experiment documenting patterns of prosocial behaviour.\"\n    *   *Methods - Experimental Protocol:* Describes the setup: confederates approach commuters, ask to borrow a phone. This is a classic field experiment.\n    *   *Methods - Treatment Conditions:* Describes the manipulation of dialects (Swiss-German, High German, imperfect German).\n    *   *Methods - Pre-experimental Survey:* Mentions a \"preliminary survey experiment with an online sample of Swiss train commuters\" to validate the status connotations of the dialects.\n    *   *Results - Quantitative Analysis:*\n        *   Chi-squared tests: \"A chi-squared test reveals this difference to be statistically significant...\"\n        *   Regression models: \"We also estimate regression models of the likelihood of receiving help with actor-fixed effects...\"\n        *   Linear Probability Models (LPM): \"we estimate linear probability models (LPM) of the likelihood of receiving assistance with confederate-level fixed effects.\"\n        *   Fixed effects: \"controlling for confederate-level fixed effects...\"\n        *   Interaction terms: \"Model 4 of Table 2 includes an interaction between our linguistic treatments and a dummy variable denoting if the commuter was holding a phone.\"\n        *   Logistic regressions (robustness check): \"we replicate our main analysis using logistic regressions instead of the LPM.\" (Rule 1: Do not report methods used only for robustness checks).\n\n    *   *Experiment:* The core of the paper is a field experiment. The authors randomly assign (or systematically rotate) treatment conditions (dialects) to measure prosociality.\n    *   *Observational Regression vs. Panel Fixed Effects:* The authors use regressions with \"confederate-level fixed effects.\"\n        *   *Panel Fixed Effects definition:* \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)...\"\n        *   In this case, the confederates (actors) are the units observed repeatedly across different treatment conditions. This fits the definition of `panel_fixed_effects`.\n    *   *Observational Regression definition:* \"any regression on non-experimental data...\"\n        *   Wait, the data *is* experimental. The regression is performed on the results of the experiment.\n        *   Usually, if the data comes from an experiment, the method is `experiment`.\n        *   However, the rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        *   Is a regression on experimental data `observational_regression`? The label says \"regression on *non-experimental* data\". Since this is experimental data, it doesn't fit `observational_regression`.\n        *   Does it fit `panel_fixed_effects`? \"regression with fixed effects for units observed repeatedly over time...\". The confederates are the units. They are observed across different shifts/dialects. This fits.\n    *   *Descriptive Quantitative:* They use chi-squared tests and percentages. But the rule says: \"never list it together with another quantitative method\". Since they use regressions/experiments, `descriptive_quantitative` is excluded.\n\n    *   *Main Method:* `experiment`.\n    *   *Secondary Method:* `panel_fixed_effects` (because they use fixed effects for the confederates who were observed repeatedly).\n\n    *   *Experiment:* \"Our intervention consists of approaching commuters with a small request for assistance (borrowing a mobile phone), which we take as a measure of prosociality.\" or \"We present a direct test of this proposition in a ﬁeld experiment involving native-immigrant interactions in Zurich’s Central Train Station.\"\n    *   *Panel Fixed Effects:* \"We also estimate regression models of the likelihood of receiving help with actor-fixed effects\" or \"we estimate linear probability models (LPM) of the likelihood of receiving assistance with confederate-level fixed effects.\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1.  `experiment`\n        2.  `panel_fixed_effects`\n\n    *   *Wait, is the pre-experimental survey an experiment?* \"we conducted a preliminary survey experiment with an online sample\". Yes, but the main method is the field experiment. Both are experiments.\n    *   *Is the regression \"observational\"?* No, the data is experimental.\n    *   *Is it \"panel fixed effects\"?* Yes, the confederates are the units observed repeatedly.\n\n    *   Method 1: `experiment`. Quote: \"We present a direct test of this proposition in a ﬁeld experiment involving native-immigrant interactions in Zurich’s Central Train Station.\"\n    *   Method 2: `panel_fixed_effects`. Quote: \"We also estimate regression models of the likelihood of receiving help with actor-fixed effects\"\n\n    *   Rule 1: Report every method.\n    *   Rule 3: Main method first.\n    *   Rule 4: List all related methods.\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.\n\n    *Self-Correction on `panel_fixed_effects`:* The definition says \"regression with fixed effects for units observed repeatedly over time\". The confederates are the units. They are observed across different treatment conditions (dialects) over time (shifts). This fits.\n\n    *Check for other methods:*\n    - `computational_text_analysis`? No.\n    - `network_analysis`? No.\n    - `qualitative_interviews`? No.\n    - `ethnography`? No.\n    - `document_or_content_analysis`? No.\n\n    *Final check on `observational_regression`:* The label specifically says \"regression on *non-experimental* data\". Since this is an experiment, this label is strictly forbidden.\n\n    *Final check on `descriptive_quantitative`:* \"never list it together with another quantitative method\". Since `experiment` and `panel_fixed_effects` are quantitative, `descriptive_quantitative` is out.\n\n    *Final check on `experiment`:* The survey was also an experiment. The field study was an experiment. Both fall under `experiment`.\n\n    *Refining the quote for `panel_fixed_effects`:* \"We also estimate regression models of the likelihood of receiving help with actor-fixed effects\" is a clear and concise quote.\n\n    *Refining the quote for `experiment`:* \"We present a direct test of this proposition in a ﬁeld experiment involving native-immigrant interactions in Zurich’s Central Train Station.\"\n\n    *Wait, is the survey a separate method?* It's a survey experiment. It's still an `experiment`.\n\n    *One more look at the labels:*\n    `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)...\"\n    The confederates are the units. They are observed repeatedly. This is correct.\n\n    *Wait, is the regression on the commuters or the confederates?*\n    The dependent variable is \"likelihood of receiving help\" (commuter's behavior).\n    The fixed effects are for the *confederates* (the actors).\n    The units being \"observed repeatedly\" are the confederates (each actor did multiple trials in different dialects).\n    This fits the definition of panel fixed effects (fixed effects for the unit that is repeated).\n\n    *Double check:* \"controlling for confederate-level fixed effects, speaking in a non-Swiss dialect or accent significantly decreases the likelihood of receiving help.\"\n    Yes, this is a fixed-effects regression where the unit of repetition is the confederate.\n\n    *Final JSON structure:*\n    `methods`: [\n      {\"label\": \"experiment\", ...},\n      {\"label\": \"panel_fixed_effects\", ...}\n    ]\n    `only_theory`: 0\n    `note`: \"\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Prosocial Behaviour in Interethnic Encounters...\").\n\n    *   *Abstract:* Mentions a \"field experiment involving native-immigrant interactions in Zurich’s Central Train Station.\"\n    *   *Introduction:* Confirms a \"field experiment documenting patterns of prosocial behaviour.\"\n    *   *Methods - Experimental Protocol:* Describes the setup: confederates approach commuters, ask to borrow a phone. This is a classic field experiment.\n    *   *Methods - Treatment Conditions:* Describes the manipulation of dialects (Swiss-German, High German, imperfect German).\n    *   *Methods - Pre-experimental Survey:* Mentions a \"preliminary survey experiment with an online sample of Swiss train commuters\" to validate the status connotations of the dialects.\n    *   *Results - Quantitative Analysis:*\n        *   Chi-squared tests: \"A chi-squared test reveals this difference to be statistically significant...\"\n        *   Regression models: \"We also estimate regression models of the likelihood of receiving help with actor-fixed effects...\"\n        *   Linear Probability Models (LPM): \"we estimate linear probability models (LPM) of the likelihood of receiving assistance with confederate-level fixed effects.\"\n        *   Fixed effects: \"controlling for confederate-level fixed effects...\"\n        *   Interaction terms: \"Model 4 of Table 2 includes an interaction between our linguistic treatments and a dummy variable denoting if the commuter was holding a phone.\"\n        *   Logistic regressions (robustness check): \"we replicate our main analysis using logistic regressions instead of the LPM.\" (Rule 1: Do not report methods used only for robustness checks).\n\n    *   *Experiment:* The core of the paper is a field experiment. The authors randomly assign (or systematically rotate) treatment conditions (dialects) to measure prosociality.\n    *   *Observational Regression vs. Panel Fixed Effects:* The authors use regressions with \"confederate-level fixed effects.\"\n        *   *Panel Fixed Effects definition:* \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)...\"\n        *   In this case, the confederates (actors) are the units observed repeatedly across different treatment conditions. This fits the definition of `panel_fixed_effects`.\n    *   *Observational Regression definition:* \"any regression on non-experimental data...\"\n        *   Wait, the data *is* experimental. The regression is performed on the results of the experiment.\n        *   Usually, if the data comes from an experiment, the method is `experiment`.\n        *   However, the rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        *   Is a regression on experimental data `observational_regression`? The label says \"regression on *non-experimental* data\". Since this is experimental data, it doesn't fit `observational_regression`.\n        *   Does it fit `panel_fixed_effects`? \"regression with fixed effects for units observed repeatedly over time...\". The confederates are the units. They are observed across different shifts/dialects. This fits.\n    *   *Descriptive Quantitative:* They use chi-squared tests and percentages. But the rule says: \"never list it together with another quantitative method\". Since they use regressions/experiments, `descriptive_quantitative` is excluded.\n\n    *   *Main Method:* `experiment`.\n    *   *Secondary Method:* `panel_fixed_effects` (because they use fixed effects for the confederates who were observed repeatedly).\n\n    *   *Experiment:* \"Our intervention consists of approaching commuters with a small request for assistance (borrowing a mobile phone), which we take as a measure of prosociality.\" or \"We present a direct test of this proposition in a ﬁeld experiment involving native-immigrant interactions in Zurich’s Central Train Station.\"\n    *   *Panel Fixed Effects:* \"We also estimate regression models of the likelihood of receiving help with actor-fixed effects\" or \"we estimate linear probability models (LPM) of the likelihood of receiving assistance with confederate-level fixed effects.\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1.  `experiment`\n        2.  `panel_fixed_effects`\n\n    *   *Wait, is the pre-experimental survey an experiment?* \"we conducted a preliminary survey experiment with an online sample\". Yes, but the main method is the field experiment. Both are experiments.\n    *   *Is the regression \"observational\"?* No, the data is experimental.\n    *   *Is it \"panel fixed effects\"?* Yes, the confederates are the units observed repeatedly.\n\n    *   Method 1: `experiment`. Quote: \"We present a direct test of this proposition in a ﬁeld experiment involving native-immigrant interactions in Zurich’s Central Train Station.\"\n    *   Method 2: `panel_fixed_effects`. Quote: \"We also estimate regression models of the likelihood of receiving help with actor-fixed effects\"\n\n    *   Rule 1: Report every method.\n    *   Rule 3: Main method first.\n    *   Rule 4: List all related methods.\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.\n\n    *Self-Correction on `panel_fixed_effects`:* The definition says \"regression with fixed effects for units observed repeatedly over time\". The confederates are the units. They are observed across different treatment conditions (dialects) over time (shifts). This fits.\n\n    *Check for other methods:*\n    - `computational_text_analysis`? No.\n    - `network_analysis`? No.\n    - `qualitative_interviews`? No.\n    - `ethnography`? No.\n    - `document_or_content_analysis`? No.\n\n    *Final check on `observational_regression`:* The label specifically says \"regression on *non-experimental* data\". Since this is an experiment, this label is strictly forbidden.\n\n    *Final check on `descriptive_quantitative`:* \"never list it together with another quantitative method\". Since `experiment` and `panel_fixed_effects` are quantitative, `descriptive_quantitative` is out.\n\n    *Final check on `experiment`:* The survey was also an experiment. The field study was an experiment. Both fall under `experiment`.\n\n    *Refining the quote for `panel_fixed_effects`:* \"We also estimate regression models of the likelihood of receiving help with actor-fixed effects\" is a clear and concise quote.\n\n    *Refining the quote for `experiment`:* \"We present a direct test of this proposition in a ﬁeld experiment involving native-immigrant interactions in Zurich’s Central Train Station.\"\n\n    *Wait, is the survey a separate method?* It's a survey experiment. It's still an `experiment`.\n\n    *One more look at the labels:*\n    `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)...\"\n    The confederates are the units. They are observed repeatedly. This is correct.\n\n    *Wait, is the regression on the commuters or the confederates?*\n    The dependent variable is \"likelihood of receiving help\" (commuter's behavior).\n    The fixed effects are for the *confederates* (the actors).\n    The units being \"observed repeatedly\" are the confederates (each actor did multiple trials in different dialects).\n    This fits the definition of panel fixed effects (fixed effects for the unit that is repeated).\n\n    *Double check:* \"controlling for confederate-level fixed effects, speaking in a non-Swiss dialect or accent significantly decreases the likelihood of receiving help.\"\n    Yes, this is a fixed-effects regression where the unit of repetition is the confederate.\n\n    *Final JSON structure:*\n    `methods`: [\n      {\"label\": \"experiment\", ...},\n      {\"label\": \"panel_fixed_effects\", ...}\n    ]\n    `only_theory`: 0\n    `note`: \"\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18414,
+   "completion_tokens": 1934,
+   "total_tokens": 20348,
+   "cost": 0.00345506,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00345506,
+    "upstream_inference_prompt_cost": 0.00268146,
+    "upstream_inference_completions_cost": 0.0007736
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1786,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

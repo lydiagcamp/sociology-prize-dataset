@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00031224221075776",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "5ebd5c5dd3eb9769f86a5ed8414c7b0a03911e47da4d8987b52078ab8afcc989",
+ "sent_at_utc": "2026-12-27T23:17:01+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413342-RMl56v2Bxjuda2r78uMq",
+  "object": "chat.completion",
+  "created": 1798413342,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I estimate logistic regressions of bachelor’s degree attainment controlling for race/ ethnicity (constrained, due to sample sizes, to White, Black, Hispanic, Asian, and other), birth cohort (before 1950, 1950–59, 1960– 69, 1970–79, and after 1980), and a measure of nativity\"\n    },\n    {\n      \"label\": \"cluster_or_dimension_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To construct these scales, I conducted polychoric factor analyses to account for the non-continuous nature of the underlying variables.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The author uses several types of regression (logistic, OLS, Lasso, and local polynomial), all of which are classified as observational_regression.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Intersecting the Academic Gender Gap: The Education of Lesbian, Gay, and Bisexual America\" by Joel Mittleman).\n\n    *   *Study 1 (Adult Population):*\n        *   Data sources: NHIS, NSDUH, NCVS.\n        *   Analysis: Descriptive statistics (counts, percentages) and logistic regressions.\n        *   Regression details: Controls for race/ethnicity, birth cohort, nativity. Uses two-way and three-way interactions. Reports average adjusted predictions and average marginal effects.\n        *   Method label: `observational_regression` (logistic regression on non-experimental data).\n\n    *   *Study 2 (High School Cohort - HSLS):*\n        *   Data sources: HSLS (surveys and transcripts).\n        *   Analysis: Descriptive statistics and ordinary least squares (OLS) regressions.\n        *   Regression details: Controls for race/ethnicity, native English-speaking, SES, and *school fixed effects*.\n        *   Method label: `panel_fixed_effects` (The author explicitly states: \"I include school fixed effects in all models\"). Wait, let me check the definition of `panel_fixed_effects`. \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members...\". School fixed effects are for groups (schools), not necessarily units observed repeatedly over time in a panel sense, but often categorized as fixed effects. However, the definition says \"units observed repeatedly over time... or for pairs...\". Schools are units, but are they observed repeatedly? The HSLS follows students. The fixed effects are for the *school* they attend. This is a common way to control for cluster-level variance. Let's re-read the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below\".\n        *   Actually, `panel_fixed_effects` usually refers to unit-level fixed effects (e.g., person FE). School FE is a group FE. Let's look at the `panel_fixed_effects` definition again: \"regression with fixed effects for units observed repeatedly over time... or for pairs...\". School FE doesn't fit \"observed repeatedly over time\" (the school is a constant attribute of the student in this context) nor \"pairs\". It's more likely `observational_regression`.\n\n    *   *Gender Predictive Approach (SML):*\n        *   Method: Supervised Machine Learning (SML) using Lasso logistic regressions.\n        *   Goal: Predict sex based on survey responses to create a \"gender atypicality\" measure.\n        *   Analysis: Uses the predicted probability as a variable in further regressions (Table 5).\n        *   Method label: `observational_regression` (Lasso is a form of regression). But wait, is there a specific label for ML? No. Is it `simulation`? No. Is it `computational_text_analysis`? No. It's a regression-based prediction.\n        *   Wait, the author calls it a \"gender predictive\" approach using \"supervised machine learning methods\". Lasso is a penalized regression. This falls under `observational_regression`.\n\n    *   *Other analyses:*\n        *   Polychoric factor analyses / Principal Component Analysis (PCA): \"I conducted polychoric factor analyses... I extracted the first principal component\".\n        *   Method label: `cluster_or_dimension_analysis` (\"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis... if they are used in a regression, list both\"). The PCA components were used as variables in the analysis.\n\n    *   *Descriptive Quantitative:*\n        *   The author reports many counts and percentages (Table 2, Table 3).\n        *   Rule: \"never list it together with another quantitative method\". Since `observational_regression` is used, `descriptive_quantitative` should not be listed.\n\n    *   *Qualitative:*\n        *   The author cites ethnographies (Pascoe, Morris) but does not conduct any.\n        *   No interviews, ethnography, or document analysis conducted by the author.\n\n    *   *Theory:*\n        *   The paper reports results from data. `only_theory` = 0.\n\n    *   *Main Method:* The core of the paper is the regression analysis of large datasets.\n    *   *Method 1: `observational_regression`*\n        *   Quote: \"I estimate logistic regressions of bachelor’s degree attainment controlling for race/ ethnicity... birth cohort... and a measure of nativity\" or \"I estimate a series of survey-weighted ordinary least squares regression models\".\n    *   *Method 2: `cluster_or_dimension_analysis`*\n        *   Quote: \"I conducted polychoric factor analyses to account for the non-continuous nature of the underlying variables.\" (Used to create the scales).\n    *   *Method 3: `observational_regression` (Lasso)*\n        *   Wait, Lasso is still `observational_regression`. I don't need to list it twice if it's the same label, but the rules say \"If the paper uses two or more methods, list them all, even when they are related\". However, usually, this means different *types* of regression (e.g., DiD and OLS). Lasso is a specific type of regression. I will list `observational_regression` once as the primary method.\n\n    *   *Wait, let's double-check the \"school fixed effects\" again.*\n        \"To control for unmeasured aspects of students’ school and local contexts, I include school fixed effects in all models.\"\n        In sociology, \"fixed effects\" often triggers the `panel_fixed_effects` label. But the provided definition is very specific: \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins, siblings or family members\". School fixed effects are not unit-level fixed effects for individuals observed over time, nor are they for pairs. They are group-level fixed effects. Therefore, it stays as `observational_regression`.\n\n    *   *Wait, what about the \"gender predictive\" approach?*\n        It uses Lasso. Lasso is a regression.\n        It also uses \"kernel-weighted local polynomial regressions\" (Figure 8).\n        All these are `observational_regression`.\n\n    *   *What about the factor analysis?*\n        \"I conducted polychoric factor analyses... I extracted the first principal component\".\n        This fits `cluster_or_dimension_analysis`.\n\n    *   *Any other methods?*\n        \"I implemented multiple imputation by chained equations\". This is a data cleaning/preprocessing step, not a result-producing method.\n\n    *   *Summary of methods:*\n        1. `observational_regression` (Logistic, OLS, Lasso, Local Polynomial).\n        2. `cluster_or_dimension_analysis` (Polychoric factor analysis/PCA).\n\n    *   `observational_regression`: \"I estimate logistic regressions of bachelor’s degree attainment controlling for race/ ethnicity (constrained, due to sample sizes, to White, Black, Hispanic, Asian, and other), birth cohort (before 1950, 1950–59, 1960– 69, 1970–79, and after 1980), and a measure of nativity\"\n    *   `cluster_or_dimension_analysis`: \"To construct these scales, I conducted polychoric factor analyses to account for the non-continuous nature of the underlying variables.\"\n\n    *   `only_theory`: 0.\n    *   `note`: \"The author uses several types of regression (logistic, OLS, Lasso, local polynomial), all of which fall under observational_regression.\"\n\n    *   Rule 1: Report every method. (Regression and Factor Analysis found).\n    *   Rule 3: Main method first. (Regression is main).\n    *   Rule 4: List all. (Regression and Factor Analysis).\n    *   Rule 5: Use labels. (Labels used).\n    *   Rule 6: `only_theory` = 0.\n\n    *Self-Correction on `panel_fixed_effects`:*\n    The definition says \"fixed effects for units observed repeatedly over time... or for pairs...\".\n    The author uses \"school fixed effects\".\n    Students are the units. Schools are the groups.\n    This is not a panel (where the *same* unit is observed at multiple time points and we control for the unit's identity).\n    This is a clustered/grouped fixed effect.\n    Therefore, `observational_regression` is correct.\n\n    *Self-Correction on `cluster_or_dimension_analysis`:*\n    \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis... if they are used in a regression, list both\".\n    The author used factor analysis to create scales, and then used those scales in regressions.\n    So, list both.\n\n    *Final check on quotes:*\n    Regression: \"I estimate logistic regressions of bachelor’s degree attainment controlling for race/ ethnicity (constrained, due to sample sizes, to White, Black, Hispanic, Asian, and other), birth cohort (before 1950, 1950–59, 1960– 69, 1970–79, and after 1980), and a measure of nativity\"\n    Factor Analysis: \"To construct these scales, I conducted polychoric factor analyses to account for the non-continuous nature of the underlying variables.\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Intersecting the Academic Gender Gap: The Education of Lesbian, Gay, and Bisexual America\" by Joel Mittleman).\n\n    *   *Study 1 (Adult Population):*\n        *   Data sources: NHIS, NSDUH, NCVS.\n        *   Analysis: Descriptive statistics (counts, percentages) and logistic regressions.\n        *   Regression details: Controls for race/ethnicity, birth cohort, nativity. Uses two-way and three-way interactions. Reports average adjusted predictions and average marginal effects.\n        *   Method label: `observational_regression` (logistic regression on non-experimental data).\n\n    *   *Study 2 (High School Cohort - HSLS):*\n        *   Data sources: HSLS (surveys and transcripts).\n        *   Analysis: Descriptive statistics and ordinary least squares (OLS) regressions.\n        *   Regression details: Controls for race/ethnicity, native English-speaking, SES, and *school fixed effects*.\n        *   Method label: `panel_fixed_effects` (The author explicitly states: \"I include school fixed effects in all models\"). Wait, let me check the definition of `panel_fixed_effects`. \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members...\". School fixed effects are for groups (schools), not necessarily units observed repeatedly over time in a panel sense, but often categorized as fixed effects. However, the definition says \"units observed repeatedly over time... or for pairs...\". Schools are units, but are they observed repeatedly? The HSLS follows students. The fixed effects are for the *school* they attend. This is a common way to control for cluster-level variance. Let's re-read the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below\".\n        *   Actually, `panel_fixed_effects` usually refers to unit-level fixed effects (e.g., person FE). School FE is a group FE. Let's look at the `panel_fixed_effects` definition again: \"regression with fixed effects for units observed repeatedly over time... or for pairs...\". School FE doesn't fit \"observed repeatedly over time\" (the school is a constant attribute of the student in this context) nor \"pairs\". It's more likely `observational_regression`.\n\n    *   *Gender Predictive Approach (SML):*\n        *   Method: Supervised Machine Learning (SML) using Lasso logistic regressions.\n        *   Goal: Predict sex based on survey responses to create a \"gender atypicality\" measure.\n        *   Analysis: Uses the predicted probability as a variable in further regressions (Table 5).\n        *   Method label: `observational_regression` (Lasso is a form of regression). But wait, is there a specific label for ML? No. Is it `simulation`? No. Is it `computational_text_analysis`? No. It's a regression-based prediction.\n        *   Wait, the author calls it a \"gender predictive\" approach using \"supervised machine learning methods\". Lasso is a penalized regression. This falls under `observational_regression`.\n\n    *   *Other analyses:*\n        *   Polychoric factor analyses / Principal Component Analysis (PCA): \"I conducted polychoric factor analyses... I extracted the first principal component\".\n        *   Method label: `cluster_or_dimension_analysis` (\"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis... if they are used in a regression, list both\"). The PCA components were used as variables in the analysis.\n\n    *   *Descriptive Quantitative:*\n        *   The author reports many counts and percentages (Table 2, Table 3).\n        *   Rule: \"never list it together with another quantitative method\". Since `observational_regression` is used, `descriptive_quantitative` should not be listed.\n\n    *   *Qualitative:*\n        *   The author cites ethnographies (Pascoe, Morris) but does not conduct any.\n        *   No interviews, ethnography, or document analysis conducted by the author.\n\n    *   *Theory:*\n        *   The paper reports results from data. `only_theory` = 0.\n\n    *   *Main Method:* The core of the paper is the regression analysis of large datasets.\n    *   *Method 1: `observational_regression`*\n        *   Quote: \"I estimate logistic regressions of bachelor’s degree attainment controlling for race/ ethnicity... birth cohort... and a measure of nativity\" or \"I estimate a series of survey-weighted ordinary least squares regression models\".\n    *   *Method 2: `cluster_or_dimension_analysis`*\n        *   Quote: \"I conducted polychoric factor analyses to account for the non-continuous nature of the underlying variables.\" (Used to create the scales).\n    *   *Method 3: `observational_regression` (Lasso)*\n        *   Wait, Lasso is still `observational_regression`. I don't need to list it twice if it's the same label, but the rules say \"If the paper uses two or more methods, list them all, even when they are related\". However, usually, this means different *types* of regression (e.g., DiD and OLS). Lasso is a specific type of regression. I will list `observational_regression` once as the primary method.\n\n    *   *Wait, let's double-check the \"school fixed effects\" again.*\n        \"To control for unmeasured aspects of students’ school and local contexts, I include school fixed effects in all models.\"\n        In sociology, \"fixed effects\" often triggers the `panel_fixed_effects` label. But the provided definition is very specific: \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins, siblings or family members\". School fixed effects are not unit-level fixed effects for individuals observed over time, nor are they for pairs. They are group-level fixed effects. Therefore, it stays as `observational_regression`.\n\n    *   *Wait, what about the \"gender predictive\" approach?*\n        It uses Lasso. Lasso is a regression.\n        It also uses \"kernel-weighted local polynomial regressions\" (Figure 8).\n        All these are `observational_regression`.\n\n    *   *What about the factor analysis?*\n        \"I conducted polychoric factor analyses... I extracted the first principal component\".\n        This fits `cluster_or_dimension_analysis`.\n\n    *   *Any other methods?*\n        \"I implemented multiple imputation by chained equations\". This is a data cleaning/preprocessing step, not a result-producing method.\n\n    *   *Summary of methods:*\n        1. `observational_regression` (Logistic, OLS, Lasso, Local Polynomial).\n        2. `cluster_or_dimension_analysis` (Polychoric factor analysis/PCA).\n\n    *   `observational_regression`: \"I estimate logistic regressions of bachelor’s degree attainment controlling for race/ ethnicity (constrained, due to sample sizes, to White, Black, Hispanic, Asian, and other), birth cohort (before 1950, 1950–59, 1960– 69, 1970–79, and after 1980), and a measure of nativity\"\n    *   `cluster_or_dimension_analysis`: \"To construct these scales, I conducted polychoric factor analyses to account for the non-continuous nature of the underlying variables.\"\n\n    *   `only_theory`: 0.\n    *   `note`: \"The author uses several types of regression (logistic, OLS, Lasso, local polynomial), all of which fall under observational_regression.\"\n\n    *   Rule 1: Report every method. (Regression and Factor Analysis found).\n    *   Rule 3: Main method first. (Regression is main).\n    *   Rule 4: List all. (Regression and Factor Analysis).\n    *   Rule 5: Use labels. (Labels used).\n    *   Rule 6: `only_theory` = 0.\n\n    *Self-Correction on `panel_fixed_effects`:*\n    The definition says \"fixed effects for units observed repeatedly over time... or for pairs...\".\n    The author uses \"school fixed effects\".\n    Students are the units. Schools are the groups.\n    This is not a panel (where the *same* unit is observed at multiple time points and we control for the unit's identity).\n    This is a clustered/grouped fixed effect.\n    Therefore, `observational_regression` is correct.\n\n    *Self-Correction on `cluster_or_dimension_analysis`:*\n    \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis... if they are used in a regression, list both\".\n    The author used factor analysis to create scales, and then used those scales in regressions.\n    So, list both.\n\n    *Final check on quotes:*\n    Regression: \"I estimate logistic regressions of bachelor’s degree attainment controlling for race/ ethnicity (constrained, due to sample sizes, to White, Black, Hispanic, Asian, and other), birth cohort (before 1950, 1950–59, 1960– 69, 1970–79, and after 1980), and a measure of nativity\"\n    Factor Analysis: \"To construct these scales, I conducted polychoric factor analyses to account for the non-continuous nature of the underlying variables.\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 28326,
+   "completion_tokens": 2375,
+   "total_tokens": 30701,
+   "cost": 0.00511826,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00511826,
+    "upstream_inference_prompt_cost": 0.00416826,
+    "upstream_inference_completions_cost": 0.00095
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2123,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

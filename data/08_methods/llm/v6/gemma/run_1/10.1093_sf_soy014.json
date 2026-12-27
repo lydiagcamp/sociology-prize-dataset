@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_sf_soy014",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "8c619aa22335d58b883fcf74925ce946fbb03197510661b6d84b89007a9d99e7",
+ "sent_at_utc": "2026-12-27T23:11:44+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413071-2ZXq2xCc8QIWJGF7tPyv",
+  "object": "chat.completion",
+  "created": 1798413071,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"panel_fixed_effects\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We estimate two-way fixed effects models by including both state-specific and year-specific intercepts.\"}, {\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We estimate both fixed effects and random effects panel regression models to assess the relationship between state-level working hours and carbon dioxide emissions.\"}], \"only_theory\": 0, \"note\": \"The authors use both fixed effects and random effects panel regressions; the latter falls under observational_regression.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"US Working Hours and Carbon Dioxide Emissions\").\n\n    *   *Abstract:* Mentions analyzing the relationship between emissions and working hours at the state level using \"a variety of model estimation techniques.\"\n    *   *Data & Methods - Sample:* \"Our dataset contains annual state-level observations for all 50 US states for the years 2007–2013, resulting in a balanced panel dataset with 350 total observations.\"\n    *   *Model Estimation Techniques:*\n        *   \"We estimate both fixed effects and random effects panel regression models...\"\n        *   \"Fixed effects models are more effective at dealing with heterogeneity bias...\"\n        *   \"We estimate Prais-Winsten models with panel corrected standard errors (PCSEs) for the fixed effects models.\"\n        *   \"We estimate two-way fixed effects models by including both state-specific and year-specific intercepts.\"\n        *   \"For the random effects models, we also include year-specific intercepts...\"\n    *   *Results:*\n        *   Mentions a scatterplot (Figure 2) and correlation (0.464).\n        *   Table 4 shows \"Longitudinal Regression Models.\"\n        *   Model 1 & 2: \"two-way fixed effects Prais-Winsten regression models.\"\n        *   Model 3 & 4: \"random effects models.\"\n    *   *Robustness Checks (to be ignored per Rule 1):*\n        *   \"hybrid\" models (Appendix).\n        *   Sensitivity analyses (excluding one state at a time).\n        *   Excluding specific states (Nebraska, South Dakota, North Dakota).\n        *   Adding education as a control.\n\n    *   *Panel Fixed Effects:* The authors explicitly state they use \"fixed effects panel regression models\" and \"two-way fixed effects models by including both state-specific and year-specific intercepts.\" This fits `panel_fixed_effects`.\n    *   *Observational Regression:* They also use \"random effects panel regression models.\" While random effects are a type of panel model, the specific label `panel_fixed_effects` is for fixed effects. Random effects on non-experimental data fall under `observational_regression`.\n    *   *Descriptive Quantitative:* They report a scatterplot and a correlation coefficient (0.464). However, Rule 5 says: \"never list it [descriptive_quantitative] together with another quantitative method.\" Since they use regressions, `descriptive_quantitative` is excluded.\n\n    *   Main method: Panel regression (Fixed Effects and Random Effects).\n    *   `panel_fixed_effects`: \"We estimate two-way fixed effects models by including both state-specific and year-specific intercepts.\"\n    *   `observational_regression`: \"We estimate both fixed effects and random effects panel regression models to assess the relationship between state-level working hours and carbon dioxide emissions.\" (Since random effects are used and don't fit the specific `panel_fixed_effects` definition of \"fixed effects for units observed repeatedly\").\n\n    *   `only_theory`: 0 (they report results from data).\n    *   `methods`:\n        1.  `panel_fixed_effects`\n        2.  `observational_regression`\n\n    *   *Wait, let me double-check the `panel_fixed_effects` definition:* \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)...\" -> Yes, they have state-specific intercepts.\n    *   *Wait, let me double-check `observational_regression`:* \"any regression on non-experimental data that is not one of the designs below...\" -> Random effects regression on state-level data fits here.\n\n    *   Method 1: `panel_fixed_effects`. Quote: \"We estimate two-way fixed effects models by including both state-specific and year-specific intercepts.\"\n    *   Method 2: `observational_regression`. Quote: \"We estimate both fixed effects and random effects panel regression models to assess the relationship between state-level working hours and carbon dioxide emissions.\"\n\n    *   Rule 1: Report every method. (Fixed effects and Random effects).\n    *   Rule 1: No robustness checks. (Hybrid models in appendix are robustness checks).\n    *   Rule 3: Main method first. (Panel regression is the core).\n    *   Rule 4: List all related methods. (Fixed effects and Random effects).\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"US Working Hours and Carbon Dioxide Emissions\").\n\n    *   *Abstract:* Mentions analyzing the relationship between emissions and working hours at the state level using \"a variety of model estimation techniques.\"\n    *   *Data & Methods - Sample:* \"Our dataset contains annual state-level observations for all 50 US states for the years 2007–2013, resulting in a balanced panel dataset with 350 total observations.\"\n    *   *Model Estimation Techniques:*\n        *   \"We estimate both fixed effects and random effects panel regression models...\"\n        *   \"Fixed effects models are more effective at dealing with heterogeneity bias...\"\n        *   \"We estimate Prais-Winsten models with panel corrected standard errors (PCSEs) for the fixed effects models.\"\n        *   \"We estimate two-way fixed effects models by including both state-specific and year-specific intercepts.\"\n        *   \"For the random effects models, we also include year-specific intercepts...\"\n    *   *Results:*\n        *   Mentions a scatterplot (Figure 2) and correlation (0.464).\n        *   Table 4 shows \"Longitudinal Regression Models.\"\n        *   Model 1 & 2: \"two-way fixed effects Prais-Winsten regression models.\"\n        *   Model 3 & 4: \"random effects models.\"\n    *   *Robustness Checks (to be ignored per Rule 1):*\n        *   \"hybrid\" models (Appendix).\n        *   Sensitivity analyses (excluding one state at a time).\n        *   Excluding specific states (Nebraska, South Dakota, North Dakota).\n        *   Adding education as a control.\n\n    *   *Panel Fixed Effects:* The authors explicitly state they use \"fixed effects panel regression models\" and \"two-way fixed effects models by including both state-specific and year-specific intercepts.\" This fits `panel_fixed_effects`.\n    *   *Observational Regression:* They also use \"random effects panel regression models.\" While random effects are a type of panel model, the specific label `panel_fixed_effects` is for fixed effects. Random effects on non-experimental data fall under `observational_regression`.\n    *   *Descriptive Quantitative:* They report a scatterplot and a correlation coefficient (0.464). However, Rule 5 says: \"never list it [descriptive_quantitative] together with another quantitative method.\" Since they use regressions, `descriptive_quantitative` is excluded.\n\n    *   Main method: Panel regression (Fixed Effects and Random Effects).\n    *   `panel_fixed_effects`: \"We estimate two-way fixed effects models by including both state-specific and year-specific intercepts.\"\n    *   `observational_regression`: \"We estimate both fixed effects and random effects panel regression models to assess the relationship between state-level working hours and carbon dioxide emissions.\" (Since random effects are used and don't fit the specific `panel_fixed_effects` definition of \"fixed effects for units observed repeatedly\").\n\n    *   `only_theory`: 0 (they report results from data).\n    *   `methods`:\n        1.  `panel_fixed_effects`\n        2.  `observational_regression`\n\n    *   *Wait, let me double-check the `panel_fixed_effects` definition:* \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)...\" -> Yes, they have state-specific intercepts.\n    *   *Wait, let me double-check `observational_regression`:* \"any regression on non-experimental data that is not one of the designs below...\" -> Random effects regression on state-level data fits here.\n\n    *   Method 1: `panel_fixed_effects`. Quote: \"We estimate two-way fixed effects models by including both state-specific and year-specific intercepts.\"\n    *   Method 2: `observational_regression`. Quote: \"We estimate both fixed effects and random effects panel regression models to assess the relationship between state-level working hours and carbon dioxide emissions.\"\n\n    *   Rule 1: Report every method. (Fixed effects and Random effects).\n    *   Rule 1: No robustness checks. (Hybrid models in appendix are robustness checks).\n    *   Rule 3: Main method first. (Panel regression is the core).\n    *   Rule 4: List all related methods. (Fixed effects and Random effects).\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 19894,
+   "completion_tokens": 1145,
+   "total_tokens": 21039,
+   "cost": 0.00336146,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00336146,
+    "upstream_inference_prompt_cost": 0.00290346,
+    "upstream_inference_completions_cost": 0.000458
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1008,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

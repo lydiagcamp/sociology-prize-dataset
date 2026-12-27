@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_723799",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "937d68a69b3099110c7adcc1ad73d1d3af128b48cfdbda99a37df120ffa3f545",
+ "sent_at_utc": "2026-12-27T23:10:37+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798412920-JpXja3dpa6Yjm1fMQrNE",
+  "object": "chat.completion",
+  "created": 1798412920,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The first wave consisted of 200 one-to two-hour interviews with nonprofit leaders (executive directors, CEOs, presidents, etc.).\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I manually coded these sections, recording length (total lines of text) and the use of quantitative detail (e.g., “422 students”; “67% of participants”) for each available organization-year.\"\n    },\n    {\n      \"label\": \"descriptive_quantitative\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Figure 1 shows that the median number of lines of the accomplishments text increased from five in 2002 to 12 in 2015.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Organizational Supererogation and the Transformation of Nonprofit Accountability\").\n\n    *   *Abstract:* Mentions \"Interviews, surveys, and content analyses\".\n    *   *Introduction:* Mentions \"following 200 randomly sampled nonprofits in the San Francisco Bay Area from 2002 to 2016\".\n    *   *Data and Analysis section:*\n        *   \"longitudinal study of 200 randomly sampled nonprofits\".\n        *   \"First wave consisted of 200 one-to two-hour interviews with nonprofit leaders (executive directors, CEOs, presidents, etc.)\" -> `qualitative_interviews`.\n        *   \"second wave of data collection... Surveys included both closed and open-ended questions... garnered a response rate of 63%.\" -> `descriptive_quantitative` (since it's used for counts/percentages and no regression is mentioned for the survey data). Wait, let's check if there's a regression.\n        *   \"one-to four-hour interviews were conducted with 26 representatives from 21 organizations\" -> `qualitative_interviews`.\n        *   \"collection of all available Form 990 filings... (2,391 forms in total)... I manually coded these sections, recording length (total lines of text) and the use of quantitative detail... These data offer evidence on both the broad trends of nonprofit disclosure and the specific ways nonprofits pursued accountability in practice.\" -> `document_or_content_analysis` and `descriptive_quantitative` (since he reports medians and percentages of lines).\n        *   \"content analyses of organizations’ web pages... I coded web pages according to functionalities and the types of information nonprofits made public.\" -> `document_or_content_analysis`.\n        *   \"in-depth interviews with six partners in three nonprofit sector accounting firms\" -> `qualitative_interviews`.\n    *   *Findings section:*\n        *   Reports percentages from surveys: \"In 2005, among the 65% of respondents whose organizations were required to disclose information to external parties, 74% observed a major discrepancy...\" -> `descriptive_quantitative`.\n        *   Reports medians from 990 analysis: \"Figure 1 shows that the median number of lines of the accomplishments text increased from five in 2002 to 12 in 2015.\" -> `descriptive_quantitative`.\n        *   Reports percentages from 990 analysis: \"In 2015, the median had grown substantially: 8% of all lines included quantification.\" -> `descriptive_quantitative`.\n        *   Mentions \"Supplementary analyses fail to find statistically significant support for alternative explanations... Analyses are available from the author.\" -> The rules say: \"Do not report methods used only for robustness checks, results described as 'not shown'\". These supplementary analyses are not shown.\n\n    *   `qualitative_interviews`: Yes. Multiple waves of interviews with leaders and accountants.\n    *   `document_or_content_analysis`: Yes. Analysis of Form 990s and web pages.\n    *   `descriptive_quantitative`: Yes. Reports counts, percentages, and medians (e.g., survey results, 990 line counts).\n    *   `observational_regression`: No. No regression results are reported in the text.\n    *   `panel_fixed_effects`: No.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No. (The author \"manually coded\" the text, which is `document_or_content_analysis`, not algorithmic/computational).\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n\n    *   The paper uses a mix of qualitative and quantitative data.\n    *   The main approach seems to be a longitudinal qualitative/quantitative study.\n    *   The qualitative interviews are central to understanding the \"process\" of supererogation.\n    *   The content analysis of 990s provides the empirical evidence of the \"outcome\" (increased disclosure).\n    *   The survey provides some broad descriptive stats.\n\n    *   *Qualitative Interviews:* \"The first wave consisted of 200 one-to two-hour interviews with nonprofit leaders (executive directors, CEOs, presidents, etc.).\"\n    *   *Document/Content Analysis:* \"I manually coded these sections, recording length (total lines of text) and the use of quantitative detail (e.g., “422 students”; “67% of participants”) for each available organization-year.\" (This covers the 990s). Also \"content analyses of organizations’ web pages\".\n    *   *Descriptive Quantitative:* \"Figure 1 shows that the median number of lines of the accomplishments text increased from five in 2002 to 12 in 2015.\"\n\n    *   `only_theory`: 0 (it has data).\n    *   `methods`:\n        1.  `qualitative_interviews`\n        2.  `document_or_content_analysis`\n        3.  `descriptive_quantitative`\n\n    *   *Wait, is there a main method?* The author uses a \"triangulation\" approach. Interviews are used to understand the \"how\" and \"why\", while content analysis and surveys provide the \"what\". I'll list interviews first as they are the primary way the \"processual account\" is developed.\n\n    *   *Check on `descriptive_quantitative`:* The rules say \"never list it together with another quantitative method, but it can be listed with qualitative methods\". Since there are no other quantitative methods (like regression), this is fine.\n\n    *   *Check on `document_or_content_analysis`:* \"the researchers themselves read and interpret documents... even if they also count what they find (if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed)\". This fits perfectly.\n\n    *   *Check on `computational_text_analysis`:* The author says \"I manually coded these sections\". This is NOT computational.\n\n    *   *Check on `only_theory`:* 0.\n\n    *   *Check on `other`:* None needed.\n\n    *   Method 1: `qualitative_interviews`. Quote: \"The first wave consisted of 200 one-to two-hour interviews with nonprofit leaders (executive directors, CEOs, presidents, etc.).\"\n    *   Method 2: `document_or_content_analysis`. Quote: \"I manually coded these sections, recording length (total lines of text) and the use of quantitative detail (e.g., “422 students”; “67% of participants”) for each available organization-year.\"\n    *   Method 3: `descriptive_quantitative`. Quote: \"Figure 1 shows that the median number of lines of the accomplishments text increased from five in 2002 to 12 in 2015.\"\n\n    *   *Self-Correction on \"Main Method\":* The author describes the study as \"following 200 randomly sampled nonprofits... Using data from two waves of interviews... surveys, longitudinal content analyses... and interviews with accountants\". The interviews are the most extensive part of the data collection (200 in wave 1, 26 in wave 2, 6 accountants).\n\n    *   *Wait, did I miss any other methods?*\n        *   Surveys: \"Surveys included both closed and open-ended questions\". Closed questions -> `descriptive_quantitative`. Open-ended questions -> `document_or_content_analysis`.\n        *   Web pages: \"content analyses of organizations’ web pages\". -> `document_or_content_analysis`.\n\n    *   *Final check on labels:*\n        *   `qualitative_interviews` - OK.\n        *   `document_or_content_analysis` - OK.\n        *   `descriptive_quantitative` - OK.\n\n    *   *Note:* The author mentions \"Supplementary analyses fail to find statistically significant support... Analyses are available from the author.\" These are not reported in the paper, so they are ignored per Rule 1.\n\n    *   *Ordering:* Interviews, Content Analysis, Descriptive Quantitative.\n\n    *   *Quote for `document_or_content_analysis`:* \"I manually coded these sections, recording length (total lines of text) and the use of quantitative detail (e.g., “422 students”; “67% of participants”) for each available organization-year.\" (This is a very clear example of the researcher reading and interpreting/coding documents).\n\n    *   *Quote for `descriptive_quantitative`:* \"Figure 1 shows that the median number of lines of the accomplishments text increased from five in 2002 to 12 in 2015.\" (Clear report of a median/trend).\n\n    *   *Quote for `qualitative_interviews`:* \"The first wave consisted of 200 one-to two-hour interviews with nonprofit leaders (executive directors, CEOs, presidents, etc.).\" (Clear).\n\n    *   *Wait, one more check:* \"Surveys included both closed and open-ended questions\". The open-ended survey answers are part of `document_or_content_analysis`. The closed ones are `descriptive_quantitative`.\n\n    *   *Final JSON structure check:*\n        `methods`: list of objects.\n        `only_theory`: 0.\n        `note`: empty or short sentence.\n\n    *   *Double check on `descriptive_quantitative` rule:* \"never list it together with another quantitative method, but it can be listed with qualitative methods\".\n        Quantitative methods list: `observational_regression`, `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`, `experiment`, `network_analysis`, `computational_text_analysis`, `cluster_or_dimension_analysis`, `simulation`, `descriptive_quantitative`.\n        I have only `descriptive_quantitative`. This is correct.\n\n    *   *Double check on `document_or_content_analysis` rule:* \"the researchers themselves read and interpret documents... even if they also count what they find (if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed)\".\n        This confirms that since he reports medians/percentages from the 990s, I must list both `document_or_content_analysis` and `descriptive_quantitative`.\n\n    *   *Final check on \"Main Method\":* The paper is a qualitative-heavy study that uses quantitative data to support the findings. Interviews are the primary source of the \"processual account\".\n\n    *   *One last look at the text for any hidden methods:*\n        \"I manually coded these sections... recording length... and the use of quantitative detail\".\n        \"I coded web pages according to functionalities\".\n        \"in-depth interviews with six partners\".\n        \"surveys... garnered a response rate of 63%\".\n        \"median number of lines... increased\".\n        \"8% of all lines included quantification\".\n        \"74% observed a major discrepancy\".\n        No regressions, no experiments, no networks, no simulations.\n\n    *   *Wait, \"randomly sampled nonproﬁts\":* Sampling is not a method in the provided list; it's part of the data collection process for the methods used.\n\n    *   *Final Method List:*\n        1. `qualitative_interviews`\n        2. `document_or_content_analysis`\n        3. `descriptive_quantitative`",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Organizational Supererogation and the Transformation of Nonprofit Accountability\").\n\n    *   *Abstract:* Mentions \"Interviews, surveys, and content analyses\".\n    *   *Introduction:* Mentions \"following 200 randomly sampled nonprofits in the San Francisco Bay Area from 2002 to 2016\".\n    *   *Data and Analysis section:*\n        *   \"longitudinal study of 200 randomly sampled nonprofits\".\n        *   \"First wave consisted of 200 one-to two-hour interviews with nonprofit leaders (executive directors, CEOs, presidents, etc.)\" -> `qualitative_interviews`.\n        *   \"second wave of data collection... Surveys included both closed and open-ended questions... garnered a response rate of 63%.\" -> `descriptive_quantitative` (since it's used for counts/percentages and no regression is mentioned for the survey data). Wait, let's check if there's a regression.\n        *   \"one-to four-hour interviews were conducted with 26 representatives from 21 organizations\" -> `qualitative_interviews`.\n        *   \"collection of all available Form 990 filings... (2,391 forms in total)... I manually coded these sections, recording length (total lines of text) and the use of quantitative detail... These data offer evidence on both the broad trends of nonprofit disclosure and the specific ways nonprofits pursued accountability in practice.\" -> `document_or_content_analysis` and `descriptive_quantitative` (since he reports medians and percentages of lines).\n        *   \"content analyses of organizations’ web pages... I coded web pages according to functionalities and the types of information nonprofits made public.\" -> `document_or_content_analysis`.\n        *   \"in-depth interviews with six partners in three nonprofit sector accounting firms\" -> `qualitative_interviews`.\n    *   *Findings section:*\n        *   Reports percentages from surveys: \"In 2005, among the 65% of respondents whose organizations were required to disclose information to external parties, 74% observed a major discrepancy...\" -> `descriptive_quantitative`.\n        *   Reports medians from 990 analysis: \"Figure 1 shows that the median number of lines of the accomplishments text increased from five in 2002 to 12 in 2015.\" -> `descriptive_quantitative`.\n        *   Reports percentages from 990 analysis: \"In 2015, the median had grown substantially: 8% of all lines included quantification.\" -> `descriptive_quantitative`.\n        *   Mentions \"Supplementary analyses fail to find statistically significant support for alternative explanations... Analyses are available from the author.\" -> The rules say: \"Do not report methods used only for robustness checks, results described as 'not shown'\". These supplementary analyses are not shown.\n\n    *   `qualitative_interviews`: Yes. Multiple waves of interviews with leaders and accountants.\n    *   `document_or_content_analysis`: Yes. Analysis of Form 990s and web pages.\n    *   `descriptive_quantitative`: Yes. Reports counts, percentages, and medians (e.g., survey results, 990 line counts).\n    *   `observational_regression`: No. No regression results are reported in the text.\n    *   `panel_fixed_effects`: No.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No. (The author \"manually coded\" the text, which is `document_or_content_analysis`, not algorithmic/computational).\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n\n    *   The paper uses a mix of qualitative and quantitative data.\n    *   The main approach seems to be a longitudinal qualitative/quantitative study.\n    *   The qualitative interviews are central to understanding the \"process\" of supererogation.\n    *   The content analysis of 990s provides the empirical evidence of the \"outcome\" (increased disclosure).\n    *   The survey provides some broad descriptive stats.\n\n    *   *Qualitative Interviews:* \"The first wave consisted of 200 one-to two-hour interviews with nonprofit leaders (executive directors, CEOs, presidents, etc.).\"\n    *   *Document/Content Analysis:* \"I manually coded these sections, recording length (total lines of text) and the use of quantitative detail (e.g., “422 students”; “67% of participants”) for each available organization-year.\" (This covers the 990s). Also \"content analyses of organizations’ web pages\".\n    *   *Descriptive Quantitative:* \"Figure 1 shows that the median number of lines of the accomplishments text increased from five in 2002 to 12 in 2015.\"\n\n    *   `only_theory`: 0 (it has data).\n    *   `methods`:\n        1.  `qualitative_interviews`\n        2.  `document_or_content_analysis`\n        3.  `descriptive_quantitative`\n\n    *   *Wait, is there a main method?* The author uses a \"triangulation\" approach. Interviews are used to understand the \"how\" and \"why\", while content analysis and surveys provide the \"what\". I'll list interviews first as they are the primary way the \"processual account\" is developed.\n\n    *   *Check on `descriptive_quantitative`:* The rules say \"never list it together with another quantitative method, but it can be listed with qualitative methods\". Since there are no other quantitative methods (like regression), this is fine.\n\n    *   *Check on `document_or_content_analysis`:* \"the researchers themselves read and interpret documents... even if they also count what they find (if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed)\". This fits perfectly.\n\n    *   *Check on `computational_text_analysis`:* The author says \"I manually coded these sections\". This is NOT computational.\n\n    *   *Check on `only_theory`:* 0.\n\n    *   *Check on `other`:* None needed.\n\n    *   Method 1: `qualitative_interviews`. Quote: \"The first wave consisted of 200 one-to two-hour interviews with nonprofit leaders (executive directors, CEOs, presidents, etc.).\"\n    *   Method 2: `document_or_content_analysis`. Quote: \"I manually coded these sections, recording length (total lines of text) and the use of quantitative detail (e.g., “422 students”; “67% of participants”) for each available organization-year.\"\n    *   Method 3: `descriptive_quantitative`. Quote: \"Figure 1 shows that the median number of lines of the accomplishments text increased from five in 2002 to 12 in 2015.\"\n\n    *   *Self-Correction on \"Main Method\":* The author describes the study as \"following 200 randomly sampled nonprofits... Using data from two waves of interviews... surveys, longitudinal content analyses... and interviews with accountants\". The interviews are the most extensive part of the data collection (200 in wave 1, 26 in wave 2, 6 accountants).\n\n    *   *Wait, did I miss any other methods?*\n        *   Surveys: \"Surveys included both closed and open-ended questions\". Closed questions -> `descriptive_quantitative`. Open-ended questions -> `document_or_content_analysis`.\n        *   Web pages: \"content analyses of organizations’ web pages\". -> `document_or_content_analysis`.\n\n    *   *Final check on labels:*\n        *   `qualitative_interviews` - OK.\n        *   `document_or_content_analysis` - OK.\n        *   `descriptive_quantitative` - OK.\n\n    *   *Note:* The author mentions \"Supplementary analyses fail to find statistically significant support... Analyses are available from the author.\" These are not reported in the paper, so they are ignored per Rule 1.\n\n    *   *Ordering:* Interviews, Content Analysis, Descriptive Quantitative.\n\n    *   *Quote for `document_or_content_analysis`:* \"I manually coded these sections, recording length (total lines of text) and the use of quantitative detail (e.g., “422 students”; “67% of participants”) for each available organization-year.\" (This is a very clear example of the researcher reading and interpreting/coding documents).\n\n    *   *Quote for `descriptive_quantitative`:* \"Figure 1 shows that the median number of lines of the accomplishments text increased from five in 2002 to 12 in 2015.\" (Clear report of a median/trend).\n\n    *   *Quote for `qualitative_interviews`:* \"The first wave consisted of 200 one-to two-hour interviews with nonprofit leaders (executive directors, CEOs, presidents, etc.).\" (Clear).\n\n    *   *Wait, one more check:* \"Surveys included both closed and open-ended questions\". The open-ended survey answers are part of `document_or_content_analysis`. The closed ones are `descriptive_quantitative`.\n\n    *   *Final JSON structure check:*\n        `methods`: list of objects.\n        `only_theory`: 0.\n        `note`: empty or short sentence.\n\n    *   *Double check on `descriptive_quantitative` rule:* \"never list it together with another quantitative method, but it can be listed with qualitative methods\".\n        Quantitative methods list: `observational_regression`, `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`, `experiment`, `network_analysis`, `computational_text_analysis`, `cluster_or_dimension_analysis`, `simulation`, `descriptive_quantitative`.\n        I have only `descriptive_quantitative`. This is correct.\n\n    *   *Double check on `document_or_content_analysis` rule:* \"the researchers themselves read and interpret documents... even if they also count what they find (if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed)\".\n        This confirms that since he reports medians/percentages from the 990s, I must list both `document_or_content_analysis` and `descriptive_quantitative`.\n\n    *   *Final check on \"Main Method\":* The paper is a qualitative-heavy study that uses quantitative data to support the findings. Interviews are the primary source of the \"processual account\".\n\n    *   *One last look at the text for any hidden methods:*\n        \"I manually coded these sections... recording length... and the use of quantitative detail\".\n        \"I coded web pages according to functionalities\".\n        \"in-depth interviews with six partners\".\n        \"surveys... garnered a response rate of 63%\".\n        \"median number of lines... increased\".\n        \"8% of all lines included quantification\".\n        \"74% observed a major discrepancy\".\n        No regressions, no experiments, no networks, no simulations.\n\n    *   *Wait, \"randomly sampled nonproﬁts\":* Sampling is not a method in the provided list; it's part of the data collection process for the methods used.\n\n    *   *Final Method List:*\n        1. `qualitative_interviews`\n        2. `document_or_content_analysis`\n        3. `descriptive_quantitative`",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 29557,
+   "completion_tokens": 2877,
+   "total_tokens": 32434,
+   "cost": 0.00550371,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00550371,
+    "upstream_inference_prompt_cost": 0.00435291,
+    "upstream_inference_completions_cost": 0.0011508
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2616,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

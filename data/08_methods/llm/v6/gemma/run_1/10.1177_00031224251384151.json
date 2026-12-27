@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00031224251384151",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "8da952df9dc9e88e985a91b241ae0d6604b160543e3492f57563139bfa9d8c26",
+ "sent_at_utc": "2026-12-27T23:17:01+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413387-Nlxmsh1HHITtqSIaB2Jk",
+  "object": "chat.completion",
+  "created": 1798413387,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We use Cox proportional hazard models to estimate the hazard rates because the exact date of adoption is known, and because Cox models require fewer assumptions than parametric specifications\"\n  },\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"we conducted semi-structured, in-depth interviews with city and county attorneys.\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"The quantitative analysis includes event-history analysis (Cox models), logistic regression, and OLS regression, all of which are categorized as observational_regression.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Organizational Scarring, Legal Consciousness, and the Diffusion of Local Government Litigation Against Opioid Manufacturers\").\n\n    *   *Abstract:* Mentions a \"mixed-methods approach that draws on in-depth interviews and event-history analysis.\"\n    *   *Qualitative Study Section:*\n        *   \"we conducted semi-structured, in-depth interviews with city and county attorneys.\"\n        *   \"We conducted 34 interviews: 29 with city and county attorneys from 18 states and five with private attorneys.\"\n        *   \"Because the number of interviews was relatively small, we coded interviews and managed codes by hand.\"\n    *   *Quantitative Study Section:*\n        *   \"we assembled a unique dataset of lawsuits filed by U.S. counties against opioid manufacturers... We then performed event-history analysis on the full population of U.S. counties between January 2017 and December 2020.\"\n        *   \"We use Cox proportional hazard models to estimate the hazard rates...\"\n        *   \"We also ran supplementary analyses using logistic regression...\"\n        *   \"We then ran OLS regression models predicting the percentage of counties filing...\"\n        *   \"Figure 3 depicts our proxy for organizational scarring... for counties that filed... and never filed...\" (Descriptive quantitative results are present, but since regression is used, `descriptive_quantitative` should not be listed per rule 5).\n\n    *   *Interviews:* \"semi-structured, in-depth interviews\" $\\rightarrow$ `qualitative_interviews`.\n    *   *Event-history analysis / Cox proportional hazard models / Logistic regression / OLS regression:* These are all regressions on non-experimental data.\n        *   Is it `panel_fixed_effects`? The authors mention a \"panel of counties,\" but they use Cox proportional hazard models and logistic regression. They don't explicitly describe a fixed-effects model for units observed over time in the main results (though they mention \"state fixed effects\" in Model 3.4).\n        *   Is it `difference_in_differences`? No.\n        *   Is it `instrumental_variable`? No.\n        *   Is it `regression_discontinuity`? No.\n        *   Is it `experiment`? No.\n        *   Is it `observational_regression`? Yes. Event-history analysis (Cox models), logistic regression, and OLS regression on non-experimental data fall under this category.\n\n    *   *Main Method:* The paper is a mixed-methods study. The quantitative part (event-history analysis) is used to \"systematically test\" the explanations generated by the interviews. Usually, the quantitative testing is the \"main\" result in these types of sociology papers, but the interviews are equally central to the theory. However, the quantitative analysis is the larger-scale test. Let's look at the order. The abstract says \"draws on in-depth interviews and event-history analysis.\" The quantitative part is the \"systematic evidence.\" I'll list `observational_regression` first as it's the primary testing mechanism for the hypothesis.\n\n    *   *Check for other methods:*\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? They mention using Bloomberg Law, Westlaw, and Google searches to *collect* the data (identify who filed lawsuits), but they aren't interpreting the *content* of the documents as a method of analysis for the results; they are creating a binary variable (filed/not filed). This is data collection, not content analysis.\n\n    *   `observational_regression`: \"We use Cox proportional hazard models to estimate the hazard rates because the exact date of adoption is known, and because Cox models require fewer assumptions than parametric specifications\"\n    *   `qualitative_interviews`: \"we conducted semi-structured, in-depth interviews with city and county attorneys.\"\n\n    *   `only_theory`: 0 (it has data).\n    *   `note`: \"The paper uses event-history analysis (Cox models), logistic regression, and OLS, all of which fall under observational_regression.\"\n\n    *   Rule 1: Report every method. (Interviews and Regressions).\n    *   Rule 3: Main method first. (Observational regression is the primary test).\n    *   Rule 4: List all related methods. (Cox, Logistic, OLS $\\rightarrow$ all `observational_regression`).\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Organizational Scarring, Legal Consciousness, and the Diffusion of Local Government Litigation Against Opioid Manufacturers\").\n\n    *   *Abstract:* Mentions a \"mixed-methods approach that draws on in-depth interviews and event-history analysis.\"\n    *   *Qualitative Study Section:*\n        *   \"we conducted semi-structured, in-depth interviews with city and county attorneys.\"\n        *   \"We conducted 34 interviews: 29 with city and county attorneys from 18 states and five with private attorneys.\"\n        *   \"Because the number of interviews was relatively small, we coded interviews and managed codes by hand.\"\n    *   *Quantitative Study Section:*\n        *   \"we assembled a unique dataset of lawsuits filed by U.S. counties against opioid manufacturers... We then performed event-history analysis on the full population of U.S. counties between January 2017 and December 2020.\"\n        *   \"We use Cox proportional hazard models to estimate the hazard rates...\"\n        *   \"We also ran supplementary analyses using logistic regression...\"\n        *   \"We then ran OLS regression models predicting the percentage of counties filing...\"\n        *   \"Figure 3 depicts our proxy for organizational scarring... for counties that filed... and never filed...\" (Descriptive quantitative results are present, but since regression is used, `descriptive_quantitative` should not be listed per rule 5).\n\n    *   *Interviews:* \"semi-structured, in-depth interviews\" $\\rightarrow$ `qualitative_interviews`.\n    *   *Event-history analysis / Cox proportional hazard models / Logistic regression / OLS regression:* These are all regressions on non-experimental data.\n        *   Is it `panel_fixed_effects`? The authors mention a \"panel of counties,\" but they use Cox proportional hazard models and logistic regression. They don't explicitly describe a fixed-effects model for units observed over time in the main results (though they mention \"state fixed effects\" in Model 3.4).\n        *   Is it `difference_in_differences`? No.\n        *   Is it `instrumental_variable`? No.\n        *   Is it `regression_discontinuity`? No.\n        *   Is it `experiment`? No.\n        *   Is it `observational_regression`? Yes. Event-history analysis (Cox models), logistic regression, and OLS regression on non-experimental data fall under this category.\n\n    *   *Main Method:* The paper is a mixed-methods study. The quantitative part (event-history analysis) is used to \"systematically test\" the explanations generated by the interviews. Usually, the quantitative testing is the \"main\" result in these types of sociology papers, but the interviews are equally central to the theory. However, the quantitative analysis is the larger-scale test. Let's look at the order. The abstract says \"draws on in-depth interviews and event-history analysis.\" The quantitative part is the \"systematic evidence.\" I'll list `observational_regression` first as it's the primary testing mechanism for the hypothesis.\n\n    *   *Check for other methods:*\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? They mention using Bloomberg Law, Westlaw, and Google searches to *collect* the data (identify who filed lawsuits), but they aren't interpreting the *content* of the documents as a method of analysis for the results; they are creating a binary variable (filed/not filed). This is data collection, not content analysis.\n\n    *   `observational_regression`: \"We use Cox proportional hazard models to estimate the hazard rates because the exact date of adoption is known, and because Cox models require fewer assumptions than parametric specifications\"\n    *   `qualitative_interviews`: \"we conducted semi-structured, in-depth interviews with city and county attorneys.\"\n\n    *   `only_theory`: 0 (it has data).\n    *   `note`: \"The paper uses event-history analysis (Cox models), logistic regression, and OLS, all of which fall under observational_regression.\"\n\n    *   Rule 1: Report every method. (Interviews and Regressions).\n    *   Rule 3: Main method first. (Observational regression is the primary test).\n    *   Rule 4: List all related methods. (Cox, Logistic, OLS $\\rightarrow$ all `observational_regression`).\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 37283,
+   "completion_tokens": 1239,
+   "total_tokens": 38522,
+   "cost": 0.00600741,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00600741,
+    "upstream_inference_prompt_cost": 0.00551181,
+    "upstream_inference_completions_cost": 0.0004956
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1059,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

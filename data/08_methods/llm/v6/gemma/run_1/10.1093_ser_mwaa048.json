@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_ser_mwaa048",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "67e68329e04712c475805f24269eec8db5a4a1871e923e616441d5d28f18608b",
+ "sent_at_utc": "2026-12-27T23:11:09+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413013-HjCyir9S4z2kLZ7ulABV",
+  "object": "chat.completion",
+  "created": 1798413013,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"regression_discontinuity\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We use a McCrary density discontinuity test (McCrary, 2008) to identify if there is a drop at the 50% benchmark in the distribution of the wife\\u2019s share of household income\"\n  },\n  {\n    \"label\": \"panel_fixed_effects\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"To control for time-constant unobserved heterogeneity, we specify the following linear regression model with couple-fixed effects\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Gender identity and wives’ labor market outcomes in West and East Germany between 1983 and 2016\").\n\n    *   *Abstract:* Mentions \"natural experiment of German reunification\", \"Density discontinuity tests\", and \"fixed-effects regressions\".\n    *   *Introduction:* Mentions \"McCrary (2008) test for discontinuity\" and \"couple-fixed effects model with lagged regressors\".\n    *   *Methodology Section 3.1:* \"We use a McCrary density discontinuity test (McCrary, 2008) to identify if there is a drop at the 50% benchmark in the distribution of the wife’s share of household income\".\n    *   *Methodology Section 3.2:* \"we estimate panel regressions with lagged regressors... we specify the following linear regression model with couple-fixed effects\".\n    *   *Data Section:* Mentions using \"German SOEP data spanning 1984 through 2016\".\n    *   *Results Section 5.1:* Discusses \"discontinuity estimates\" and \"two-sample t-test pairwise comparing the discontinuities\".\n    *   *Results Section 5.2:* Discusses \"Panel regression estimates\" (Table 3).\n\n    *   *McCrary density discontinuity test:* This is a specific type of test used to check for manipulation or sorting around a cutoff. In the context of the provided labels, does it fit `regression_discontinuity`?\n        *   The text says: \"The origin of the McCrary test is in regression discontinuity design...\".\n        *   However, the authors are using it to test for a *discontinuity in the density* of the running variable, not to estimate a treatment effect using a cutoff.\n        *   Wait, let's look at the labels again. `regression_discontinuity` is for comparing cases just above and below a cutoff. The McCrary test is a *diagnostic* for RD, but here it's used as the primary method to detect the \"male breadwinner norm\" (the drop in density).\n        *   Actually, the authors say: \"We use a McCrary density discontinuity test... to identify if there is a drop at the 50% benchmark\". This is essentially checking for a discontinuity in the distribution.\n        *   Is it `regression_discontinuity`? Usually, RD estimates the effect of a treatment. Here, they are estimating the *density* of the distribution.\n        *   Let's check `observational_regression`. The McCrary test involves \"separate local linear regressions right and left of the cutoff\".\n        *   Let's look at the labels again. `regression_discontinuity` is the closest fit for a \"discontinuity test\" at a cutoff.\n    *   *Couple-fixed effects model:* The authors explicitly state: \"we specify the following linear regression model with couple-fixed effects\". This fits `panel_fixed_effects` perfectly.\n    *   *T-tests:* Mentioned in Section 5.1 (\"A two-sample t-test pairwise comparing the discontinuities\"). T-tests are `descriptive_quantitative`, but the rule says \"never list it together with another quantitative method\". Since they use regressions, `descriptive_quantitative` is excluded.\n\n    *   *Main Method:* The paper uses both the discontinuity test and the fixed-effects regressions. The discontinuity test is presented first and is a central part of the \"Bertrand et al.\" approach they are following. The fixed-effects regression is used to explore the *mechanism* (Hypothesis 2).\n    *   *Labeling the Discontinuity Test:* The McCrary test is a density test. While it's part of the RD toolkit, it's not a standard RD treatment effect estimation. However, in sociology/economics classification tasks like this, \"discontinuity tests\" usually fall under `regression_discontinuity`. Let's double-check the label definition: \"compares cases just above and below a cutoff\". The McCrary test compares the *density* of cases just above and below. It's a comparison at a cutoff.\n    *   *Labeling the Fixed Effects:* \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The authors use \"couple-fixed effects\" on SOEP panel data. This is a perfect match for `panel_fixed_effects`.\n\n    *   `regression_discontinuity`: \"We use a McCrary density discontinuity test (McCrary, 2008) to identify if there is a drop at the 50% benchmark in the distribution of the wife’s share of household income\"\n    *   `panel_fixed_effects`: \"we specify the following linear regression model with couple-fixed effects\"\n\n    *   `only_theory`: 0 (they use data).\n    *   `methods`:\n        1.  `regression_discontinuity` (Main method for Hypothesis 1).\n        2.  `panel_fixed_effects` (Main method for Hypothesis 2).\n\n    *   Wait, is the McCrary test really `regression_discontinuity`?\n        *   The label says \"compares cases just above and below a cutoff\".\n        *   The McCrary test compares the *number* (density) of cases just above and below.\n        *   If I look at the provided labels, there isn't a \"density test\" label. `observational_regression` is too broad. `regression_discontinuity` is the specific design associated with cutoffs.\n    *   Let's check if there are any other methods.\n        *   \"two-sample t-test\": `descriptive_quantitative` (but ignored because other quant methods exist).\n        *   \"simulation runs\": \"Averaged over 100 simulation runs based on procedures described in Section 4.\"\n            *   Wait, the \"simulation runs\" here are not a \"computer model that generates its own data\" (like an ABM). They are *bootstrapping* or *repeated sampling* to handle the de-rounding/deletion process (\"we repeat every discontinuity test and regression 100 times... and average the estimated coefficients\"). This is a computational technique for robustness/estimation, not a `simulation` method in the sense of the label definition.\n\n    *   `regression_discontinuity`\n    *   `panel_fixed_effects`\n\n    *   Main method: The discontinuity test is the primary way they test the existence of the norm (Hypothesis 1). The panel regression tests the behavior (Hypothesis 2). I'll list the discontinuity test first.\n\n    *   `regression_discontinuity`: \"We use a McCrary density discontinuity test (McCrary, 2008) to identify if there is a drop at the 50% benchmark in the distribution of the wife’s share of household income\"\n    *   `panel_fixed_effects`: \"we specify the following linear regression model with couple-fixed effects\"\n\n    *   Wait, looking at the labels again: `observational_regression` includes \"matching or weighting models\".\n    *   The McCrary test is a specific tool. Is it a \"regression discontinuity\"? In the strict sense, RD is for treatment effects. In the broader sense, it's a discontinuity analysis. Given the options, `regression_discontinuity` is the only one that mentions a \"cutoff\".\n\n    *   Let's re-read the `panel_fixed_effects` definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The authors use \"couple-fixed effects\" on \"representative longitudinal data\". This is a perfect fit.\n\n    *   One more check: Did they do any `document_or_content_analysis`? No. `qualitative_interviews`? No. `ethnography`? No. `network_analysis`? No. `computational_text_analysis`? No. `cluster_or_dimension_analysis`? No.\n\n    *   Final check on `regression_discontinuity` vs `observational_regression`. The McCrary test is a density test. It's not estimating a treatment effect. However, it's the only label that fits the \"cutoff\" logic. If I use `observational_regression`, I'm ignoring the \"discontinuity\" aspect. If I use `regression_discontinuity`, I'm applying the label to a density test. Given the context of these types of classification tasks, \"discontinuity\" usually maps to `regression_discontinuity`.\n\n    *   Wait, I should check if the \"simulation runs\" count as `simulation`.\n        *   Label: \"a computer model that generates its own data, such as an agent-based model, or any analysis the authors themselves call a simulation\".\n        *   The authors say: \"Averaged over 100 simulation runs based on procedures described in Section 4.\"\n        *   Section 4 says: \"we repeat every discontinuity test and regression 100 times with prior de-rounding and subsequent deletion of the remaining excess spike and average the estimated coefficients.\"\n        *   This is a Monte Carlo approach to handle data cleaning/imputation. It's not a \"model that generates its own data\" (like a theoretical simulation). It's a way of calculating a mean estimate from multiple data-cleaning iterations. I will not label this as `simulation`.\n\n    *   Final list: `regression_discontinuity`, `panel_fixed_effects`.\n\n    *   Wait, is the McCrary test a \"regression\"? Yes, \"f+ and f- are estimated by separate local linear regressions\".\n    *   Is it \"comparing cases just above and below a cutoff\"? Yes.\n\n    *   One last look at the labels. `observational_regression` is for \"any regression on non-experimental data that is not one of the designs below\". Since `regression_discontinuity` is \"below\", and the McCrary test is a discontinuity design, `regression_discontinuity` is the correct choice.\n\n    *   Wait, the authors mention \"natural experiment of German reunification\". Does this make it `difference_in_differences`?\n        *   They compare West and East Germany.\n        *   They look at changes over time.\n        *   However, they don't use a DiD regression model. They use a discontinuity test and a fixed-effects model. The \"natural experiment\" is the *context* (the setting), not the *statistical method* used to analyze the data. They don't report a DiD coefficient.\n\n    *   Final check on `panel_fixed_effects`. \"couple-fixed effects model with lagged regressors\". Yes.\n\n    *   JSON structure:\n        `methods`: [\n            {`label`: `regression_discontinuity`, `quote`: \"...\"},\n            {`label`: `panel_fixed_effects`, `quote`: \"...\"}\n        ]\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   Wait, the prompt says \"List the main method first when one is clearly the main one.\"\n        The discontinuity test is the primary evidence for the existence of the norm (Hypothesis 1). The panel regression is for the mechanism (Hypothesis 2). I'll put `regression_discontinuity` first.\n\n    *   Quote for `regression_discontinuity`: \"We use a McCrary density discontinuity test (McCrary, 2008) to identify if there is a drop at the 50% benchmark in the distribution of the wife’s share of household income\"\n    *   Quote for `panel_fixed_effects`: \"To control for time-constant unobserved heterogeneity, we specify the following linear regression model with couple-fixed effects\" (or \"we employ a couple-ﬁxed effects model with lagged regressors\"). I'll use the more direct one.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Gender identity and wives’ labor market outcomes in West and East Germany between 1983 and 2016\").\n\n    *   *Abstract:* Mentions \"natural experiment of German reunification\", \"Density discontinuity tests\", and \"fixed-effects regressions\".\n    *   *Introduction:* Mentions \"McCrary (2008) test for discontinuity\" and \"couple-fixed effects model with lagged regressors\".\n    *   *Methodology Section 3.1:* \"We use a McCrary density discontinuity test (McCrary, 2008) to identify if there is a drop at the 50% benchmark in the distribution of the wife’s share of household income\".\n    *   *Methodology Section 3.2:* \"we estimate panel regressions with lagged regressors... we specify the following linear regression model with couple-fixed effects\".\n    *   *Data Section:* Mentions using \"German SOEP data spanning 1984 through 2016\".\n    *   *Results Section 5.1:* Discusses \"discontinuity estimates\" and \"two-sample t-test pairwise comparing the discontinuities\".\n    *   *Results Section 5.2:* Discusses \"Panel regression estimates\" (Table 3).\n\n    *   *McCrary density discontinuity test:* This is a specific type of test used to check for manipulation or sorting around a cutoff. In the context of the provided labels, does it fit `regression_discontinuity`?\n        *   The text says: \"The origin of the McCrary test is in regression discontinuity design...\".\n        *   However, the authors are using it to test for a *discontinuity in the density* of the running variable, not to estimate a treatment effect using a cutoff.\n        *   Wait, let's look at the labels again. `regression_discontinuity` is for comparing cases just above and below a cutoff. The McCrary test is a *diagnostic* for RD, but here it's used as the primary method to detect the \"male breadwinner norm\" (the drop in density).\n        *   Actually, the authors say: \"We use a McCrary density discontinuity test... to identify if there is a drop at the 50% benchmark\". This is essentially checking for a discontinuity in the distribution.\n        *   Is it `regression_discontinuity`? Usually, RD estimates the effect of a treatment. Here, they are estimating the *density* of the distribution.\n        *   Let's check `observational_regression`. The McCrary test involves \"separate local linear regressions right and left of the cutoff\".\n        *   Let's look at the labels again. `regression_discontinuity` is the closest fit for a \"discontinuity test\" at a cutoff.\n    *   *Couple-fixed effects model:* The authors explicitly state: \"we specify the following linear regression model with couple-fixed effects\". This fits `panel_fixed_effects` perfectly.\n    *   *T-tests:* Mentioned in Section 5.1 (\"A two-sample t-test pairwise comparing the discontinuities\"). T-tests are `descriptive_quantitative`, but the rule says \"never list it together with another quantitative method\". Since they use regressions, `descriptive_quantitative` is excluded.\n\n    *   *Main Method:* The paper uses both the discontinuity test and the fixed-effects regressions. The discontinuity test is presented first and is a central part of the \"Bertrand et al.\" approach they are following. The fixed-effects regression is used to explore the *mechanism* (Hypothesis 2).\n    *   *Labeling the Discontinuity Test:* The McCrary test is a density test. While it's part of the RD toolkit, it's not a standard RD treatment effect estimation. However, in sociology/economics classification tasks like this, \"discontinuity tests\" usually fall under `regression_discontinuity`. Let's double-check the label definition: \"compares cases just above and below a cutoff\". The McCrary test compares the *density* of cases just above and below. It's a comparison at a cutoff.\n    *   *Labeling the Fixed Effects:* \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The authors use \"couple-fixed effects\" on SOEP panel data. This is a perfect match for `panel_fixed_effects`.\n\n    *   `regression_discontinuity`: \"We use a McCrary density discontinuity test (McCrary, 2008) to identify if there is a drop at the 50% benchmark in the distribution of the wife’s share of household income\"\n    *   `panel_fixed_effects`: \"we specify the following linear regression model with couple-fixed effects\"\n\n    *   `only_theory`: 0 (they use data).\n    *   `methods`:\n        1.  `regression_discontinuity` (Main method for Hypothesis 1).\n        2.  `panel_fixed_effects` (Main method for Hypothesis 2).\n\n    *   Wait, is the McCrary test really `regression_discontinuity`?\n        *   The label says \"compares cases just above and below a cutoff\".\n        *   The McCrary test compares the *number* (density) of cases just above and below.\n        *   If I look at the provided labels, there isn't a \"density test\" label. `observational_regression` is too broad. `regression_discontinuity` is the specific design associated with cutoffs.\n    *   Let's check if there are any other methods.\n        *   \"two-sample t-test\": `descriptive_quantitative` (but ignored because other quant methods exist).\n        *   \"simulation runs\": \"Averaged over 100 simulation runs based on procedures described in Section 4.\"\n            *   Wait, the \"simulation runs\" here are not a \"computer model that generates its own data\" (like an ABM). They are *bootstrapping* or *repeated sampling* to handle the de-rounding/deletion process (\"we repeat every discontinuity test and regression 100 times... and average the estimated coefficients\"). This is a computational technique for robustness/estimation, not a `simulation` method in the sense of the label definition.\n\n    *   `regression_discontinuity`\n    *   `panel_fixed_effects`\n\n    *   Main method: The discontinuity test is the primary way they test the existence of the norm (Hypothesis 1). The panel regression tests the behavior (Hypothesis 2). I'll list the discontinuity test first.\n\n    *   `regression_discontinuity`: \"We use a McCrary density discontinuity test (McCrary, 2008) to identify if there is a drop at the 50% benchmark in the distribution of the wife’s share of household income\"\n    *   `panel_fixed_effects`: \"we specify the following linear regression model with couple-fixed effects\"\n\n    *   Wait, looking at the labels again: `observational_regression` includes \"matching or weighting models\".\n    *   The McCrary test is a specific tool. Is it a \"regression discontinuity\"? In the strict sense, RD is for treatment effects. In the broader sense, it's a discontinuity analysis. Given the options, `regression_discontinuity` is the only one that mentions a \"cutoff\".\n\n    *   Let's re-read the `panel_fixed_effects` definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The authors use \"couple-fixed effects\" on \"representative longitudinal data\". This is a perfect fit.\n\n    *   One more check: Did they do any `document_or_content_analysis`? No. `qualitative_interviews`? No. `ethnography`? No. `network_analysis`? No. `computational_text_analysis`? No. `cluster_or_dimension_analysis`? No.\n\n    *   Final check on `regression_discontinuity` vs `observational_regression`. The McCrary test is a density test. It's not estimating a treatment effect. However, it's the only label that fits the \"cutoff\" logic. If I use `observational_regression`, I'm ignoring the \"discontinuity\" aspect. If I use `regression_discontinuity`, I'm applying the label to a density test. Given the context of these types of classification tasks, \"discontinuity\" usually maps to `regression_discontinuity`.\n\n    *   Wait, I should check if the \"simulation runs\" count as `simulation`.\n        *   Label: \"a computer model that generates its own data, such as an agent-based model, or any analysis the authors themselves call a simulation\".\n        *   The authors say: \"Averaged over 100 simulation runs based on procedures described in Section 4.\"\n        *   Section 4 says: \"we repeat every discontinuity test and regression 100 times with prior de-rounding and subsequent deletion of the remaining excess spike and average the estimated coefficients.\"\n        *   This is a Monte Carlo approach to handle data cleaning/imputation. It's not a \"model that generates its own data\" (like a theoretical simulation). It's a way of calculating a mean estimate from multiple data-cleaning iterations. I will not label this as `simulation`.\n\n    *   Final list: `regression_discontinuity`, `panel_fixed_effects`.\n\n    *   Wait, is the McCrary test a \"regression\"? Yes, \"f+ and f- are estimated by separate local linear regressions\".\n    *   Is it \"comparing cases just above and below a cutoff\"? Yes.\n\n    *   One last look at the labels. `observational_regression` is for \"any regression on non-experimental data that is not one of the designs below\". Since `regression_discontinuity` is \"below\", and the McCrary test is a discontinuity design, `regression_discontinuity` is the correct choice.\n\n    *   Wait, the authors mention \"natural experiment of German reunification\". Does this make it `difference_in_differences`?\n        *   They compare West and East Germany.\n        *   They look at changes over time.\n        *   However, they don't use a DiD regression model. They use a discontinuity test and a fixed-effects model. The \"natural experiment\" is the *context* (the setting), not the *statistical method* used to analyze the data. They don't report a DiD coefficient.\n\n    *   Final check on `panel_fixed_effects`. \"couple-fixed effects model with lagged regressors\". Yes.\n\n    *   JSON structure:\n        `methods`: [\n            {`label`: `regression_discontinuity`, `quote`: \"...\"},\n            {`label`: `panel_fixed_effects`, `quote`: \"...\"}\n        ]\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   Wait, the prompt says \"List the main method first when one is clearly the main one.\"\n        The discontinuity test is the primary evidence for the existence of the norm (Hypothesis 1). The panel regression is for the mechanism (Hypothesis 2). I'll put `regression_discontinuity` first.\n\n    *   Quote for `regression_discontinuity`: \"We use a McCrary density discontinuity test (McCrary, 2008) to identify if there is a drop at the 50% benchmark in the distribution of the wife’s share of household income\"\n    *   Quote for `panel_fixed_effects`: \"To control for time-constant unobserved heterogeneity, we specify the following linear regression model with couple-fixed effects\" (or \"we employ a couple-ﬁxed effects model with lagged regressors\"). I'll use the more direct one.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 20290,
+   "completion_tokens": 2764,
+   "total_tokens": 23054,
+   "cost": 0.00406846,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00406846,
+    "upstream_inference_prompt_cost": 0.00296286,
+    "upstream_inference_completions_cost": 0.0011056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2588,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

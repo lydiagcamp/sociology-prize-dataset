@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_231291",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "12338562c6d23c06bf2b12b7c7c04a8e449676c23396fc8f8bb5f05801195de5",
+ "sent_at_utc": "2026-12-27T23:05:21+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798412682-q7yBBuao9UKugJ9GvQqx",
+  "object": "chat.completion",
+  "created": 1798412682,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Tobit analyses of 170 cities show that racial inequality explains police killings.\"\n    },\n    {\n      \"label\": \"cluster_or_dimension_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We use principal components to combine Gini, the total (and, where appropriate, the race-specific) poverty rates, and crowding to create a comprehensive measure of the presence of an underclass\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Determinants of Deadly Force: A Structural Analysis of Police Violence\").\n\n    *   *Abstract:* Mentions \"Tobit analyses of 170 cities\".\n    *   *Methodology Section:*\n        *   \"we analyze the rate of police killings in 1980 in the 170 U.S. cities with a population greater than 100,000.\"\n        *   \"Because ordinary least squares (OLS) gives inconsistent estimates when the dependent variable has many zero values, Tobit frequently is employed to deal with such censored dependent variables.\"\n        *   \"We provide separate analyses of the rate of blacks killed by the police... we weight the Tobit equations explaining police killings of blacks by the number of blacks in a city.\"\n        *   \"To correct skewed distributions, '1' is added to dependent variables and they are transformed into natural log form.\"\n    *   *Model Specification:* Provides equations for the Tobit model.\n    *   *Analysis Section:*\n        *   \"Table 2 presents the Tobit estimates of total police killing rates.\"\n        *   \"Table 3 shows the results of the Tobit analyses of the use of lethal force against blacks.\"\n        *   Mentions \"principal components\" to combine Gini, poverty rates, and crowding, but notes these scales had \"insignificant effects when their component variables were dropped and the scales were added to the equations.\" (Wait, the rules say: \"cluster_or_dimension_analysis: finds groups or underlying dimensions in data... when the groups or dimensions are reported as a result or used as variables in the analysis\"). The authors *did* use principal components to create a measure, but they report that it didn't work/wasn't the primary result. However, they *did* use it as a variable in the analysis. Let's re-read: \"We use principal components to combine Gini... to create a comprehensive measure... but these scales have insignificant effects...\". This counts as a method used to produce results (even if the result was \"insignificant\").\n        *   Mentions \"negative binomial regression\" and \"ordinal probit\" as checks for distributional problems (robustness checks). The rules say: \"Do not report methods used only for robustness checks\". So, exclude these.\n        *   Mentions \"White's (1980) correction for heteroscedasticity\" and \"link test\". These are diagnostic/robustness checks.\n\n    *   *Tobit Analysis:* This is a type of regression on non-experimental data. It fits under `observational_regression`.\n    *   *Principal Components Analysis (PCA):* This fits under `cluster_or_dimension_analysis`.\n\n    *   *Main Method:* The Tobit regression is clearly the main method.\n    *   *Secondary Method:* Principal components analysis was used to create a composite variable.\n\n    *   `observational_regression`: \"Tobit analyses of 170 cities show that racial inequality explains police killings.\"\n    *   `cluster_or_dimension_analysis`: \"We use principal components to combine Gini, the total (and, where appropriate, the race-specific) poverty rates, and crowding to create a comprehensive measure of the presence of an underclass...\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `cluster_or_dimension_analysis`\n\n    *   Rule 1: Report every method. (Tobit and PCA).\n    *   Rule 1: No robustness checks. (Negative binomial, ordinal probit, White's correction, link test are excluded).\n    *   Rule 3: Main method first. (Tobit is first).\n    *   Rule 4: List all. (Both listed).\n    *   Rule 5: Use labels. (Labels match).\n    *   Rule 6: `only_theory` = 0.\n\n    *   `observational_regression`: \"Tobit analyses of 170 cities show that racial inequality explains police killings.\"\n    *   `cluster_or_dimension_analysis`: \"We use principal components to combine Gini, the total (and, where appropriate, the race-specific) poverty rates, and crowding to create a comprehensive measure of the presence of an underclass, but these scales have insignificant effects when their component variables are dropped and the scales are added to the equations.\" (Shorten for the quote).\n\n    *Self-Correction on PCA:* The rule for `cluster_or_dimension_analysis` says \"when the groups or dimensions are reported as a result or used as variables in the analysis\". The authors used the PCA-derived scale as a variable in the equations. This fits.\n\n    *Wait, is Tobit `observational_regression`?* Yes, it's a regression on non-experimental data.\n\n    *Wait, is there any other method?*\n    - Descriptive quantitative? They report means and SDs in Table 1. But the rule says: \"never list it together with another quantitative method\". Since they use regression, `descriptive_quantitative` is excluded.\n    - Qualitative? No.\n\n    *Final check on quotes:*\n    - Regression: \"Tobit analyses of 170 cities show that racial inequality explains police killings.\"\n    - PCA: \"We use principal components to combine Gini, the total (and, where appropriate, the race-specific) poverty rates, and crowding to create a comprehensive measure of the presence of an underclass\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Determinants of Deadly Force: A Structural Analysis of Police Violence\").\n\n    *   *Abstract:* Mentions \"Tobit analyses of 170 cities\".\n    *   *Methodology Section:*\n        *   \"we analyze the rate of police killings in 1980 in the 170 U.S. cities with a population greater than 100,000.\"\n        *   \"Because ordinary least squares (OLS) gives inconsistent estimates when the dependent variable has many zero values, Tobit frequently is employed to deal with such censored dependent variables.\"\n        *   \"We provide separate analyses of the rate of blacks killed by the police... we weight the Tobit equations explaining police killings of blacks by the number of blacks in a city.\"\n        *   \"To correct skewed distributions, '1' is added to dependent variables and they are transformed into natural log form.\"\n    *   *Model Specification:* Provides equations for the Tobit model.\n    *   *Analysis Section:*\n        *   \"Table 2 presents the Tobit estimates of total police killing rates.\"\n        *   \"Table 3 shows the results of the Tobit analyses of the use of lethal force against blacks.\"\n        *   Mentions \"principal components\" to combine Gini, poverty rates, and crowding, but notes these scales had \"insignificant effects when their component variables were dropped and the scales were added to the equations.\" (Wait, the rules say: \"cluster_or_dimension_analysis: finds groups or underlying dimensions in data... when the groups or dimensions are reported as a result or used as variables in the analysis\"). The authors *did* use principal components to create a measure, but they report that it didn't work/wasn't the primary result. However, they *did* use it as a variable in the analysis. Let's re-read: \"We use principal components to combine Gini... to create a comprehensive measure... but these scales have insignificant effects...\". This counts as a method used to produce results (even if the result was \"insignificant\").\n        *   Mentions \"negative binomial regression\" and \"ordinal probit\" as checks for distributional problems (robustness checks). The rules say: \"Do not report methods used only for robustness checks\". So, exclude these.\n        *   Mentions \"White's (1980) correction for heteroscedasticity\" and \"link test\". These are diagnostic/robustness checks.\n\n    *   *Tobit Analysis:* This is a type of regression on non-experimental data. It fits under `observational_regression`.\n    *   *Principal Components Analysis (PCA):* This fits under `cluster_or_dimension_analysis`.\n\n    *   *Main Method:* The Tobit regression is clearly the main method.\n    *   *Secondary Method:* Principal components analysis was used to create a composite variable.\n\n    *   `observational_regression`: \"Tobit analyses of 170 cities show that racial inequality explains police killings.\"\n    *   `cluster_or_dimension_analysis`: \"We use principal components to combine Gini, the total (and, where appropriate, the race-specific) poverty rates, and crowding to create a comprehensive measure of the presence of an underclass...\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `cluster_or_dimension_analysis`\n\n    *   Rule 1: Report every method. (Tobit and PCA).\n    *   Rule 1: No robustness checks. (Negative binomial, ordinal probit, White's correction, link test are excluded).\n    *   Rule 3: Main method first. (Tobit is first).\n    *   Rule 4: List all. (Both listed).\n    *   Rule 5: Use labels. (Labels match).\n    *   Rule 6: `only_theory` = 0.\n\n    *   `observational_regression`: \"Tobit analyses of 170 cities show that racial inequality explains police killings.\"\n    *   `cluster_or_dimension_analysis`: \"We use principal components to combine Gini, the total (and, where appropriate, the race-specific) poverty rates, and crowding to create a comprehensive measure of the presence of an underclass, but these scales have insignificant effects when their component variables are dropped and the scales are added to the equations.\" (Shorten for the quote).\n\n    *Self-Correction on PCA:* The rule for `cluster_or_dimension_analysis` says \"when the groups or dimensions are reported as a result or used as variables in the analysis\". The authors used the PCA-derived scale as a variable in the equations. This fits.\n\n    *Wait, is Tobit `observational_regression`?* Yes, it's a regression on non-experimental data.\n\n    *Wait, is there any other method?*\n    - Descriptive quantitative? They report means and SDs in Table 1. But the rule says: \"never list it together with another quantitative method\". Since they use regression, `descriptive_quantitative` is excluded.\n    - Qualitative? No.\n\n    *Final check on quotes:*\n    - Regression: \"Tobit analyses of 170 cities show that racial inequality explains police killings.\"\n    - PCA: \"We use principal components to combine Gini, the total (and, where appropriate, the race-specific) poverty rates, and crowding to create a comprehensive measure of the presence of an underclass\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 16672,
+   "completion_tokens": 1389,
+   "total_tokens": 18061,
+   "cost": 0.00297576,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00297576,
+    "upstream_inference_prompt_cost": 0.00242016,
+    "upstream_inference_completions_cost": 0.0005556
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1220,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

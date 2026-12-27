@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0042098014534905",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "1a8a812088b7264e2aae22a7c05919695e4ff4bbdfd11f82ed7250c00d6ef523",
+ "sent_at_utc": "2026-12-27T23:18:06+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413436-SvhhksqvEN3Ql2Ucr5oR",
+  "object": "chat.completion",
+  "created": 1798413436,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"document_or_content_analysis\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Based on content analysis of films from four public spaces over a 30-year period, the behaviour and characteristics of 143,593 people were coded.\"\n  },\n  {\n    \"label\": \"descriptive_quantitative\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"The results show that over the past 30 years in the majority of public spaces, there has been a decline in the tendency for people to spend time alone and a corresponding increase in the proportion of people in groups (Table 1).\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Change in the social life of urban public spaces...\").\n\n    *   *Abstract:* Mentions \"content analysis of films from four public spaces over a 30-year period,\" coding behavior and characteristics of 143,593 people.\n    *   *Method Section:*\n        *   Longitudinal study.\n        *   Data source 1: Time-lapse films from 1979 and 1980 (archived by Project for Public Spaces).\n        *   Data source 2: Videos shot between 2008 and 2010 at the same four locations.\n        *   Process: Digitalizing films, sampling at 15-second intervals (9173 observation periods).\n        *   Coding: Researchers coded individuals for gender, group size, lingering, and mobile phone use.\n        *   Reliability: Used Krippendorff’s Alpha.\n    *   *Findings Section:*\n        *   Reports percentages (e.g., \"32% of people... did so alone\").\n        *   Reports proportional changes (e.g., \"percentage decline of 24%\").\n        *   Reports means and ANOVA results (e.g., \"mean lingering time... ANOVA, p < 0.001\").\n        *   Reports likelihood ratios (e.g., \"2.87 times higher\").\n\n    *   *Content Analysis:* The authors explicitly state they performed \"content analysis of films.\" They read/interpreted visual records (films/videos) to code variables. This fits `document_or_content_analysis`.\n    *   *Quantitative Analysis:*\n        *   They report counts, percentages, and trends.\n        *   They use ANOVA (Analysis of Variance) to compare means of lingering time.\n        *   They report p-values.\n        *   *Crucial check:* Is it `descriptive_quantitative` or `observational_regression`?\n            *   `descriptive_quantitative` is for counts, percentages, t-tests, etc., *if no regression results are reported*.\n            *   `observational_regression` is for regressions.\n            *   ANOVA is a type of linear model (regression), but often grouped with t-tests in descriptive contexts. However, the prompt says \"t-tests... are the only quantitative results... and the authors report no regression results\" for `descriptive_quantitative`.\n            *   Wait, let's look at the ANOVA. ANOVA tests for differences in means. Is it a regression? Technically yes, but usually, in these classification tasks, if they aren't running a regression model with independent variables to predict a dependent variable (like OLS, Logit, etc.), but rather comparing group means, it's descriptive or a simple test.\n            *   Let's re-read the `descriptive_quantitative` definition: \"counts, percentages, trends, cross-tabulations, t-tests... are the only quantitative results, and the authors report no regression results\".\n            *   ANOVA is essentially a t-test for more than two groups.\n            *   Are there regressions? I don't see any regression tables or equations (no coefficients, no R-squared). They report percentages and ANOVA p-values.\n            *   Therefore, the quantitative part is `descriptive_quantitative`.\n\n    *   *Wait, let's re-evaluate `document_or_content_analysis` vs `descriptive_quantitative`:*\n        *   The prompt says: \"if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed\".\n        *   Since they report percentages and ANOVA results, and no regression, `descriptive_quantitative` is appropriate.\n        *   Since they coded films/videos, `document_or_content_analysis` is appropriate.\n\n    *   *Main Method:* The core of the paper is the content analysis of the films.\n    *   *Method 1:* `document_or_content_analysis`. Quote: \"Based on content analysis of films from four public spaces over a 30-year period, the behaviour and characteristics of 143,593 people were coded.\"\n    *   *Method 2:* `descriptive_quantitative`. Quote: \"The results show that over the past 30 years in the majority of public spaces, there has been a decline in the tendency for people to spend time alone and a corresponding increase in the proportion of people in groups (Table 1).\" (Or the ANOVA quote).\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1.  `document_or_content_analysis`\n        2.  `descriptive_quantitative`\n\n    *   *Self-Correction on ANOVA:* Does ANOVA count as `observational_regression`?\n        *   In many sociology contexts, ANOVA is treated as a basic statistical test (like a t-test). The prompt lists \"t-tests\" under `descriptive_quantitative`. ANOVA is the extension of the t-test. Without a regression equation or a set of predictors in a model, it's safer to put it in `descriptive_quantitative`.\n\n    *   *Check for other methods:*\n        *   Experiment? No.\n        *   Panel fixed effects? No.\n        *   Diff-in-diff? No.\n        *   IV? No.\n        *   RD? No.\n        *   Network analysis? No.\n        *   Computational text analysis? No.\n        *   Cluster/Dimension analysis? No.\n        *   Simulation? No.\n        *   Qualitative interviews? No.\n        *   Ethnography? No.\n\n    *   *Final Method List:*\n        1. `document_or_content_analysis`\n        2. `descriptive_quantitative`\n\n    *   *Quote for `document_or_content_analysis`:* \"Based on content analysis of films from four public spaces over a 30-year period, the behaviour and characteristics of 143,593 people were coded.\"\n    *   *Quote for `descriptive_quantitative`:* \"The results show that over the past 30 years in the majority of public spaces, there has been a decline in the tendency for people to spend time alone and a corresponding increase in the proportion of people in groups (Table 1).\"\n\n    *   *Wait, is it `document_or_content_analysis`?*\n        The definition says: \"the researchers themselves read and interpret documents, historical records, texts, images, media or existing recordings... includes... open-ended written survey answers analyzed for their content\".\n        Films/videos are \"existing recordings\" or \"media\". They coded them. This fits perfectly.\n\n    *   *Wait, is it `descriptive_quantitative`?*\n        They report percentages, counts, and ANOVA. No regression. This fits perfectly.\n\n    *   *Order:* The content analysis is the primary way they generated the data. The descriptive stats are how they analyzed it.\n\n    *   *Double check the \"only_theory\" rule:* \"Set only_theory to 1 if the paper reports no results of its own from data or a simulation... Otherwise set only_theory to 0\". They report results. `only_theory` = 0.\n\n    *   *Double check the \"descriptive_quantitative\" rule:* \"never list it together with another quantitative method, but it can be listed with qualitative methods\".\n        Is `document_or_content_analysis` a quantitative method?\n        The prompt lists it under \"Qualitative\".\n        So `descriptive_quantitative` + `document_or_content_analysis` is allowed.\n\n    *   *Final check on ANOVA:*\n        \"The mean lingering time for mobile phone users at Bryant Park was 175% longer than for those who did not use a phone (x = 167.55s; ANOVA, p < 0.001)\".\n        This is a comparison of means. It is not a regression model predicting a variable. It fits the \"t-tests\" spirit of `descriptive_quantitative`.\n\n    *   *Refining the quotes:*\n        `document_or_content_analysis`: \"Based on content analysis of films from four public spaces over a 30-year period, the behaviour and characteristics of 143,593 people were coded.\"\n        `descriptive_quantitative`: \"The results show that over the past 30 years in the majority of public spaces, there has been a decline in the tendency for people to spend time alone and a corresponding increase in the proportion of people in groups (Table 1).\"\n\n    *   *Wait, one more check:* Did they do any other method?\n        They mention \"Krippendorff’s Alpha\". This is a reliability measure for the coding, not a result-producing method.\n        They mention \"longitudinal study\". This is the design, not the method label.\n\n    *   *Final JSON structure:*\n        `methods`: [\n          {\"label\": \"document_or_content_analysis\", ...},\n          {\"label\": \"descriptive_quantitative\", ...}\n        ]\n        `only_theory`: 0\n        `note`: \"\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Change in the social life of urban public spaces...\").\n\n    *   *Abstract:* Mentions \"content analysis of films from four public spaces over a 30-year period,\" coding behavior and characteristics of 143,593 people.\n    *   *Method Section:*\n        *   Longitudinal study.\n        *   Data source 1: Time-lapse films from 1979 and 1980 (archived by Project for Public Spaces).\n        *   Data source 2: Videos shot between 2008 and 2010 at the same four locations.\n        *   Process: Digitalizing films, sampling at 15-second intervals (9173 observation periods).\n        *   Coding: Researchers coded individuals for gender, group size, lingering, and mobile phone use.\n        *   Reliability: Used Krippendorff’s Alpha.\n    *   *Findings Section:*\n        *   Reports percentages (e.g., \"32% of people... did so alone\").\n        *   Reports proportional changes (e.g., \"percentage decline of 24%\").\n        *   Reports means and ANOVA results (e.g., \"mean lingering time... ANOVA, p < 0.001\").\n        *   Reports likelihood ratios (e.g., \"2.87 times higher\").\n\n    *   *Content Analysis:* The authors explicitly state they performed \"content analysis of films.\" They read/interpreted visual records (films/videos) to code variables. This fits `document_or_content_analysis`.\n    *   *Quantitative Analysis:*\n        *   They report counts, percentages, and trends.\n        *   They use ANOVA (Analysis of Variance) to compare means of lingering time.\n        *   They report p-values.\n        *   *Crucial check:* Is it `descriptive_quantitative` or `observational_regression`?\n            *   `descriptive_quantitative` is for counts, percentages, t-tests, etc., *if no regression results are reported*.\n            *   `observational_regression` is for regressions.\n            *   ANOVA is a type of linear model (regression), but often grouped with t-tests in descriptive contexts. However, the prompt says \"t-tests... are the only quantitative results... and the authors report no regression results\" for `descriptive_quantitative`.\n            *   Wait, let's look at the ANOVA. ANOVA tests for differences in means. Is it a regression? Technically yes, but usually, in these classification tasks, if they aren't running a regression model with independent variables to predict a dependent variable (like OLS, Logit, etc.), but rather comparing group means, it's descriptive or a simple test.\n            *   Let's re-read the `descriptive_quantitative` definition: \"counts, percentages, trends, cross-tabulations, t-tests... are the only quantitative results, and the authors report no regression results\".\n            *   ANOVA is essentially a t-test for more than two groups.\n            *   Are there regressions? I don't see any regression tables or equations (no coefficients, no R-squared). They report percentages and ANOVA p-values.\n            *   Therefore, the quantitative part is `descriptive_quantitative`.\n\n    *   *Wait, let's re-evaluate `document_or_content_analysis` vs `descriptive_quantitative`:*\n        *   The prompt says: \"if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed\".\n        *   Since they report percentages and ANOVA results, and no regression, `descriptive_quantitative` is appropriate.\n        *   Since they coded films/videos, `document_or_content_analysis` is appropriate.\n\n    *   *Main Method:* The core of the paper is the content analysis of the films.\n    *   *Method 1:* `document_or_content_analysis`. Quote: \"Based on content analysis of films from four public spaces over a 30-year period, the behaviour and characteristics of 143,593 people were coded.\"\n    *   *Method 2:* `descriptive_quantitative`. Quote: \"The results show that over the past 30 years in the majority of public spaces, there has been a decline in the tendency for people to spend time alone and a corresponding increase in the proportion of people in groups (Table 1).\" (Or the ANOVA quote).\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1.  `document_or_content_analysis`\n        2.  `descriptive_quantitative`\n\n    *   *Self-Correction on ANOVA:* Does ANOVA count as `observational_regression`?\n        *   In many sociology contexts, ANOVA is treated as a basic statistical test (like a t-test). The prompt lists \"t-tests\" under `descriptive_quantitative`. ANOVA is the extension of the t-test. Without a regression equation or a set of predictors in a model, it's safer to put it in `descriptive_quantitative`.\n\n    *   *Check for other methods:*\n        *   Experiment? No.\n        *   Panel fixed effects? No.\n        *   Diff-in-diff? No.\n        *   IV? No.\n        *   RD? No.\n        *   Network analysis? No.\n        *   Computational text analysis? No.\n        *   Cluster/Dimension analysis? No.\n        *   Simulation? No.\n        *   Qualitative interviews? No.\n        *   Ethnography? No.\n\n    *   *Final Method List:*\n        1. `document_or_content_analysis`\n        2. `descriptive_quantitative`\n\n    *   *Quote for `document_or_content_analysis`:* \"Based on content analysis of films from four public spaces over a 30-year period, the behaviour and characteristics of 143,593 people were coded.\"\n    *   *Quote for `descriptive_quantitative`:* \"The results show that over the past 30 years in the majority of public spaces, there has been a decline in the tendency for people to spend time alone and a corresponding increase in the proportion of people in groups (Table 1).\"\n\n    *   *Wait, is it `document_or_content_analysis`?*\n        The definition says: \"the researchers themselves read and interpret documents, historical records, texts, images, media or existing recordings... includes... open-ended written survey answers analyzed for their content\".\n        Films/videos are \"existing recordings\" or \"media\". They coded them. This fits perfectly.\n\n    *   *Wait, is it `descriptive_quantitative`?*\n        They report percentages, counts, and ANOVA. No regression. This fits perfectly.\n\n    *   *Order:* The content analysis is the primary way they generated the data. The descriptive stats are how they analyzed it.\n\n    *   *Double check the \"only_theory\" rule:* \"Set only_theory to 1 if the paper reports no results of its own from data or a simulation... Otherwise set only_theory to 0\". They report results. `only_theory` = 0.\n\n    *   *Double check the \"descriptive_quantitative\" rule:* \"never list it together with another quantitative method, but it can be listed with qualitative methods\".\n        Is `document_or_content_analysis` a quantitative method?\n        The prompt lists it under \"Qualitative\".\n        So `descriptive_quantitative` + `document_or_content_analysis` is allowed.\n\n    *   *Final check on ANOVA:*\n        \"The mean lingering time for mobile phone users at Bryant Park was 175% longer than for those who did not use a phone (x = 167.55s; ANOVA, p < 0.001)\".\n        This is a comparison of means. It is not a regression model predicting a variable. It fits the \"t-tests\" spirit of `descriptive_quantitative`.\n\n    *   *Refining the quotes:*\n        `document_or_content_analysis`: \"Based on content analysis of films from four public spaces over a 30-year period, the behaviour and characteristics of 143,593 people were coded.\"\n        `descriptive_quantitative`: \"The results show that over the past 30 years in the majority of public spaces, there has been a decline in the tendency for people to spend time alone and a corresponding increase in the proportion of people in groups (Table 1).\"\n\n    *   *Wait, one more check:* Did they do any other method?\n        They mention \"Krippendorff’s Alpha\". This is a reliability measure for the coding, not a result-producing method.\n        They mention \"longitudinal study\". This is the design, not the method label.\n\n    *   *Final JSON structure:*\n        `methods`: [\n          {\"label\": \"document_or_content_analysis\", ...},\n          {\"label\": \"descriptive_quantitative\", ...}\n        ]\n        `only_theory`: 0\n        `note`: \"\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 13678,
+   "completion_tokens": 2218,
+   "total_tokens": 15896,
+   "cost": 0.00285826,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00285826,
+    "upstream_inference_prompt_cost": 0.00197106,
+    "upstream_inference_completions_cost": 0.0008872
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2030,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

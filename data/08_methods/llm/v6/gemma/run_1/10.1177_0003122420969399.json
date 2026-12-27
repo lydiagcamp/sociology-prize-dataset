@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122420969399",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "7b1fba82330dade70e293fe20da645f8c689098aa10af16dc781d14b572ca0de",
+ "sent_at_utc": "2026-12-27T23:16:06+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413329-UeBBkbArIKwptHAp9cO5",
+  "object": "chat.completion",
+  "created": 1798413329,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I conducted a survey experiment, randomly assigning exposure to the theory before examining participants’ views and behavior.\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks—used in many college and Advanced Placement high school courses— and found little critical discussion of the theory.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Statistical Discrimination and the Rationalization of Stereotypes\" by András Tilcsik).\n\n    *   *Abstract:* Mentions a \"preregistered survey experiment with more than 2,000 participants who had managerial experience.\"\n    *   *Introduction/Theory:* Discusses theories of discrimination.\n    *   *Methods Section:*\n        *   \"I conducted a survey experiment, randomly assigning exposure to the theory before examining participants’ views and behavior.\"\n        *   \"Participants in this experiment were randomly assigned to one of four conditions...\"\n        *   \"I conducted a pretest (N = 1,047)...\" (Pretests are usually part of the experimental process).\n        *   \"Part 1 contained the experimental manipulations.\"\n        *   \"Part 2 measured views about stereotypes and stereotyping.\"\n        *   \"Part 3 captured participants’ decisions in a hiring simulation.\"\n    *   *Results Section:*\n        *   \"Table 2 displays means, standard deviations, and differences in means across conditions...\" (Descriptive stats, but part of the experiment).\n        *   \"Table 3 presents regression models... The first two models are OLS regressions; the third model is a Poisson regression...\" (These are regressions on experimental data).\n        *   \"I used structural equation modeling to decompose the direct and indirect effects...\" (SEM is a form of observational_regression or a specific quantitative method).\n        *   \"I performed ANOVA tests...\" (Part of the experimental analysis).\n    *   *Other mentions:*\n        *   \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks... and found little critical discussion of the theory.\" (This is mentioned in the text and in Note 1).\n\n    *   *Experiment:* The core of the paper is a survey experiment with random assignment.\n    *   *Observational Regression:* The author uses OLS and Poisson regressions to analyze the experimental data. According to the rules: \"If a method fits none of them, use other... observational_regression: any regression on non-experimental data...\". Wait, the regressions are on *experimental* data. Does that count as `observational_regression`?\n        *   Rule for `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\".\n        *   Since the data *is* experimental, the regression is part of the `experiment` method.\n        *   However, the rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        *   Let's look at the labels again. `experiment` is for random assignment. `observational_regression` is specifically for *non-experimental* data.\n        *   What about the Structural Equation Modeling (SEM)? SEM is a regression-based technique. Is it \"observational\"? No, it's on experimental data.\n        *   Wait, the rules for `observational_regression` say \"any regression on non-experimental data\". If the data is experimental, it's just an `experiment`.\n    *   *Document or Content Analysis:* The author explicitly states: \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks\". This fits `document_or_content_analysis`.\n    *   *Descriptive Quantitative:* The author reports means and percentages. But the rule says: \"never list it together with another quantitative method\". Since `experiment` is a quantitative method, `descriptive_quantitative` should not be listed.\n\n    *   Main method: `experiment`.\n    *   Secondary method: `document_or_content_analysis`.\n\n    *   *Experiment:* \"I conducted a survey experiment, randomly assigning exposure to the theory before examining participants’ views and behavior.\"\n    *   *Document or Content Analysis:* \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks\"\n\n    *   `only_theory`: 0 (The paper reports results from an experiment and content analysis).\n    *   `methods`:\n        1.  `experiment`\n        2.  `document_or_content_analysis`\n\n    *   Did I miss anything?\n        *   SEM? It's a regression on experimental data. The label `observational_regression` is for *non-experimental* data.\n        *   ANOVA? Part of the experiment.\n        *   Poisson regression? Part of the experiment.\n        *   Pretest? Part of the experiment.\n        *   Cognitive interviews for scale development? \"I conducted cognitive interviews with 10 business professionals and four researchers with expertise on stereotypes.\" This is a qualitative method. Does it count? \"Report every method the authors use to produce the key paper's results... A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\" The interviews were used to *develop the scale* for the experiment. Usually, scale development is part of the experimental setup, but cognitive interviews are `qualitative_interviews`. However, the results of the paper are the *findings* of the experiment, not the findings of the interviews. But the rule says \"every method the authors use to produce the key paper's results\". The scale is a tool to produce the results. Let's check if the interviews produced a \"result\" reported in the paper. The paper says: \"Based on the interviews, I dropped eight items for lack of clarity and modified the wording of several retained items.\" This is a methodological step, not a result. I will omit `qualitative_interviews` as it's part of the instrument design.\n    *   Wait, the content analysis: \"I conducted a qualitative content analysis... and found little critical discussion of the theory.\" This *is* a result reported in the paper.\n\n    *   `experiment`: \"I conducted a survey experiment, randomly assigning exposure to the theory before examining participants’ views and behavior.\"\n    *   `document_or_content_analysis`: \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks—used in many college and Advanced Placement high school courses— and found little critical discussion of the theory.\"\n\n    *   `only_theory`: 0.\n    *   `methods`: `experiment`, `document_or_content_analysis`.\n\n    *   Wait, let me double-check the `observational_regression` definition again. \"any regression on non-experimental data\". The regressions in this paper are on experimental data. So they are not `observational_regression`.\n    *   What about `cluster_or_dimension_analysis`? No.\n    *   What about `simulation`? The paper mentions a \"hiring simulation\", but this is a task *within* the experiment, not a computer model generating its own data (like an ABM).\n\n    *   Final check on `document_or_content_analysis`: \"the researchers themselves read and interpret documents... even if they also count what they find\". This fits perfectly.\n\n    *   One more look at the \"cognitive interviews\". \"I conducted cognitive interviews with 10 business professionals... Based on the interviews, I dropped eight items...\". This is purely for instrument validation. I'll stick with the two main ones.\n\n    *   Wait, the prompt says \"Report every method the authors use to produce the key paper's results\". The content analysis produced a result (\"found little critical discussion of the theory\"). The experiment produced the main results.\n\n    *   Is there any other method?\n        *   \"I performed ANOVA tests\" -> part of experiment.\n        *   \"OLS regressions\" -> part of experiment.\n        *   \"Poisson regression\" -> part of experiment.\n        *   \"structural equation modeling\" -> part of experiment.\n\n    *   Result:\n        1. `experiment`\n        2. `document_or_content_analysis`",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Statistical Discrimination and the Rationalization of Stereotypes\" by András Tilcsik).\n\n    *   *Abstract:* Mentions a \"preregistered survey experiment with more than 2,000 participants who had managerial experience.\"\n    *   *Introduction/Theory:* Discusses theories of discrimination.\n    *   *Methods Section:*\n        *   \"I conducted a survey experiment, randomly assigning exposure to the theory before examining participants’ views and behavior.\"\n        *   \"Participants in this experiment were randomly assigned to one of four conditions...\"\n        *   \"I conducted a pretest (N = 1,047)...\" (Pretests are usually part of the experimental process).\n        *   \"Part 1 contained the experimental manipulations.\"\n        *   \"Part 2 measured views about stereotypes and stereotyping.\"\n        *   \"Part 3 captured participants’ decisions in a hiring simulation.\"\n    *   *Results Section:*\n        *   \"Table 2 displays means, standard deviations, and differences in means across conditions...\" (Descriptive stats, but part of the experiment).\n        *   \"Table 3 presents regression models... The first two models are OLS regressions; the third model is a Poisson regression...\" (These are regressions on experimental data).\n        *   \"I used structural equation modeling to decompose the direct and indirect effects...\" (SEM is a form of observational_regression or a specific quantitative method).\n        *   \"I performed ANOVA tests...\" (Part of the experimental analysis).\n    *   *Other mentions:*\n        *   \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks... and found little critical discussion of the theory.\" (This is mentioned in the text and in Note 1).\n\n    *   *Experiment:* The core of the paper is a survey experiment with random assignment.\n    *   *Observational Regression:* The author uses OLS and Poisson regressions to analyze the experimental data. According to the rules: \"If a method fits none of them, use other... observational_regression: any regression on non-experimental data...\". Wait, the regressions are on *experimental* data. Does that count as `observational_regression`?\n        *   Rule for `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\".\n        *   Since the data *is* experimental, the regression is part of the `experiment` method.\n        *   However, the rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        *   Let's look at the labels again. `experiment` is for random assignment. `observational_regression` is specifically for *non-experimental* data.\n        *   What about the Structural Equation Modeling (SEM)? SEM is a regression-based technique. Is it \"observational\"? No, it's on experimental data.\n        *   Wait, the rules for `observational_regression` say \"any regression on non-experimental data\". If the data is experimental, it's just an `experiment`.\n    *   *Document or Content Analysis:* The author explicitly states: \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks\". This fits `document_or_content_analysis`.\n    *   *Descriptive Quantitative:* The author reports means and percentages. But the rule says: \"never list it together with another quantitative method\". Since `experiment` is a quantitative method, `descriptive_quantitative` should not be listed.\n\n    *   Main method: `experiment`.\n    *   Secondary method: `document_or_content_analysis`.\n\n    *   *Experiment:* \"I conducted a survey experiment, randomly assigning exposure to the theory before examining participants’ views and behavior.\"\n    *   *Document or Content Analysis:* \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks\"\n\n    *   `only_theory`: 0 (The paper reports results from an experiment and content analysis).\n    *   `methods`:\n        1.  `experiment`\n        2.  `document_or_content_analysis`\n\n    *   Did I miss anything?\n        *   SEM? It's a regression on experimental data. The label `observational_regression` is for *non-experimental* data.\n        *   ANOVA? Part of the experiment.\n        *   Poisson regression? Part of the experiment.\n        *   Pretest? Part of the experiment.\n        *   Cognitive interviews for scale development? \"I conducted cognitive interviews with 10 business professionals and four researchers with expertise on stereotypes.\" This is a qualitative method. Does it count? \"Report every method the authors use to produce the key paper's results... A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\" The interviews were used to *develop the scale* for the experiment. Usually, scale development is part of the experimental setup, but cognitive interviews are `qualitative_interviews`. However, the results of the paper are the *findings* of the experiment, not the findings of the interviews. But the rule says \"every method the authors use to produce the key paper's results\". The scale is a tool to produce the results. Let's check if the interviews produced a \"result\" reported in the paper. The paper says: \"Based on the interviews, I dropped eight items for lack of clarity and modified the wording of several retained items.\" This is a methodological step, not a result. I will omit `qualitative_interviews` as it's part of the instrument design.\n    *   Wait, the content analysis: \"I conducted a qualitative content analysis... and found little critical discussion of the theory.\" This *is* a result reported in the paper.\n\n    *   `experiment`: \"I conducted a survey experiment, randomly assigning exposure to the theory before examining participants’ views and behavior.\"\n    *   `document_or_content_analysis`: \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks—used in many college and Advanced Placement high school courses— and found little critical discussion of the theory.\"\n\n    *   `only_theory`: 0.\n    *   `methods`: `experiment`, `document_or_content_analysis`.\n\n    *   Wait, let me double-check the `observational_regression` definition again. \"any regression on non-experimental data\". The regressions in this paper are on experimental data. So they are not `observational_regression`.\n    *   What about `cluster_or_dimension_analysis`? No.\n    *   What about `simulation`? The paper mentions a \"hiring simulation\", but this is a task *within* the experiment, not a computer model generating its own data (like an ABM).\n\n    *   Final check on `document_or_content_analysis`: \"the researchers themselves read and interpret documents... even if they also count what they find\". This fits perfectly.\n\n    *   One more look at the \"cognitive interviews\". \"I conducted cognitive interviews with 10 business professionals... Based on the interviews, I dropped eight items...\". This is purely for instrument validation. I'll stick with the two main ones.\n\n    *   Wait, the prompt says \"Report every method the authors use to produce the key paper's results\". The content analysis produced a result (\"found little critical discussion of the theory\"). The experiment produced the main results.\n\n    *   Is there any other method?\n        *   \"I performed ANOVA tests\" -> part of experiment.\n        *   \"OLS regressions\" -> part of experiment.\n        *   \"Poisson regression\" -> part of experiment.\n        *   \"structural equation modeling\" -> part of experiment.\n\n    *   Result:\n        1. `experiment`\n        2. `document_or_content_analysis`",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 27910,
+   "completion_tokens": 1968,
+   "total_tokens": 29878,
+   "cost": 0.00489306,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00489306,
+    "upstream_inference_prompt_cost": 0.00410586,
+    "upstream_inference_completions_cost": 0.0007872
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1787,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

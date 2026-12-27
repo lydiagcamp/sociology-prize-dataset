@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_ser_mwaf020",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "edbc02a16a6898ce3f75a575377367bef2b3c19bd20ec005e9a547283bcda361",
+ "sent_at_utc": "2026-12-27T23:11:18+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413031-7XLaLZBY1KtK2qz3y9A7",
+  "object": "chat.completion",
+  "created": 1798413031,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Table 3 presents a descriptive regression analysis of these patterns.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The paper also uses descriptive quantitative methods for its case studies, but these are omitted because the rules forbid listing descriptive_quantitative alongside another quantitative method.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Should social insurance programs count as wealth? Augmented wealth in research and policy\" by Robert Manduca).\n\n    *   *Abstract:* Mentions \"Case studies of Norway and the United States\" and \"a cross national analysis\".\n    *   *Introduction:* Mentions presenting case studies estimating the value of social insurance programs for low-, medium-, and high-marketable wealth residents of Norway and the USA. Mentions an analysis of Luxembourg Wealth Study (LWS) data.\n    *   *Case Studies Section (\"More than just pensions...\"):*\n        *   The author uses LWS (2023) to compute percentiles (10th, 50th, 90th) of disposable net worth.\n        *   The author determines gross labor income and asset composition by taking the mean among people within 10 percentiles of the focal point.\n        *   The author calculates expected social insurance benefits using online calculators from providing agencies.\n        *   The author applies a 2% real discount rate.\n        *   Results are presented in Table 2 (counts, percentages, comparisons).\n        *   *Method classification:* This part is primarily descriptive quantitative analysis (calculating means, percentiles, and applying formulas/calculators to create hypothetical profiles).\n    *   *Cross-national Analysis Section (\"Cross-national wealth inequality...\"):*\n        *   Uses LWS data (LIS 2024).\n        *   Figure 1A: Plots Gini index for marketable wealth vs. disposable income (correlation).\n        *   Figure 1B: Plots wealth inequality vs. wealth-to-income ratio (correlation).\n        *   Table 3: \"presents a descriptive regression analysis of these patterns.\"\n        *   Table 3 details: \"includes all country-year observations in the LWS data, with standard errors clustered by country and fixed effects for five-year periods.\"\n        *   The dependent variable is \"Gini—marketable wealth\".\n        *   Independent variables include \"Gini—Disposable income\", \"Wealth-to-income ratio\", and \"Welfare state generosity\".\n        *   *Method classification:* This is a regression on non-experimental data. Since it uses country-year observations and includes \"fixed effects for five-year periods\" (time fixed effects), but *not* unit fixed effects (it's not tracking the same unit over time with unit fixed effects, it's using time fixed effects), it falls under `observational_regression`. Wait, let me re-read the `panel_fixed_effects` definition: \"regression with fixed effects for units observed repeatedly over time... with time fixed effects only (such as year or month), use observational_regression\". Here, the author uses \"fixed effects for five-year periods\" (time fixed effects). Therefore, it is `observational_regression`.\n\n    *   *Method 1: Observational Regression.*\n        *   Quote: \"Table 3 presents a descriptive regression analysis of these patterns.\" or \"It includes all country-year observations in the LWS data, with standard errors clustered by country and fixed effects for five-year periods.\"\n    *   *Method 2: Descriptive Quantitative.*\n        *   The case studies involve calculating percentiles, means, and present values.\n        *   Quote: \"I use the Luxembourg Wealth Study (LWS 2023) to compute the 10th, 50th, and 90th percentiles of disposable net worth for residents of each country in each scenario in 2019.\"\n        *   *Wait*, the rules say: \"never list [descriptive_quantitative] together with another quantitative method\".\n        *   Since `observational_regression` is present, I cannot list `descriptive_quantitative`.\n\n    *   *Check for other methods:*\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? The author reads policy documents/calculators to estimate benefits, but this is part of the data collection for the quantitative estimation, not the primary method of analysis (which is the regression and the case study calculations). The case studies are quantitative estimations.\n        *   `experiment`? No.\n        *   `instrumental_variable`? No.\n        *   `difference_in_differences`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `only_theory`? No, there are results from data.\n\n    *   The main result/contribution regarding the \"puzzle\" is the regression analysis in Table 3.\n    *   The case studies are illustrative examples using quantitative calculations.\n    *   The regression is the more complex quantitative method.\n\n    *   `observational_regression`: \"Table 3 presents a descriptive regression analysis of these patterns.\"\n\n    *   `only_theory`: 0.\n    *   `methods`: `observational_regression`.\n\n    *   Wait, let me double-check the \"descriptive_quantitative\" rule: \"never list it together with another quantitative method\".\n    *   The case studies are essentially descriptive quantitative (means, percentiles, simple calculations).\n    *   The cross-national analysis uses regression.\n    *   Therefore, only `observational_regression` should be listed.\n\n    *   Is it `panel_fixed_effects`?\n        *   \"regression with fixed effects for units observed repeatedly over time... with time fixed effects only (such as year or month), use observational_regression\".\n        *   The paper says: \"fixed effects for five-year periods\". These are time fixed effects.\n        *   It does *not* mention unit (country) fixed effects. It mentions \"standard errors clustered by country\".\n        *   Conclusion: `observational_regression`.\n\n    *   Is there any `document_or_content_analysis`?\n        *   The author uses \"online calculators from providing agencies\" and \"published welfare state eligibility and benefit policies\".\n        *   Is this \"reading and interpreting documents\"? It's more like extracting parameters for a calculation. Usually, content analysis involves interpreting themes or coding text. This is data extraction for a quantitative model. I will stick with `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Table 3 presents a descriptive regression analysis of these patterns.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\" (or mention the descriptive parts were omitted per rules).\n\n    *   Wait, the case studies are a significant part of the paper. They are \"case studies estimating the value of social insurance programs\".\n    *   Are they \"results\"? Yes.\n    *   Are they \"descriptive_quantitative\"? Yes.\n    *   But the rule says \"never list it together with another quantitative method\".\n    *   Since the regression is a quantitative method, `descriptive_quantitative` must be excluded.\n\n    *   One more check: Did the author do any qualitative work?\n        *   The author discusses conceptual frameworks and \"matching uses to constraints\". This is theoretical/conceptual.\n        *   The \"case studies\" are quantitative estimations, not qualitative case studies (like interviews or ethnography).\n\n    *   Final check on `observational_regression` vs `panel_fixed_effects`:\n        *   \"fixed effects for five-year periods\" -> Time fixed effects.\n        *   \"standard errors clustered by country\" -> Not the same as unit fixed effects.\n        *   Rule: \"with time fixed effects only (such as year or month), use observational_regression\".\n        *   Correct.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Should social insurance programs count as wealth? Augmented wealth in research and policy\" by Robert Manduca).\n\n    *   *Abstract:* Mentions \"Case studies of Norway and the United States\" and \"a cross national analysis\".\n    *   *Introduction:* Mentions presenting case studies estimating the value of social insurance programs for low-, medium-, and high-marketable wealth residents of Norway and the USA. Mentions an analysis of Luxembourg Wealth Study (LWS) data.\n    *   *Case Studies Section (\"More than just pensions...\"):*\n        *   The author uses LWS (2023) to compute percentiles (10th, 50th, 90th) of disposable net worth.\n        *   The author determines gross labor income and asset composition by taking the mean among people within 10 percentiles of the focal point.\n        *   The author calculates expected social insurance benefits using online calculators from providing agencies.\n        *   The author applies a 2% real discount rate.\n        *   Results are presented in Table 2 (counts, percentages, comparisons).\n        *   *Method classification:* This part is primarily descriptive quantitative analysis (calculating means, percentiles, and applying formulas/calculators to create hypothetical profiles).\n    *   *Cross-national Analysis Section (\"Cross-national wealth inequality...\"):*\n        *   Uses LWS data (LIS 2024).\n        *   Figure 1A: Plots Gini index for marketable wealth vs. disposable income (correlation).\n        *   Figure 1B: Plots wealth inequality vs. wealth-to-income ratio (correlation).\n        *   Table 3: \"presents a descriptive regression analysis of these patterns.\"\n        *   Table 3 details: \"includes all country-year observations in the LWS data, with standard errors clustered by country and fixed effects for five-year periods.\"\n        *   The dependent variable is \"Gini—marketable wealth\".\n        *   Independent variables include \"Gini—Disposable income\", \"Wealth-to-income ratio\", and \"Welfare state generosity\".\n        *   *Method classification:* This is a regression on non-experimental data. Since it uses country-year observations and includes \"fixed effects for five-year periods\" (time fixed effects), but *not* unit fixed effects (it's not tracking the same unit over time with unit fixed effects, it's using time fixed effects), it falls under `observational_regression`. Wait, let me re-read the `panel_fixed_effects` definition: \"regression with fixed effects for units observed repeatedly over time... with time fixed effects only (such as year or month), use observational_regression\". Here, the author uses \"fixed effects for five-year periods\" (time fixed effects). Therefore, it is `observational_regression`.\n\n    *   *Method 1: Observational Regression.*\n        *   Quote: \"Table 3 presents a descriptive regression analysis of these patterns.\" or \"It includes all country-year observations in the LWS data, with standard errors clustered by country and fixed effects for five-year periods.\"\n    *   *Method 2: Descriptive Quantitative.*\n        *   The case studies involve calculating percentiles, means, and present values.\n        *   Quote: \"I use the Luxembourg Wealth Study (LWS 2023) to compute the 10th, 50th, and 90th percentiles of disposable net worth for residents of each country in each scenario in 2019.\"\n        *   *Wait*, the rules say: \"never list [descriptive_quantitative] together with another quantitative method\".\n        *   Since `observational_regression` is present, I cannot list `descriptive_quantitative`.\n\n    *   *Check for other methods:*\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? The author reads policy documents/calculators to estimate benefits, but this is part of the data collection for the quantitative estimation, not the primary method of analysis (which is the regression and the case study calculations). The case studies are quantitative estimations.\n        *   `experiment`? No.\n        *   `instrumental_variable`? No.\n        *   `difference_in_differences`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `only_theory`? No, there are results from data.\n\n    *   The main result/contribution regarding the \"puzzle\" is the regression analysis in Table 3.\n    *   The case studies are illustrative examples using quantitative calculations.\n    *   The regression is the more complex quantitative method.\n\n    *   `observational_regression`: \"Table 3 presents a descriptive regression analysis of these patterns.\"\n\n    *   `only_theory`: 0.\n    *   `methods`: `observational_regression`.\n\n    *   Wait, let me double-check the \"descriptive_quantitative\" rule: \"never list it together with another quantitative method\".\n    *   The case studies are essentially descriptive quantitative (means, percentiles, simple calculations).\n    *   The cross-national analysis uses regression.\n    *   Therefore, only `observational_regression` should be listed.\n\n    *   Is it `panel_fixed_effects`?\n        *   \"regression with fixed effects for units observed repeatedly over time... with time fixed effects only (such as year or month), use observational_regression\".\n        *   The paper says: \"fixed effects for five-year periods\". These are time fixed effects.\n        *   It does *not* mention unit (country) fixed effects. It mentions \"standard errors clustered by country\".\n        *   Conclusion: `observational_regression`.\n\n    *   Is there any `document_or_content_analysis`?\n        *   The author uses \"online calculators from providing agencies\" and \"published welfare state eligibility and benefit policies\".\n        *   Is this \"reading and interpreting documents\"? It's more like extracting parameters for a calculation. Usually, content analysis involves interpreting themes or coding text. This is data extraction for a quantitative model. I will stick with `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Table 3 presents a descriptive regression analysis of these patterns.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\" (or mention the descriptive parts were omitted per rules).\n\n    *   Wait, the case studies are a significant part of the paper. They are \"case studies estimating the value of social insurance programs\".\n    *   Are they \"results\"? Yes.\n    *   Are they \"descriptive_quantitative\"? Yes.\n    *   But the rule says \"never list it together with another quantitative method\".\n    *   Since the regression is a quantitative method, `descriptive_quantitative` must be excluded.\n\n    *   One more check: Did the author do any qualitative work?\n        *   The author discusses conceptual frameworks and \"matching uses to constraints\". This is theoretical/conceptual.\n        *   The \"case studies\" are quantitative estimations, not qualitative case studies (like interviews or ethnography).\n\n    *   Final check on `observational_regression` vs `panel_fixed_effects`:\n        *   \"fixed effects for five-year periods\" -> Time fixed effects.\n        *   \"standard errors clustered by country\" -> Not the same as unit fixed effects.\n        *   Rule: \"with time fixed effects only (such as year or month), use observational_regression\".\n        *   Correct.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 25530,
+   "completion_tokens": 1846,
+   "total_tokens": 27376,
+   "cost": 0.00448726,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00448726,
+    "upstream_inference_prompt_cost": 0.00374886,
+    "upstream_inference_completions_cost": 0.0007384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1735,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

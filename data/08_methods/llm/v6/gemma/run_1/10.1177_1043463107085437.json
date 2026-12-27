@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_1043463107085437",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "69f02b979914ed7e1cec58c1abfd65d881f42ac74a121a6c680d01747d55983f",
+ "sent_at_utc": "2026-12-27T23:19:05+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413527-RltEgX9ZxQ8W8DMOQR8h",
+  "object": "chat.completion",
+  "created": 1798413527,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"simulation\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"we ran a large number of replications of our simulation runs, each time with a population whose initial strategy is randomly chosen from the strategy space defined by the six traits.\"\n  },\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"we conducted a linear regression analysis with average longevity within a strategy as the dependent variable (see Table 1).\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Classify research methods of the provided sociology article.\n    *   Rules:\n        1.  Report every method used to produce results.\n        2.  Judge by action, not just words.\n        3.  Main method first.\n        4.  List all methods, even related ones.\n        5.  Use specific labels.\n        6.  `only_theory = 1` if no results from data/simulation.\n    *   Labels:\n        *   Quantitative: `observational_regression`, `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`, `experiment`, `network_analysis`, `computational_text_analysis`, `cluster_or_dimension_analysis`, `simulation`, `descriptive_quantitative`.\n        *   Qualitative: `qualitative_interviews`, `ethnography`, `document_or_content_analysis`.\n        *   Other: `other` (with `other_name` and `other_kind`).\n\n    *   Abstract: Mentions \"computational modeling work\", \"extending previous studies with the possibility of randomly mutating strategies\", \"Our results point to...\".\n    *   Introduction: Discusses \"indirect evolutionary approach\", \"ecological simulation model\", \"computational model\".\n    *   Section 2 (Model): Describes the \"Delayed Exchange Dilemma (DED)\", \"n agents in successive rounds\", \"evolutionary dynamic that captures random mutation of strategies and selection\", \"implementation of this process is based on the replicator dynamics\". This is clearly an agent-based simulation.\n    *   Section 3 (Conjectures): Formulates hypotheses to be tested via simulation.\n    *   Section 4 (Results):\n        *   \"we ran a large number of replications of our simulation runs\".\n        *   \"The simulation run ends with either the extinction of all agents or after an arbitrarily chosen large number of rounds (10 million).\"\n        *   \"During these runs more than 4.7 million mutations took place altogether, generating as many strategies.\"\n        *   \"we conducted a linear regression analysis with average longevity within a strategy as the dependent variable (see Table 1).\"\n        *   Table 1 shows \"OLS regression with dependent variable longevity\". The independent variables are traits from the simulation (commG, fairG, coop, etc.).\n\n    *   Method 1: Simulation. The authors created an agent-based model (DED) to generate data on strategy viability and stability.\n    *   Method 2: Observational Regression. The authors performed OLS regressions on the data generated by the simulation to analyze the effects of specific traits on longevity.\n\n    *   *Simulation*: Fits the label `simulation` (\"a computer model that generates its own data, such as an agent-based model\").\n    *   *Regression*: The regression is performed on the simulation data. The label `observational_regression` is defined as \"any regression on non-experimental data that is not one of the designs below\". Since the data comes from a simulation (not a real-world experiment or a specific design like DiD), and it's a standard OLS regression, `observational_regression` is the correct fit.\n\n    *   Main method: Simulation.\n    *   Secondary method: Observational regression.\n    *   `only_theory`: 0 (they report results from a simulation).\n\n    *   Simulation quote: \"We use an abstract decision situation that we call the Delayed Exchange Dilemma... The DED is played by n agents in successive rounds.\" or \"Our results point to the lack of stable strategies: we find that emerging populations alternate between temporarily stable states.\" Let's use: \"We use an abstract decision situation that we call the Delayed Exchange Dilemma (see Back and Flache 2006; de Vos et al. 2001), or DED for short.\" or \"we ran a large number of replications of our simulation runs\".\n    *   Regression quote: \"we conducted a linear regression analysis with average longevity within a strategy as the dependent variable (see Table 1).\"\n\n    *   `methods`:\n        1.  `label`: \"simulation\", `quote`: \"we ran a large number of replications of our simulation runs\"\n        2.  `label`: \"observational_regression\", `quote`: \"we conducted a linear regression analysis with average longevity within a strategy as the dependent variable (see Table 1).\"\n    *   `only_theory`: 0\n    *   `note`: \"\" (The regression is on simulation data, which fits the general definition of observational regression in this schema as it's not an experiment/DiD/etc).\n\n    *   Wait, is the regression \"observational\" if the data is simulated? The rules say \"any regression on non-experimental data that is not one of the designs below\". A simulation is not an \"experiment\" in the sense of random assignment of conditions to human/real-world subjects (though it is a \"simulation experiment\"). However, in sociology classification tasks like this, regressions on simulated data are typically treated as observational regressions unless they fit a specific design. Let's double-check the `experiment` label: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". A simulation is not a survey, lab, field, or audit experiment. Thus, `observational_regression` is the best fit for the OLS part.\n\n    *   Main method: Simulation.\n    *   Secondary method: Observational regression.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Classify research methods of the provided sociology article.\n    *   Rules:\n        1.  Report every method used to produce results.\n        2.  Judge by action, not just words.\n        3.  Main method first.\n        4.  List all methods, even related ones.\n        5.  Use specific labels.\n        6.  `only_theory = 1` if no results from data/simulation.\n    *   Labels:\n        *   Quantitative: `observational_regression`, `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`, `experiment`, `network_analysis`, `computational_text_analysis`, `cluster_or_dimension_analysis`, `simulation`, `descriptive_quantitative`.\n        *   Qualitative: `qualitative_interviews`, `ethnography`, `document_or_content_analysis`.\n        *   Other: `other` (with `other_name` and `other_kind`).\n\n    *   Abstract: Mentions \"computational modeling work\", \"extending previous studies with the possibility of randomly mutating strategies\", \"Our results point to...\".\n    *   Introduction: Discusses \"indirect evolutionary approach\", \"ecological simulation model\", \"computational model\".\n    *   Section 2 (Model): Describes the \"Delayed Exchange Dilemma (DED)\", \"n agents in successive rounds\", \"evolutionary dynamic that captures random mutation of strategies and selection\", \"implementation of this process is based on the replicator dynamics\". This is clearly an agent-based simulation.\n    *   Section 3 (Conjectures): Formulates hypotheses to be tested via simulation.\n    *   Section 4 (Results):\n        *   \"we ran a large number of replications of our simulation runs\".\n        *   \"The simulation run ends with either the extinction of all agents or after an arbitrarily chosen large number of rounds (10 million).\"\n        *   \"During these runs more than 4.7 million mutations took place altogether, generating as many strategies.\"\n        *   \"we conducted a linear regression analysis with average longevity within a strategy as the dependent variable (see Table 1).\"\n        *   Table 1 shows \"OLS regression with dependent variable longevity\". The independent variables are traits from the simulation (commG, fairG, coop, etc.).\n\n    *   Method 1: Simulation. The authors created an agent-based model (DED) to generate data on strategy viability and stability.\n    *   Method 2: Observational Regression. The authors performed OLS regressions on the data generated by the simulation to analyze the effects of specific traits on longevity.\n\n    *   *Simulation*: Fits the label `simulation` (\"a computer model that generates its own data, such as an agent-based model\").\n    *   *Regression*: The regression is performed on the simulation data. The label `observational_regression` is defined as \"any regression on non-experimental data that is not one of the designs below\". Since the data comes from a simulation (not a real-world experiment or a specific design like DiD), and it's a standard OLS regression, `observational_regression` is the correct fit.\n\n    *   Main method: Simulation.\n    *   Secondary method: Observational regression.\n    *   `only_theory`: 0 (they report results from a simulation).\n\n    *   Simulation quote: \"We use an abstract decision situation that we call the Delayed Exchange Dilemma... The DED is played by n agents in successive rounds.\" or \"Our results point to the lack of stable strategies: we find that emerging populations alternate between temporarily stable states.\" Let's use: \"We use an abstract decision situation that we call the Delayed Exchange Dilemma (see Back and Flache 2006; de Vos et al. 2001), or DED for short.\" or \"we ran a large number of replications of our simulation runs\".\n    *   Regression quote: \"we conducted a linear regression analysis with average longevity within a strategy as the dependent variable (see Table 1).\"\n\n    *   `methods`:\n        1.  `label`: \"simulation\", `quote`: \"we ran a large number of replications of our simulation runs\"\n        2.  `label`: \"observational_regression\", `quote`: \"we conducted a linear regression analysis with average longevity within a strategy as the dependent variable (see Table 1).\"\n    *   `only_theory`: 0\n    *   `note`: \"\" (The regression is on simulation data, which fits the general definition of observational regression in this schema as it's not an experiment/DiD/etc).\n\n    *   Wait, is the regression \"observational\" if the data is simulated? The rules say \"any regression on non-experimental data that is not one of the designs below\". A simulation is not an \"experiment\" in the sense of random assignment of conditions to human/real-world subjects (though it is a \"simulation experiment\"). However, in sociology classification tasks like this, regressions on simulated data are typically treated as observational regressions unless they fit a specific design. Let's double-check the `experiment` label: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". A simulation is not a survey, lab, field, or audit experiment. Thus, `observational_regression` is the best fit for the OLS part.\n\n    *   Main method: Simulation.\n    *   Secondary method: Observational regression.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 12215,
+   "completion_tokens": 1347,
+   "total_tokens": 13562,
+   "cost": 0.00229041,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00229041,
+    "upstream_inference_prompt_cost": 0.00175161,
+    "upstream_inference_completions_cost": 0.0005388
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1193,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

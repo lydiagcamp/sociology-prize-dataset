@@ -67,6 +67,8 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       Promptbook v6, google/gemma-4-31b-it on Parasail (fp8), temperature 0, seed 1, medium reasoning, one run (run_1)
       The first 40 held-out articles in the random order will be coded by hand, instead of 60, because of the time it takes
       Runs 2 and 3 may be added later. If so, that is decided before scoring, and the majority of the three becomes the result
-- [ ] 16. Run all 1,208 articles and merge with the main dataset (provisional until step 18)
+- [x] 16. Ran all 1,208 articles and merged them with the main dataset (provisional until step 18) (2026-12-27)
+      Every article has a valid answer, all from the same settings. Result: data/08_methods/articles_with_methods.csv
+      The 40 held-out articles have no methods in it until they are coded by hand
 - [ ] 17. Hand-code the 40 held-out articles, without seeing the model's answers for them
 - [ ] 18. Score the model once against my first codes. Then review the disagreements blind, and report both numbers

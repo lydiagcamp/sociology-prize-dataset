@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122414553657",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "9ae228fd2da99bf807be68e1283815528a5d9e5b52b5838ac0e9923c28c04e5e",
+ "sent_at_utc": "2026-12-27T23:15:01+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413264-BEqPGajAqZ3VqbYvIvXT",
+  "object": "chat.completion",
+  "created": 1798413264,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"we estimated a baseline logistic regression for school-aged children and adolescents.\"\n  },\n  {\n    \"label\": \"panel_fixed_effects\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"we included physician fixed-effects in our baseline models.\"\n  },\n  {\n    \"label\": \"difference_in_differences\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Socioeconomically advantaged children are more likely than their less advantaged peers to selectively use stimulants only during the academic year.\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Medical Adaptation to Academic Pressure: Schooling, Stimulant Use, and Socioeconomic Status\").\n\n    *   *Data Source:* IMS LifeLink LRx Longitudinal Prescription database (de-identified individual prescriptions).\n    *   *Sample:* 929,631 patients (20 years old and younger) who filled stimulant prescriptions between Sept 1, 2007, and Aug 31, 2008.\n    *   *Variables:*\n        *   Dependent: Whether a patient had a prescription filled in a given week (binary).\n        *   Independent: \"school week\" (dummy), SES (proxy: private vs. public insurance), state accountability scores (from Education Week Research Center).\n        *   Controls: Holiday periods, sex, payment method (cash), physician specialty.\n    *   *Analyses:*\n        *   Descriptive: Plotting percentages of adolescents filling prescriptions by week, stratified by SES.\n        *   Logistic Regression: Used to predict the probability of having a prescription filled.\n        *   Physician Fixed-Effects: \"we included physician fixed-effects in our baseline models.\"\n        *   Interaction Terms: Interaction between SES and school year; three-way interaction between higher SES, school week, and state accountability scores.\n        *   Robustness Checks: Generic vs. brand name, ICD-9 diagnostic codes (linked to Medical Claims database), dose intensity, atomoxetine (non-stimulant).\n\n    *   *observational_regression:* The authors use logistic regressions on non-experimental data (prescription database). This fits.\n    *   *panel_fixed_effects:* The authors explicitly state: \"we included physician fixed-effects in our baseline models.\" They are observing patients/physicians over time (weeks). This fits.\n    *   *difference_in_differences:* They compare changes over time (school year vs. summer) between groups (higher vs. lower SES). While it looks like a DiD logic, they describe it as logistic regression with interaction terms. However, the prompt says \"list them all, even when they are related (for example difference_in_differences and observational_regression)\". Let's check if it's a formal DiD. They compare the *change* in probability between two groups over two periods. This is the essence of DiD.\n    *   *instrumental_variable:* No mention of instruments.\n    *   *regression_discontinuity:* No mention of cutoffs.\n    *   *experiment:* No random assignment.\n    *   *network_analysis:* No.\n    *   *computational_text_analysis:* No.\n    *   *cluster_or_dimension_analysis:* No.\n    *   *simulation:* No.\n    *   *descriptive_quantitative:* They do descriptive plots, but they *also* do regressions. The rules say: \"never list it together with another quantitative method\". So, I skip this.\n    *   *qualitative_interviews:* No.\n    *   *ethnography:* No.\n    *   *document_or_content_analysis:* No. (They cite qualitative literature, but they don't perform their own content analysis of documents for results).\n\n    *   *Main Method:* Observational regression (specifically logistic regression).\n    *   *Secondary Method:* Panel fixed effects (physician fixed effects).\n    *   *Tertiary Method:* Difference-in-differences (comparing school year vs. summer for high vs. low SES).\n\n    *Refining DiD:* The paper says \"we find a substantial effect of schooling on stimulant use... Socioeconomically advantaged children are more likely than their less advantaged peers to selectively use stimulants only during the academic year.\" This is a comparison of differences. In sociology/economics, this specific setup (seasonal variation + group comparison) is often treated as a DiD design.\n\n    *Refining Fixed Effects:* \"we included physician fixed-effects in our baseline models.\" This is a clear match for `panel_fixed_effects`.\n\n    *Refining Observational Regression:* \"we estimated a baseline logistic regression for school-aged children and adolescents.\" This is a clear match for `observational_regression`.\n\n    *   `observational_regression`: \"we estimated a baseline logistic regression for school-aged children and adolescents.\"\n    *   `panel_fixed_effects`: \"we included physician fixed-effects in our baseline models.\"\n    *   `difference_in_differences`: \"Socioeconomically advantaged children are more likely than their less advantaged peers to selectively use stimulants only during the academic year.\" (This describes the result of the DiD logic). Or better: \"By comparing BMI growth during the summer versus the school year...\" (Wait, that's a citation). Let's look for their own. \"we find that children from higher socioeconomic status (SES) families exhibit the largest differences between school year and summer stimulant use.\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1. `observational_regression`\n        2. `panel_fixed_effects`\n        3. `difference_in_differences`\n\n    *Self-Correction on DiD:* Is it strictly DiD? They use a logistic regression with an interaction term (`Higher SES x School Year`). In a binary outcome model, this is the standard way to implement a DiD.\n\n    *Wait, let's double check the \"descriptive_quantitative\" rule:* \"never list it together with another quantitative method\". Since I have regressions, I cannot list descriptive_quantitative.\n\n    *Wait, let's double check \"document_or_content_analysis\":* They use \"state ratings from the Standards, Assessments, and Accountability section of Education Week Research Center’s (2008) Quality Counts report\". Is this content analysis? No, they are using a pre-existing score/rating as a variable.\n\n    *   Method 1: `observational_regression` - \"we estimated a baseline logistic regression for school-aged children and adolescents.\"\n    *   Method 2: `panel_fixed_effects` - \"we included physician fixed-effects in our baseline models.\"\n    *   Method 3: `difference_in_differences` - \"Socioeconomically advantaged children are more likely than their less advantaged peers to selectively use stimulants only during the academic year.\"\n\n    *Wait, is there any other?*\n    They link to \"state ratings\". This is just a variable.\n    They use \"ICD-9 classifications\". This is just a variable.\n    They use \"age-adjusted drug-specific prescription strength\". This is just a variable.\n\n    *Final check on labels:*\n    - `observational_regression`: Yes.\n    - `panel_fixed_effects`: Yes.\n    - `difference_in_differences`: Yes.\n\n    *Order:* Main method first. The baseline is the logistic regression.\n\n    *Quote for DiD:* \"Socioeconomically advantaged children are more likely than their less advantaged peers to selectively use stimulants only during the academic year.\" (This captures the comparison of changes over time between groups).\n\n    *Quote for Fixed Effects:* \"we included physician fixed-effects in our baseline models.\"\n\n    *Quote for Observational Regression:* \"we estimated a baseline logistic regression for school-aged children and adolescents.\"\n\n    *One more check:* Did they do any other method?\n    - \"we plotted the percent of adolescents...\" (Descriptive, but excluded because of regressions).\n    - \"we used logistic regression to predict the probability of having a prescription filled in the period from June 1st to 15th for early and late-close states.\" (Observational regression).\n\n    *Is it a panel?* They have \"person-weeks\". They observe the same patients over 52 weeks. Yes, it's panel data.\n\n    *Is it DiD?* The core of the paper is the \"school year vs summer\" (time) and \"high SES vs low SES\" (group) interaction. This is a classic DiD setup.\n\n    *JSON construction:*\n    `methods`: [\n      {\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we estimated a baseline logistic regression for school-aged children and adolescents.\"},\n      {\"label\": \"panel_fixed_effects\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we included physician fixed-effects in our baseline models.\"},\n      {\"label\": \"difference_in_differences\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Socioeconomically advantaged children are more likely than their less advantaged peers to selectively use stimulants only during the academic year.\"}\n    ]\n    `only_theory`: 0\n    `note`: \"\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Medical Adaptation to Academic Pressure: Schooling, Stimulant Use, and Socioeconomic Status\").\n\n    *   *Data Source:* IMS LifeLink LRx Longitudinal Prescription database (de-identified individual prescriptions).\n    *   *Sample:* 929,631 patients (20 years old and younger) who filled stimulant prescriptions between Sept 1, 2007, and Aug 31, 2008.\n    *   *Variables:*\n        *   Dependent: Whether a patient had a prescription filled in a given week (binary).\n        *   Independent: \"school week\" (dummy), SES (proxy: private vs. public insurance), state accountability scores (from Education Week Research Center).\n        *   Controls: Holiday periods, sex, payment method (cash), physician specialty.\n    *   *Analyses:*\n        *   Descriptive: Plotting percentages of adolescents filling prescriptions by week, stratified by SES.\n        *   Logistic Regression: Used to predict the probability of having a prescription filled.\n        *   Physician Fixed-Effects: \"we included physician fixed-effects in our baseline models.\"\n        *   Interaction Terms: Interaction between SES and school year; three-way interaction between higher SES, school week, and state accountability scores.\n        *   Robustness Checks: Generic vs. brand name, ICD-9 diagnostic codes (linked to Medical Claims database), dose intensity, atomoxetine (non-stimulant).\n\n    *   *observational_regression:* The authors use logistic regressions on non-experimental data (prescription database). This fits.\n    *   *panel_fixed_effects:* The authors explicitly state: \"we included physician fixed-effects in our baseline models.\" They are observing patients/physicians over time (weeks). This fits.\n    *   *difference_in_differences:* They compare changes over time (school year vs. summer) between groups (higher vs. lower SES). While it looks like a DiD logic, they describe it as logistic regression with interaction terms. However, the prompt says \"list them all, even when they are related (for example difference_in_differences and observational_regression)\". Let's check if it's a formal DiD. They compare the *change* in probability between two groups over two periods. This is the essence of DiD.\n    *   *instrumental_variable:* No mention of instruments.\n    *   *regression_discontinuity:* No mention of cutoffs.\n    *   *experiment:* No random assignment.\n    *   *network_analysis:* No.\n    *   *computational_text_analysis:* No.\n    *   *cluster_or_dimension_analysis:* No.\n    *   *simulation:* No.\n    *   *descriptive_quantitative:* They do descriptive plots, but they *also* do regressions. The rules say: \"never list it together with another quantitative method\". So, I skip this.\n    *   *qualitative_interviews:* No.\n    *   *ethnography:* No.\n    *   *document_or_content_analysis:* No. (They cite qualitative literature, but they don't perform their own content analysis of documents for results).\n\n    *   *Main Method:* Observational regression (specifically logistic regression).\n    *   *Secondary Method:* Panel fixed effects (physician fixed effects).\n    *   *Tertiary Method:* Difference-in-differences (comparing school year vs. summer for high vs. low SES).\n\n    *Refining DiD:* The paper says \"we find a substantial effect of schooling on stimulant use... Socioeconomically advantaged children are more likely than their less advantaged peers to selectively use stimulants only during the academic year.\" This is a comparison of differences. In sociology/economics, this specific setup (seasonal variation + group comparison) is often treated as a DiD design.\n\n    *Refining Fixed Effects:* \"we included physician fixed-effects in our baseline models.\" This is a clear match for `panel_fixed_effects`.\n\n    *Refining Observational Regression:* \"we estimated a baseline logistic regression for school-aged children and adolescents.\" This is a clear match for `observational_regression`.\n\n    *   `observational_regression`: \"we estimated a baseline logistic regression for school-aged children and adolescents.\"\n    *   `panel_fixed_effects`: \"we included physician fixed-effects in our baseline models.\"\n    *   `difference_in_differences`: \"Socioeconomically advantaged children are more likely than their less advantaged peers to selectively use stimulants only during the academic year.\" (This describes the result of the DiD logic). Or better: \"By comparing BMI growth during the summer versus the school year...\" (Wait, that's a citation). Let's look for their own. \"we find that children from higher socioeconomic status (SES) families exhibit the largest differences between school year and summer stimulant use.\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1. `observational_regression`\n        2. `panel_fixed_effects`\n        3. `difference_in_differences`\n\n    *Self-Correction on DiD:* Is it strictly DiD? They use a logistic regression with an interaction term (`Higher SES x School Year`). In a binary outcome model, this is the standard way to implement a DiD.\n\n    *Wait, let's double check the \"descriptive_quantitative\" rule:* \"never list it together with another quantitative method\". Since I have regressions, I cannot list descriptive_quantitative.\n\n    *Wait, let's double check \"document_or_content_analysis\":* They use \"state ratings from the Standards, Assessments, and Accountability section of Education Week Research Center’s (2008) Quality Counts report\". Is this content analysis? No, they are using a pre-existing score/rating as a variable.\n\n    *   Method 1: `observational_regression` - \"we estimated a baseline logistic regression for school-aged children and adolescents.\"\n    *   Method 2: `panel_fixed_effects` - \"we included physician fixed-effects in our baseline models.\"\n    *   Method 3: `difference_in_differences` - \"Socioeconomically advantaged children are more likely than their less advantaged peers to selectively use stimulants only during the academic year.\"\n\n    *Wait, is there any other?*\n    They link to \"state ratings\". This is just a variable.\n    They use \"ICD-9 classifications\". This is just a variable.\n    They use \"age-adjusted drug-specific prescription strength\". This is just a variable.\n\n    *Final check on labels:*\n    - `observational_regression`: Yes.\n    - `panel_fixed_effects`: Yes.\n    - `difference_in_differences`: Yes.\n\n    *Order:* Main method first. The baseline is the logistic regression.\n\n    *Quote for DiD:* \"Socioeconomically advantaged children are more likely than their less advantaged peers to selectively use stimulants only during the academic year.\" (This captures the comparison of changes over time between groups).\n\n    *Quote for Fixed Effects:* \"we included physician fixed-effects in our baseline models.\"\n\n    *Quote for Observational Regression:* \"we estimated a baseline logistic regression for school-aged children and adolescents.\"\n\n    *One more check:* Did they do any other method?\n    - \"we plotted the percent of adolescents...\" (Descriptive, but excluded because of regressions).\n    - \"we used logistic regression to predict the probability of having a prescription filled in the period from June 1st to 15th for early and late-close states.\" (Observational regression).\n\n    *Is it a panel?* They have \"person-weeks\". They observe the same patients over 52 weeks. Yes, it's panel data.\n\n    *Is it DiD?* The core of the paper is the \"school year vs summer\" (time) and \"high SES vs low SES\" (group) interaction. This is a classic DiD setup.\n\n    *JSON construction:*\n    `methods`: [\n      {\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we estimated a baseline logistic regression for school-aged children and adolescents.\"},\n      {\"label\": \"panel_fixed_effects\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we included physician fixed-effects in our baseline models.\"},\n      {\"label\": \"difference_in_differences\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Socioeconomically advantaged children are more likely than their less advantaged peers to selectively use stimulants only during the academic year.\"}\n    ]\n    `only_theory`: 0\n    `note`: \"\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 25965,
+   "completion_tokens": 2124,
+   "total_tokens": 28089,
+   "cost": 0.00466371,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00466371,
+    "upstream_inference_prompt_cost": 0.00381411,
+    "upstream_inference_completions_cost": 0.0008496
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1930,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

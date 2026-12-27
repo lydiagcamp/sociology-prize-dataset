@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_511799",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "d3d10961d7cd00a483940d39881bbd465d67a6ce9b46c98a9bee9db4b3a383df",
+ "sent_at_utc": "2026-12-27T23:06:15+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798412718-yjceyTlNRXVtVmPlrpgo",
+  "object": "chat.completion",
+  "created": 1798412718,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The authors employed a laboratory experiment to evaluate the hypothesis that status-based discrimination plays an important role and an audit study of actual employers to assess its real-world implications.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Getting a Job: Is There a Motherhood Penalty?\").\n\n    *   *Abstract:* Mentions a \"laboratory experiment\" and an \"audit study of actual employers.\"\n    *   *Introduction:* Confirms the use of a \"laboratory experiment\" and an \"audit study.\"\n    *   *Laboratory Experiment Section:*\n        *   Participants: Paid undergraduate volunteers.\n        *   Design: Random assignment to conditions (gender of applicant pair, race of applicant pair). Within-subjects factor (parental status).\n        *   Measures: Competence, commitment, ability standards (test score, days late), evaluation measures (salary, promotion, management training, hire).\n        *   Analysis: Paired t-tests, Z-tests, linear regression, logistic regression, ordered logistic regression.\n    *   *Audit Study Section:*\n        *   Design: Fictitious resumes/cover letters sent to actual employers.\n        *   Manipulation: Parental status, gender.\n        *   Measure: Callbacks.\n        *   Analysis: Proportions, logistic regression.\n\n    *   *Laboratory Experiment:* This is clearly an `experiment`. The authors randomly assign conditions and manipulate variables.\n    *   *Audit Study:* An audit study is a specific type of field experiment where researchers manipulate characteristics of applications to test for discrimination. This also falls under `experiment`.\n    *   *Regression Analysis:* The authors use linear regression, logistic regression, and ordered logistic regression to analyze the data from both the lab experiment and the audit study. Since these are regressions on experimental data, they are part of the `experiment` method. However, the rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Wait, let's look at the labels again.\n        *   `observational_regression`: \"any regression on non-experimental data\". The data here *is* experimental.\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n    *   The audit study is explicitly called an \"audit study\" and the lab study is a \"laboratory experiment\". Both are `experiment`.\n    *   Are there any other methods?\n        *   `descriptive_quantitative`: They report means, proportions, and t-tests. But the rule says: \"never list it together with another quantitative method\". Since they use regressions (part of the experimental analysis), `descriptive_quantitative` should not be listed.\n        *   `qualitative_interviews`, `ethnography`, `document_or_content_analysis`: None of these were used to produce the *results* of this paper. They cite other qualitative work (e.g., Blair-Loy 2003), but they didn't do it themselves.\n        *   `only_theory`: No, they report results from data.\n\n    *   Main method: `experiment`.\n    *   The paper uses two types of experiments: a laboratory experiment and an audit study. Both fit the `experiment` label.\n    *   The analysis involves regressions, but since the data is experimental, it's part of the `experiment` method.\n\n    *   Method 1: `experiment`. Quote: \"The authors employed a laboratory experiment to evaluate the hypothesis that status-based discrimination plays an important role and an audit study of actual employers to assess its real-world implications.\"\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"The authors employed a laboratory experiment to evaluate the hypothesis that status-based discrimination plays an important role and an audit study of actual employers to assess its real-world implications.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\" (The audit study is a field experiment, so both fit under the 'experiment' label).\n\n    *   Did I miss any other methods?\n        *   They mention \"pretested the two versions of the materials\" - this is part of the experimental setup.\n        *   They use \"linear regression models\", \"logistic regression models\", and \"ordered logistic regression\". These are the statistical tools used to analyze the experimental data.\n        *   The rules for `observational_regression` specify \"non-experimental data\". Since this is experimental data, it doesn't fit.\n        *   The rules for `descriptive_quantitative` say \"never list it together with another quantitative method\".\n\n    *   Wait, should I list `experiment` twice? The rules say \"If the paper uses two or more methods, list them all\". But the label is the same. Usually, if it's the same label, one entry suffices, or I can list it once and mention both in the quote. Let's check if \"audit study\" is considered a separate method. The label `experiment` explicitly includes \"audit experiment\".\n\n    *   Let's double-check the `observational_regression` definition: \"any regression on non-experimental data\". The data here is experimental. So it's not `observational_regression`.\n\n    *   Final check on `only_theory`: 0.\n\n    *   One more look at the text: \"We then develop our theoretical argument... Finally, we describe the laboratory experiment and the audit study\".\n    *   The results are based on these two.\n\n    *   JSON structure:\n        `methods`: `[{\"label\": \"experiment\", ...}]`\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   Wait, is there any `document_or_content_analysis`? They read resumes, but they *created* the resumes. They didn't analyze existing documents to produce results.\n    *   Is there any `cluster_or_dimension_analysis`? No.\n    *   Is there any `simulation`? No.\n\n    *   The quote: \"The authors employed a laboratory experiment to evaluate the hypothesis that status-based discrimination plays an important role and an audit study of actual employers to assess its real-world implications.\" (This is perfect as it covers both).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Getting a Job: Is There a Motherhood Penalty?\").\n\n    *   *Abstract:* Mentions a \"laboratory experiment\" and an \"audit study of actual employers.\"\n    *   *Introduction:* Confirms the use of a \"laboratory experiment\" and an \"audit study.\"\n    *   *Laboratory Experiment Section:*\n        *   Participants: Paid undergraduate volunteers.\n        *   Design: Random assignment to conditions (gender of applicant pair, race of applicant pair). Within-subjects factor (parental status).\n        *   Measures: Competence, commitment, ability standards (test score, days late), evaluation measures (salary, promotion, management training, hire).\n        *   Analysis: Paired t-tests, Z-tests, linear regression, logistic regression, ordered logistic regression.\n    *   *Audit Study Section:*\n        *   Design: Fictitious resumes/cover letters sent to actual employers.\n        *   Manipulation: Parental status, gender.\n        *   Measure: Callbacks.\n        *   Analysis: Proportions, logistic regression.\n\n    *   *Laboratory Experiment:* This is clearly an `experiment`. The authors randomly assign conditions and manipulate variables.\n    *   *Audit Study:* An audit study is a specific type of field experiment where researchers manipulate characteristics of applications to test for discrimination. This also falls under `experiment`.\n    *   *Regression Analysis:* The authors use linear regression, logistic regression, and ordered logistic regression to analyze the data from both the lab experiment and the audit study. Since these are regressions on experimental data, they are part of the `experiment` method. However, the rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Wait, let's look at the labels again.\n        *   `observational_regression`: \"any regression on non-experimental data\". The data here *is* experimental.\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n    *   The audit study is explicitly called an \"audit study\" and the lab study is a \"laboratory experiment\". Both are `experiment`.\n    *   Are there any other methods?\n        *   `descriptive_quantitative`: They report means, proportions, and t-tests. But the rule says: \"never list it together with another quantitative method\". Since they use regressions (part of the experimental analysis), `descriptive_quantitative` should not be listed.\n        *   `qualitative_interviews`, `ethnography`, `document_or_content_analysis`: None of these were used to produce the *results* of this paper. They cite other qualitative work (e.g., Blair-Loy 2003), but they didn't do it themselves.\n        *   `only_theory`: No, they report results from data.\n\n    *   Main method: `experiment`.\n    *   The paper uses two types of experiments: a laboratory experiment and an audit study. Both fit the `experiment` label.\n    *   The analysis involves regressions, but since the data is experimental, it's part of the `experiment` method.\n\n    *   Method 1: `experiment`. Quote: \"The authors employed a laboratory experiment to evaluate the hypothesis that status-based discrimination plays an important role and an audit study of actual employers to assess its real-world implications.\"\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"The authors employed a laboratory experiment to evaluate the hypothesis that status-based discrimination plays an important role and an audit study of actual employers to assess its real-world implications.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\" (The audit study is a field experiment, so both fit under the 'experiment' label).\n\n    *   Did I miss any other methods?\n        *   They mention \"pretested the two versions of the materials\" - this is part of the experimental setup.\n        *   They use \"linear regression models\", \"logistic regression models\", and \"ordered logistic regression\". These are the statistical tools used to analyze the experimental data.\n        *   The rules for `observational_regression` specify \"non-experimental data\". Since this is experimental data, it doesn't fit.\n        *   The rules for `descriptive_quantitative` say \"never list it together with another quantitative method\".\n\n    *   Wait, should I list `experiment` twice? The rules say \"If the paper uses two or more methods, list them all\". But the label is the same. Usually, if it's the same label, one entry suffices, or I can list it once and mention both in the quote. Let's check if \"audit study\" is considered a separate method. The label `experiment` explicitly includes \"audit experiment\".\n\n    *   Let's double-check the `observational_regression` definition: \"any regression on non-experimental data\". The data here is experimental. So it's not `observational_regression`.\n\n    *   Final check on `only_theory`: 0.\n\n    *   One more look at the text: \"We then develop our theoretical argument... Finally, we describe the laboratory experiment and the audit study\".\n    *   The results are based on these two.\n\n    *   JSON structure:\n        `methods`: `[{\"label\": \"experiment\", ...}]`\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   Wait, is there any `document_or_content_analysis`? They read resumes, but they *created* the resumes. They didn't analyze existing documents to produce results.\n    *   Is there any `cluster_or_dimension_analysis`? No.\n    *   Is there any `simulation`? No.\n\n    *   The quote: \"The authors employed a laboratory experiment to evaluate the hypothesis that status-based discrimination plays an important role and an audit study of actual employers to assess its real-world implications.\" (This is perfect as it covers both).",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 25137,
+   "completion_tokens": 1444,
+   "total_tokens": 26581,
+   "cost": 0.00426751,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00426751,
+    "upstream_inference_prompt_cost": 0.00368991,
+    "upstream_inference_completions_cost": 0.0005776
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1343,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

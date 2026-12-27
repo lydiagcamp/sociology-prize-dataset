@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122417752355",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "1bf14b3b40278a2d0151923d538260aa76ef06ccdf314eaf186316b5e33c9e3c",
+ "sent_at_utc": "2026-12-27T23:16:44+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413293-IkheTwwW72IRKYZkbPyp",
+  "object": "chat.completion",
+  "created": 1798413293,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Using an original survey experiment and a large-scale audit study, I test the relative strength of these three résumé signals.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"From Opt Out to Blocked Out: The Challenges for Labor Market Re-entry after Family-Related Employment Lapses\" by Katherine Weisshaar).\n\n    *   *Study 1:* \"I use an original national survey experiment of 1,000 U.S. respondents to test social-psychological perceptions...\"\n        *   Method: Survey experiment.\n        *   Analysis: \"OLS linear regressions... with fixed effects for respondent.\"\n    *   *Study 2:* \"I conducted a large-scale audit study in which 3,407 job applications were submitted... recording callbacks for each application.\"\n        *   Method: Audit study (which is a type of field experiment).\n        *   Analysis: \"simple t-tests of mean differences\" and \"logistic regressions predicting a callback.\"\n    *   *Study 3:* \"I exploit variation across the audit study cities to examine how these signals vary in strength as local labor market contexts vary.\"\n        *   Method: This uses the data from the audit study (Study 2) and combines it with external data (American Community Survey - ACS).\n        *   Analysis: \"logistic regressions to predict a callback, interacting experimental condition with the local job-seeker rate\" and \"linear probability model.\"\n\n    *   *Experiment:* The author explicitly mentions a \"survey experiment\" (Study 1) and an \"audit study\" (Study 2/3). Audit studies are field experiments.\n    *   *Observational Regression:* Study 3 uses regression on data that includes an experimental component (the audit) but also observational data (ACS job-seeker rates). However, the core of the data generation is the experiment. Wait, let's look at the labels.\n    *   *Labels check:*\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This fits perfectly for Study 1 and Study 2.\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\". Study 3 uses the experimental data from the audit study and interacts it with observational data. Is this \"observational regression\"? Usually, if the primary data is from an experiment, it's an experiment. But Study 3 is analyzing the *variation* across cities (which was not randomly assigned). However, the *treatment* (the résumé signal) was randomly assigned.\n        *   Let's re-read the rules: \"Report every method the authors use to produce the key paper's results... If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        *   Study 1: Survey experiment $\\rightarrow$ `experiment`.\n        *   Study 2: Audit study $\\rightarrow$ `experiment`.\n        *   Study 3: Regression using experimental data and observational city-level data. The city-level data (job-seeker rate) is observational. The interaction is a regression. Does this count as `observational_regression`?\n        *   Actually, the prompt says `observational_regression` is \"any regression on non-experimental data\". The *callback* data is experimental. The *city* data is observational. The overall design is still an experiment (random assignment of résumés).\n        *   Wait, look at the `experiment` definition: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This covers both Study 1 and Study 2.\n        *   Is there any other method?\n        *   Study 1 uses \"OLS linear regressions... with fixed effects for respondent.\" This is a regression, but it's on experimental data.\n        *   Study 2 uses \"logistic regressions.\" Again, experimental data.\n        *   Study 3 uses \"logistic regressions\" and \"linear probability model.\"\n        *   None of these are `panel_fixed_effects` in the sense of observing units repeatedly over time (Study 1 has respondent fixed effects, but it's a within-subject experimental design, not a panel study of people over time).\n        *   Is there `descriptive_quantitative`? The author reports means and percentages (callback rates), but they also report regressions. The rule says: \"never list it together with another quantitative method\". Since `experiment` is listed, `descriptive_quantitative` is excluded.\n\n    *   Main method: `experiment`.\n    *   Are there others?\n    *   The author uses ACS data to create city-level measures. This is data collection, but the *analysis* is the regression.\n    *   Is the analysis in Study 3 `observational_regression`? The city-level variation is not experimental. The author is regressing the experimental outcome (callback) on an observational variable (job-seeker rate). In sociology, this is often still categorized under the experimental design if the primary variation is the treatment. However, the prompt asks to list all methods.\n    *   Let's look at the `observational_regression` definition again: \"any regression on non-experimental data\". The *dependent variable* (callback) is from an experiment. The *independent variable* (job-seeker rate) is observational.\n    *   Usually, if the core of the paper is an audit study and a survey experiment, the method is `experiment`.\n    *   Let's check for other methods:\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n        *   `simulation`? No.\n        *   `cluster_or_dimension_analysis`? No.\n\n    *   Study 1: \"I use an original national survey experiment of 1,000 U.S. respondents...\"\n    *   Study 2: \"I conducted a large-scale audit study in which 3,407 job applications were submitted...\"\n    *   Study 3: \"I exploit variation across the audit study cities to examine how these signals vary in strength as local labor market contexts vary.\" (This is an analysis of the audit study data).\n\n    *   The paper is clearly not `only_theory`. `only_theory` = 0.\n    *   The primary method is `experiment`.\n    *   Does the use of ACS data and regression in Study 3 constitute `observational_regression`?\n        *   The ACS data is used to create a variable. The regression is on the experimental outcomes.\n        *   If I have an experiment and I check if the effect varies by a pre-existing characteristic (like city), it's still an experimental analysis (moderation analysis).\n        *   Therefore, `experiment` is the only label that fits.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Using an original survey experiment and a large-scale audit study, I test the relative strength of these three résumé signals.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\".\n\n    *   Wait, let me double-check the \"fixed effects\" in Study 1. \"OLS linear regressions... with fixed effects for respondent.\"\n    *   `panel_fixed_effects` definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members...\".\n    *   In Study 1, respondents rated two different résumés. This is a within-subject design. Is this \"observed repeatedly over time\"? No. It's a survey experiment where one person provides multiple ratings. This is standard for survey experiments and doesn't typically count as \"panel data\" in the sociological sense (which implies longitudinal tracking).\n\n    *   What about the \"linear probability model\" or \"logistic regressions\"? These are just types of regression used to analyze the experiment.\n\n    *   Is there any `document_or_content_analysis`? The author mentions a Google search of \"should I put stay-at-home parent on my résumé?\" in Note 9. \"Out of the first 50 Google search results, only five articles recommended not mentioning...\".\n    *   Does this count as a method? \"A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\"\n    *   The author analyzed 50 blog posts/articles to justify the realism of the experimental manipulation. This is a form of content analysis.\n    *   However, the rule says: \"A newspaper, document or study quoted only as background or as an example is not a method.\"\n    *   Is this background or a result? The author uses it in a footnote to justify the design. It's not a \"result\" of the paper. The results are the callback rates and the survey ratings.\n    *   Therefore, I will exclude it.\n\n    *   Final check on `experiment`:\n        *   Study 1: Survey experiment.\n        *   Study 2: Audit study (field experiment).\n        *   Study 3: Analysis of the audit study.\n        *   All fit `experiment`.\n\n    *   One more look at `observational_regression`. Study 3 uses ACS data. \"I used American Community Survey (ACS) 2006 to 2015 data... to create city-level measures of job-seekers... I then used logistic regressions to predict a callback, interacting experimental condition with the local job-seeker rate\".\n    *   This is a regression on a mix of experimental and observational data. Since the primary identification of the effect comes from the random assignment of the résumé, it's an experimental result.\n\n    *   Wait, let's look at the `observational_regression` definition again: \"any regression on non-experimental data\". The *data* used in Study 3 includes non-experimental data (ACS). But the *outcome* is experimental.\n    *   Usually, in these classification tasks, if the core is an experiment, we label it `experiment`.\n\n    *   Let's check if there's any other method.\n    *   \"I created a Python script that enabled web scraping...\" - this is a data collection tool, not a research method like `computational_text_analysis`.\n\n    *   Conclusion: Only `experiment`.\n\n    *   Wait, I should check if the \"linear probability model\" or \"logistic regression\" in Study 3 counts as `observational_regression` because it uses the ACS data.\n    *   Actually, the prompt says \"If the paper uses two or more methods, list them all, even when they are related\".\n    *   Is the analysis of the interaction between a random treatment and an observational covariate an \"observational regression\"?\n    *   No, that's a standard part of experimental analysis (testing for heterogeneity of treatment effects).\n    *   I'll stick with `experiment`.\n\n    *   Wait, let me re-read the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below\".\n    *   The data in Study 3 is a combination. The *callback* is experimental. The *job-seeker rate* is observational.\n    *   If the author had just regressed callback rates on job-seeker rates *without* the experiment, it would be observational. But the experiment is the core.\n\n    *   Let's double check the `experiment` label: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n    *   This is exactly what happened.\n\n    *   One last check: \"I find that within competitive markets, penalties emerged for continuously employed mothers and became even greater for opt out fathers.\" This is a result from the interaction in Study 3.\n\n    *   Final decision: `experiment`.\n\n    *   Wait, I just noticed the prompt says \"Report every method the authors use to produce the key paper's results... A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\"\n    *   The ACS data was analyzed to create the job-seeker rate.\n    *   Is \"creating a variable from a dataset\" a method?\n    *   Usually, the \"method\" is the analysis. The analysis is the regression.\n    *   If the regression is on experimental data, it's `experiment`.\n\n    *   Let's look at the `descriptive_quantitative` label: \"counts, percentages, trends, cross-tabulations, t-tests... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method\".\n    *   The author reports regressions, so `descriptive_quantitative` is out.\n\n    *   Final check on `only_theory`: 0.\n\n    *   Quote for `experiment`: \"Using an original survey experiment and a large-scale audit study, I test the relative strength of these three résumé signals.\" (This is from the abstract and covers both studies).\n\n    *   Wait, I should check if the \"linear probability model\" is a separate method. No, it's just a way to estimate the regression.\n\n    *   Is there any `cluster_or_dimension_analysis`? No.\n    *   Is there any `computational_text_analysis`? No.\n\n    *   One more look at the \"fixed effects\" in Study 1. \"OLS linear regressions... with fixed effects for respondent.\"\n    *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   In Study 1, the respondent is observed twice (rating two résumés). Is this \"repeatedly over time\"? No. It's a within-subject design in a single survey session. This is not a panel.\n\n    *   Final result: `experiment`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"From Opt Out to Blocked Out: The Challenges for Labor Market Re-entry after Family-Related Employment Lapses\" by Katherine Weisshaar).\n\n    *   *Study 1:* \"I use an original national survey experiment of 1,000 U.S. respondents to test social-psychological perceptions...\"\n        *   Method: Survey experiment.\n        *   Analysis: \"OLS linear regressions... with fixed effects for respondent.\"\n    *   *Study 2:* \"I conducted a large-scale audit study in which 3,407 job applications were submitted... recording callbacks for each application.\"\n        *   Method: Audit study (which is a type of field experiment).\n        *   Analysis: \"simple t-tests of mean differences\" and \"logistic regressions predicting a callback.\"\n    *   *Study 3:* \"I exploit variation across the audit study cities to examine how these signals vary in strength as local labor market contexts vary.\"\n        *   Method: This uses the data from the audit study (Study 2) and combines it with external data (American Community Survey - ACS).\n        *   Analysis: \"logistic regressions to predict a callback, interacting experimental condition with the local job-seeker rate\" and \"linear probability model.\"\n\n    *   *Experiment:* The author explicitly mentions a \"survey experiment\" (Study 1) and an \"audit study\" (Study 2/3). Audit studies are field experiments.\n    *   *Observational Regression:* Study 3 uses regression on data that includes an experimental component (the audit) but also observational data (ACS job-seeker rates). However, the core of the data generation is the experiment. Wait, let's look at the labels.\n    *   *Labels check:*\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This fits perfectly for Study 1 and Study 2.\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\". Study 3 uses the experimental data from the audit study and interacts it with observational data. Is this \"observational regression\"? Usually, if the primary data is from an experiment, it's an experiment. But Study 3 is analyzing the *variation* across cities (which was not randomly assigned). However, the *treatment* (the résumé signal) was randomly assigned.\n        *   Let's re-read the rules: \"Report every method the authors use to produce the key paper's results... If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        *   Study 1: Survey experiment $\\rightarrow$ `experiment`.\n        *   Study 2: Audit study $\\rightarrow$ `experiment`.\n        *   Study 3: Regression using experimental data and observational city-level data. The city-level data (job-seeker rate) is observational. The interaction is a regression. Does this count as `observational_regression`?\n        *   Actually, the prompt says `observational_regression` is \"any regression on non-experimental data\". The *callback* data is experimental. The *city* data is observational. The overall design is still an experiment (random assignment of résumés).\n        *   Wait, look at the `experiment` definition: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This covers both Study 1 and Study 2.\n        *   Is there any other method?\n        *   Study 1 uses \"OLS linear regressions... with fixed effects for respondent.\" This is a regression, but it's on experimental data.\n        *   Study 2 uses \"logistic regressions.\" Again, experimental data.\n        *   Study 3 uses \"logistic regressions\" and \"linear probability model.\"\n        *   None of these are `panel_fixed_effects` in the sense of observing units repeatedly over time (Study 1 has respondent fixed effects, but it's a within-subject experimental design, not a panel study of people over time).\n        *   Is there `descriptive_quantitative`? The author reports means and percentages (callback rates), but they also report regressions. The rule says: \"never list it together with another quantitative method\". Since `experiment` is listed, `descriptive_quantitative` is excluded.\n\n    *   Main method: `experiment`.\n    *   Are there others?\n    *   The author uses ACS data to create city-level measures. This is data collection, but the *analysis* is the regression.\n    *   Is the analysis in Study 3 `observational_regression`? The city-level variation is not experimental. The author is regressing the experimental outcome (callback) on an observational variable (job-seeker rate). In sociology, this is often still categorized under the experimental design if the primary variation is the treatment. However, the prompt asks to list all methods.\n    *   Let's look at the `observational_regression` definition again: \"any regression on non-experimental data\". The *dependent variable* (callback) is from an experiment. The *independent variable* (job-seeker rate) is observational.\n    *   Usually, if the core of the paper is an audit study and a survey experiment, the method is `experiment`.\n    *   Let's check for other methods:\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n        *   `simulation`? No.\n        *   `cluster_or_dimension_analysis`? No.\n\n    *   Study 1: \"I use an original national survey experiment of 1,000 U.S. respondents...\"\n    *   Study 2: \"I conducted a large-scale audit study in which 3,407 job applications were submitted...\"\n    *   Study 3: \"I exploit variation across the audit study cities to examine how these signals vary in strength as local labor market contexts vary.\" (This is an analysis of the audit study data).\n\n    *   The paper is clearly not `only_theory`. `only_theory` = 0.\n    *   The primary method is `experiment`.\n    *   Does the use of ACS data and regression in Study 3 constitute `observational_regression`?\n        *   The ACS data is used to create a variable. The regression is on the experimental outcomes.\n        *   If I have an experiment and I check if the effect varies by a pre-existing characteristic (like city), it's still an experimental analysis (moderation analysis).\n        *   Therefore, `experiment` is the only label that fits.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Using an original survey experiment and a large-scale audit study, I test the relative strength of these three résumé signals.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\".\n\n    *   Wait, let me double-check the \"fixed effects\" in Study 1. \"OLS linear regressions... with fixed effects for respondent.\"\n    *   `panel_fixed_effects` definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members...\".\n    *   In Study 1, respondents rated two different résumés. This is a within-subject design. Is this \"observed repeatedly over time\"? No. It's a survey experiment where one person provides multiple ratings. This is standard for survey experiments and doesn't typically count as \"panel data\" in the sociological sense (which implies longitudinal tracking).\n\n    *   What about the \"linear probability model\" or \"logistic regressions\"? These are just types of regression used to analyze the experiment.\n\n    *   Is there any `document_or_content_analysis`? The author mentions a Google search of \"should I put stay-at-home parent on my résumé?\" in Note 9. \"Out of the first 50 Google search results, only five articles recommended not mentioning...\".\n    *   Does this count as a method? \"A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\"\n    *   The author analyzed 50 blog posts/articles to justify the realism of the experimental manipulation. This is a form of content analysis.\n    *   However, the rule says: \"A newspaper, document or study quoted only as background or as an example is not a method.\"\n    *   Is this background or a result? The author uses it in a footnote to justify the design. It's not a \"result\" of the paper. The results are the callback rates and the survey ratings.\n    *   Therefore, I will exclude it.\n\n    *   Final check on `experiment`:\n        *   Study 1: Survey experiment.\n        *   Study 2: Audit study (field experiment).\n        *   Study 3: Analysis of the audit study.\n        *   All fit `experiment`.\n\n    *   One more look at `observational_regression`. Study 3 uses ACS data. \"I used American Community Survey (ACS) 2006 to 2015 data... to create city-level measures of job-seekers... I then used logistic regressions to predict a callback, interacting experimental condition with the local job-seeker rate\".\n    *   This is a regression on a mix of experimental and observational data. Since the primary identification of the effect comes from the random assignment of the résumé, it's an experimental result.\n\n    *   Wait, let's look at the `observational_regression` definition again: \"any regression on non-experimental data\". The *data* used in Study 3 includes non-experimental data (ACS). But the *outcome* is experimental.\n    *   Usually, in these classification tasks, if the core is an experiment, we label it `experiment`.\n\n    *   Let's check if there's any other method.\n    *   \"I created a Python script that enabled web scraping...\" - this is a data collection tool, not a research method like `computational_text_analysis`.\n\n    *   Conclusion: Only `experiment`.\n\n    *   Wait, I should check if the \"linear probability model\" or \"logistic regression\" in Study 3 counts as `observational_regression` because it uses the ACS data.\n    *   Actually, the prompt says \"If the paper uses two or more methods, list them all, even when they are related\".\n    *   Is the analysis of the interaction between a random treatment and an observational covariate an \"observational regression\"?\n    *   No, that's a standard part of experimental analysis (testing for heterogeneity of treatment effects).\n    *   I'll stick with `experiment`.\n\n    *   Wait, let me re-read the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below\".\n    *   The data in Study 3 is a combination. The *callback* is experimental. The *job-seeker rate* is observational.\n    *   If the author had just regressed callback rates on job-seeker rates *without* the experiment, it would be observational. But the experiment is the core.\n\n    *   Let's double check the `experiment` label: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n    *   This is exactly what happened.\n\n    *   One last check: \"I find that within competitive markets, penalties emerged for continuously employed mothers and became even greater for opt out fathers.\" This is a result from the interaction in Study 3.\n\n    *   Final decision: `experiment`.\n\n    *   Wait, I just noticed the prompt says \"Report every method the authors use to produce the key paper's results... A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\"\n    *   The ACS data was analyzed to create the job-seeker rate.\n    *   Is \"creating a variable from a dataset\" a method?\n    *   Usually, the \"method\" is the analysis. The analysis is the regression.\n    *   If the regression is on experimental data, it's `experiment`.\n\n    *   Let's look at the `descriptive_quantitative` label: \"counts, percentages, trends, cross-tabulations, t-tests... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method\".\n    *   The author reports regressions, so `descriptive_quantitative` is out.\n\n    *   Final check on `only_theory`: 0.\n\n    *   Quote for `experiment`: \"Using an original survey experiment and a large-scale audit study, I test the relative strength of these three résumé signals.\" (This is from the abstract and covers both studies).\n\n    *   Wait, I should check if the \"linear probability model\" is a separate method. No, it's just a way to estimate the regression.\n\n    *   Is there any `cluster_or_dimension_analysis`? No.\n    *   Is there any `computational_text_analysis`? No.\n\n    *   One more look at the \"fixed effects\" in Study 1. \"OLS linear regressions... with fixed effects for respondent.\"\n    *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   In Study 1, the respondent is observed twice (rating two résumés). Is this \"repeatedly over time\"? No. It's a within-subject design in a single survey session. This is not a panel.\n\n    *   Final result: `experiment`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 23708,
+   "completion_tokens": 3138,
+   "total_tokens": 26846,
+   "cost": 0.00473076,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00473076,
+    "upstream_inference_prompt_cost": 0.00347556,
+    "upstream_inference_completions_cost": 0.0012552
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3073,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

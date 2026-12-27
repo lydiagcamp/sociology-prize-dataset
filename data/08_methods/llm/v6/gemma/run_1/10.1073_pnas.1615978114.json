@@ -1,0 +1,156 @@
+{
+ "key": "10.1073_pnas.1615978114",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "1e5812fcbba259bca945760164b563037fed249cf6aca1ed0abb086e5966ecec",
+ "sent_at_utc": "2026-12-27T23:04:46+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798412624-jb6zKuYrdPVqB1TdyCAI",
+  "object": "chat.completion",
+  "created": 1798412624,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We test these theoretical predictions using a Web-based experimental design.\"\n    },\n    {\n      \"label\": \"simulation\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Additional simulation analyses, which are provided in the SI Appendix (Fig. S9), show that in decentralized networks a positive revision coefficient is sufficient to produce increases in group accuracy consistent with our empirical findings.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Network Dynamics of Social Influence in the Wisdom of Crowds\").\n\n    *   *Abstract:* Mentions \"theoretical predictions and large scale experimental results\".\n    *   *Main Text:*\n        *   \"We build on the DeGroot model to generate novel theoretical predictions...\" (Theory/Modeling).\n        *   \"We test these theoretical predictions using a Web-based experimental design.\" (Experiment).\n        *   \"We recruited 1,360 participants... randomized either to one of two experimental social network conditions, or to a control condition.\" (Experiment).\n        *   \"In the network conditions, participants were placed into either a decentralized network... or a centralized network...\" (Experiment).\n        *   \"We measure the cumulative effect of social influence... by comparing the initial estimates... with the final estimates...\" (Analysis of experimental data).\n        *   \"Wilcoxon signed rank test\" (Quantitative analysis - descriptive/non-parametric).\n        *   \"Analysis of Covariance\" (Quantitative analysis - regression).\n        *   \"partial correlation\" (Quantitative analysis - regression/observational).\n        *   \"simulation analyses... provided in the SI Appendix\" (Simulation).\n        *   \"correlation between the improvement in the group mean... and the group’s revision coefficient\" (Quantitative analysis).\n\n    *   *Experiment:* The authors explicitly state they used a \"Web-based experimental design\" where participants were \"randomized\" into conditions (decentralized, centralized, control). This is a clear `experiment`.\n    *   *Observational Regression:* The authors use \"Analysis of Covariance\" (ANCOVA) to test the correlation between individual error and revision magnitude while controlling for other factors. ANCOVA is a form of regression. They also use partial correlations.\n    *   *Simulation:* The text explicitly mentions \"Additional simulation analyses, which are provided in the SI Appendix (Fig. S9)\".\n    *   *Descriptive Quantitative:* They report means, medians, standard deviations, and percentages (e.g., \"43% reduction in the average standard deviation\"). However, the rules state: \"never list it together with another quantitative method\". Since they use regression (ANCOVA) and experiments, `descriptive_quantitative` should not be listed.\n    *   *Network Analysis:* While the study *uses* networks (decentralized vs. centralized), they are manipulating the network structure as part of an experiment. They aren't measuring existing ties or modeling a network to find results about the network itself; they are using the network as a treatment condition. However, they do talk about \"social influence weight\" and \"centrality\". Let's re-read. \"In this social influence network, a tie exists from node i to node j...\". But the results are about the *accuracy of the crowd*, not the properties of the network. The network is the independent variable. Usually, `network_analysis` is for when the network structure *is* the object of study or the primary method of analysis. Here, the primary method is the experiment.\n    *   *Only Theory:* No, they have experimental data.\n\n    *   Main method: `experiment`.\n    *   Other methods: `observational_regression` (for the ANCOVA/partial correlations), `simulation`.\n\n    *   *Experiment:* \"We test these theoretical predictions using a Web-based experimental design.\"\n    *   *Observational Regression:* \"Figure 2 shows that across all network conditions the magnitude of an individual’s revisions from Round One to Round Three was significantly correlated with the magnitude of their initial error (N=4340 estimates by 1040 subjects, ρ=0.41, 95% CI [0.39, 0.43], P<0.001, Analysis of Covariance).\"\n    *   *Simulation:* \"Additional simulation analyses, which are provided in the SI Appendix (Fig. S9), show that in decentralized networks a positive revision coefficient is sufficient to produce increases in group accuracy consistent with our empirical findings.\"\n\n    *   `experiment`: Yes.\n    *   `observational_regression`: Yes (ANCOVA is a regression).\n    *   `simulation`: Yes.\n    *   `only_theory`: 0.\n\n    *   Wait, is ANCOVA \"observational\"? The data comes from an experiment. The rule for `observational_regression` says \"any regression on non-experimental data that is not one of the designs below\".\n    *   If the regression is performed on *experimental* data, does it still count as `observational_regression`?\n    *   Let's look at the labels again.\n        *   `experiment`: \"the researchers randomly assign conditions\".\n        *   `observational_regression`: \"any regression on non-experimental data\".\n    *   Since the ANCOVA is performed on data from the experiment, it is part of the `experiment` method. It is not \"non-experimental data\".\n    *   Therefore, `observational_regression` should be excluded.\n\n    *   What about `simulation`? Yes, it's explicitly mentioned.\n    *   What about `network_analysis`? They define the networks, but they don't \"measure or model ties between actors as a network\" to produce the results; they *assign* the ties. The results are about the accuracy of the estimates.\n\n    *   So, the methods are `experiment` and `simulation`.\n\n    *   `experiment`: \"We test these theoretical predictions using a Web-based experimental design.\"\n    *   `simulation`: \"Additional simulation analyses, which are provided in the SI Appendix (Fig. S9), show that in decentralized networks a positive revision coefficient is sufficient to produce increases in group accuracy consistent with our empirical findings.\"\n\n    *   `only_theory`: 0.\n\n    *   Wait, let me double-check the `observational_regression` definition again. \"any regression on non-experimental data\". The ANCOVA is on experimental data. So it's not `observational_regression`.\n    *   Is there any other regression? They use correlations (Pearson/Spearman $\\rho$). Correlations are often treated as simple regressions, but again, the data is experimental.\n    *   Is there any other method?\n    *   `cluster_or_dimension_analysis`? No.\n    *   `computational_text_analysis`? No.\n    *   `qualitative_interviews`? No.\n    *   `ethnography`? No.\n    *   `document_or_content_analysis`? No.\n\n    *   Final list: `experiment`, `simulation`.\n\n    *   Wait, one more check on `network_analysis`. \"measures or models ties between actors as a network\". They *model* the social influence using the DeGroot model, which is a network model. \"At the population level, this model states that the group estimate after t revisions can be calculated as a function of a weighted, directed network of social influence (20).\"\n    *   However, the *results* they report are the outcomes of the experiment and the simulations. The network model is the theoretical framework.\n    *   Does the simulation count as `simulation` or `network_analysis`? The label `simulation` is \"a computer model that generates its own data\". The simulation in the appendix fits this.\n\n    *   Let's re-verify the `experiment` quote. \"We test these theoretical predictions using a Web-based experimental design.\" - Perfect.\n    *   Let's re-verify the `simulation` quote. \"Additional simulation analyses, which are provided in the SI Appendix (Fig. S9), show that in decentralized networks a positive revision coefficient is sufficient to produce increases in group accuracy consistent with our empirical findings.\" - Perfect.\n\n    *   Is there any other method?\n    *   They mention \"Wilcoxon signed rank test\" and \"Wilcoxon rank sum test\". These are non-parametric tests. These fall under `descriptive_quantitative` if they are the *only* quantitative results. But they have an experiment.\n    *   The rules say: \"never list [descriptive_quantitative] together with another quantitative method\". `experiment` is a quantitative method (it produces quantitative results). So `descriptive_quantitative` is out.\n\n    *   One last look at `network_analysis`. They use the DeGroot model. Is that \"modeling ties\"? Yes. But is it the *method* used to produce the results, or the *theory*? The paper says \"We build on the DeGroot model to generate novel theoretical predictions\". Then they \"test these theoretical predictions using a Web-based experimental design\". The results are the experimental results. The simulation is a separate set of results.\n    *   I will stick with `experiment` and `simulation`.\n\n    *   Wait, looking at the `observational_regression` definition again: \"any regression on non-experimental data that is not one of the designs below\".\n    *   If the authors use a regression on experimental data, and there is no specific label for \"experimental regression\", it usually just falls under `experiment`.\n\n    *   Final check on `simulation`: \"Additional simulation analyses... show that...\". This is a result produced by the authors.\n\n    *   Methods: `experiment`, `simulation`.\n    *   `only_theory`: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Network Dynamics of Social Influence in the Wisdom of Crowds\").\n\n    *   *Abstract:* Mentions \"theoretical predictions and large scale experimental results\".\n    *   *Main Text:*\n        *   \"We build on the DeGroot model to generate novel theoretical predictions...\" (Theory/Modeling).\n        *   \"We test these theoretical predictions using a Web-based experimental design.\" (Experiment).\n        *   \"We recruited 1,360 participants... randomized either to one of two experimental social network conditions, or to a control condition.\" (Experiment).\n        *   \"In the network conditions, participants were placed into either a decentralized network... or a centralized network...\" (Experiment).\n        *   \"We measure the cumulative effect of social influence... by comparing the initial estimates... with the final estimates...\" (Analysis of experimental data).\n        *   \"Wilcoxon signed rank test\" (Quantitative analysis - descriptive/non-parametric).\n        *   \"Analysis of Covariance\" (Quantitative analysis - regression).\n        *   \"partial correlation\" (Quantitative analysis - regression/observational).\n        *   \"simulation analyses... provided in the SI Appendix\" (Simulation).\n        *   \"correlation between the improvement in the group mean... and the group’s revision coefficient\" (Quantitative analysis).\n\n    *   *Experiment:* The authors explicitly state they used a \"Web-based experimental design\" where participants were \"randomized\" into conditions (decentralized, centralized, control). This is a clear `experiment`.\n    *   *Observational Regression:* The authors use \"Analysis of Covariance\" (ANCOVA) to test the correlation between individual error and revision magnitude while controlling for other factors. ANCOVA is a form of regression. They also use partial correlations.\n    *   *Simulation:* The text explicitly mentions \"Additional simulation analyses, which are provided in the SI Appendix (Fig. S9)\".\n    *   *Descriptive Quantitative:* They report means, medians, standard deviations, and percentages (e.g., \"43% reduction in the average standard deviation\"). However, the rules state: \"never list it together with another quantitative method\". Since they use regression (ANCOVA) and experiments, `descriptive_quantitative` should not be listed.\n    *   *Network Analysis:* While the study *uses* networks (decentralized vs. centralized), they are manipulating the network structure as part of an experiment. They aren't measuring existing ties or modeling a network to find results about the network itself; they are using the network as a treatment condition. However, they do talk about \"social influence weight\" and \"centrality\". Let's re-read. \"In this social influence network, a tie exists from node i to node j...\". But the results are about the *accuracy of the crowd*, not the properties of the network. The network is the independent variable. Usually, `network_analysis` is for when the network structure *is* the object of study or the primary method of analysis. Here, the primary method is the experiment.\n    *   *Only Theory:* No, they have experimental data.\n\n    *   Main method: `experiment`.\n    *   Other methods: `observational_regression` (for the ANCOVA/partial correlations), `simulation`.\n\n    *   *Experiment:* \"We test these theoretical predictions using a Web-based experimental design.\"\n    *   *Observational Regression:* \"Figure 2 shows that across all network conditions the magnitude of an individual’s revisions from Round One to Round Three was significantly correlated with the magnitude of their initial error (N=4340 estimates by 1040 subjects, ρ=0.41, 95% CI [0.39, 0.43], P<0.001, Analysis of Covariance).\"\n    *   *Simulation:* \"Additional simulation analyses, which are provided in the SI Appendix (Fig. S9), show that in decentralized networks a positive revision coefficient is sufficient to produce increases in group accuracy consistent with our empirical findings.\"\n\n    *   `experiment`: Yes.\n    *   `observational_regression`: Yes (ANCOVA is a regression).\n    *   `simulation`: Yes.\n    *   `only_theory`: 0.\n\n    *   Wait, is ANCOVA \"observational\"? The data comes from an experiment. The rule for `observational_regression` says \"any regression on non-experimental data that is not one of the designs below\".\n    *   If the regression is performed on *experimental* data, does it still count as `observational_regression`?\n    *   Let's look at the labels again.\n        *   `experiment`: \"the researchers randomly assign conditions\".\n        *   `observational_regression`: \"any regression on non-experimental data\".\n    *   Since the ANCOVA is performed on data from the experiment, it is part of the `experiment` method. It is not \"non-experimental data\".\n    *   Therefore, `observational_regression` should be excluded.\n\n    *   What about `simulation`? Yes, it's explicitly mentioned.\n    *   What about `network_analysis`? They define the networks, but they don't \"measure or model ties between actors as a network\" to produce the results; they *assign* the ties. The results are about the accuracy of the estimates.\n\n    *   So, the methods are `experiment` and `simulation`.\n\n    *   `experiment`: \"We test these theoretical predictions using a Web-based experimental design.\"\n    *   `simulation`: \"Additional simulation analyses, which are provided in the SI Appendix (Fig. S9), show that in decentralized networks a positive revision coefficient is sufficient to produce increases in group accuracy consistent with our empirical findings.\"\n\n    *   `only_theory`: 0.\n\n    *   Wait, let me double-check the `observational_regression` definition again. \"any regression on non-experimental data\". The ANCOVA is on experimental data. So it's not `observational_regression`.\n    *   Is there any other regression? They use correlations (Pearson/Spearman $\\rho$). Correlations are often treated as simple regressions, but again, the data is experimental.\n    *   Is there any other method?\n    *   `cluster_or_dimension_analysis`? No.\n    *   `computational_text_analysis`? No.\n    *   `qualitative_interviews`? No.\n    *   `ethnography`? No.\n    *   `document_or_content_analysis`? No.\n\n    *   Final list: `experiment`, `simulation`.\n\n    *   Wait, one more check on `network_analysis`. \"measures or models ties between actors as a network\". They *model* the social influence using the DeGroot model, which is a network model. \"At the population level, this model states that the group estimate after t revisions can be calculated as a function of a weighted, directed network of social influence (20).\"\n    *   However, the *results* they report are the outcomes of the experiment and the simulations. The network model is the theoretical framework.\n    *   Does the simulation count as `simulation` or `network_analysis`? The label `simulation` is \"a computer model that generates its own data\". The simulation in the appendix fits this.\n\n    *   Let's re-verify the `experiment` quote. \"We test these theoretical predictions using a Web-based experimental design.\" - Perfect.\n    *   Let's re-verify the `simulation` quote. \"Additional simulation analyses, which are provided in the SI Appendix (Fig. S9), show that in decentralized networks a positive revision coefficient is sufficient to produce increases in group accuracy consistent with our empirical findings.\" - Perfect.\n\n    *   Is there any other method?\n    *   They mention \"Wilcoxon signed rank test\" and \"Wilcoxon rank sum test\". These are non-parametric tests. These fall under `descriptive_quantitative` if they are the *only* quantitative results. But they have an experiment.\n    *   The rules say: \"never list [descriptive_quantitative] together with another quantitative method\". `experiment` is a quantitative method (it produces quantitative results). So `descriptive_quantitative` is out.\n\n    *   One last look at `network_analysis`. They use the DeGroot model. Is that \"modeling ties\"? Yes. But is it the *method* used to produce the results, or the *theory*? The paper says \"We build on the DeGroot model to generate novel theoretical predictions\". Then they \"test these theoretical predictions using a Web-based experimental design\". The results are the experimental results. The simulation is a separate set of results.\n    *   I will stick with `experiment` and `simulation`.\n\n    *   Wait, looking at the `observational_regression` definition again: \"any regression on non-experimental data that is not one of the designs below\".\n    *   If the authors use a regression on experimental data, and there is no specific label for \"experimental regression\", it usually just falls under `experiment`.\n\n    *   Final check on `simulation`: \"Additional simulation analyses... show that...\". This is a result produced by the authors.\n\n    *   Methods: `experiment`, `simulation`.\n    *   `only_theory`: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 12168,
+   "completion_tokens": 2201,
+   "total_tokens": 14369,
+   "cost": 0.00262496,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00262496,
+    "upstream_inference_prompt_cost": 0.00174456,
+    "upstream_inference_completions_cost": 0.0008804
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2045,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

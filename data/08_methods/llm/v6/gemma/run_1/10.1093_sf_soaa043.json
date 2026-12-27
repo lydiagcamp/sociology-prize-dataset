@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_sf_soaa043",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "9c6d4bed61404cb02903e0433d708cfd888e468256097cc23cef1b2289119f54",
+ "sent_at_utc": "2026-12-27T23:11:12+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413042-o3XN5XNpgwJmHIhhagHT",
+  "object": "chat.completion",
+  "created": 1798413042,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"experiment\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"First, I use a ﬁeld experiment that involves submitting nearly 12,000 ﬁctitious resumes to analyze the causal effect of a freelancing work history on the likelihood of getting callbacks.\"\n  },\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Second, I use data from 42 in-depth interviews with hiring ofﬁcers to illustrate two mechanisms that could account for that observed effect.\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Unclear Signals, Uncertain Prospects\").\n\n    *   *Abstract:* Mentions \"two interrelated studies.\"\n        *   Study 1: \"field experiment that involves submitting nearly 12,000 fictitious resumes to analyze the causal effect of a freelancing work history on the likelihood of getting callbacks.\"\n        *   Study 2: \"data from 42 in-depth interviews with hiring officers to illustrate two mechanisms.\"\n    *   *Introduction:* Confirms the two studies.\n        *   Study 1: \"submitted nearly 12,000 fictitious resumes... randomly assigned applicants’ latest employment histories... This experimental manipulation allowed for estimations of the causal effect...\"\n        *   Study 2: \"conducted semi-structured interviews with 42 hiring officers...\"\n    *   *Study 1 (The Field Experiment):*\n        *   Design: Audit study (field experiment).\n        *   Data: 11,871 applications sent.\n        *   Analysis:\n            *   Descriptive results: Callback rates, two-sample tests for equality of proportions.\n            *   Regression results: \"binary logistic regression models,\" \"generalized hierarchical linear models\" (multilevel), \"conditional logit model.\"\n    *   *Study 2 (Interviews):*\n        *   Design: \"42 semi-structured in-depth interviews.\"\n        *   Analysis: \"All data were coded using NVivo.\" (Qualitative analysis).\n\n    *   *Experiment:* The author explicitly calls it a \"field experiment\" and describes random assignment of conditions (employment history). This fits the `experiment` label.\n    *   *Observational Regression:* The author uses logistic regression, generalized linear mixed models (multilevel), and conditional logit. However, these are applied to *experimental* data.\n        *   *Rule Check:* `observational_regression` is for \"non-experimental data.\" Since the regression is on experimental data, it doesn't fit `observational_regression`.\n        *   *Wait*, does `experiment` cover the regression analysis of the experiment? Yes, usually. The prompt says \"If a method fits none of them, use other.\" But `experiment` is the primary method here.\n    *   *Qualitative Interviews:* The author conducted \"semi-structured in-depth interviews.\" This fits `qualitative_interviews`.\n    *   *Descriptive Quantitative:* The author reports callback rates and t-tests. However, the rule says \"never list it together with another quantitative method.\" Since `experiment` is listed, `descriptive_quantitative` should not be.\n\n    *   Main method: The field experiment is presented first and provides the primary causal result.\n    *   Second method: The interviews provide the mechanism.\n\n    *   `experiment`: \"First, I use a ﬁeld experiment that involves submitting nearly 12,000 ﬁctitious resumes to analyze the causal effect of a freelancing work history on the likelihood of getting callbacks.\"\n    *   `qualitative_interviews`: \"Second, I use data from 42 in-depth interviews with hiring ofﬁcers to illustrate two mechanisms that could account for that observed effect.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `experiment`\n        2.  `qualitative_interviews`\n\n    *   Did I miss any?\n        *   `observational_regression`? No, the regression is on experimental data.\n        *   `panel_fixed_effects`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `document_or_content_analysis`? No.\n    *   Is the regression on experimental data considered `observational_regression`? The definition says \"any regression on non-experimental data.\" This is experimental data. So no.\n    *   Is the regression part of the `experiment` label? Yes, in these classification tasks, the analysis of the experiment is usually subsumed under `experiment`.\n\n    *   `methods`:\n        *   `label`: \"experiment\", `quote`: \"First, I use a ﬁeld experiment that involves submitting nearly 12,000 ﬁctitious resumes to analyze the causal effect of a freelancing work history on the likelihood of getting callbacks.\"\n        *   `label`: \"qualitative_interviews\", `quote`: \"Second, I use data from 42 in-depth interviews with hiring ofﬁcers to illustrate two mechanisms that could account for that observed effect.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\".",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Unclear Signals, Uncertain Prospects\").\n\n    *   *Abstract:* Mentions \"two interrelated studies.\"\n        *   Study 1: \"field experiment that involves submitting nearly 12,000 fictitious resumes to analyze the causal effect of a freelancing work history on the likelihood of getting callbacks.\"\n        *   Study 2: \"data from 42 in-depth interviews with hiring officers to illustrate two mechanisms.\"\n    *   *Introduction:* Confirms the two studies.\n        *   Study 1: \"submitted nearly 12,000 fictitious resumes... randomly assigned applicants’ latest employment histories... This experimental manipulation allowed for estimations of the causal effect...\"\n        *   Study 2: \"conducted semi-structured interviews with 42 hiring officers...\"\n    *   *Study 1 (The Field Experiment):*\n        *   Design: Audit study (field experiment).\n        *   Data: 11,871 applications sent.\n        *   Analysis:\n            *   Descriptive results: Callback rates, two-sample tests for equality of proportions.\n            *   Regression results: \"binary logistic regression models,\" \"generalized hierarchical linear models\" (multilevel), \"conditional logit model.\"\n    *   *Study 2 (Interviews):*\n        *   Design: \"42 semi-structured in-depth interviews.\"\n        *   Analysis: \"All data were coded using NVivo.\" (Qualitative analysis).\n\n    *   *Experiment:* The author explicitly calls it a \"field experiment\" and describes random assignment of conditions (employment history). This fits the `experiment` label.\n    *   *Observational Regression:* The author uses logistic regression, generalized linear mixed models (multilevel), and conditional logit. However, these are applied to *experimental* data.\n        *   *Rule Check:* `observational_regression` is for \"non-experimental data.\" Since the regression is on experimental data, it doesn't fit `observational_regression`.\n        *   *Wait*, does `experiment` cover the regression analysis of the experiment? Yes, usually. The prompt says \"If a method fits none of them, use other.\" But `experiment` is the primary method here.\n    *   *Qualitative Interviews:* The author conducted \"semi-structured in-depth interviews.\" This fits `qualitative_interviews`.\n    *   *Descriptive Quantitative:* The author reports callback rates and t-tests. However, the rule says \"never list it together with another quantitative method.\" Since `experiment` is listed, `descriptive_quantitative` should not be.\n\n    *   Main method: The field experiment is presented first and provides the primary causal result.\n    *   Second method: The interviews provide the mechanism.\n\n    *   `experiment`: \"First, I use a ﬁeld experiment that involves submitting nearly 12,000 ﬁctitious resumes to analyze the causal effect of a freelancing work history on the likelihood of getting callbacks.\"\n    *   `qualitative_interviews`: \"Second, I use data from 42 in-depth interviews with hiring ofﬁcers to illustrate two mechanisms that could account for that observed effect.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `experiment`\n        2.  `qualitative_interviews`\n\n    *   Did I miss any?\n        *   `observational_regression`? No, the regression is on experimental data.\n        *   `panel_fixed_effects`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `document_or_content_analysis`? No.\n    *   Is the regression on experimental data considered `observational_regression`? The definition says \"any regression on non-experimental data.\" This is experimental data. So no.\n    *   Is the regression part of the `experiment` label? Yes, in these classification tasks, the analysis of the experiment is usually subsumed under `experiment`.\n\n    *   `methods`:\n        *   `label`: \"experiment\", `quote`: \"First, I use a ﬁeld experiment that involves submitting nearly 12,000 ﬁctitious resumes to analyze the causal effect of a freelancing work history on the likelihood of getting callbacks.\"\n        *   `label`: \"qualitative_interviews\", `quote`: \"Second, I use data from 42 in-depth interviews with hiring ofﬁcers to illustrate two mechanisms that could account for that observed effect.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\".",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17011,
+   "completion_tokens": 1268,
+   "total_tokens": 18279,
+   "cost": 0.00297821,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00297821,
+    "upstream_inference_prompt_cost": 0.00247101,
+    "upstream_inference_completions_cost": 0.0005072
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1098,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

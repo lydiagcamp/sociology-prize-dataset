@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00031224221150433",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "c3236956936a699aebf0c3096059a2d51c329f3d026539db8c4c05c814f1a658",
+ "sent_at_utc": "2026-12-27T23:16:55+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413349-PB1BmWyRznKw2b2tlbTY",
+  "object": "chat.completion",
+  "created": 1798413349,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"In this article, we use a large-scale audit study and a complementary survey experiment to examine discrimination on the basis of student disability status by U.S. public school administrators.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Not in My Schoolyard: Disability Discrimination in Educational Access\").\n\n    *   *Audit Study:* The authors sent emails to over 20,000 public school principals. They varied the child's disability status (IEP or no IEP), the parent's race (Black or White names), and the child's gender. They measured the response rate (positive reply = tour offered).\n    *   *Survey Experiment:* The authors recruited 578 public school principals. They used a 2x2x2 factorial design with vignettes (the same emails from the audit study). They measured perceptions of the child, perceptions of the parent, and the likelihood of a positive response.\n    *   *Analysis of Audit Study:* They used linear probability models (regressions) to analyze the results. They included school characteristics and school-district fixed effects.\n    *   *Analysis of Survey Experiment:* They used linear probability models (regressions) to analyze perceptions and responses. They also used \"average causal mediation analysis\" (Imai et al. framework) to test mechanisms.\n    *   *Pretests:* They conducted pretests with 1,800 participants from Prolific to validate the names used to signal race and class. (This is part of the experimental setup).\n    *   *Other mentions:* They mention using LIWC for automated text analysis in a footnote (Note 15) to check the tone of replies. However, the rule says \"Do not report methods used only for robustness checks\". Note 15 says \"conditional on replying... the number of positive emotion words... did not vary substantially... Thus... discrimination was most clearly visible in whether gatekeepers replied... at all.\" This looks like a robustness check or a secondary analysis to support the main finding that the *absence* of a reply is the key. Let's re-read: \"In other words, when principals did not agree to a tour request, they typically did not take the time to explicitly decline it... discrimination was most clearly visible in whether gatekeepers replied... at all.\" The LIWC analysis was used to show that *if* they replied, the tone was similar. This is a secondary analysis/robustness check.\n\n    *   *Audit Study:* This is a field experiment. Label: `experiment`.\n    *   *Survey Experiment:* This is a survey experiment. Label: `experiment`.\n    *   *Regressions (Linear Probability Models):* The authors used regressions on the experimental data. The rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\" However, `observational_regression` is defined as \"any regression on non-experimental data\". Since these regressions are on *experimental* data, they fall under the `experiment` label.\n    *   *Fixed Effects:* They used school-district fixed effects in Model 2 of Table 2. The label `panel_fixed_effects` is for \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins...\". Here, the fixed effects are for districts, but the units (schools) are not observed repeatedly over time. It's a cross-sectional experiment with group-level fixed effects. This doesn't fit `panel_fixed_effects`.\n    *   *Mediation Analysis:* This is a statistical technique used within the experiment to analyze mechanisms. It's part of the `experiment` analysis.\n    *   *LIWC (Computational Text Analysis):* Mentioned in Note 15. \"the number of positive emotion words... did not vary substantially...\". This was used to confirm that the discrimination happened at the \"reply/no-reply\" stage, not the \"tone of reply\" stage. This is a robustness check/secondary analysis. The rules say: \"Do not report methods used only for robustness checks\".\n\n    *   Main method: `experiment` (Audit study and Survey experiment).\n    *   Are there any other methods?\n        *   `observational_regression`? No, the data is experimental.\n        *   `panel_fixed_effects`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? Only for a robustness check in a footnote.\n        *   `cluster_or_dimension_analysis`? They mentioned factor analysis for the burden measure (\"Factor analysis confirmed that all four items loaded onto a single factor\"). However, the rule says: \"not when it only checks that the items of a scale belong together\". This is exactly what they did.\n        *   `simulation`? No.\n        *   `descriptive_quantitative`? They report percentages, but they also report regressions. The rule says: \"never list it together with another quantitative method\".\n        *   `qualitative_interviews`? They mention \"The school officials we interviewed agreed this would serve as a clear manipulation...\" and \"Our conversations with parent informants also revealed...\". These were used for *designing* the experiment (manipulation check/instrument development), not for producing the results of the paper.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   The paper uses two experiments: a field audit study and a survey experiment.\n    *   Both are labeled as `experiment`.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In this article, we use a large-scale audit study and a complementary survey experiment to examine discrimination on the basis of student disability status by U.S. public school administrators.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\" (or mention that both audit and survey are experiments).\n\n    *   Wait, did they use `observational_regression` for the school characteristics?\n    *   Table 2 and Table 3 use regressions. But the data comes from the experiment (the response to the email). The school characteristics are controls. This is still part of the experimental analysis.\n    *   What about the pretest? \"we recruited 1,800 U.S. participants... each participant was randomly assigned one of the 18 name combinations\". This is also an experiment.\n\n    *   Is there any other method?\n    *   They used \"average causal mediation analysis\". This is a statistical method for experimental data.\n    *   They used \"linear probability models\". These are regressions.\n    *   The rule for `observational_regression` says \"any regression on non-experimental data\". Since the data is experimental, it's not `observational_regression`.\n\n    *   Final check on `computational_text_analysis`: Note 15 mentions LIWC. \"the number of positive emotion words... did not vary substantially...\". This is used to argue that the discrimination is about *whether* they respond, not *how* they respond. This is a robustness check.\n\n    *   Final check on `cluster_or_dimension_analysis`: \"Factor analysis confirmed that all four items loaded onto a single factor.\" -> Rule: \"not when it only checks that the items of a scale belong together\".\n\n    *   Final check on `qualitative_interviews`: \"The school officials we interviewed agreed this would serve as a clear manipulation...\" -> This is for design, not results.\n\n    *   Result: Only `experiment`.\n\n    *   Wait, let me double check the \"linear probability models\" part. If they are just regressions on the experimental outcome, they are part of the `experiment` method.\n\n    *   One more look at the \"audit study\" vs \"survey experiment\". Both are experiments.\n\n    *   Quote: \"In this article, we use a large-scale audit study and a complementary survey experiment to examine discrimination on the basis of student disability status by U.S. public school administrators.\"\n\n    *   Is there any other method?\n    *   They used \"administrative records from Florida\" and \"birth record data from New York state\" to support the name choice. But they didn't *analyze* them to produce the results of the paper; they cited them or used them for the pre-test/design phase. \"three other data sources support the use of this pair of names... birth record data... analysis of administrative records\". This is background/design.\n\n    *   Conclusion: `experiment`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Not in My Schoolyard: Disability Discrimination in Educational Access\").\n\n    *   *Audit Study:* The authors sent emails to over 20,000 public school principals. They varied the child's disability status (IEP or no IEP), the parent's race (Black or White names), and the child's gender. They measured the response rate (positive reply = tour offered).\n    *   *Survey Experiment:* The authors recruited 578 public school principals. They used a 2x2x2 factorial design with vignettes (the same emails from the audit study). They measured perceptions of the child, perceptions of the parent, and the likelihood of a positive response.\n    *   *Analysis of Audit Study:* They used linear probability models (regressions) to analyze the results. They included school characteristics and school-district fixed effects.\n    *   *Analysis of Survey Experiment:* They used linear probability models (regressions) to analyze perceptions and responses. They also used \"average causal mediation analysis\" (Imai et al. framework) to test mechanisms.\n    *   *Pretests:* They conducted pretests with 1,800 participants from Prolific to validate the names used to signal race and class. (This is part of the experimental setup).\n    *   *Other mentions:* They mention using LIWC for automated text analysis in a footnote (Note 15) to check the tone of replies. However, the rule says \"Do not report methods used only for robustness checks\". Note 15 says \"conditional on replying... the number of positive emotion words... did not vary substantially... Thus... discrimination was most clearly visible in whether gatekeepers replied... at all.\" This looks like a robustness check or a secondary analysis to support the main finding that the *absence* of a reply is the key. Let's re-read: \"In other words, when principals did not agree to a tour request, they typically did not take the time to explicitly decline it... discrimination was most clearly visible in whether gatekeepers replied... at all.\" The LIWC analysis was used to show that *if* they replied, the tone was similar. This is a secondary analysis/robustness check.\n\n    *   *Audit Study:* This is a field experiment. Label: `experiment`.\n    *   *Survey Experiment:* This is a survey experiment. Label: `experiment`.\n    *   *Regressions (Linear Probability Models):* The authors used regressions on the experimental data. The rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\" However, `observational_regression` is defined as \"any regression on non-experimental data\". Since these regressions are on *experimental* data, they fall under the `experiment` label.\n    *   *Fixed Effects:* They used school-district fixed effects in Model 2 of Table 2. The label `panel_fixed_effects` is for \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins...\". Here, the fixed effects are for districts, but the units (schools) are not observed repeatedly over time. It's a cross-sectional experiment with group-level fixed effects. This doesn't fit `panel_fixed_effects`.\n    *   *Mediation Analysis:* This is a statistical technique used within the experiment to analyze mechanisms. It's part of the `experiment` analysis.\n    *   *LIWC (Computational Text Analysis):* Mentioned in Note 15. \"the number of positive emotion words... did not vary substantially...\". This was used to confirm that the discrimination happened at the \"reply/no-reply\" stage, not the \"tone of reply\" stage. This is a robustness check/secondary analysis. The rules say: \"Do not report methods used only for robustness checks\".\n\n    *   Main method: `experiment` (Audit study and Survey experiment).\n    *   Are there any other methods?\n        *   `observational_regression`? No, the data is experimental.\n        *   `panel_fixed_effects`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? Only for a robustness check in a footnote.\n        *   `cluster_or_dimension_analysis`? They mentioned factor analysis for the burden measure (\"Factor analysis confirmed that all four items loaded onto a single factor\"). However, the rule says: \"not when it only checks that the items of a scale belong together\". This is exactly what they did.\n        *   `simulation`? No.\n        *   `descriptive_quantitative`? They report percentages, but they also report regressions. The rule says: \"never list it together with another quantitative method\".\n        *   `qualitative_interviews`? They mention \"The school officials we interviewed agreed this would serve as a clear manipulation...\" and \"Our conversations with parent informants also revealed...\". These were used for *designing* the experiment (manipulation check/instrument development), not for producing the results of the paper.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   The paper uses two experiments: a field audit study and a survey experiment.\n    *   Both are labeled as `experiment`.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In this article, we use a large-scale audit study and a complementary survey experiment to examine discrimination on the basis of student disability status by U.S. public school administrators.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\" (or mention that both audit and survey are experiments).\n\n    *   Wait, did they use `observational_regression` for the school characteristics?\n    *   Table 2 and Table 3 use regressions. But the data comes from the experiment (the response to the email). The school characteristics are controls. This is still part of the experimental analysis.\n    *   What about the pretest? \"we recruited 1,800 U.S. participants... each participant was randomly assigned one of the 18 name combinations\". This is also an experiment.\n\n    *   Is there any other method?\n    *   They used \"average causal mediation analysis\". This is a statistical method for experimental data.\n    *   They used \"linear probability models\". These are regressions.\n    *   The rule for `observational_regression` says \"any regression on non-experimental data\". Since the data is experimental, it's not `observational_regression`.\n\n    *   Final check on `computational_text_analysis`: Note 15 mentions LIWC. \"the number of positive emotion words... did not vary substantially...\". This is used to argue that the discrimination is about *whether* they respond, not *how* they respond. This is a robustness check.\n\n    *   Final check on `cluster_or_dimension_analysis`: \"Factor analysis confirmed that all four items loaded onto a single factor.\" -> Rule: \"not when it only checks that the items of a scale belong together\".\n\n    *   Final check on `qualitative_interviews`: \"The school officials we interviewed agreed this would serve as a clear manipulation...\" -> This is for design, not results.\n\n    *   Result: Only `experiment`.\n\n    *   Wait, let me double check the \"linear probability models\" part. If they are just regressions on the experimental outcome, they are part of the `experiment` method.\n\n    *   One more look at the \"audit study\" vs \"survey experiment\". Both are experiments.\n\n    *   Quote: \"In this article, we use a large-scale audit study and a complementary survey experiment to examine discrimination on the basis of student disability status by U.S. public school administrators.\"\n\n    *   Is there any other method?\n    *   They used \"administrative records from Florida\" and \"birth record data from New York state\" to support the name choice. But they didn't *analyze* them to produce the results of the paper; they cited them or used them for the pre-test/design phase. \"three other data sources support the use of this pair of names... birth record data... analysis of administrative records\". This is background/design.\n\n    *   Conclusion: `experiment`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 36452,
+   "completion_tokens": 1973,
+   "total_tokens": 38425,
+   "cost": 0.00617636,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00617636,
+    "upstream_inference_prompt_cost": 0.00538716,
+    "upstream_inference_completions_cost": 0.0007892
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1870,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

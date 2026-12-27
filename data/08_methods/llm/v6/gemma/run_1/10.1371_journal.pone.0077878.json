@@ -1,0 +1,156 @@
+{
+ "key": "10.1371_journal.pone.0077878",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "e97b04dedea39389046c2f54425c9fb3219e64e09061bc8535dff2a4815ec4c4",
+ "sent_at_utc": "2026-12-27T23:20:40+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413590-siuI22ympLk8GOGSzqF3",
+  "object": "chat.completion",
+  "created": 1798413590,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"a laboratory experiment was developed, where the complete prevalence of norm violations, subjective beliefs about them, and their behavioral dynamics is measurable.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"KEY PAPER\").\n\n    *   *Abstract:* Mentions a \"laboratory experiment\" where subjects could lie about payoffs, estimate others' lying, and make subsequent lies contingent on information.\n    *   *Introduction:* Discusses previous field experiments (background) and the need for a lab experiment to measure undetected transgressions.\n    *   *Experimental Design:*\n        *   \"The dice experiment [13] was used... to study the spread of norm violations.\"\n        *   \"The sample consisted of 240 subjects, subdivided into 24 experimental sessions of groups of ten.\"\n        *   \"Subjects were randomly allocated to one of three treatments\" (info treatment, control belief, control base).\n        *   This is clearly an *experiment*.\n    *   *Results:*\n        *   Reports trends in mean payment claims and number of reported fives.\n        *   Mentions \"confidence intervals of 99.9% of differences between dice reports and honesty thresholds.\"\n        *   Mentions \"linear regression models of treatment differences\" (Table 1).\n        *   Table 1 shows \"Linear regression models of treatment differences between info and belief control treatments.\"\n        *   The regression uses \"Robust standard errors... clustered for subjects.\"\n        *   The regression analyzes the interaction between treatment (info vs. control) and subject type (underestimator vs. overestimator).\n    *   *Discussion:* Interprets the results of the experiment and the regression.\n    *   *Materials and Methods:* Confirms the experimental setup, random allocation to treatments, and the use of a computer interface.\n\n    *   *Experiment:* Yes. The authors randomly assigned subjects to three treatments (info, control belief, control base) in a laboratory setting.\n    *   *Observational Regression:* The authors used linear regression to analyze the results of their experiment. According to the rules: \"If a paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\" Wait, is a regression on experimental data \"observational_regression\"?\n        *   The label `observational_regression` is defined as \"any regression on non-experimental data that is not one of the designs below\".\n        *   Since this is experimental data, it is *not* observational regression.\n        *   However, the rules say \"If a method fits none of them, use other and name it.\"\n        *   Wait, let's look at the labels again.\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This fits perfectly.\n        *   Is there a specific label for regression on experimental data? No.\n        *   Does `observational_regression` apply? No, because the data is experimental.\n        *   Does `descriptive_quantitative` apply? The authors report means and percentages, but they *also* report regression results. The rule for `descriptive_quantitative` says \"never list it together with another quantitative method\". Since they used regression, `descriptive_quantitative` is excluded.\n        *   Is the regression a \"method\" separate from the experiment? In many classification schemes, the experiment is the *design* and the regression is the *analysis*. The rules say \"Report every method the authors use to produce the key paper's results\".\n        *   Let's re-read `observational_regression`: \"any regression on non-experimental data\". This explicitly excludes experimental data.\n        *   So, the regression used here is a regression on experimental data. Since there is no specific label for \"experimental regression\", and it's not \"observational\", I should check if it fits elsewhere.\n        *   It's not `panel_fixed_effects` (though they clustered standard errors, they didn't necessarily use fixed effects for units over time in the way described, though they did observe subjects over 4 periods. Let's check Table 1. Table 1 is a linear regression of treatment differences. It doesn't explicitly mention fixed effects, just clustered standard errors).\n        *   It's not `difference_in_differences` (it's a treatment comparison, but not a classic DiD setup with a pre-treatment baseline for both groups in the way usually defined, although they have a trial period. Actually, they compare the *change* or the *trend*).\n        *   Wait, the regression in Table 1 is a \"Linear regression model of treatment differences\".\n        *   If the regression is just the analysis of the experiment, usually \"experiment\" covers it. But the rules say \"If the paper uses two or more methods, list them all, even when they are related\".\n        *   However, `observational_regression` is specifically for *non-experimental* data.\n        *   Is there another label? `other`?\n        *   Let's look at the regression again. It's a linear regression. If it's not observational, and not one of the other specific designs, and the only other quantitative options are `experiment`, `network_analysis`, `computational_text_analysis`, etc., then the regression is part of the `experiment` method.\n        *   Actually, in these types of tasks, \"experiment\" usually encompasses the random assignment and the subsequent statistical analysis of that assignment.\n        *   Let's double-check if it's `panel_fixed_effects`. \"regression with fixed effects for units observed repeatedly over time\". The subjects were observed over 4 periods. But Table 1 says \"Only periods 2, 3 and 4 are used... N = 480 cases for each model\" (240 subjects * 2 periods? No, 240 subjects * 3 periods = 720. Wait, \"N=480\". 240 subjects * 2? No. Let's see: \"Only periods 2, 3 and 4 are used... yielding a total of N = 480 cases\". 480 / 3 = 160. Maybe only some subjects were in the info/belief control treatments? Yes, 80 per treatment. 80 (info) + 80 (control belief) = 160. 160 subjects * 3 periods = 480. So it is panel data. But did they use *fixed effects*? \"Robust standard errors are used, which were clustered for subjects.\" Clustering is not the same as fixed effects.\n        *   Therefore, it's not `panel_fixed_effects`.\n        *   It's not `difference_in_differences` (no mention of the specific DiD estimator).\n        *   It's not `observational_regression` (data is experimental).\n        *   So the primary method is `experiment`.\n\n    *   Main method: `experiment`.\n    *   Quote: \"a laboratory experiment was developed, where the complete prevalence of norm violations, subjective beliefs about them, and their behavioral dynamics is measurable.\" or \"Subjects were randomly allocated to one of three treatments.\"\n\n    *   `only_theory`: 0 (it has data).\n    *   `methods`: `experiment`.\n\n    *   Did I miss anything?\n    *   `document_or_content_analysis`? No.\n    *   `qualitative_interviews`? No.\n    *   `ethnography`? No.\n    *   `simulation`? No.\n    *   `network_analysis`? No.\n    *   `computational_text_analysis`? No.\n    *   `cluster_or_dimension_analysis`? No.\n    *   `descriptive_quantitative`? They have it, but they also have regression, so it's excluded.\n\n    *   Wait, is the regression \"other\"? The prompt says \"If a method fits none of them, use other and name it.\"\n    *   Is \"linear regression on experimental data\" a separate method from \"experiment\"?\n    *   Usually, in these sociology classification tasks, the \"experiment\" label covers the whole process of random assignment and the analysis of the resulting data. `observational_regression` is specifically contrasted with experimental designs.\n    *   Let's look at the provided labels again.\n    *   `observational_regression`: \"any regression on non-experimental data\".\n    *   Since the regression is on experimental data, it cannot be `observational_regression`.\n    *   Since there is no `experimental_regression` label, and the `experiment` label covers the random assignment of conditions, the regression is the tool used to analyze the experiment.\n    *   I will stick with `experiment`.\n\n    *   Label: `experiment`\n    *   Quote: \"a laboratory experiment was developed, where the complete prevalence of norm violations, subjective beliefs about them, and their behavioral dynamics is measurable.\"\n    *   `only_theory`: 0.\n\n    *   Wait, let me check the regression one more time. Table 1: \"Linear regression models of treatment differences...\".\n    *   If I only put `experiment`, am I missing a method?\n    *   The rules say \"Report every method the authors use to produce the key paper's results\".\n    *   Is a linear regression a \"method\"? Yes.\n    *   Is it \"observational_regression\"? No.\n    *   Is it \"other\"?\n    *   Let's think about how these labels are usually applied. If a paper does an experiment and then runs a regression on the results, the \"method\" is the experiment. The regression is the statistical test.\n    *   If the paper did a survey (observational) and then a regression, it would be `observational_regression`.\n    *   If the paper did a field experiment and then a regression, it's an `experiment`.\n    *   I'll stick with `experiment`.\n\n    *   One more check: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   This suggests that if they used a specific *type* of regression (like DiD), I should list it. But a simple linear regression on experimental data is just the standard way to analyze an experiment.\n\n    *   Wait, let's look at the \"underestimators\" and \"overestimators\" part.\n    *   \"underestimators are defined such that they hold beliefs below and overestimators above reported payment claims\".\n    *   This is a way of grouping subjects based on their data. Is this `cluster_or_dimension_analysis`?\n    *   \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis, when the groups or dimensions are reported as a result or used as variables in the analysis\".\n    *   The authors didn't use a clustering algorithm (like K-means) or factor analysis. They used a simple threshold (belief < actual = underestimator). This is just a variable creation/grouping, not a \"cluster analysis\" in the statistical sense.\n\n    *   Final check on `only_theory`: 0.\n    *   Final check on `methods`: `experiment`.\n\n    *   Wait, I should check if there's any other method.\n    *   \"The proportion of liars... l = (p - 1/6) * 6/5\". This is a formula for estimation, part of the quantitative analysis.\n    *   \"confidence intervals... adjusted... using selfdeveloped Stata code\". This is a statistical technique.\n\n    *   Conclusion: The only method from the list that fits is `experiment`.\n\n    *   Wait, let me re-read the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below\".\n    *   This implies that if it *is* experimental data, it's not `observational_regression`.\n    *   Is there any other regression label? `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`.\n    *   None of these fit.\n    *   So the regression is just the analysis of the `experiment`.\n\n    *   One last look: \"In a first step, the main effect of information feedback was estimated... This analysis can be regarded as a replication of [4]\".\n    *   \"In a second step, the trends in dishonesty were calculated separately for those believing in too little and those in too much dishonesty of others.\"\n    *   This is all part of the experimental analysis.\n\n    *   JSON structure:\n        `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"a laboratory experiment was developed, where the complete prevalence of norm violations, subjective beliefs about them, and their behavioral dynamics is measurable.\"}]`\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   Wait, I should check if the \"underestimator/overestimator\" split counts as `cluster_or_dimension_analysis`.\n    *   \"finds groups... when the groups... are reported as a result or used as variables in the analysis\".\n    *   They used these groups as variables in the regression.\n    *   But did they \"find\" them using a method like cluster analysis? No, they defined them by a simple comparison (belief vs. actual). That's not \"cluster analysis\".\n\n    *   Final decision: `experiment`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"KEY PAPER\").\n\n    *   *Abstract:* Mentions a \"laboratory experiment\" where subjects could lie about payoffs, estimate others' lying, and make subsequent lies contingent on information.\n    *   *Introduction:* Discusses previous field experiments (background) and the need for a lab experiment to measure undetected transgressions.\n    *   *Experimental Design:*\n        *   \"The dice experiment [13] was used... to study the spread of norm violations.\"\n        *   \"The sample consisted of 240 subjects, subdivided into 24 experimental sessions of groups of ten.\"\n        *   \"Subjects were randomly allocated to one of three treatments\" (info treatment, control belief, control base).\n        *   This is clearly an *experiment*.\n    *   *Results:*\n        *   Reports trends in mean payment claims and number of reported fives.\n        *   Mentions \"confidence intervals of 99.9% of differences between dice reports and honesty thresholds.\"\n        *   Mentions \"linear regression models of treatment differences\" (Table 1).\n        *   Table 1 shows \"Linear regression models of treatment differences between info and belief control treatments.\"\n        *   The regression uses \"Robust standard errors... clustered for subjects.\"\n        *   The regression analyzes the interaction between treatment (info vs. control) and subject type (underestimator vs. overestimator).\n    *   *Discussion:* Interprets the results of the experiment and the regression.\n    *   *Materials and Methods:* Confirms the experimental setup, random allocation to treatments, and the use of a computer interface.\n\n    *   *Experiment:* Yes. The authors randomly assigned subjects to three treatments (info, control belief, control base) in a laboratory setting.\n    *   *Observational Regression:* The authors used linear regression to analyze the results of their experiment. According to the rules: \"If a paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\" Wait, is a regression on experimental data \"observational_regression\"?\n        *   The label `observational_regression` is defined as \"any regression on non-experimental data that is not one of the designs below\".\n        *   Since this is experimental data, it is *not* observational regression.\n        *   However, the rules say \"If a method fits none of them, use other and name it.\"\n        *   Wait, let's look at the labels again.\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This fits perfectly.\n        *   Is there a specific label for regression on experimental data? No.\n        *   Does `observational_regression` apply? No, because the data is experimental.\n        *   Does `descriptive_quantitative` apply? The authors report means and percentages, but they *also* report regression results. The rule for `descriptive_quantitative` says \"never list it together with another quantitative method\". Since they used regression, `descriptive_quantitative` is excluded.\n        *   Is the regression a \"method\" separate from the experiment? In many classification schemes, the experiment is the *design* and the regression is the *analysis*. The rules say \"Report every method the authors use to produce the key paper's results\".\n        *   Let's re-read `observational_regression`: \"any regression on non-experimental data\". This explicitly excludes experimental data.\n        *   So, the regression used here is a regression on experimental data. Since there is no specific label for \"experimental regression\", and it's not \"observational\", I should check if it fits elsewhere.\n        *   It's not `panel_fixed_effects` (though they clustered standard errors, they didn't necessarily use fixed effects for units over time in the way described, though they did observe subjects over 4 periods. Let's check Table 1. Table 1 is a linear regression of treatment differences. It doesn't explicitly mention fixed effects, just clustered standard errors).\n        *   It's not `difference_in_differences` (it's a treatment comparison, but not a classic DiD setup with a pre-treatment baseline for both groups in the way usually defined, although they have a trial period. Actually, they compare the *change* or the *trend*).\n        *   Wait, the regression in Table 1 is a \"Linear regression model of treatment differences\".\n        *   If the regression is just the analysis of the experiment, usually \"experiment\" covers it. But the rules say \"If the paper uses two or more methods, list them all, even when they are related\".\n        *   However, `observational_regression` is specifically for *non-experimental* data.\n        *   Is there another label? `other`?\n        *   Let's look at the regression again. It's a linear regression. If it's not observational, and not one of the other specific designs, and the only other quantitative options are `experiment`, `network_analysis`, `computational_text_analysis`, etc., then the regression is part of the `experiment` method.\n        *   Actually, in these types of tasks, \"experiment\" usually encompasses the random assignment and the subsequent statistical analysis of that assignment.\n        *   Let's double-check if it's `panel_fixed_effects`. \"regression with fixed effects for units observed repeatedly over time\". The subjects were observed over 4 periods. But Table 1 says \"Only periods 2, 3 and 4 are used... N = 480 cases for each model\" (240 subjects * 2 periods? No, 240 subjects * 3 periods = 720. Wait, \"N=480\". 240 subjects * 2? No. Let's see: \"Only periods 2, 3 and 4 are used... yielding a total of N = 480 cases\". 480 / 3 = 160. Maybe only some subjects were in the info/belief control treatments? Yes, 80 per treatment. 80 (info) + 80 (control belief) = 160. 160 subjects * 3 periods = 480. So it is panel data. But did they use *fixed effects*? \"Robust standard errors are used, which were clustered for subjects.\" Clustering is not the same as fixed effects.\n        *   Therefore, it's not `panel_fixed_effects`.\n        *   It's not `difference_in_differences` (no mention of the specific DiD estimator).\n        *   It's not `observational_regression` (data is experimental).\n        *   So the primary method is `experiment`.\n\n    *   Main method: `experiment`.\n    *   Quote: \"a laboratory experiment was developed, where the complete prevalence of norm violations, subjective beliefs about them, and their behavioral dynamics is measurable.\" or \"Subjects were randomly allocated to one of three treatments.\"\n\n    *   `only_theory`: 0 (it has data).\n    *   `methods`: `experiment`.\n\n    *   Did I miss anything?\n    *   `document_or_content_analysis`? No.\n    *   `qualitative_interviews`? No.\n    *   `ethnography`? No.\n    *   `simulation`? No.\n    *   `network_analysis`? No.\n    *   `computational_text_analysis`? No.\n    *   `cluster_or_dimension_analysis`? No.\n    *   `descriptive_quantitative`? They have it, but they also have regression, so it's excluded.\n\n    *   Wait, is the regression \"other\"? The prompt says \"If a method fits none of them, use other and name it.\"\n    *   Is \"linear regression on experimental data\" a separate method from \"experiment\"?\n    *   Usually, in these sociology classification tasks, the \"experiment\" label covers the whole process of random assignment and the analysis of the resulting data. `observational_regression` is specifically contrasted with experimental designs.\n    *   Let's look at the provided labels again.\n    *   `observational_regression`: \"any regression on non-experimental data\".\n    *   Since the regression is on experimental data, it cannot be `observational_regression`.\n    *   Since there is no `experimental_regression` label, and the `experiment` label covers the random assignment of conditions, the regression is the tool used to analyze the experiment.\n    *   I will stick with `experiment`.\n\n    *   Label: `experiment`\n    *   Quote: \"a laboratory experiment was developed, where the complete prevalence of norm violations, subjective beliefs about them, and their behavioral dynamics is measurable.\"\n    *   `only_theory`: 0.\n\n    *   Wait, let me check the regression one more time. Table 1: \"Linear regression models of treatment differences...\".\n    *   If I only put `experiment`, am I missing a method?\n    *   The rules say \"Report every method the authors use to produce the key paper's results\".\n    *   Is a linear regression a \"method\"? Yes.\n    *   Is it \"observational_regression\"? No.\n    *   Is it \"other\"?\n    *   Let's think about how these labels are usually applied. If a paper does an experiment and then runs a regression on the results, the \"method\" is the experiment. The regression is the statistical test.\n    *   If the paper did a survey (observational) and then a regression, it would be `observational_regression`.\n    *   If the paper did a field experiment and then a regression, it's an `experiment`.\n    *   I'll stick with `experiment`.\n\n    *   One more check: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   This suggests that if they used a specific *type* of regression (like DiD), I should list it. But a simple linear regression on experimental data is just the standard way to analyze an experiment.\n\n    *   Wait, let's look at the \"underestimators\" and \"overestimators\" part.\n    *   \"underestimators are defined such that they hold beliefs below and overestimators above reported payment claims\".\n    *   This is a way of grouping subjects based on their data. Is this `cluster_or_dimension_analysis`?\n    *   \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis, when the groups or dimensions are reported as a result or used as variables in the analysis\".\n    *   The authors didn't use a clustering algorithm (like K-means) or factor analysis. They used a simple threshold (belief < actual = underestimator). This is just a variable creation/grouping, not a \"cluster analysis\" in the statistical sense.\n\n    *   Final check on `only_theory`: 0.\n    *   Final check on `methods`: `experiment`.\n\n    *   Wait, I should check if there's any other method.\n    *   \"The proportion of liars... l = (p - 1/6) * 6/5\". This is a formula for estimation, part of the quantitative analysis.\n    *   \"confidence intervals... adjusted... using selfdeveloped Stata code\". This is a statistical technique.\n\n    *   Conclusion: The only method from the list that fits is `experiment`.\n\n    *   Wait, let me re-read the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below\".\n    *   This implies that if it *is* experimental data, it's not `observational_regression`.\n    *   Is there any other regression label? `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`.\n    *   None of these fit.\n    *   So the regression is just the analysis of the `experiment`.\n\n    *   One last look: \"In a first step, the main effect of information feedback was estimated... This analysis can be regarded as a replication of [4]\".\n    *   \"In a second step, the trends in dishonesty were calculated separately for those believing in too little and those in too much dishonesty of others.\"\n    *   This is all part of the experimental analysis.\n\n    *   JSON structure:\n        `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"a laboratory experiment was developed, where the complete prevalence of norm violations, subjective beliefs about them, and their behavioral dynamics is measurable.\"}]`\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   Wait, I should check if the \"underestimator/overestimator\" split counts as `cluster_or_dimension_analysis`.\n    *   \"finds groups... when the groups... are reported as a result or used as variables in the analysis\".\n    *   They used these groups as variables in the regression.\n    *   But did they \"find\" them using a method like cluster analysis? No, they defined them by a simple comparison (belief vs. actual). That's not \"cluster analysis\".\n\n    *   Final decision: `experiment`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 12020,
+   "completion_tokens": 3028,
+   "total_tokens": 15048,
+   "cost": 0.00293356,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00293356,
+    "upstream_inference_prompt_cost": 0.00172236,
+    "upstream_inference_completions_cost": 0.0012112
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2961,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

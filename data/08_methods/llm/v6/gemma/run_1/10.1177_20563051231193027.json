@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_20563051231193027",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "e7c193c21d9a34f89e1086973092d76e500df97b386d3c9d0d3a17c4fff5d363",
+ "sent_at_utc": "2026-12-27T23:19:47+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413555-HKrh6A0pJ9d6njVcipdF",
+  "object": "chat.completion",
+  "created": 1798413555,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"ethnography\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"This research combined digital and in-person ethnography with interviews.\"\n    },\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I interviewed 60 viral creators, 53 of them work with Magic Media; the other seven worked at competitor companies\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Bringing Bourdieu to a Content Farm: Social Media Production Fields and the Cultural Economy of Attention\" by Ashley Mears).\n\n    *   *Abstract:* Mentions \"ethnography of a 'content farm'\" and \"interviews with 60 creators\".\n    *   *Introduction:* Mentions \"ethnographic case study of viral content creators\" and \"methods of immersive fieldwork and interviews\".\n    *   *Research Setting and Methods - The Case:* Describes the setting (\"Magic Media Productions\").\n    *   *Participant Observation:* \"This research combined digital and in-person ethnography with interviews.\"\n        *   Digital observations: Private Facebook group, training videos, systematic notes.\n        *   Immersive participation: Created and uploaded videos to her own page, studied performance metrics.\n        *   In-person observations: Five field trips, stayed in collab house, filmed videos, attended parties.\n    *   *Interviews:* \"I interviewed 60 viral creators... semi-structured interviews lasted 1–2 hr.\" Mentions recording, transcribing, and using NVivo for thematic analysis.\n    *   *Findings:* Reports results based on these observations and interviews.\n\n    *   *Ethnography:* The author explicitly states she conducted an ethnography, including participant observation (both digital and in-person) and immersive participation.\n    *   *Qualitative Interviews:* The author explicitly states she conducted semi-structured interviews with 60 creators.\n    *   *Quantitative methods?*\n        *   The author mentions \"performance metrics\" for her own videos and mentions CPM rates and earnings of the company/creators. However, these are used as descriptive context or part of the ethnographic experience, not as a formal quantitative analysis (like regression or a structured experiment).\n        *   Does it fit `descriptive_quantitative`? The rules say: \"counts, percentages, trends... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n        *   The author reports some percentages (e.g., \"6% of its pages earned more than $200,000 a month\", \"70% of my sample worked previously in entertainment\"). These are descriptive statistics about the sample and the setting.\n        *   However, the core results are qualitative findings derived from ethnography and interviews. The quantitative bits are descriptive of the sample/setting.\n        *   Wait, the rule for `descriptive_quantitative` says \"counts, percentages... are the only quantitative results\". Here, the results are primarily qualitative. The percentages are descriptive of the *sample* (demographics/earnings), not the *results* of the analysis. Usually, in these classification tasks, if the primary method is qualitative and there are just a few sample stats, we focus on the qualitative methods. But let's check if there are \"quantitative results\". The findings are thematic. The percentages are in the \"The Case\" and \"Interviews\" sections (describing the sample).\n        *   Actually, looking at the \"The Case\" section: \"Creators’ median monthly earnings were $30,000 per page... 6% of its pages earned more than $200,000 a month\". This is descriptive quantitative data.\n        *   But the primary methods are clearly ethnography and interviews.\n\n    *   *Main Method:* Ethnography (immersive fieldwork).\n    *   *Secondary Method:* Qualitative interviews.\n\n    *   `ethnography`: \"This research combined digital and in-person ethnography with interviews.\"\n    *   `qualitative_interviews`: \"I interviewed 60 viral creators, 53 of them work with Magic Media; the other seven worked at competitor companies\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `ethnography`\n        2.  `qualitative_interviews`\n\n    *   Did the author do `document_or_content_analysis`? She looked at training videos and her own performance metrics, but the primary analysis was of the *social field* and *interviews*. The training videos were part of the digital ethnography.\n    *   Did she do `descriptive_quantitative`? She provides some stats on earnings and demographics. However, the \"results\" (the findings on situational authenticity, etc.) are qualitative. The stats describe the sample. Usually, `descriptive_quantitative` is for papers where the *results* are just tables of counts/percentages. Here, the results are thematic. I will stick to the qualitative methods.\n\n    *   `ethnography`: \"This research combined digital and in-person ethnography with interviews.\"\n    *   `qualitative_interviews`: \"I interviewed 60 viral creators, 53 of them work with Magic Media; the other seven worked at competitor companies\"\n\n    *   Main method first? Yes, ethnography is the overarching approach.\n    *   Labels correct? Yes.\n    *   `only_theory` correct? Yes (0).\n    *   JSON format? Yes.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Bringing Bourdieu to a Content Farm: Social Media Production Fields and the Cultural Economy of Attention\" by Ashley Mears).\n\n    *   *Abstract:* Mentions \"ethnography of a 'content farm'\" and \"interviews with 60 creators\".\n    *   *Introduction:* Mentions \"ethnographic case study of viral content creators\" and \"methods of immersive fieldwork and interviews\".\n    *   *Research Setting and Methods - The Case:* Describes the setting (\"Magic Media Productions\").\n    *   *Participant Observation:* \"This research combined digital and in-person ethnography with interviews.\"\n        *   Digital observations: Private Facebook group, training videos, systematic notes.\n        *   Immersive participation: Created and uploaded videos to her own page, studied performance metrics.\n        *   In-person observations: Five field trips, stayed in collab house, filmed videos, attended parties.\n    *   *Interviews:* \"I interviewed 60 viral creators... semi-structured interviews lasted 1–2 hr.\" Mentions recording, transcribing, and using NVivo for thematic analysis.\n    *   *Findings:* Reports results based on these observations and interviews.\n\n    *   *Ethnography:* The author explicitly states she conducted an ethnography, including participant observation (both digital and in-person) and immersive participation.\n    *   *Qualitative Interviews:* The author explicitly states she conducted semi-structured interviews with 60 creators.\n    *   *Quantitative methods?*\n        *   The author mentions \"performance metrics\" for her own videos and mentions CPM rates and earnings of the company/creators. However, these are used as descriptive context or part of the ethnographic experience, not as a formal quantitative analysis (like regression or a structured experiment).\n        *   Does it fit `descriptive_quantitative`? The rules say: \"counts, percentages, trends... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n        *   The author reports some percentages (e.g., \"6% of its pages earned more than $200,000 a month\", \"70% of my sample worked previously in entertainment\"). These are descriptive statistics about the sample and the setting.\n        *   However, the core results are qualitative findings derived from ethnography and interviews. The quantitative bits are descriptive of the sample/setting.\n        *   Wait, the rule for `descriptive_quantitative` says \"counts, percentages... are the only quantitative results\". Here, the results are primarily qualitative. The percentages are descriptive of the *sample* (demographics/earnings), not the *results* of the analysis. Usually, in these classification tasks, if the primary method is qualitative and there are just a few sample stats, we focus on the qualitative methods. But let's check if there are \"quantitative results\". The findings are thematic. The percentages are in the \"The Case\" and \"Interviews\" sections (describing the sample).\n        *   Actually, looking at the \"The Case\" section: \"Creators’ median monthly earnings were $30,000 per page... 6% of its pages earned more than $200,000 a month\". This is descriptive quantitative data.\n        *   But the primary methods are clearly ethnography and interviews.\n\n    *   *Main Method:* Ethnography (immersive fieldwork).\n    *   *Secondary Method:* Qualitative interviews.\n\n    *   `ethnography`: \"This research combined digital and in-person ethnography with interviews.\"\n    *   `qualitative_interviews`: \"I interviewed 60 viral creators, 53 of them work with Magic Media; the other seven worked at competitor companies\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `ethnography`\n        2.  `qualitative_interviews`\n\n    *   Did the author do `document_or_content_analysis`? She looked at training videos and her own performance metrics, but the primary analysis was of the *social field* and *interviews*. The training videos were part of the digital ethnography.\n    *   Did she do `descriptive_quantitative`? She provides some stats on earnings and demographics. However, the \"results\" (the findings on situational authenticity, etc.) are qualitative. The stats describe the sample. Usually, `descriptive_quantitative` is for papers where the *results* are just tables of counts/percentages. Here, the results are thematic. I will stick to the qualitative methods.\n\n    *   `ethnography`: \"This research combined digital and in-person ethnography with interviews.\"\n    *   `qualitative_interviews`: \"I interviewed 60 viral creators, 53 of them work with Magic Media; the other seven worked at competitor companies\"\n\n    *   Main method first? Yes, ethnography is the overarching approach.\n    *   Labels correct? Yes.\n    *   `only_theory` correct? Yes (0).\n    *   JSON format? Yes.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17074,
+   "completion_tokens": 1259,
+   "total_tokens": 18333,
+   "cost": 0.00298406,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00298406,
+    "upstream_inference_prompt_cost": 0.00248046,
+    "upstream_inference_completions_cost": 0.0005036
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1112,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}
