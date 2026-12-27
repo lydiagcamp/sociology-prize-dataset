@@ -1,8 +1,9 @@
 """Step 8d: draw the articles that are coded by hand, before any model is run.
 
 All articles are put in one random order (by the SHA-256 of the seed and the article's Key), then split:
-    held_out      the first 150. The first 60 are coded by hand and used once, to score the final prompt.
-                  Numbers 61-150 are a reserve: coding can continue down the list, in order, before scoring.
+    held_out      the first 150. The first 40 are coded by hand and used once, to score the final prompt.
+                  (The plan was 60; it became 40 before any of them was coded or scored.)
+                  Numbers 41-150 are a reserve: coding can continue down the list, in order, before scoring.
                   These articles are never used to improve the prompt.
     development   the next 150, used to improve the prompt. The first 10 are the pilot; later rounds take
                   the articles on which the model's answers disagree the most.
@@ -12,7 +13,7 @@ Reads   data/articles.csv and data/08_methods/text_check.csv (for the Key)
 Writes  data/08_methods/coding_samples.csv   the 300 articles: Sample, Order, Role, Key, DOI, ...
         data/08_methods/pilot_codes.csv      empty coding sheet for the 10 pilot articles
         data/08_methods/held_out_codes.csv   empty coding sheet for the 150 held-out articles, in order
-        data/08_methods/to_read/<sample>/    a copy of the 10 pilot and the first 60 held-out articles, numbered
+        data/08_methods/to_read/<sample>/    a copy of the 10 pilot and the first 40 held-out articles, numbered
                                              like the sheets (git-ignored)
 A coding sheet that already exists is never overwritten.
 
@@ -28,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/08_methods"
 SEED = "2026-12-27"
-HELD_OUT, TO_CODE, DEVELOPMENT, PILOT = 150, 60, 150, 10
+HELD_OUT, TO_CODE, DEVELOPMENT, PILOT = 150, 40, 150, 10
 CODES = ["Method_1", "Method_2", "Method_3", "Method_4", "Other_Name", "Other_Kind", "Only_Theory", "Notes"]
 
 

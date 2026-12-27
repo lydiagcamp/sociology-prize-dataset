@@ -62,8 +62,11 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
 - [x] 14. Compared models on the 30 hand-coded articles, with v6, three runs each (2026-12-27)
       Agreement on all methods: Gemma 22, 19 and 25 of 30 (majority of the three: 22), Luna 19, 18 and 17 (majority: 18)
       The promptbook was written from Gemma's mistakes on these articles, which favors Gemma
-- [ ] 14b. Choose the model and the number of runs
-- [ ] 15. Freeze the final promptbook and model
-- [ ] 16. Hand-code the 60 held-out articles
-- [ ] 17. Run the final promptbook on the held-out articles once, and report the accuracy
-- [ ] 18. Run all 1,208 articles and merge with the main dataset
+- [x] 14b. Chose Gemma, because it matched my codes more often than Luna and its weights are public (2026-12-27)
+- [x] 15. Froze the final setup, before any held-out article was coded or scored (2026-12-27)
+      Promptbook v6, google/gemma-4-31b-it on Parasail (fp8), temperature 0, seed 1, medium reasoning, one run (run_1)
+      The first 40 held-out articles in the random order will be coded by hand, instead of 60, because of the time it takes
+      Runs 2 and 3 may be added later. If so, that is decided before scoring, and the majority of the three becomes the result
+- [ ] 16. Run all 1,208 articles and merge with the main dataset (provisional until step 18)
+- [ ] 17. Hand-code the 40 held-out articles, without seeing the model's answers for them
+- [ ] 18. Score the model once against my first codes. Then review the disagreements blind, and report both numbers
