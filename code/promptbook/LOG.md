@@ -34,6 +34,11 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       Agreement with my corrected codes: all methods 9 of 10, type of paper 9 of 10, only theory 9 of 10
       v3 agrees with the same corrected codes on 7 of 10. v4 was written from these articles, so this is not its accuracy
       The one difference: Mauldin 2021, a literature review that the model did not see as only theory
+- [x] 11h. Ran v4 on the 10 pilot articles, to check that the new rules broke nothing (2026-12-27)
+      Agreement: all methods 9 of 10, type of paper 9 of 10, only theory 10 of 10
+      Before the run, one of my codes was changed to follow v4: Johnson 2024, factor analysis only checks a scale
+- [x] 11i. Drafted two rewordings of v4 for round 2 (2026-12-27)
+- [ ] 11j. Read, approve and freeze the two rewordings
 - [ ] 12. Round 2: 10 more
 - [ ] 13. Round 3: 10 more
 - [ ] 14. Compare models on the 40 hand-coded articles and choose one

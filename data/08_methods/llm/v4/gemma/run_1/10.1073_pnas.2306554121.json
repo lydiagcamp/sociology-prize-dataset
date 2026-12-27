@@ -1,0 +1,156 @@
+{
+ "key": "10.1073_pnas.2306554121",
+ "promptbook": "v4",
+ "promptbook_sha256": "10c142fd6d40584ee909b03da55551a570d254114ba5392e3aeeeb723b218938",
+ "text_sha256": "5e322159292c250a8de52988becf57c148888272a32e40e83a2ec84f4d5cf8aa",
+ "sent_at_utc": "2026-12-27T21:44:22+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798407838-b3ygoePSmVopeBG1cnUd",
+  "object": "chat.completion",
+  "created": 1798407838,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"regression_discontinuity\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To identify the plausibly causal effect of the six selected dramatic societal events, we use a regression discontinuity design (RDD) with local linear regression.\"\n    },\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To examine the relative associations of the country’s everyday institutional and social environments of deportation threat with psychological distress, we use the publicly-available NHIS to fit OLS regressions for the three continuous measures of psychological distress (i.e., K6, anxiety, and depression) and a linear probability model for the binary measure (i.e., moderate or severe psychological distress).\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"KEY PAPER\").\n\n    *   *Data Source:* National Health Interview Survey (NHIS) 2011-2018.\n    *   *Analysis 1 (Trends):* \"we plot age-adjusted descriptive linear trends in psychological distress between 2011 and 2018... We characterize these different groups’ age-adjusted trends... as rising, stable, or decreasing over time, based on the slope of the linear trend-lines.\" (This looks like descriptive quantitative analysis, but wait, they also use regressions later).\n    *   *Analysis 2 (Dramatic Societal Events):* \"To identify the plausibly causal effect of the six selected dramatic societal events, we use a regression discontinuity design (RDD) with local linear regression.\"\n    *   *Analysis 3 (Institutional and Social Environments):* \"To examine the relative associations of the country’s everyday institutional and social environments of deportation threat with psychological distress, we use the publicly-available NHIS to fit OLS regressions for the three continuous measures of psychological distress... and a linear probability model for the binary measure.\"\n    *   *Other techniques mentioned:*\n        *   Factor analysis: \"we use factor analysis to evaluate the subscales’ dimensionality.\" (Used to validate the K6 index).\n        *   Confirmatory factor analysis: \"We validate this conclusion using multigroup confirmatory factor analysis in Tables S9-S11.\" (Used to check measurement invariance).\n        *   Falsification tests: Using non-Hispanic Black and White U.S.-born citizens as a comparison group.\n\n    *   `regression_discontinuity`: Explicitly mentioned (\"we use a regression discontinuity design (RDD) with local linear regression\").\n    *   `observational_regression`: Explicitly mentioned (\"we use the publicly-available NHIS to fit OLS regressions... and a linear probability model\").\n    *   `cluster_or_dimension_analysis`: They used factor analysis and confirmatory factor analysis. The rules say: \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis, when the groups or dimensions are reported as a result or used as variables in the analysis; if they are used in a regression, list both; not when it only checks that the items of a scale belong together\".\n        *   *Check:* Did they use factor analysis to check if items belong together or to create variables?\n        *   *Quote:* \"we use factor analysis to evaluate the subscales’ dimensionality... this suggests that there is a single, underlying latent variable for each set of measures.\" and \"We validate this conclusion using multigroup confirmatory factor analysis... highlight that the K6 scale... are invariant\".\n        *   *Verdict:* This seems to be used to validate the scale (checking that items belong together/measurement invariance), not to create new variables for the main analysis or report the dimensions as a primary result. Therefore, `cluster_or_dimension_analysis` should *not* be listed.\n    *   `descriptive_quantitative`: They did plot trends and means. However, the rules say: \"never list it together with another quantitative method\". Since they used RDD and OLS regressions, `descriptive_quantitative` is excluded.\n\n    *   Main method: The paper focuses heavily on the RDD for the \"dramatic events\" and OLS for the \"gradual changes\". RDD is presented as the way to identify \"plausibly causal effects\", which usually makes it a primary method in these types of papers. However, the OLS regressions on the institutional/social environment are also central. I'll list RDD first as it's the more sophisticated design used for the causal claims.\n\n    *   `regression_discontinuity`: \"To identify the plausibly causal effect of the six selected dramatic societal events, we use a regression discontinuity design (RDD) with local linear regression.\"\n    *   `observational_regression`: \"To examine the relative associations of the country’s everyday institutional and social environments of deportation threat with psychological distress, we use the publicly-available NHIS to fit OLS regressions for the three continuous measures of psychological distress (i.e., K6, anxiety, and depression) and a linear probability model for the binary measure (i.e., moderate or severe psychological distress).\"\n\n    *   `only_theory`: 0 (They use data).\n    *   `note`: Empty.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"KEY PAPER\").\n\n    *   *Data Source:* National Health Interview Survey (NHIS) 2011-2018.\n    *   *Analysis 1 (Trends):* \"we plot age-adjusted descriptive linear trends in psychological distress between 2011 and 2018... We characterize these different groups’ age-adjusted trends... as rising, stable, or decreasing over time, based on the slope of the linear trend-lines.\" (This looks like descriptive quantitative analysis, but wait, they also use regressions later).\n    *   *Analysis 2 (Dramatic Societal Events):* \"To identify the plausibly causal effect of the six selected dramatic societal events, we use a regression discontinuity design (RDD) with local linear regression.\"\n    *   *Analysis 3 (Institutional and Social Environments):* \"To examine the relative associations of the country’s everyday institutional and social environments of deportation threat with psychological distress, we use the publicly-available NHIS to fit OLS regressions for the three continuous measures of psychological distress... and a linear probability model for the binary measure.\"\n    *   *Other techniques mentioned:*\n        *   Factor analysis: \"we use factor analysis to evaluate the subscales’ dimensionality.\" (Used to validate the K6 index).\n        *   Confirmatory factor analysis: \"We validate this conclusion using multigroup confirmatory factor analysis in Tables S9-S11.\" (Used to check measurement invariance).\n        *   Falsification tests: Using non-Hispanic Black and White U.S.-born citizens as a comparison group.\n\n    *   `regression_discontinuity`: Explicitly mentioned (\"we use a regression discontinuity design (RDD) with local linear regression\").\n    *   `observational_regression`: Explicitly mentioned (\"we use the publicly-available NHIS to fit OLS regressions... and a linear probability model\").\n    *   `cluster_or_dimension_analysis`: They used factor analysis and confirmatory factor analysis. The rules say: \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis, when the groups or dimensions are reported as a result or used as variables in the analysis; if they are used in a regression, list both; not when it only checks that the items of a scale belong together\".\n        *   *Check:* Did they use factor analysis to check if items belong together or to create variables?\n        *   *Quote:* \"we use factor analysis to evaluate the subscales’ dimensionality... this suggests that there is a single, underlying latent variable for each set of measures.\" and \"We validate this conclusion using multigroup confirmatory factor analysis... highlight that the K6 scale... are invariant\".\n        *   *Verdict:* This seems to be used to validate the scale (checking that items belong together/measurement invariance), not to create new variables for the main analysis or report the dimensions as a primary result. Therefore, `cluster_or_dimension_analysis` should *not* be listed.\n    *   `descriptive_quantitative`: They did plot trends and means. However, the rules say: \"never list it together with another quantitative method\". Since they used RDD and OLS regressions, `descriptive_quantitative` is excluded.\n\n    *   Main method: The paper focuses heavily on the RDD for the \"dramatic events\" and OLS for the \"gradual changes\". RDD is presented as the way to identify \"plausibly causal effects\", which usually makes it a primary method in these types of papers. However, the OLS regressions on the institutional/social environment are also central. I'll list RDD first as it's the more sophisticated design used for the causal claims.\n\n    *   `regression_discontinuity`: \"To identify the plausibly causal effect of the six selected dramatic societal events, we use a regression discontinuity design (RDD) with local linear regression.\"\n    *   `observational_regression`: \"To examine the relative associations of the country’s everyday institutional and social environments of deportation threat with psychological distress, we use the publicly-available NHIS to fit OLS regressions for the three continuous measures of psychological distress (i.e., K6, anxiety, and depression) and a linear probability model for the binary measure (i.e., moderate or severe psychological distress).\"\n\n    *   `only_theory`: 0 (They use data).\n    *   `note`: Empty.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 20806,
+   "completion_tokens": 1167,
+   "total_tokens": 21973,
+   "cost": 0.00350706,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00350706,
+    "upstream_inference_prompt_cost": 0.00304026,
+    "upstream_inference_completions_cost": 0.0004668
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 953,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}
