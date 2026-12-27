@@ -50,7 +50,13 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
 - [x] 12c. Compared v5 with my first codes (2026-12-27)
       Agreement: all methods 4 of 10, type of paper 8 of 10, only theory 9 of 10
       8 of the 10 were chosen because they are hard, so this looks worse than it would on ordinary articles
-- [ ] 12d. Go through the disagreements, and decide whether v6 and a third round are needed
+- [x] 12d. Went through the disagreements (2026-12-27)
+      Corrected 3 of my codes: Hoffman 2018 (network analysis, no document analysis), McGuffey 2008 (also ethnography and
+      document analysis), Karatasli 2017 (no regression). My first codes stay in round_2_codes.csv, the corrected ones
+      are in round_2_v6_codes.csv
+      The model's 3 clear mistakes appeared in only 1 or 2 of its 5 sets of answers, and the rules already cover them
+- [x] 12e. Wrote a draft of v6 (two additions) (2026-12-27)
+- [ ] 12f. Read, approve and freeze v6, and run it on the coded articles
 - [ ] 13. Round 3: 10 more
 - [ ] 14. Compare models on the 40 hand-coded articles and choose one
 - [ ] 15. Freeze the final promptbook and model
