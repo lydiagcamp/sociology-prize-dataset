@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00221465211041031",
+ "promptbook": "v5",
+ "promptbook_sha256": "5436b22911cd947ad307a9c1460d50231a1b73b458d34bbdb5165d0ec1ffd992",
+ "text_sha256": "318667f9626b081cc01222d9bddc543a4ca480791ac689a4e099f3f0f2b1d069",
+ "sent_at_utc": "2026-12-27T22:06:08+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798409144-2fpN5VEbd0vI5tjDHq9D",
+  "object": "chat.completion",
+  "created": 1798409144,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods of a sociology article (KEY PAPER).\n\n        1.  Report every method used for results (abstract, footnotes, appendices).\n        2.  Exclude robustness checks, \"not shown\" results, or cited papers' methods.\n        3.  Main method first.\n        4.  List all methods, even if related.\n        5.  Use specific labels from the provided list.\n        6.  `only_theory` = 1 if no results from data/simulation; else 0.\n\n        *   `observational_regression`\n        *   `panel_fixed_effects`\n        *   `difference_in_differences`\n        *   `instrumental_variable`\n        *   `regression_discontinuity`\n        *   `experiment`\n        *   `network_analysis`\n        *   `computational_text_analysis`\n        *   `cluster_or_dimension_analysis`\n        *   `simulation`\n        *   `descriptive_quantitative`\n        *   `qualitative_interviews`\n        *   `ethnography`\n        *   `document_or_content_analysis`\n        *   `other`\n\n    *   *Abstract:* Mentions using data from the Nashville Stress and Health Study (n = 1,186). Mentions \"adjusted models\" and \"Causal mediation techniques.\"\n    *   *Data section:* Population-based sample, random sample, multistage stratified sampling.\n    *   *Analytic Strategy section:*\n        *   \"First, we ran weighted descriptive statistics to describe the analytic sample (Table 1).\" -> `descriptive_quantitative`? (Wait, rule: \"never list it together with another quantitative method\").\n        *   \"We then used separate regressions to specify the association between race and each coping resource... (Table 2).\" -> `observational_regression`.\n        *   \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\" -> `observational_regression`.\n        *   \"In analyses of any DSM-IV disorder, we used a linear probability model (LPM).\" -> `observational_regression`.\n        *   \"To formally assess the indirect effect... we employed parametric mediation methods in the counterfactual framework using the paramed command in Stata 14.\" -> This is a form of regression-based analysis. Does it fit `observational_regression`? Yes, it's a regression on non-experimental data.\n    *   *Other tests:*\n        *   \"we conducted a principal components factor analysis\" to ensure no confounding between items. -> Rule: \"not when it only checks that the items of a scale belong together\". This sounds like a validity check/scale check, not a result.\n        *   \"Results were also robust using binary logistic regression...\" -> Rule: \"Do not report methods used only for robustness checks\".\n\n    *   The authors use Ordinary Least Squares (OLS) and Linear Probability Models (LPM) to test associations between race, coping resources, and mental health. This is `observational_regression`.\n    *   They use \"parametric mediation methods\" (which are based on regressions) to calculate indirect effects. This also falls under `observational_regression`.\n    *   They report descriptive statistics (Table 1), but since they report regressions, `descriptive_quantitative` should *not* be listed (per the rule: \"never list it together with another quantitative method\").\n    *   The data is non-experimental (survey data).\n    *   No panel data (cross-sectional).\n    *   No IV, RD, or experiments.\n    *   No qualitative methods.\n\n    *   `methods`: `observational_regression`\n    *   `only_theory`: 0 (they have data).\n    *   `quote`: \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\" or \"In analyses of any DSM-IV disorder, we used a linear probability model (LPM).\"\n\n    *   Main method: `observational_regression`.\n    *   Are there others?\n        *   Mediation analysis? It's a specific type of regression analysis. The labels provided are broad. `observational_regression` covers \"any regression on non-experimental data... including... decompositions based on a regression\". Mediation analysis is a decomposition of the total effect into direct and indirect effects.\n        *   Principal components factor analysis? The text says \"To ensure that there was not confounding... we conducted a principal components factor analysis.\" This was used to validate the scales, not to produce a result for the hypothesis. The rule for `cluster_or_dimension_analysis` says \"not when it only checks that the items of a scale belong together\". So, exclude this.\n    *   Is there any other method? No.\n\n    *   `label`: \"observational_regression\"\n    *   `other_name`: \"\"\n    *   `other_kind`: \"\"\n    *   `quote`: \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\"\n\n    *   `only_theory`: 0.\n    *   `note`: \"\".",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods of a sociology article (KEY PAPER).\n\n        1.  Report every method used for results (abstract, footnotes, appendices).\n        2.  Exclude robustness checks, \"not shown\" results, or cited papers' methods.\n        3.  Main method first.\n        4.  List all methods, even if related.\n        5.  Use specific labels from the provided list.\n        6.  `only_theory` = 1 if no results from data/simulation; else 0.\n\n        *   `observational_regression`\n        *   `panel_fixed_effects`\n        *   `difference_in_differences`\n        *   `instrumental_variable`\n        *   `regression_discontinuity`\n        *   `experiment`\n        *   `network_analysis`\n        *   `computational_text_analysis`\n        *   `cluster_or_dimension_analysis`\n        *   `simulation`\n        *   `descriptive_quantitative`\n        *   `qualitative_interviews`\n        *   `ethnography`\n        *   `document_or_content_analysis`\n        *   `other`\n\n    *   *Abstract:* Mentions using data from the Nashville Stress and Health Study (n = 1,186). Mentions \"adjusted models\" and \"Causal mediation techniques.\"\n    *   *Data section:* Population-based sample, random sample, multistage stratified sampling.\n    *   *Analytic Strategy section:*\n        *   \"First, we ran weighted descriptive statistics to describe the analytic sample (Table 1).\" -> `descriptive_quantitative`? (Wait, rule: \"never list it together with another quantitative method\").\n        *   \"We then used separate regressions to specify the association between race and each coping resource... (Table 2).\" -> `observational_regression`.\n        *   \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\" -> `observational_regression`.\n        *   \"In analyses of any DSM-IV disorder, we used a linear probability model (LPM).\" -> `observational_regression`.\n        *   \"To formally assess the indirect effect... we employed parametric mediation methods in the counterfactual framework using the paramed command in Stata 14.\" -> This is a form of regression-based analysis. Does it fit `observational_regression`? Yes, it's a regression on non-experimental data.\n    *   *Other tests:*\n        *   \"we conducted a principal components factor analysis\" to ensure no confounding between items. -> Rule: \"not when it only checks that the items of a scale belong together\". This sounds like a validity check/scale check, not a result.\n        *   \"Results were also robust using binary logistic regression...\" -> Rule: \"Do not report methods used only for robustness checks\".\n\n    *   The authors use Ordinary Least Squares (OLS) and Linear Probability Models (LPM) to test associations between race, coping resources, and mental health. This is `observational_regression`.\n    *   They use \"parametric mediation methods\" (which are based on regressions) to calculate indirect effects. This also falls under `observational_regression`.\n    *   They report descriptive statistics (Table 1), but since they report regressions, `descriptive_quantitative` should *not* be listed (per the rule: \"never list it together with another quantitative method\").\n    *   The data is non-experimental (survey data).\n    *   No panel data (cross-sectional).\n    *   No IV, RD, or experiments.\n    *   No qualitative methods.\n\n    *   `methods`: `observational_regression`\n    *   `only_theory`: 0 (they have data).\n    *   `quote`: \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\" or \"In analyses of any DSM-IV disorder, we used a linear probability model (LPM).\"\n\n    *   Main method: `observational_regression`.\n    *   Are there others?\n        *   Mediation analysis? It's a specific type of regression analysis. The labels provided are broad. `observational_regression` covers \"any regression on non-experimental data... including... decompositions based on a regression\". Mediation analysis is a decomposition of the total effect into direct and indirect effects.\n        *   Principal components factor analysis? The text says \"To ensure that there was not confounding... we conducted a principal components factor analysis.\" This was used to validate the scales, not to produce a result for the hypothesis. The rule for `cluster_or_dimension_analysis` says \"not when it only checks that the items of a scale belong together\". So, exclude this.\n    *   Is there any other method? No.\n\n    *   `label`: \"observational_regression\"\n    *   `other_name`: \"\"\n    *   `other_kind`: \"\"\n    *   `quote`: \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\"\n\n    *   `only_theory`: 0.\n    *   `note`: \"\".",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17203,
+   "completion_tokens": 1185,
+   "total_tokens": 18388,
+   "cost": 0.00297381,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00297381,
+    "upstream_inference_prompt_cost": 0.00249981,
+    "upstream_inference_completions_cost": 0.000474
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1124,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

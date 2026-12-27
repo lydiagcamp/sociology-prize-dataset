@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_512712",
+ "promptbook": "v5_reworded_b",
+ "promptbook_sha256": "e58d3728e70aa26b410aa4d6c05137374d049cfdf9ff1d26b37bc0ea46ba230c",
+ "text_sha256": "c8a99de4e162a0aeabf573608af004471e400f747cf40fb67939c99ce53d03cb",
+ "sent_at_utc": "2026-12-27T22:05:30+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798409070-TUIDGt7ktK3k806uw9t7",
+  "object": "chat.completion",
+  "created": 1798409070,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time\"\n  },\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"From logistic regression models predicting inclusion into our sample, we derived predicted probabilities and reestimated SES-health trajectory models for a subsample of respondents based on their cohort (described below), including these probabilities, or propensity scores, as a control function\"\n  }],\n  \"only_theory\": 0,\n  \"note\": \"The paper uses both hierarchical linear modeling and logistic regression, both of which fall under the observational_regression label.\"\n}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods used in the provided sociology article and determine if it's \"only theory\".\n    *   Key Paper: \"Cumulative Advantage Processes as Mechanisms of Inequality in Life Course Health\" by Willson, Shuey, and Elder.\n    *   Rules:\n        *   Method counts if used for results (not just robustness, not \"not shown\", not from cited papers).\n        *   Go by what was done, not just words.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels.\n        *   `only_theory`: 1 if no results from data/simulation, 0 otherwise.\n\n    *   *Abstract:* \"This analysis uses longitudinal data from the Panel Study of Income Dynamics... The authors find cautious support for path- and duration-dependent processes of cumulative advantage in health.\" -> Not only theory.\n    *   *Introduction:* Mentions using long-term longitudinal data from PSID and hierarchical linear modeling.\n    *   *Methods - The Sample:* Uses PSID (1984-2001). Sample size 5,524.\n    *   *Methods - Analytic Strategy:*\n        *   \"we estimate change in self-rated health... using growth curve models and the SAS Proc Mixed procedure.\"\n        *   \"Growth curve models are hierarchical linear models applied to longitudinal data...\"\n        *   \"we simultaneously estimate the effects of age, cohort, age by cohort interactions, and three-way interactions...\"\n        *   \"we used data from the 1968 wave of the PSID to predict inclusion in our analytic sample. From logistic regression models predicting inclusion into our sample, we derived predicted probabilities... or propensity scores... as a control function.\"\n    *   *Findings:*\n        *   Table 1: Descriptive statistics (means, medians).\n        *   Table 2: Hierarchical Linear Models (HLM) results.\n        *   Table 3: HLM results with and without propensity scores.\n        *   Mentions \"logistic regression model of selection\" in Appendix C.\n\n    *   *Hierarchical Linear Modeling (HLM) / Growth Curve Models:* This is the primary method. It's a regression on non-experimental longitudinal data.\n        *   Label: `panel_fixed_effects` or `observational_regression`?\n        *   Definition of `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time... with or without time fixed effects\".\n        *   Definition of `observational_regression`: \"any regression on non-experimental data that is not one of the other designs listed here, including multilevel...\".\n        *   HLM is a multilevel model. The paper explicitly calls them \"hierarchical linear models\".\n        *   Wait, is it `panel_fixed_effects`? Fixed effects models usually subtract the mean of the unit to control for time-invariant characteristics. HLM (random effects/multilevel) models the variance between and within units. The paper mentions \"random effects coefficients\" and \"variance components\". This is a multilevel model, not a fixed-effects model in the econometric sense.\n        *   Therefore, it fits `observational_regression` (which explicitly includes \"multilevel\").\n\n    *   *Logistic Regression (for Propensity Scores):*\n        *   The authors used logistic regression to calculate propensity scores to control for selection bias.\n        *   \"From logistic regression models predicting inclusion into our sample, we derived predicted probabilities... as a control function.\"\n        *   This is used to produce the results in Table 3.\n        *   Label: `observational_regression`.\n\n    *   *Descriptive Statistics:*\n        *   Table 1 shows means and medians.\n        *   Rule: \"never list it [descriptive_quantitative] together with another quantitative method\".\n        *   Since `observational_regression` is used, `descriptive_quantitative` is excluded.\n\n    *   *Propensity Score Analysis:*\n        *   Is this a separate method? It's a way to handle selection bias using a regression (logistic) and then adding the score to another regression. Both are regressions.\n\n    *   *Main Method:* Hierarchical Linear Modeling (HLM) / Growth Curve Modeling.\n    *   *Label:* `observational_regression`.\n    *   *Quote:* \"In multivariate analyses, we estimate change in self-rated health over the period 1984–2001 at ﬁve-year intervals (with the exception of the ﬁnal two waves) using growth curve models and the SAS Proc Mixed procedure.\" (Or \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time\").\n\n    *   *Secondary Method:* Logistic Regression for propensity scores.\n    *   *Label:* `observational_regression`.\n    *   *Quote:* \"From logistic regression models predicting inclusion into our sample, we derived predicted probabilities and reestimated SES-health trajectory models for a subsample of respondents based on their cohort (described below), including these probabilities, or propensity scores, as a control function\".\n\n    *   *Wait, should I list `observational_regression` twice?*\n        *   Rule 4: \"List all the methods of a paper that uses more than one, even if they are related (for example difference_in_differences and observational_regression).\"\n        *   Since both HLM and Logistic Regression fall under `observational_regression`, and they are distinct steps in the analysis (one for the main trajectory, one for the selection bias correction), I should list them. However, usually, if they are the same label, I check if they are distinct enough. HLM and Logistic Regression are both observational regressions.\n\n    *   *Re-evaluating `panel_fixed_effects` vs `observational_regression`:*\n        *   The paper uses \"hierarchical linear models\" (HLM). HLM is the quintessential multilevel model.\n        *   `observational_regression` includes \"multilevel\".\n        *   `panel_fixed_effects` is for fixed effects.\n        *   The paper mentions \"random effects coefficients\".\n        *   Conclusion: `observational_regression`.\n\n    *   *Check for other methods:*\n        *   `document_or_content_analysis`? No.\n        *   `ethnography`? No.\n        *   `qualitative_interviews`? No.\n        *   `simulation`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n        *   `regression_discontinuity`? No.\n        *   `instrumental_variable`? No.\n        *   `difference_in_differences`? No.\n\n    *   `methods`:\n        1.  `observational_regression` (HLM/Growth Curve)\n        2.  `observational_regression` (Logistic Regression for propensity scores)\n    *   `only_theory`: 0.\n    *   `note`: \"The paper uses both hierarchical linear modeling and logistic regression, both of which fall under observational_regression.\"\n\n    *   *Wait, is the logistic regression just a \"robustness check\" or \"part of the method\"?*\n        *   The authors say: \"In the second stage of the analysis, we used data from the 1968 wave of the PSID to predict inclusion... we derived predicted probabilities... and reestimated SES-health trajectory models... including these probabilities... as a control function.\"\n        *   They report the results of these adjusted models in Table 3. This is a core part of their findings regarding selection bias. It's not just a robustness check; it's a primary objective (\"We therefore include an analysis of the potential bias created by selection processes\").\n\n    *   *Refining the quotes:*\n        *   HLM: \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time\"\n        *   Logistic: \"From logistic regression models predicting inclusion into our sample, we derived predicted probabilities and reestimated SES-health trajectory models for a subsample of respondents based on their cohort (described below), including these probabilities, or propensity scores, as a control function\"\n\n    *   *Double check labels:*\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the other designs listed here, including multilevel...\" -> HLM is multilevel. Logistic regression is a regression. Correct.\n\n    *   *One more check on `panel_fixed_effects`:*\n        *   Does \"hierarchical linear model\" imply fixed effects? No, HLM is typically a random-effects/multilevel approach. Fixed effects models are a specific subset of panel data analysis. The mention of \"random effects coefficients\" confirms it's not a fixed-effects model.\n\n    *   *Final check on `descriptive_quantitative`:*\n        *   Table 1 is descriptive. But Rule: \"never list it together with another quantitative method\". Since I have `observational_regression`, I omit `descriptive_quantitative`.\n\n    *   *Final check on `only_theory`:*\n        *   Reports results from PSID data. `only_theory` = 0.\n\n    *   *JSON structure:*\n        ```json\n        {\n          \"methods\": [\n            {\n              \"label\": \"observational_regression\",\n              \"other_name\": \"\",\n              \"other_kind\": \"\",\n              \"quote\": \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time\"\n            },\n            {\n              \"label\": \"observational_regression\",\n              \"other_name\": \"\",\n              \"other_kind\": \"\",\n              \"quote\": \"From logistic regression models predicting inclusion into our sample, we derived predicted probabilities and reestimated SES-health trajectory models for a subsample of respondents based on their cohort (described below), including these probabilities, or propensity scores, as a control function\"\n            }\n          ],\n          \"only_theory\": 0,\n          \"note\": \"\"\n        }\n        ```\n\n    *   *Wait, is the propensity score part just a \"control function\" within the HLM?*\n        *   The logistic regression is used to *generate* the propensity score. The propensity score is then used as a covariate in the HLM.\n        *   The logistic regression itself produces results (the coefficients for selection into the sample are reported in Appendix C: \"The regression shows that age, SES, and disability in 1968 were each important factors predicting selection into the analytic sample in 1984\").\n        *   Since the logistic regression results are reported as part of the findings (Appendix C), it is a method used to produce results.\n\n    *   *Is there any other method?*\n        *   \"Akaike Information Criterion (AIC)\" and \"Bayesian Information Criterion (BIC)\" are used for model comparison. These are not \"methods\" in the sense of data collection or primary analysis, but rather model selection criteria. They don't get a label.\n\n    *   *Final check on the \"main method\" rule:*\n        *   HLM is clearly the main method. It comes first.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods used in the provided sociology article and determine if it's \"only theory\".\n    *   Key Paper: \"Cumulative Advantage Processes as Mechanisms of Inequality in Life Course Health\" by Willson, Shuey, and Elder.\n    *   Rules:\n        *   Method counts if used for results (not just robustness, not \"not shown\", not from cited papers).\n        *   Go by what was done, not just words.\n        *   Main method first.\n        *   List all methods.\n        *   Use specific labels.\n        *   `only_theory`: 1 if no results from data/simulation, 0 otherwise.\n\n    *   *Abstract:* \"This analysis uses longitudinal data from the Panel Study of Income Dynamics... The authors find cautious support for path- and duration-dependent processes of cumulative advantage in health.\" -> Not only theory.\n    *   *Introduction:* Mentions using long-term longitudinal data from PSID and hierarchical linear modeling.\n    *   *Methods - The Sample:* Uses PSID (1984-2001). Sample size 5,524.\n    *   *Methods - Analytic Strategy:*\n        *   \"we estimate change in self-rated health... using growth curve models and the SAS Proc Mixed procedure.\"\n        *   \"Growth curve models are hierarchical linear models applied to longitudinal data...\"\n        *   \"we simultaneously estimate the effects of age, cohort, age by cohort interactions, and three-way interactions...\"\n        *   \"we used data from the 1968 wave of the PSID to predict inclusion in our analytic sample. From logistic regression models predicting inclusion into our sample, we derived predicted probabilities... or propensity scores... as a control function.\"\n    *   *Findings:*\n        *   Table 1: Descriptive statistics (means, medians).\n        *   Table 2: Hierarchical Linear Models (HLM) results.\n        *   Table 3: HLM results with and without propensity scores.\n        *   Mentions \"logistic regression model of selection\" in Appendix C.\n\n    *   *Hierarchical Linear Modeling (HLM) / Growth Curve Models:* This is the primary method. It's a regression on non-experimental longitudinal data.\n        *   Label: `panel_fixed_effects` or `observational_regression`?\n        *   Definition of `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time... with or without time fixed effects\".\n        *   Definition of `observational_regression`: \"any regression on non-experimental data that is not one of the other designs listed here, including multilevel...\".\n        *   HLM is a multilevel model. The paper explicitly calls them \"hierarchical linear models\".\n        *   Wait, is it `panel_fixed_effects`? Fixed effects models usually subtract the mean of the unit to control for time-invariant characteristics. HLM (random effects/multilevel) models the variance between and within units. The paper mentions \"random effects coefficients\" and \"variance components\". This is a multilevel model, not a fixed-effects model in the econometric sense.\n        *   Therefore, it fits `observational_regression` (which explicitly includes \"multilevel\").\n\n    *   *Logistic Regression (for Propensity Scores):*\n        *   The authors used logistic regression to calculate propensity scores to control for selection bias.\n        *   \"From logistic regression models predicting inclusion into our sample, we derived predicted probabilities... as a control function.\"\n        *   This is used to produce the results in Table 3.\n        *   Label: `observational_regression`.\n\n    *   *Descriptive Statistics:*\n        *   Table 1 shows means and medians.\n        *   Rule: \"never list it [descriptive_quantitative] together with another quantitative method\".\n        *   Since `observational_regression` is used, `descriptive_quantitative` is excluded.\n\n    *   *Propensity Score Analysis:*\n        *   Is this a separate method? It's a way to handle selection bias using a regression (logistic) and then adding the score to another regression. Both are regressions.\n\n    *   *Main Method:* Hierarchical Linear Modeling (HLM) / Growth Curve Modeling.\n    *   *Label:* `observational_regression`.\n    *   *Quote:* \"In multivariate analyses, we estimate change in self-rated health over the period 1984–2001 at ﬁve-year intervals (with the exception of the ﬁnal two waves) using growth curve models and the SAS Proc Mixed procedure.\" (Or \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time\").\n\n    *   *Secondary Method:* Logistic Regression for propensity scores.\n    *   *Label:* `observational_regression`.\n    *   *Quote:* \"From logistic regression models predicting inclusion into our sample, we derived predicted probabilities and reestimated SES-health trajectory models for a subsample of respondents based on their cohort (described below), including these probabilities, or propensity scores, as a control function\".\n\n    *   *Wait, should I list `observational_regression` twice?*\n        *   Rule 4: \"List all the methods of a paper that uses more than one, even if they are related (for example difference_in_differences and observational_regression).\"\n        *   Since both HLM and Logistic Regression fall under `observational_regression`, and they are distinct steps in the analysis (one for the main trajectory, one for the selection bias correction), I should list them. However, usually, if they are the same label, I check if they are distinct enough. HLM and Logistic Regression are both observational regressions.\n\n    *   *Re-evaluating `panel_fixed_effects` vs `observational_regression`:*\n        *   The paper uses \"hierarchical linear models\" (HLM). HLM is the quintessential multilevel model.\n        *   `observational_regression` includes \"multilevel\".\n        *   `panel_fixed_effects` is for fixed effects.\n        *   The paper mentions \"random effects coefficients\".\n        *   Conclusion: `observational_regression`.\n\n    *   *Check for other methods:*\n        *   `document_or_content_analysis`? No.\n        *   `ethnography`? No.\n        *   `qualitative_interviews`? No.\n        *   `simulation`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n        *   `regression_discontinuity`? No.\n        *   `instrumental_variable`? No.\n        *   `difference_in_differences`? No.\n\n    *   `methods`:\n        1.  `observational_regression` (HLM/Growth Curve)\n        2.  `observational_regression` (Logistic Regression for propensity scores)\n    *   `only_theory`: 0.\n    *   `note`: \"The paper uses both hierarchical linear modeling and logistic regression, both of which fall under observational_regression.\"\n\n    *   *Wait, is the logistic regression just a \"robustness check\" or \"part of the method\"?*\n        *   The authors say: \"In the second stage of the analysis, we used data from the 1968 wave of the PSID to predict inclusion... we derived predicted probabilities... and reestimated SES-health trajectory models... including these probabilities... as a control function.\"\n        *   They report the results of these adjusted models in Table 3. This is a core part of their findings regarding selection bias. It's not just a robustness check; it's a primary objective (\"We therefore include an analysis of the potential bias created by selection processes\").\n\n    *   *Refining the quotes:*\n        *   HLM: \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time\"\n        *   Logistic: \"From logistic regression models predicting inclusion into our sample, we derived predicted probabilities and reestimated SES-health trajectory models for a subsample of respondents based on their cohort (described below), including these probabilities, or propensity scores, as a control function\"\n\n    *   *Double check labels:*\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the other designs listed here, including multilevel...\" -> HLM is multilevel. Logistic regression is a regression. Correct.\n\n    *   *One more check on `panel_fixed_effects`:*\n        *   Does \"hierarchical linear model\" imply fixed effects? No, HLM is typically a random-effects/multilevel approach. Fixed effects models are a specific subset of panel data analysis. The mention of \"random effects coefficients\" confirms it's not a fixed-effects model.\n\n    *   *Final check on `descriptive_quantitative`:*\n        *   Table 1 is descriptive. But Rule: \"never list it together with another quantitative method\". Since I have `observational_regression`, I omit `descriptive_quantitative`.\n\n    *   *Final check on `only_theory`:*\n        *   Reports results from PSID data. `only_theory` = 0.\n\n    *   *JSON structure:*\n        ```json\n        {\n          \"methods\": [\n            {\n              \"label\": \"observational_regression\",\n              \"other_name\": \"\",\n              \"other_kind\": \"\",\n              \"quote\": \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time\"\n            },\n            {\n              \"label\": \"observational_regression\",\n              \"other_name\": \"\",\n              \"other_kind\": \"\",\n              \"quote\": \"From logistic regression models predicting inclusion into our sample, we derived predicted probabilities and reestimated SES-health trajectory models for a subsample of respondents based on their cohort (described below), including these probabilities, or propensity scores, as a control function\"\n            }\n          ],\n          \"only_theory\": 0,\n          \"note\": \"\"\n        }\n        ```\n\n    *   *Wait, is the propensity score part just a \"control function\" within the HLM?*\n        *   The logistic regression is used to *generate* the propensity score. The propensity score is then used as a covariate in the HLM.\n        *   The logistic regression itself produces results (the coefficients for selection into the sample are reported in Appendix C: \"The regression shows that age, SES, and disability in 1968 were each important factors predicting selection into the analytic sample in 1984\").\n        *   Since the logistic regression results are reported as part of the findings (Appendix C), it is a method used to produce results.\n\n    *   *Is there any other method?*\n        *   \"Akaike Information Criterion (AIC)\" and \"Bayesian Information Criterion (BIC)\" are used for model comparison. These are not \"methods\" in the sense of data collection or primary analysis, but rather model selection criteria. They don't get a label.\n\n    *   *Final check on the \"main method\" rule:*\n        *   HLM is clearly the main method. It comes first.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 24444,
+   "completion_tokens": 2673,
+   "total_tokens": 27117,
+   "cost": 0.00465516,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00465516,
+    "upstream_inference_prompt_cost": 0.00358596,
+    "upstream_inference_completions_cost": 0.0010692
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2479,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

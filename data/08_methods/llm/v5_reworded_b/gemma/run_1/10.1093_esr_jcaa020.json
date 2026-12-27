@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_esr_jcaa020",
+ "promptbook": "v5_reworded_b",
+ "promptbook_sha256": "e58d3728e70aa26b410aa4d6c05137374d049cfdf9ff1d26b37bc0ea46ba230c",
+ "text_sha256": "07bc59186507f54804e8725baf8fdc0af100a0e905cf050e26562ee480b820de",
+ "sent_at_utc": "2026-12-27T22:06:24+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798409154-sUqOueXHQTiOFjh0ntEJ",
+  "object": "chat.completion",
+  "created": 1798409154,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"experiment\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"we carried out an online FS experiment with in-firm vocational trainers involved in hiring apprentices\"\n  },\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"This interpretation is supported by the findings of the preparatory interviews where employers consistently regard the family as crucial support for an apprentices\\u2019 successful programme completion.\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods and determine if the paper is \"only theory\".\n    *   Key Paper: \"What Signals Do Employers Use When Hiring? Evidence from a Survey Experiment in the Apprenticeship Market\" by Fossati, Wilson, and Bonoli.\n\n    *   Abstract: \"We use a survey experiment in Switzerland... to study employers’ hiring behaviour.\"\n    *   Introduction: \"To this end, we rely on a survey experiment simulating a hiring process in the apprenticeship market.\"\n    *   Data and Method (Section 3.1): \"we carried out an online FS [factorial survey] experiment with in-firm vocational trainers... In FS, participants are given fictitious descriptions of situations (vignettes), which respondents are asked to evaluate, and which are randomly assigned to them.\"\n    *   Operationalization and Estimation Strategy (Section 3.2): \"we estimated multilevel linear models (Skrondal and Rabe-Hesketh, 2008; Auspurg and Hinz, 2015) that accounted for correlation in the error terms...\"\n    *   Results: Reports coefficients from a \"general multilevel model\" (Table 2) and \"interaction models\" (Table A2).\n\n    *   *Experiment*: The authors explicitly state they used a \"survey experiment\" and \"factorial survey (FS)\" where vignettes were \"randomly assigned\". This fits the `experiment` label.\n    *   *Observational Regression / Multilevel Model*: The authors used \"multilevel linear models\" to analyze the data. According to the rules, `observational_regression` includes \"multilevel\" models. However, since the data comes from an experiment, is it still `observational_regression`?\n        *   Rule 4: \"List all the methods of a paper that uses more than one, even if they are related (for example difference_in_differences and observational_regression).\"\n        *   Rule 5: `observational_regression` is \"any regression on non-experimental data that is not one of the other designs listed here\".\n        *   Wait, the data *is* experimental. The `experiment` label covers the design. The `observational_regression` label specifically says \"on non-experimental data\". Therefore, the multilevel model used to analyze the experimental data is part of the `experiment` method, not a separate `observational_regression` method.\n    *   *Qualitative Interviews*: The paper mentions \"preparatory interviews\" in footnotes (e.g., Note 4, 5, 6, 7, 11, 13).\n        *   Rule 1: \"A method counts if the authors use it to produce the key paper's results... It does not count if it is used only for a robustness check... Quoting a newspaper, document or study only as background or as an example does not count as a method.\"\n        *   Looking at the footnotes: \"This was confirmed with qualitative interviews (Interview 1/2/3, Supplementary Table S12).\" \"This was validated with qualitative interviews (Supplementary Tables S8–S12).\"\n        *   Are these \"results\"? The authors use them to justify the operationalization of the experiment (e.g., why they chose certain grades or father's occupations). They are not the primary results of the paper, but they are results of a qualitative phase used to build the experiment.\n        *   However, the primary results are the experimental findings. The interviews are used for \"validation\" and \"confirmation\" of the setup.\n        *   Let's re-read Rule 1: \"A method counts if the authors use it to produce the key paper's results... in whatever part of the paper they describe it\".\n        *   The interviews produced the \"preparatory\" results that informed the experimental design. Usually, in these types of sociology papers, if the qualitative part is just to design the survey, it's background. But here, they cite specific interviews in the supplementary material to support their claims about how employers think.\n        *   Actually, looking at the \"Results\" section, the authors say: \"This interpretation is supported by the findings of the preparatory interviews where employers consistently regard the family as crucial support...\"\n        *   This means the qualitative interviews *are* used to interpret and support the results of the key paper. Therefore, `qualitative_interviews` should be listed.\n\n    *   `experiment`: \"we carried out an online FS experiment with in-firm vocational trainers involved in hiring apprentices\"\n    *   `qualitative_interviews`: \"This interpretation is supported by the findings of the preparatory interviews where employers consistently regard the family as crucial support for an apprentices’ successful programme completion.\"\n\n    *   The paper reports results from data (the survey experiment).\n    *   `only_theory`: 0.\n\n    *   `experiment`: \"we carried out an online FS experiment with in-firm vocational trainers involved in hiring apprentices\"\n    *   `qualitative_interviews`: \"This interpretation is supported by the findings of the preparatory interviews where employers consistently regard the family as crucial support for an apprentices’ successful programme completion.\"\n\n    *   Wait, is the multilevel model `observational_regression`?\n        *   Label definition: \"any regression on non-experimental data\".\n        *   The data is experimental. So it's not `observational_regression`.\n    *   Is it `descriptive_quantitative`?\n        *   No, they use regressions (multilevel models).\n    *   Is it `document_or_content_analysis`?\n        *   No.\n    *   Is it `ethnography`?\n        *   No.\n\n    *   Check the \"preparatory interviews\" again.\n        *   Footnote 4: \"This was confirmed with qualitative interviews...\"\n        *   Footnote 5: \"This was validated with qualitative interviews...\"\n        *   Footnote 13: \"The interviewed employers stressed the importance of the family context...\"\n        *   Text: \"This interpretation is supported by the findings of the preparatory interviews...\"\n        *   This clearly shows the interviews provided data used in the paper's analysis/interpretation.\n\n    *   `methods`:\n        1.  `label`: \"experiment\", `quote`: \"we carried out an online FS experiment with in-firm vocational trainers involved in hiring apprentices\"\n        2.  `label`: \"qualitative_interviews\", `quote`: \"This interpretation is supported by the findings of the preparatory interviews where employers consistently regard the family as crucial support for an apprentices’ successful programme completion.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\" (Decision seems straightforward).\n\n    *   Wait, let me double-check the `experiment` quote. \"we carried out an online FS experiment with in-firm vocational trainers involved in hiring apprentices\" is good.\n    *   Let me double-check the `qualitative_interviews` quote. \"This interpretation is supported by the findings of the preparatory interviews where employers consistently regard the family as crucial support for an apprentices’ successful programme completion.\" is good.\n\n    *   One more check: Did they do any other quantitative methods?\n        *   Multilevel linear models are used. As established, these are the analysis for the experiment.\n        *   D-efficient sample design is part of the experimental setup.\n        *   No other methods like network analysis, simulation, etc.\n\n    *   Final check on `only_theory`: 0.\n\n    *   Wait, I should check if the interviews are just \"background\".\n        *   Rule 1: \"Quoting a newspaper, document or study only as background or as an example does not count as a method.\"\n        *   The interviews were conducted by the authors (they refer to \"the preparatory interviews\" and \"Interview 1/2/3\" in their own supplementary material). This is not quoting another study; it's their own data collection. Therefore, it's a method.\n\n    *   Final Method List:\n        1.  `experiment`\n        2.  `qualitative_interviews`",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods and determine if the paper is \"only theory\".\n    *   Key Paper: \"What Signals Do Employers Use When Hiring? Evidence from a Survey Experiment in the Apprenticeship Market\" by Fossati, Wilson, and Bonoli.\n\n    *   Abstract: \"We use a survey experiment in Switzerland... to study employers’ hiring behaviour.\"\n    *   Introduction: \"To this end, we rely on a survey experiment simulating a hiring process in the apprenticeship market.\"\n    *   Data and Method (Section 3.1): \"we carried out an online FS [factorial survey] experiment with in-firm vocational trainers... In FS, participants are given fictitious descriptions of situations (vignettes), which respondents are asked to evaluate, and which are randomly assigned to them.\"\n    *   Operationalization and Estimation Strategy (Section 3.2): \"we estimated multilevel linear models (Skrondal and Rabe-Hesketh, 2008; Auspurg and Hinz, 2015) that accounted for correlation in the error terms...\"\n    *   Results: Reports coefficients from a \"general multilevel model\" (Table 2) and \"interaction models\" (Table A2).\n\n    *   *Experiment*: The authors explicitly state they used a \"survey experiment\" and \"factorial survey (FS)\" where vignettes were \"randomly assigned\". This fits the `experiment` label.\n    *   *Observational Regression / Multilevel Model*: The authors used \"multilevel linear models\" to analyze the data. According to the rules, `observational_regression` includes \"multilevel\" models. However, since the data comes from an experiment, is it still `observational_regression`?\n        *   Rule 4: \"List all the methods of a paper that uses more than one, even if they are related (for example difference_in_differences and observational_regression).\"\n        *   Rule 5: `observational_regression` is \"any regression on non-experimental data that is not one of the other designs listed here\".\n        *   Wait, the data *is* experimental. The `experiment` label covers the design. The `observational_regression` label specifically says \"on non-experimental data\". Therefore, the multilevel model used to analyze the experimental data is part of the `experiment` method, not a separate `observational_regression` method.\n    *   *Qualitative Interviews*: The paper mentions \"preparatory interviews\" in footnotes (e.g., Note 4, 5, 6, 7, 11, 13).\n        *   Rule 1: \"A method counts if the authors use it to produce the key paper's results... It does not count if it is used only for a robustness check... Quoting a newspaper, document or study only as background or as an example does not count as a method.\"\n        *   Looking at the footnotes: \"This was confirmed with qualitative interviews (Interview 1/2/3, Supplementary Table S12).\" \"This was validated with qualitative interviews (Supplementary Tables S8–S12).\"\n        *   Are these \"results\"? The authors use them to justify the operationalization of the experiment (e.g., why they chose certain grades or father's occupations). They are not the primary results of the paper, but they are results of a qualitative phase used to build the experiment.\n        *   However, the primary results are the experimental findings. The interviews are used for \"validation\" and \"confirmation\" of the setup.\n        *   Let's re-read Rule 1: \"A method counts if the authors use it to produce the key paper's results... in whatever part of the paper they describe it\".\n        *   The interviews produced the \"preparatory\" results that informed the experimental design. Usually, in these types of sociology papers, if the qualitative part is just to design the survey, it's background. But here, they cite specific interviews in the supplementary material to support their claims about how employers think.\n        *   Actually, looking at the \"Results\" section, the authors say: \"This interpretation is supported by the findings of the preparatory interviews where employers consistently regard the family as crucial support...\"\n        *   This means the qualitative interviews *are* used to interpret and support the results of the key paper. Therefore, `qualitative_interviews` should be listed.\n\n    *   `experiment`: \"we carried out an online FS experiment with in-firm vocational trainers involved in hiring apprentices\"\n    *   `qualitative_interviews`: \"This interpretation is supported by the findings of the preparatory interviews where employers consistently regard the family as crucial support for an apprentices’ successful programme completion.\"\n\n    *   The paper reports results from data (the survey experiment).\n    *   `only_theory`: 0.\n\n    *   `experiment`: \"we carried out an online FS experiment with in-firm vocational trainers involved in hiring apprentices\"\n    *   `qualitative_interviews`: \"This interpretation is supported by the findings of the preparatory interviews where employers consistently regard the family as crucial support for an apprentices’ successful programme completion.\"\n\n    *   Wait, is the multilevel model `observational_regression`?\n        *   Label definition: \"any regression on non-experimental data\".\n        *   The data is experimental. So it's not `observational_regression`.\n    *   Is it `descriptive_quantitative`?\n        *   No, they use regressions (multilevel models).\n    *   Is it `document_or_content_analysis`?\n        *   No.\n    *   Is it `ethnography`?\n        *   No.\n\n    *   Check the \"preparatory interviews\" again.\n        *   Footnote 4: \"This was confirmed with qualitative interviews...\"\n        *   Footnote 5: \"This was validated with qualitative interviews...\"\n        *   Footnote 13: \"The interviewed employers stressed the importance of the family context...\"\n        *   Text: \"This interpretation is supported by the findings of the preparatory interviews...\"\n        *   This clearly shows the interviews provided data used in the paper's analysis/interpretation.\n\n    *   `methods`:\n        1.  `label`: \"experiment\", `quote`: \"we carried out an online FS experiment with in-firm vocational trainers involved in hiring apprentices\"\n        2.  `label`: \"qualitative_interviews\", `quote`: \"This interpretation is supported by the findings of the preparatory interviews where employers consistently regard the family as crucial support for an apprentices’ successful programme completion.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\" (Decision seems straightforward).\n\n    *   Wait, let me double-check the `experiment` quote. \"we carried out an online FS experiment with in-firm vocational trainers involved in hiring apprentices\" is good.\n    *   Let me double-check the `qualitative_interviews` quote. \"This interpretation is supported by the findings of the preparatory interviews where employers consistently regard the family as crucial support for an apprentices’ successful programme completion.\" is good.\n\n    *   One more check: Did they do any other quantitative methods?\n        *   Multilevel linear models are used. As established, these are the analysis for the experiment.\n        *   D-efficient sample design is part of the experimental setup.\n        *   No other methods like network analysis, simulation, etc.\n\n    *   Final check on `only_theory`: 0.\n\n    *   Wait, I should check if the interviews are just \"background\".\n        *   Rule 1: \"Quoting a newspaper, document or study only as background or as an example does not count as a method.\"\n        *   The interviews were conducted by the authors (they refer to \"the preparatory interviews\" and \"Interview 1/2/3\" in their own supplementary material). This is not quoting another study; it's their own data collection. Therefore, it's a method.\n\n    *   Final Method List:\n        1.  `experiment`\n        2.  `qualitative_interviews`",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 20080,
+   "completion_tokens": 1900,
+   "total_tokens": 21980,
+   "cost": 0.00369136,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00369136,
+    "upstream_inference_prompt_cost": 0.00293136,
+    "upstream_inference_completions_cost": 0.00076
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1750,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "key": "10.1126_science.aau9735",
+ "promptbook": "v5_reworded_a",
+ "promptbook_sha256": "1a631bfadf32bcdc3cb8ab8957c2a043a329da76472f143f67ec81c41ae4c37a",
+ "text_sha256": "1e71ebb303358b04fa333dd912ab14a94e1e8e5976b2b7cf4bdbc87893de4bec",
+ "sent_at_utc": "2026-12-27T21:55:31+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408453-55zufkbwJgafpc2PiXLH",
+  "object": "chat.completion",
+  "created": 1798408453,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"network_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Tie range is defined as the second-shortest path length, i.e., the number of intermediary ties required to reach from an individual node to its neighbor if their direct tie were removed\"}, {\"label\": \"computational_text_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics (tables S2 to S4) as well as social process words (e.g., \\u201cbuddy,\\u201d \\u201ctalk\\u201d), but very few work-related words (e.g., \\u201cjob\\u201d, \\u201cboss\\u201d).\"}, {\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods used in the provided sociology article (KEY PAPER).\n    *   Rules:\n        1.  Record methods used to obtain results. Exclude robustness checks, \"not shown\" results, and methods from cited papers.\n        2.  Base decision on actual actions, not just keywords.\n        3.  Most important method first.\n        4.  Record all applicable methods.\n        5.  Use specific labels from the provided list.\n        6.  `only_theory` = 1 if no data/simulation results; otherwise 0.\n\n    *   *Data Sources:* 11 population-scale networks (Twitter users, mobile phone subscribers).\n    *   *Core Analysis:*\n        *   Measuring \"tie range\" (second-shortest path length).\n        *   Measuring \"tie strength\" (call volume, tweet exchanges).\n        *   Analyzing the relationship between tie strength and tie range.\n        *   Results presented as means and confidence intervals (Fig 2, Fig 4).\n        *   Within-individual and between-individual decomposition (Fig 4).\n    *   *Specific Techniques:*\n        *   Network analysis: The entire paper is about network structure (nodes, edges, path lengths, range, degree distributions).\n        *   Computational text analysis: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics...\"\n        *   Simulation: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\"\n        *   Descriptive quantitative: The primary results (Fig 2, Fig 4) are means and confidence intervals of tie strength by range. There is no mention of a regression model (e.g., $Y = \\beta X + \\epsilon$) used for the main results, just means/CIs. However, the prompt says `descriptive_quantitative` is \"never recorded together with another quantitative method\". Let's check if there's a regression.\n        *   Wait, the prompt says: \"descriptive_quantitative: the paper's only quantitative results are counts, percentages, trends, cross-tabulations, t-tests, decompositions of rates or percentages, or curves fitted to a distribution, and no regression results are reported\".\n        *   Is there a regression? The paper mentions \"decomposing Fig. 2 into the within- and between-individual variation\". This is a decomposition of means, not necessarily a regression.\n        *   Is there `network_analysis`? Yes, calculating path lengths, range, and degree distributions is the definition of network analysis.\n        *   Is there `computational_text_analysis`? Yes, \"Topic modeling of message content\".\n        *   Is there `simulation`? Yes, \"In simulation experiments, contagions also spread more slowly...\".\n\n    *   *Network Analysis:* The core of the paper. They measure tie range (path length) and tie strength across massive networks.\n    *   *Computational Text Analysis:* They used topic modeling on Twitter messages.\n    *   *Simulation:* They ran contagion simulations to see the effect of removing \"wormholes\".\n    *   *Descriptive Quantitative:* The main results are means and CIs. But since `network_analysis`, `computational_text_analysis`, and `simulation` are all quantitative methods, `descriptive_quantitative` cannot be used (per rule: \"it is never recorded together with another quantitative method\").\n\n    *   *Most important:* `network_analysis`.\n    *   *Others:* `computational_text_analysis`, `simulation`.\n\n    *   `network_analysis`: \"Using data from 11 culturally diverse population-scale networks on four continents—encompassing 56 million Twitter users and 58 million mobile phone subscribers—we find that long-range ties are nearly as strong as social ties embedded within a small circle of friends.\" (Or something more specific about the range calculation). Let's use: \"Tie range is defined as the second-shortest path length, i.e., the number of intermediary ties required to reach from an individual node to its neighbor if their direct tie were removed\".\n    *   `computational_text_analysis`: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics (tables S2 to S4) as well as social process words (e.g., “buddy,” “talk”), but very few work-related words (e.g., “job”, “boss”).\"\n    *   `simulation`: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\"\n\n    *   `only_theory`: 0 (they have data and simulations).\n    *   `methods`:\n        1.  `network_analysis`\n        2.  `computational_text_analysis`\n        3.  `simulation`\n\n    *   Did I include robustness checks? The prompt says \"Leave out methods that serve only as robustness checks\".\n    *   The topic modeling and simulation are presented as additional findings/implications, not just robustness checks for the main \"U-shape\" finding.\n    *   The \"counterfactual experiment\" mentioned in SM section 5 is a simulation.\n    *   The topic modeling is used to explore the \"cultural context, spatial distance, social function, and personal attributes\". This is a result.\n\n    *   `network_analysis`: \"Using data from 11 culturally diverse population-scale networks on four continents—encompassing 56 million Twitter users and 58 million mobile phone subscribers—we find that long-range ties are nearly as strong as social ties embedded within a small circle of friends.\"\n    *   `computational_text_analysis`: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics (tables S2 to S4) as well as social process words (e.g., “buddy,” “talk”), but very few work-related words (e.g., “job”, “boss”).\"\n    *   `simulation`: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\"\n\n    *   Wait, is the \"within-individual and between-individual decomposition\" a regression?\n    *   \"Figure 4 addresses these puzzles by decomposing Fig. 2 into the within- and between-individual variation.\"\n    *   Usually, this is done via a mixed-effects model or a fixed-effects regression. However, the text describes it as \"standardizing each tie with the individual’s average and standard deviation\" (z-score). This is a data transformation followed by calculating means, not a regression. So `observational_regression` is not appropriate.\n\n    *   `network_analysis` (Primary)\n    *   `computational_text_analysis`\n    *   `simulation`\n\n    *   `only_theory`: 0.\n\n    *   `network_analysis`: \"Using data from 11 culturally diverse population-scale networks on four continents—encompassing 56 million Twitter users and 58 million mobile phone subscribers—we find that long-range ties are nearly as strong as social ties embedded within a small circle of friends.\"\n    *   `computational_text_analysis`: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics (tables S2 to S4) as well as social process words (e.g., “buddy,” “talk”), but very few work-related words (e.g., “job”, “boss”).\"\n    *   `simulation`: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\"\n\n    *   Wait, let me double check the `network_analysis` quote. The definition of tie range is more descriptive of the *method* of network analysis.\n    *   Quote: \"Tie range is defined as the second-shortest path length, i.e., the number of intermediary ties required to reach from an individual node to its neighbor if their direct tie were removed\". This shows they are calculating network metrics.\n\n    *   Let's check if `descriptive_quantitative` should be there. The prompt says \"it is never recorded together with another quantitative method\". Since `network_analysis` is quantitative, `descriptive_quantitative` is excluded.\n\n    *   Final check on `simulation`: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\" - This is a clear result from a simulation.\n\n    *   Final check on `computational_text_analysis`: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics...\" - Topic modeling is a standard computational text analysis method.\n\n    *   Final check on `network_analysis`: The whole paper is about analyzing ties, ranges, and degrees in population-scale networks.\n\n    *   One more thing: \"We also tested robustness across several alternative measures of tie strength...\". These are robustness checks, so I ignore them. \"We tested the effects of missing data by randomly removing nodes and edges...\". This is a robustness check.\n\n    *   The \"counterfactual experiment\" is a simulation. \"SM section 5 presents a counterfactual experiment that compares the observed Singapore network with an otherwise identical network in which tie strengths were permuted inversely with range\". This is a simulation.\n\n    *   The \"within-individual analysis\" and \"between-individual analysis\" are just different ways of grouping and averaging the data (z-scoring).\n\n    *   Resulting list: `network_analysis`, `computational_text_analysis`, `simulation`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods used in the provided sociology article (KEY PAPER).\n    *   Rules:\n        1.  Record methods used to obtain results. Exclude robustness checks, \"not shown\" results, and methods from cited papers.\n        2.  Base decision on actual actions, not just keywords.\n        3.  Most important method first.\n        4.  Record all applicable methods.\n        5.  Use specific labels from the provided list.\n        6.  `only_theory` = 1 if no data/simulation results; otherwise 0.\n\n    *   *Data Sources:* 11 population-scale networks (Twitter users, mobile phone subscribers).\n    *   *Core Analysis:*\n        *   Measuring \"tie range\" (second-shortest path length).\n        *   Measuring \"tie strength\" (call volume, tweet exchanges).\n        *   Analyzing the relationship between tie strength and tie range.\n        *   Results presented as means and confidence intervals (Fig 2, Fig 4).\n        *   Within-individual and between-individual decomposition (Fig 4).\n    *   *Specific Techniques:*\n        *   Network analysis: The entire paper is about network structure (nodes, edges, path lengths, range, degree distributions).\n        *   Computational text analysis: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics...\"\n        *   Simulation: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\"\n        *   Descriptive quantitative: The primary results (Fig 2, Fig 4) are means and confidence intervals of tie strength by range. There is no mention of a regression model (e.g., $Y = \\beta X + \\epsilon$) used for the main results, just means/CIs. However, the prompt says `descriptive_quantitative` is \"never recorded together with another quantitative method\". Let's check if there's a regression.\n        *   Wait, the prompt says: \"descriptive_quantitative: the paper's only quantitative results are counts, percentages, trends, cross-tabulations, t-tests, decompositions of rates or percentages, or curves fitted to a distribution, and no regression results are reported\".\n        *   Is there a regression? The paper mentions \"decomposing Fig. 2 into the within- and between-individual variation\". This is a decomposition of means, not necessarily a regression.\n        *   Is there `network_analysis`? Yes, calculating path lengths, range, and degree distributions is the definition of network analysis.\n        *   Is there `computational_text_analysis`? Yes, \"Topic modeling of message content\".\n        *   Is there `simulation`? Yes, \"In simulation experiments, contagions also spread more slowly...\".\n\n    *   *Network Analysis:* The core of the paper. They measure tie range (path length) and tie strength across massive networks.\n    *   *Computational Text Analysis:* They used topic modeling on Twitter messages.\n    *   *Simulation:* They ran contagion simulations to see the effect of removing \"wormholes\".\n    *   *Descriptive Quantitative:* The main results are means and CIs. But since `network_analysis`, `computational_text_analysis`, and `simulation` are all quantitative methods, `descriptive_quantitative` cannot be used (per rule: \"it is never recorded together with another quantitative method\").\n\n    *   *Most important:* `network_analysis`.\n    *   *Others:* `computational_text_analysis`, `simulation`.\n\n    *   `network_analysis`: \"Using data from 11 culturally diverse population-scale networks on four continents—encompassing 56 million Twitter users and 58 million mobile phone subscribers—we find that long-range ties are nearly as strong as social ties embedded within a small circle of friends.\" (Or something more specific about the range calculation). Let's use: \"Tie range is defined as the second-shortest path length, i.e., the number of intermediary ties required to reach from an individual node to its neighbor if their direct tie were removed\".\n    *   `computational_text_analysis`: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics (tables S2 to S4) as well as social process words (e.g., “buddy,” “talk”), but very few work-related words (e.g., “job”, “boss”).\"\n    *   `simulation`: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\"\n\n    *   `only_theory`: 0 (they have data and simulations).\n    *   `methods`:\n        1.  `network_analysis`\n        2.  `computational_text_analysis`\n        3.  `simulation`\n\n    *   Did I include robustness checks? The prompt says \"Leave out methods that serve only as robustness checks\".\n    *   The topic modeling and simulation are presented as additional findings/implications, not just robustness checks for the main \"U-shape\" finding.\n    *   The \"counterfactual experiment\" mentioned in SM section 5 is a simulation.\n    *   The topic modeling is used to explore the \"cultural context, spatial distance, social function, and personal attributes\". This is a result.\n\n    *   `network_analysis`: \"Using data from 11 culturally diverse population-scale networks on four continents—encompassing 56 million Twitter users and 58 million mobile phone subscribers—we find that long-range ties are nearly as strong as social ties embedded within a small circle of friends.\"\n    *   `computational_text_analysis`: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics (tables S2 to S4) as well as social process words (e.g., “buddy,” “talk”), but very few work-related words (e.g., “job”, “boss”).\"\n    *   `simulation`: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\"\n\n    *   Wait, is the \"within-individual and between-individual decomposition\" a regression?\n    *   \"Figure 4 addresses these puzzles by decomposing Fig. 2 into the within- and between-individual variation.\"\n    *   Usually, this is done via a mixed-effects model or a fixed-effects regression. However, the text describes it as \"standardizing each tie with the individual’s average and standard deviation\" (z-score). This is a data transformation followed by calculating means, not a regression. So `observational_regression` is not appropriate.\n\n    *   `network_analysis` (Primary)\n    *   `computational_text_analysis`\n    *   `simulation`\n\n    *   `only_theory`: 0.\n\n    *   `network_analysis`: \"Using data from 11 culturally diverse population-scale networks on four continents—encompassing 56 million Twitter users and 58 million mobile phone subscribers—we find that long-range ties are nearly as strong as social ties embedded within a small circle of friends.\"\n    *   `computational_text_analysis`: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics (tables S2 to S4) as well as social process words (e.g., “buddy,” “talk”), but very few work-related words (e.g., “job”, “boss”).\"\n    *   `simulation`: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\"\n\n    *   Wait, let me double check the `network_analysis` quote. The definition of tie range is more descriptive of the *method* of network analysis.\n    *   Quote: \"Tie range is defined as the second-shortest path length, i.e., the number of intermediary ties required to reach from an individual node to its neighbor if their direct tie were removed\". This shows they are calculating network metrics.\n\n    *   Let's check if `descriptive_quantitative` should be there. The prompt says \"it is never recorded together with another quantitative method\". Since `network_analysis` is quantitative, `descriptive_quantitative` is excluded.\n\n    *   Final check on `simulation`: \"In simulation experiments, contagions also spread more slowly and reached fewer nodes when wormholes were removed from the network (fig. S18).\" - This is a clear result from a simulation.\n\n    *   Final check on `computational_text_analysis`: \"Topic modeling of message content suggested that network wormholes frequently involved religious and cultural topics...\" - Topic modeling is a standard computational text analysis method.\n\n    *   Final check on `network_analysis`: The whole paper is about analyzing ties, ranges, and degrees in population-scale networks.\n\n    *   One more thing: \"We also tested robustness across several alternative measures of tie strength...\". These are robustness checks, so I ignore them. \"We tested the effects of missing data by randomly removing nodes and edges...\". This is a robustness check.\n\n    *   The \"counterfactual experiment\" is a simulation. \"SM section 5 presents a counterfactual experiment that compares the observed Singapore network with an otherwise identical network in which tie strengths were permuted inversely with range\". This is a simulation.\n\n    *   The \"within-individual analysis\" and \"between-individual analysis\" are just different ways of grouping and averaging the data (z-scoring).\n\n    *   Resulting list: `network_analysis`, `computational_text_analysis`, `simulation`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 6603,
+   "completion_tokens": 2374,
+   "total_tokens": 8977,
+   "cost": 0.00194005,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00194005,
+    "upstream_inference_prompt_cost": 0.00099045,
+    "upstream_inference_completions_cost": 0.0009496
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2111,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

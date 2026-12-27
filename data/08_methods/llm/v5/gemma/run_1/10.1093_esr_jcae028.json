@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_esr_jcae028",
+ "promptbook": "v5",
+ "promptbook_sha256": "5436b22911cd947ad307a9c1460d50231a1b73b458d34bbdb5165d0ec1ffd992",
+ "text_sha256": "12dd048adfdc2f0d5a4b88a4809a1e55b09dfa2b3994503326526f27c2ce8c8d",
+ "sent_at_utc": "2026-12-27T21:58:19+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408647-lfvVXvkFvrevYXGf3jQB",
+  "object": "chat.completion",
+  "created": 1798408647,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I propose the following OLS model with school fixed-effects to estimate how the presence of outdoor areas affects children’s well-being as a function of socioeconomic status.\"\n    },\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I use a two-way linear fixed-effects (TWFE) model to estimate the effect of this mechanism, taking advantage of the ability of the data to track the same children over time.\"\n    },\n    {\n      \"label\": \"cluster_or_dimension_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"This well-being scale is created by calculating a principal component analysis (PCA) of 5 questions following previous research (Huebner, 1991; Goswami, 2012) and standardizing the results obtained.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Stratifying Cities: The Effect of Outdoor Areas on Children’s Well-Being\").\n\n    *   *Main Analysis (ISCWeB data):*\n        *   The author uses Ordinary Least Squares (OLS) regression with school fixed-effects.\n        *   Equation: $WB_{isc} = \\beta_0 + \\beta_1 OutA_{isc} + \\beta_2 SES_{isc} + \\beta_3 OutA_{isc} \\times SES_{isc} + \\theta X_{isc} + \\lambda_{sc} + \\epsilon_{isc}$.\n        *   This is a regression on non-experimental data.\n        *   Label: `observational_regression`.\n\n    *   *Mechanism Analysis (GUI data):*\n        *   The author uses a \"two-way linear fixed-effects (TWFE) model\".\n        *   The text says: \"I use a two-way linear fixed-effects (TWFE) model to estimate the effect of this mechanism, taking advantage of the ability of the data to track the same children over time.\"\n        *   TWFE is a specific type of panel fixed effects regression (fixed effects for units/individuals and time/waves).\n        *   Label: `panel_fixed_effects`.\n\n    *   *Robustness Checks (ISCWeB data):*\n        *   The author uses a \"two-stage least squares (2SLS) estimation\" to address measurement error and omitted variable bias.\n        *   The author creates an instrument based on school clusters.\n        *   Label: `instrumental_variable`.\n        *   *Wait*, the rules say: \"Do not report methods used only for robustness checks\".\n        *   Let's re-read the text. \"Using ordinary least squares (OLS) estimation and two-stage least squares (2SLS) estimation as a robustness test...\"\n        *   Since 2SLS is explicitly called a robustness test, I should exclude it.\n\n    *   *Other techniques mentioned:*\n        *   Principal Component Analysis (PCA): Used to create the well-being scale, the SES index, and the mental problems variable.\n        *   PCA is a dimension reduction technique.\n        *   Label: `cluster_or_dimension_analysis`.\n        *   The rules say: \"finds groups or underlying dimensions in data... when the groups or dimensions are reported as a result or used as variables in the analysis; if they are used in a regression, list both\".\n        *   PCA is used to create variables that are then used in regressions. So, I must list it.\n\n    *   *Descriptive Statistics:*\n        *   The author reports means, standard deviations, and distributions (histograms).\n        *   However, the rules say: \"never list it [descriptive_quantitative] together with another quantitative method\".\n        *   Since `observational_regression` and `panel_fixed_effects` are used, `descriptive_quantitative` must be omitted.\n\n    *   *Other checks:*\n        *   t-test for weather: Robustness check.\n        *   Binning and kernel estimation: Robustness check.\n        *   Leave-one-out: Robustness check.\n\n    *   `observational_regression`: Main OLS model. Quote: \"I propose the following OLS model with school fixed-effects to estimate how the presence of outdoor areas affects children’s well-being as a function of socioeconomic status.\"\n    *   `panel_fixed_effects`: TWFE model for mechanisms. Quote: \"I use a two-way linear fixed-effects (TWFE) model to estimate the effect of this mechanism, taking advantage of the ability of the data to track the same children over time.\"\n    *   `cluster_or_dimension_analysis`: PCA for variable construction. Quote: \"This well-being scale is created by calculating a principal component analysis (PCA) of 5 questions following previous research (Huebner, 1991; Goswami, 2012) and standardizing the results obtained.\"\n\n    *   Main method: OLS regression (`observational_regression`).\n    *   Secondary methods: TWFE (`panel_fixed_effects`) and PCA (`cluster_or_dimension_analysis`).\n    *   `only_theory`: 0 (it uses data).\n\n    *   `observational_regression`: \"I propose the following OLS model with school fixed-effects to estimate how the presence of outdoor areas affects children’s well-being as a function of socioeconomic status.\"\n    *   `panel_fixed_effects`: \"I use a two-way linear fixed-effects (TWFE) model to estimate the effect of this mechanism, taking advantage of the ability of the data to track the same children over time.\"\n    *   `cluster_or_dimension_analysis`: \"This well-being scale is created by calculating a principal component analysis (PCA) of 5 questions following previous research (Huebner, 1991; Goswami, 2012) and standardizing the results obtained.\"\n\n    *   Did I include robustness checks? No (excluded 2SLS, t-tests, kernel).\n    *   Did I include PCA? Yes, because it's used to create variables for the regression.\n    *   Did I include descriptive_quantitative? No, because other quant methods are present.\n    *   Is `only_theory` correct? Yes, 0.\n    *   Is the main method first? Yes.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Stratifying Cities: The Effect of Outdoor Areas on Children’s Well-Being\").\n\n    *   *Main Analysis (ISCWeB data):*\n        *   The author uses Ordinary Least Squares (OLS) regression with school fixed-effects.\n        *   Equation: $WB_{isc} = \\beta_0 + \\beta_1 OutA_{isc} + \\beta_2 SES_{isc} + \\beta_3 OutA_{isc} \\times SES_{isc} + \\theta X_{isc} + \\lambda_{sc} + \\epsilon_{isc}$.\n        *   This is a regression on non-experimental data.\n        *   Label: `observational_regression`.\n\n    *   *Mechanism Analysis (GUI data):*\n        *   The author uses a \"two-way linear fixed-effects (TWFE) model\".\n        *   The text says: \"I use a two-way linear fixed-effects (TWFE) model to estimate the effect of this mechanism, taking advantage of the ability of the data to track the same children over time.\"\n        *   TWFE is a specific type of panel fixed effects regression (fixed effects for units/individuals and time/waves).\n        *   Label: `panel_fixed_effects`.\n\n    *   *Robustness Checks (ISCWeB data):*\n        *   The author uses a \"two-stage least squares (2SLS) estimation\" to address measurement error and omitted variable bias.\n        *   The author creates an instrument based on school clusters.\n        *   Label: `instrumental_variable`.\n        *   *Wait*, the rules say: \"Do not report methods used only for robustness checks\".\n        *   Let's re-read the text. \"Using ordinary least squares (OLS) estimation and two-stage least squares (2SLS) estimation as a robustness test...\"\n        *   Since 2SLS is explicitly called a robustness test, I should exclude it.\n\n    *   *Other techniques mentioned:*\n        *   Principal Component Analysis (PCA): Used to create the well-being scale, the SES index, and the mental problems variable.\n        *   PCA is a dimension reduction technique.\n        *   Label: `cluster_or_dimension_analysis`.\n        *   The rules say: \"finds groups or underlying dimensions in data... when the groups or dimensions are reported as a result or used as variables in the analysis; if they are used in a regression, list both\".\n        *   PCA is used to create variables that are then used in regressions. So, I must list it.\n\n    *   *Descriptive Statistics:*\n        *   The author reports means, standard deviations, and distributions (histograms).\n        *   However, the rules say: \"never list it [descriptive_quantitative] together with another quantitative method\".\n        *   Since `observational_regression` and `panel_fixed_effects` are used, `descriptive_quantitative` must be omitted.\n\n    *   *Other checks:*\n        *   t-test for weather: Robustness check.\n        *   Binning and kernel estimation: Robustness check.\n        *   Leave-one-out: Robustness check.\n\n    *   `observational_regression`: Main OLS model. Quote: \"I propose the following OLS model with school fixed-effects to estimate how the presence of outdoor areas affects children’s well-being as a function of socioeconomic status.\"\n    *   `panel_fixed_effects`: TWFE model for mechanisms. Quote: \"I use a two-way linear fixed-effects (TWFE) model to estimate the effect of this mechanism, taking advantage of the ability of the data to track the same children over time.\"\n    *   `cluster_or_dimension_analysis`: PCA for variable construction. Quote: \"This well-being scale is created by calculating a principal component analysis (PCA) of 5 questions following previous research (Huebner, 1991; Goswami, 2012) and standardizing the results obtained.\"\n\n    *   Main method: OLS regression (`observational_regression`).\n    *   Secondary methods: TWFE (`panel_fixed_effects`) and PCA (`cluster_or_dimension_analysis`).\n    *   `only_theory`: 0 (it uses data).\n\n    *   `observational_regression`: \"I propose the following OLS model with school fixed-effects to estimate how the presence of outdoor areas affects children’s well-being as a function of socioeconomic status.\"\n    *   `panel_fixed_effects`: \"I use a two-way linear fixed-effects (TWFE) model to estimate the effect of this mechanism, taking advantage of the ability of the data to track the same children over time.\"\n    *   `cluster_or_dimension_analysis`: \"This well-being scale is created by calculating a principal component analysis (PCA) of 5 questions following previous research (Huebner, 1991; Goswami, 2012) and standardizing the results obtained.\"\n\n    *   Did I include robustness checks? No (excluded 2SLS, t-tests, kernel).\n    *   Did I include PCA? Yes, because it's used to create variables for the regression.\n    *   Did I include descriptive_quantitative? No, because other quant methods are present.\n    *   Is `only_theory` correct? Yes, 0.\n    *   Is the main method first? Yes.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 35530,
+   "completion_tokens": 1478,
+   "total_tokens": 37008,
+   "cost": 0.00272966,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 35456,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00272966,
+    "upstream_inference_prompt_cost": 0.00213846,
+    "upstream_inference_completions_cost": 0.0005912
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1204,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

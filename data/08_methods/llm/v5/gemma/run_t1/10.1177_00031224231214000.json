@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00031224231214000",
+ "promptbook": "v5",
+ "promptbook_sha256": "5436b22911cd947ad307a9c1460d50231a1b73b458d34bbdb5165d0ec1ffd992",
+ "text_sha256": "86151008baedf8b16b65df51e53a52d4e89c29de1e389b0bc277727b3d23a892",
+ "sent_at_utc": "2026-12-27T21:57:59+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408635-QgssJU2aqkZZuRXhbI0C",
+  "object": "chat.completion",
+  "created": 1798408635,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"panel_fixed_effects\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We evaluate domestic and global arguments using regression models with country fixed effects for 155 countries from 1960 to 2022.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods of a sociology article (KEY PAPER).\n\n        *   Report every method used to produce results (including abstract, footnotes, appendices).\n        *   Exclude robustness checks, \"not shown\" results, and methods of cited papers.\n        *   Judge based on what authors did, not just words.\n        *   List main method first.\n        *   Use specific labels (observational_regression, panel_fixed_effects, difference_in_differences, instrumental_variable, regression_discontinuity, experiment, network_analysis, computational_text_analysis, cluster_or_dimension_analysis, simulation, descriptive_quantitative, qualitative_interviews, ethnography, document_or_content_analysis, other).\n        *   `only_theory`: 1 if no results from data/simulation; 0 otherwise.\n        *   Return only JSON.\n\n    *   *Abstract:* Mentions \"regression models with country fixed effects for 155 countries from 1960 to 2022.\"\n    *   *Introduction/Data and Methods section:*\n        *   \"We evaluate domestic and global arguments using regression models with country fixed effects...\"\n        *   \"use panel regression models with country fixed effects to evaluate them.\"\n        *   \"Our analyses use a country-year panel dataset spanning 1960 to 2022...\"\n        *   \"We use cluster-robust standard errors... and we lag all independent variables one year...\"\n        *   \"Hausman tests... suggested [random-effects] may be inconsistent. As such, we use models with country fixed effects in our main tables.\"\n    *   *Findings section:* Reports results from \"fixed-effects panel models\" in Table 2.\n    *   *Global Transformations section:* Mentions \"Figures 1 and 2 present the world and regional averages of country academic freedom scores...\" This is descriptive quantitative work (averages, trends). However, the rules state: \"never list it [descriptive_quantitative] together with another quantitative method.\" Since they use panel fixed effects, `descriptive_quantitative` should be omitted if a regression is present.\n    *   *Appendix:* Mentions robustness checks (e.g., random effects, two-way fixed effects, alternative lags). Rules say: \"Do not report methods used only for robustness checks.\"\n\n    *   The authors used a dataset of 155 countries from 1960-2022.\n    *   They applied regression models specifically with \"country fixed effects\" to handle the panel nature of the data.\n    *   Label: `panel_fixed_effects`.\n    *   Quote: \"We evaluate domestic and global arguments using regression models with country fixed effects for 155 countries from 1960 to 2022.\"\n\n    *   `observational_regression`? It is a regression on non-experimental data, but `panel_fixed_effects` is a more specific label provided in the list and is the primary method. The rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\" However, usually, `panel_fixed_effects` is the specific type of `observational_regression`. Let's check if there are any *other* regressions that *aren't* panel fixed effects. The main results (Table 2) are all fixed-effects panel models. The other models (random effects, etc.) are listed as robustness checks.\n    *   `descriptive_quantitative`? They have figures with averages, but since they have regression results, this label is excluded per rule \"never list it together with another quantitative method\".\n    *   `qualitative_interviews`? No.\n    *   `ethnography`? No.\n    *   `document_or_content_analysis`? No. They use existing datasets (V-Dem, etc.), they didn't read/interpret documents themselves to produce results.\n    *   `only_theory`? No, they report results from a dataset.\n\n    *   Method: `panel_fixed_effects`\n    *   Quote: \"We evaluate domestic and global arguments using regression models with country fixed effects for 155 countries from 1960 to 2022.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\" (Decision was straightforward).\n\n    *   Wait, the instructions say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   In this paper, the authors explicitly call them \"panel regression models\" and use \"country fixed effects\". This fits `panel_fixed_effects` perfectly. Is it *also* `observational_regression`? Usually, these classification tasks want the most specific label, but the example `difference_in_differences` and `observational_regression` suggests listing both if a specific design is a subset of a general one.\n    *   However, `panel_fixed_effects` is provided as a distinct category from `observational_regression` (which says \"any regression on non-experimental data that is *not* one of the designs below\").\n    *   Re-reading `observational_regression` definition: \"...any regression on non-experimental data that is **not one of the designs below**\".\n    *   Since `panel_fixed_effects` is listed *below* `observational_regression`, if it is `panel_fixed_effects`, it is *not* `observational_regression` by definition of the labels provided.\n    *   Therefore, only `panel_fixed_effects` should be listed.\n\n    *   Label: `panel_fixed_effects`\n    *   Quote: \"We evaluate domestic and global arguments using regression models with country fixed effects for 155 countries from 1960 to 2022.\"\n    *   `only_theory`: 0.\n\n    *   JSON format? Yes.\n    *   Only labels from list? Yes.\n    *   `only_theory` handled? Yes.\n    *   No robustness checks? Yes. (Excluded random effects and 2-way FE from appendix).\n    *   Main method first? Yes.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods of a sociology article (KEY PAPER).\n\n        *   Report every method used to produce results (including abstract, footnotes, appendices).\n        *   Exclude robustness checks, \"not shown\" results, and methods of cited papers.\n        *   Judge based on what authors did, not just words.\n        *   List main method first.\n        *   Use specific labels (observational_regression, panel_fixed_effects, difference_in_differences, instrumental_variable, regression_discontinuity, experiment, network_analysis, computational_text_analysis, cluster_or_dimension_analysis, simulation, descriptive_quantitative, qualitative_interviews, ethnography, document_or_content_analysis, other).\n        *   `only_theory`: 1 if no results from data/simulation; 0 otherwise.\n        *   Return only JSON.\n\n    *   *Abstract:* Mentions \"regression models with country fixed effects for 155 countries from 1960 to 2022.\"\n    *   *Introduction/Data and Methods section:*\n        *   \"We evaluate domestic and global arguments using regression models with country fixed effects...\"\n        *   \"use panel regression models with country fixed effects to evaluate them.\"\n        *   \"Our analyses use a country-year panel dataset spanning 1960 to 2022...\"\n        *   \"We use cluster-robust standard errors... and we lag all independent variables one year...\"\n        *   \"Hausman tests... suggested [random-effects] may be inconsistent. As such, we use models with country fixed effects in our main tables.\"\n    *   *Findings section:* Reports results from \"fixed-effects panel models\" in Table 2.\n    *   *Global Transformations section:* Mentions \"Figures 1 and 2 present the world and regional averages of country academic freedom scores...\" This is descriptive quantitative work (averages, trends). However, the rules state: \"never list it [descriptive_quantitative] together with another quantitative method.\" Since they use panel fixed effects, `descriptive_quantitative` should be omitted if a regression is present.\n    *   *Appendix:* Mentions robustness checks (e.g., random effects, two-way fixed effects, alternative lags). Rules say: \"Do not report methods used only for robustness checks.\"\n\n    *   The authors used a dataset of 155 countries from 1960-2022.\n    *   They applied regression models specifically with \"country fixed effects\" to handle the panel nature of the data.\n    *   Label: `panel_fixed_effects`.\n    *   Quote: \"We evaluate domestic and global arguments using regression models with country fixed effects for 155 countries from 1960 to 2022.\"\n\n    *   `observational_regression`? It is a regression on non-experimental data, but `panel_fixed_effects` is a more specific label provided in the list and is the primary method. The rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\" However, usually, `panel_fixed_effects` is the specific type of `observational_regression`. Let's check if there are any *other* regressions that *aren't* panel fixed effects. The main results (Table 2) are all fixed-effects panel models. The other models (random effects, etc.) are listed as robustness checks.\n    *   `descriptive_quantitative`? They have figures with averages, but since they have regression results, this label is excluded per rule \"never list it together with another quantitative method\".\n    *   `qualitative_interviews`? No.\n    *   `ethnography`? No.\n    *   `document_or_content_analysis`? No. They use existing datasets (V-Dem, etc.), they didn't read/interpret documents themselves to produce results.\n    *   `only_theory`? No, they report results from a dataset.\n\n    *   Method: `panel_fixed_effects`\n    *   Quote: \"We evaluate domestic and global arguments using regression models with country fixed effects for 155 countries from 1960 to 2022.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\" (Decision was straightforward).\n\n    *   Wait, the instructions say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   In this paper, the authors explicitly call them \"panel regression models\" and use \"country fixed effects\". This fits `panel_fixed_effects` perfectly. Is it *also* `observational_regression`? Usually, these classification tasks want the most specific label, but the example `difference_in_differences` and `observational_regression` suggests listing both if a specific design is a subset of a general one.\n    *   However, `panel_fixed_effects` is provided as a distinct category from `observational_regression` (which says \"any regression on non-experimental data that is *not* one of the designs below\").\n    *   Re-reading `observational_regression` definition: \"...any regression on non-experimental data that is **not one of the designs below**\".\n    *   Since `panel_fixed_effects` is listed *below* `observational_regression`, if it is `panel_fixed_effects`, it is *not* `observational_regression` by definition of the labels provided.\n    *   Therefore, only `panel_fixed_effects` should be listed.\n\n    *   Label: `panel_fixed_effects`\n    *   Quote: \"We evaluate domestic and global arguments using regression models with country fixed effects for 155 countries from 1960 to 2022.\"\n    *   `only_theory`: 0.\n\n    *   JSON format? Yes.\n    *   Only labels from list? Yes.\n    *   `only_theory` handled? Yes.\n    *   No robustness checks? Yes. (Excluded random effects and 2-way FE from appendix).\n    *   Main method first? Yes.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 34683,
+   "completion_tokens": 1455,
+   "total_tokens": 36138,
+   "cost": 0.00570381,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00570381,
+    "upstream_inference_prompt_cost": 0.00512181,
+    "upstream_inference_completions_cost": 0.000582
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1378,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

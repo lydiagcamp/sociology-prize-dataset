@@ -1,0 +1,156 @@
+{
+ "key": "10.1007_s13524-020-00892-6",
+ "promptbook": "v5_reworded_b",
+ "promptbook_sha256": "e58d3728e70aa26b410aa4d6c05137374d049cfdf9ff1d26b37bc0ea46ba230c",
+ "text_sha256": "3f05d87dce7b10d3610d201e612fdb912509829bd0577176ee38927c49b5db20",
+ "sent_at_utc": "2026-12-27T22:03:12+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408918-hfuBrBNrQJyXvI0sdHAl",
+  "object": "chat.completion",
+  "created": 1798408918,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we use a standard fixed effects specification for within-pair estimation\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods used in the provided sociology article and determine if it's \"only theory\".\n    *   Rules:\n        1.  Method counts if used for results (not just robustness checks, not \"not shown\", not from cited papers, not just background).\n        2.  Go by what was done, not just words used.\n        3.  Main method first.\n        4.  List all methods.\n        5.  Use specific labels.\n        6.  `only_theory` = 1 if no results from data/simulation; otherwise 0.\n\n    *   *Abstract:* Mentions \"estimates of the effects of education on mortality using a representative panel of male twin pairs\", \"parallel estimates... using data on (1) unrelated males... (2) unrelated males who shared the same neighborhood... (3) non-twin siblings\". Mentions \"robust associations\".\n    *   *Research Design - Data and Measures:*\n        *   Linked 1920 and 1940 Census records.\n        *   Linked to death records (NUMIDENT and SSDMF).\n        *   Used a \"probabilistic method of record linkage\" (probit regression approach, supervised machine learning). *Wait, is the linkage process a \"method\" for the results of the paper, or just data preparation? Usually, data cleaning/linking is preparation, but the results are the estimates of education on mortality.*\n        *   Used a \"logit model\" to generate weights for non-random selection.\n    *   *Empirical Strategy:*\n        *   \"standard fixed effects specification for within-pair estimation\" (Eq 2 and 3).\n        *   \"unpaired OLS models\" (observational regression).\n        *   \"within-neighborhood fixed effects models\".\n        *   \"within-family fixed effects models\".\n    *   *Results:*\n        *   Table 2: Descriptive statistics (means, SDs, correlations).\n        *   Table 3: \"Weighted models predicting age at death\" (Unpaired OLS and Paired Fixed Effects).\n        *   Table 4: Categorical parameterization of education (Regression).\n        *   Table 5: \"Sensitivity... via simulation\" (Monte Carlo-style simulation).\n    *   *Effect Heterogeneity:*\n        *   \"augmented version of our within-pair model that included an interaction...\".\n\n    *   *Main Method:* The core of the paper is estimating the effect of education on mortality using fixed effects (for twins, siblings, neighbors) and OLS.\n    *   *Fixed Effects:* The authors use within-pair fixed effects (twins, siblings, neighbors). This fits `panel_fixed_effects`?\n        *   Definition of `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n        *   Wait, these are *pairs* of people, not the same person observed over time. This is a \"within-pair\" design. In sociology/economics, this is often treated as a fixed effect for the pair. However, the definition says \"units observed repeatedly over time\".\n        *   Let's look at `observational_regression`: \"any regression on non-experimental data that is not one of the other designs listed here\".\n        *   Is a within-pair design \"panel fixed effects\"? No, panel data is longitudinal (same unit, different times). This is cross-sectional data of pairs.\n        *   Therefore, the fixed effects for pairs (twins, siblings) fall under `observational_regression`.\n    *   *OLS:* The \"unpaired OLS models\" are definitely `observational_regression`.\n    *   *Simulation:* The authors explicitly state: \"we carried out a simple Monte Carlo-style simulation study\" to evaluate the risk of bias. They report the results in Table 5. This fits `simulation`.\n    *   *Descriptive Quantitative:* They report means, SDs, and correlations in Table 2. However, the rule says: \"never list it together with another quantitative method\". Since they use regression and simulation, `descriptive_quantitative` is excluded.\n    *   *Other methods?*\n        *   Record linkage (probit/logit): This is data preparation to create the sample. The results of the paper are the mortality estimates, not the accuracy of the linkage (though they discuss it). Usually, linkage isn't listed as a research method unless the paper is *about* linkage.\n        *   Weighting (logit): Again, data preparation.\n\n    *   `observational_regression`: Used for OLS and within-pair fixed effects.\n    *   `simulation`: Used for the Monte Carlo sensitivity analysis (Table 5).\n\n    *   `only_theory`: 0 (they have data and results).\n\n    *   Method 1: `observational_regression`. Quote: \"we use a standard fixed effects specification for within-pair estimation\" or \"we can estimate “unpaired” OLS models of age at death\".\n    *   Method 2: `simulation`. Quote: \"we carried out a simple Monte Carlo-style simulation study.\"\n\n    *   Is \"within-pair fixed effects\" `panel_fixed_effects`?\n        *   Panel = same unit, multiple time points.\n        *   Within-pair = different units (twins), shared characteristics.\n        *   The definition provided for `panel_fixed_effects` specifically mentions \"units observed repeatedly over time\". Twins are not the same unit observed repeatedly. They are two units.\n        *   Conclusion: `observational_regression`.\n\n    *   Is the simulation a \"robustness check\"?\n        *   Rule 1: \"It does not count if it is used only for a robustness check\".\n        *   The authors call it a \"sensitivity analysis\" and \"robustness check\" in the text (\"To assess the sensitivity of our estimates... we carried out a series of additional robustness checks... we carried out a simple Monte Carlo-style simulation study\").\n        *   Wait, if it's *only* for a robustness check, it doesn't count.\n        *   Let's re-read: \"To assess the sensitivity of our estimates to these concerns, we carried out a series of additional robustness checks... we carried out a simple Monte Carlo-style simulation study.\"\n        *   This simulation is used to see how much an unobserved confound would have to correlate with variables to change the result. This is a classic sensitivity/robustness check.\n        *   Therefore, `simulation` should be excluded based on Rule 1.\n\n    *   What about the OLS and Fixed Effects?\n        *   They are the primary results.\n        *   Label: `observational_regression`.\n\n    *   Any other methods?\n        *   `document_or_content_analysis`? No.\n        *   `ethnography`? No.\n        *   `qualitative_interviews`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n        *   `regression_discontinuity`? No.\n        *   `instrumental_variable`? No.\n        *   `difference_in_differences`? No.\n\n    *   Wait, let's double-check the \"within-pair\" logic.\n        *   The authors use \"within-pair estimation\" and \"within-neighborhood fixed effects models\" and \"within-family fixed effects models\".\n        *   These are all regressions on non-experimental data.\n        *   Label: `observational_regression`.\n\n    *   Is there any other method?\n        *   They used a \"probabilistic method of record linkage\" using \"probit regression\".\n        *   Is this a method used to *produce the results*?\n        *   The results are the effects of education on mortality. The linkage is how they got the data.\n        *   Usually, data construction is not the \"research method\" of the sociology paper unless the paper is about the construction.\n        *   However, they report the results of the linkage process (e.g., \"we were able to confidently and uniquely link 34 percent\").\n        *   But the *main* results are the mortality estimates.\n        *   Let's look at the rules: \"A method counts if the authors use it to produce the key paper's results\".\n        *   The linkage produced the dataset. The regression produced the results.\n        *   I will stick with `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we use a standard fixed effects specification for within-pair estimation\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, let me re-read the simulation part. Is it *only* a robustness check?\n        *   \"To assess the sensitivity of our estimates to these concerns, we carried out a series of additional robustness checks... we carried out a simple Monte Carlo-style simulation study.\"\n        *   Yes, it is explicitly framed as a robustness check/sensitivity analysis. Rule 1 says: \"It does not count if it is used only for a robustness check\".\n\n    *   What about the \"unpaired OLS models\"?\n        *   \"we can estimate “unpaired” OLS models of age at death for our subsample of unrelated males\".\n        *   These are reported in Table 3. They are part of the main results (comparing unpaired vs paired).\n        *   Label: `observational_regression`.\n\n    *   What about the \"within-neighborhood fixed effects models\"?\n        *   \"we can estimate within-neighborhood fixed effects models for our sample of unrelated pairs of males who lived in the same neighborhood.\"\n        *   Label: `observational_regression`.\n\n    *   What about the \"within-family fixed effects models\"?\n        *   \"we can estimate within-family fixed effects models for our sample of pairs of male-male non-twin siblings.\"\n        *   Label: `observational_regression`.\n\n    *   All of these are `observational_regression`.\n\n    *   One last check: `panel_fixed_effects`.\n        *   \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n        *   The units here are *pairs*. The individuals are not observed repeatedly over time (they are observed at 1920, 1940, and death).\n        *   Wait, they *are* observed at 1920 and 1940.\n        *   But the \"fixed effect\" is not for the person over time; it's for the *pair* (the twinship).\n        *   The equation is $M_{ij} = \\alpha + \\beta S_{ij} + C_j + G_j + \\epsilon_{ij}$.\n        *   $C_j$ and $G_j$ are the fixed effects for the pair $j$.\n        *   This is a \"fixed effects\" model, but it's not a \"panel\" in the sense of time-series for a single unit. It's a grouped fixed effect.\n        *   In the context of these labels, `observational_regression` is the safer and more accurate fit for a within-pair design.\n\n    *   Final check on `only_theory`: 0.\n\n    *   Wait, I should check if the \"probabilistic method of record linkage\" (probit regression) counts.\n        *   They use it to create the sample.\n        *   They report the results of the linkage (percentages linked).\n        *   Is the linkage a \"result\" of the paper?\n        *   The paper is titled \"The Effects of Education on Mortality\". The linkage is a means to an end.\n        *   Usually, in these tasks, data cleaning/merging/linking is not listed as a method unless it's the focus.\n\n    *   Final Method: `observational_regression`.\n\n    *   Wait, let me look at the \"simulation\" again.\n        *   \"Findings from this exercise... are provided in Table 5.\"\n        *   Rule 1: \"It does not count if it is used only for a robustness check\".\n        *   The text says: \"To assess the sensitivity of our estimates to these concerns, we carried out a series of additional robustness checks... we carried out a simple Monte Carlo-style simulation study.\"\n        *   It is definitely a robustness check.\n\n    *   One more thing: \"weighted to account for differential probabilities of selection... Weights were generated by calculating the inverse of the probability of successful linkage, where the probability of linkage was determined using a simple logit model.\"\n        *   This is weighting/sampling adjustment.\n        *   `observational_regression` includes \"weighting models\".\n        *   So this is covered.\n\n    *   Final decision: `observational_regression`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods used in the provided sociology article and determine if it's \"only theory\".\n    *   Rules:\n        1.  Method counts if used for results (not just robustness checks, not \"not shown\", not from cited papers, not just background).\n        2.  Go by what was done, not just words used.\n        3.  Main method first.\n        4.  List all methods.\n        5.  Use specific labels.\n        6.  `only_theory` = 1 if no results from data/simulation; otherwise 0.\n\n    *   *Abstract:* Mentions \"estimates of the effects of education on mortality using a representative panel of male twin pairs\", \"parallel estimates... using data on (1) unrelated males... (2) unrelated males who shared the same neighborhood... (3) non-twin siblings\". Mentions \"robust associations\".\n    *   *Research Design - Data and Measures:*\n        *   Linked 1920 and 1940 Census records.\n        *   Linked to death records (NUMIDENT and SSDMF).\n        *   Used a \"probabilistic method of record linkage\" (probit regression approach, supervised machine learning). *Wait, is the linkage process a \"method\" for the results of the paper, or just data preparation? Usually, data cleaning/linking is preparation, but the results are the estimates of education on mortality.*\n        *   Used a \"logit model\" to generate weights for non-random selection.\n    *   *Empirical Strategy:*\n        *   \"standard fixed effects specification for within-pair estimation\" (Eq 2 and 3).\n        *   \"unpaired OLS models\" (observational regression).\n        *   \"within-neighborhood fixed effects models\".\n        *   \"within-family fixed effects models\".\n    *   *Results:*\n        *   Table 2: Descriptive statistics (means, SDs, correlations).\n        *   Table 3: \"Weighted models predicting age at death\" (Unpaired OLS and Paired Fixed Effects).\n        *   Table 4: Categorical parameterization of education (Regression).\n        *   Table 5: \"Sensitivity... via simulation\" (Monte Carlo-style simulation).\n    *   *Effect Heterogeneity:*\n        *   \"augmented version of our within-pair model that included an interaction...\".\n\n    *   *Main Method:* The core of the paper is estimating the effect of education on mortality using fixed effects (for twins, siblings, neighbors) and OLS.\n    *   *Fixed Effects:* The authors use within-pair fixed effects (twins, siblings, neighbors). This fits `panel_fixed_effects`?\n        *   Definition of `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n        *   Wait, these are *pairs* of people, not the same person observed over time. This is a \"within-pair\" design. In sociology/economics, this is often treated as a fixed effect for the pair. However, the definition says \"units observed repeatedly over time\".\n        *   Let's look at `observational_regression`: \"any regression on non-experimental data that is not one of the other designs listed here\".\n        *   Is a within-pair design \"panel fixed effects\"? No, panel data is longitudinal (same unit, different times). This is cross-sectional data of pairs.\n        *   Therefore, the fixed effects for pairs (twins, siblings) fall under `observational_regression`.\n    *   *OLS:* The \"unpaired OLS models\" are definitely `observational_regression`.\n    *   *Simulation:* The authors explicitly state: \"we carried out a simple Monte Carlo-style simulation study\" to evaluate the risk of bias. They report the results in Table 5. This fits `simulation`.\n    *   *Descriptive Quantitative:* They report means, SDs, and correlations in Table 2. However, the rule says: \"never list it together with another quantitative method\". Since they use regression and simulation, `descriptive_quantitative` is excluded.\n    *   *Other methods?*\n        *   Record linkage (probit/logit): This is data preparation to create the sample. The results of the paper are the mortality estimates, not the accuracy of the linkage (though they discuss it). Usually, linkage isn't listed as a research method unless the paper is *about* linkage.\n        *   Weighting (logit): Again, data preparation.\n\n    *   `observational_regression`: Used for OLS and within-pair fixed effects.\n    *   `simulation`: Used for the Monte Carlo sensitivity analysis (Table 5).\n\n    *   `only_theory`: 0 (they have data and results).\n\n    *   Method 1: `observational_regression`. Quote: \"we use a standard fixed effects specification for within-pair estimation\" or \"we can estimate “unpaired” OLS models of age at death\".\n    *   Method 2: `simulation`. Quote: \"we carried out a simple Monte Carlo-style simulation study.\"\n\n    *   Is \"within-pair fixed effects\" `panel_fixed_effects`?\n        *   Panel = same unit, multiple time points.\n        *   Within-pair = different units (twins), shared characteristics.\n        *   The definition provided for `panel_fixed_effects` specifically mentions \"units observed repeatedly over time\". Twins are not the same unit observed repeatedly. They are two units.\n        *   Conclusion: `observational_regression`.\n\n    *   Is the simulation a \"robustness check\"?\n        *   Rule 1: \"It does not count if it is used only for a robustness check\".\n        *   The authors call it a \"sensitivity analysis\" and \"robustness check\" in the text (\"To assess the sensitivity of our estimates... we carried out a series of additional robustness checks... we carried out a simple Monte Carlo-style simulation study\").\n        *   Wait, if it's *only* for a robustness check, it doesn't count.\n        *   Let's re-read: \"To assess the sensitivity of our estimates to these concerns, we carried out a series of additional robustness checks... we carried out a simple Monte Carlo-style simulation study.\"\n        *   This simulation is used to see how much an unobserved confound would have to correlate with variables to change the result. This is a classic sensitivity/robustness check.\n        *   Therefore, `simulation` should be excluded based on Rule 1.\n\n    *   What about the OLS and Fixed Effects?\n        *   They are the primary results.\n        *   Label: `observational_regression`.\n\n    *   Any other methods?\n        *   `document_or_content_analysis`? No.\n        *   `ethnography`? No.\n        *   `qualitative_interviews`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n        *   `regression_discontinuity`? No.\n        *   `instrumental_variable`? No.\n        *   `difference_in_differences`? No.\n\n    *   Wait, let's double-check the \"within-pair\" logic.\n        *   The authors use \"within-pair estimation\" and \"within-neighborhood fixed effects models\" and \"within-family fixed effects models\".\n        *   These are all regressions on non-experimental data.\n        *   Label: `observational_regression`.\n\n    *   Is there any other method?\n        *   They used a \"probabilistic method of record linkage\" using \"probit regression\".\n        *   Is this a method used to *produce the results*?\n        *   The results are the effects of education on mortality. The linkage is how they got the data.\n        *   Usually, data construction is not the \"research method\" of the sociology paper unless the paper is about the construction.\n        *   However, they report the results of the linkage process (e.g., \"we were able to confidently and uniquely link 34 percent\").\n        *   But the *main* results are the mortality estimates.\n        *   Let's look at the rules: \"A method counts if the authors use it to produce the key paper's results\".\n        *   The linkage produced the dataset. The regression produced the results.\n        *   I will stick with `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we use a standard fixed effects specification for within-pair estimation\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, let me re-read the simulation part. Is it *only* a robustness check?\n        *   \"To assess the sensitivity of our estimates to these concerns, we carried out a series of additional robustness checks... we carried out a simple Monte Carlo-style simulation study.\"\n        *   Yes, it is explicitly framed as a robustness check/sensitivity analysis. Rule 1 says: \"It does not count if it is used only for a robustness check\".\n\n    *   What about the \"unpaired OLS models\"?\n        *   \"we can estimate “unpaired” OLS models of age at death for our subsample of unrelated males\".\n        *   These are reported in Table 3. They are part of the main results (comparing unpaired vs paired).\n        *   Label: `observational_regression`.\n\n    *   What about the \"within-neighborhood fixed effects models\"?\n        *   \"we can estimate within-neighborhood fixed effects models for our sample of unrelated pairs of males who lived in the same neighborhood.\"\n        *   Label: `observational_regression`.\n\n    *   What about the \"within-family fixed effects models\"?\n        *   \"we can estimate within-family fixed effects models for our sample of pairs of male-male non-twin siblings.\"\n        *   Label: `observational_regression`.\n\n    *   All of these are `observational_regression`.\n\n    *   One last check: `panel_fixed_effects`.\n        *   \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n        *   The units here are *pairs*. The individuals are not observed repeatedly over time (they are observed at 1920, 1940, and death).\n        *   Wait, they *are* observed at 1920 and 1940.\n        *   But the \"fixed effect\" is not for the person over time; it's for the *pair* (the twinship).\n        *   The equation is $M_{ij} = \\alpha + \\beta S_{ij} + C_j + G_j + \\epsilon_{ij}$.\n        *   $C_j$ and $G_j$ are the fixed effects for the pair $j$.\n        *   This is a \"fixed effects\" model, but it's not a \"panel\" in the sense of time-series for a single unit. It's a grouped fixed effect.\n        *   In the context of these labels, `observational_regression` is the safer and more accurate fit for a within-pair design.\n\n    *   Final check on `only_theory`: 0.\n\n    *   Wait, I should check if the \"probabilistic method of record linkage\" (probit regression) counts.\n        *   They use it to create the sample.\n        *   They report the results of the linkage (percentages linked).\n        *   Is the linkage a \"result\" of the paper?\n        *   The paper is titled \"The Effects of Education on Mortality\". The linkage is a means to an end.\n        *   Usually, in these tasks, data cleaning/merging/linking is not listed as a method unless it's the focus.\n\n    *   Final Method: `observational_regression`.\n\n    *   Wait, let me look at the \"simulation\" again.\n        *   \"Findings from this exercise... are provided in Table 5.\"\n        *   Rule 1: \"It does not count if it is used only for a robustness check\".\n        *   The text says: \"To assess the sensitivity of our estimates to these concerns, we carried out a series of additional robustness checks... we carried out a simple Monte Carlo-style simulation study.\"\n        *   It is definitely a robustness check.\n\n    *   One more thing: \"weighted to account for differential probabilities of selection... Weights were generated by calculating the inverse of the probability of successful linkage, where the probability of linkage was determined using a simple logit model.\"\n        *   This is weighting/sampling adjustment.\n        *   `observational_regression` includes \"weighting models\".\n        *   So this is covered.\n\n    *   Final decision: `observational_regression`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 24008,
+   "completion_tokens": 2941,
+   "total_tokens": 26949,
+   "cost": 0.0047776,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0047776,
+    "upstream_inference_prompt_cost": 0.0036012,
+    "upstream_inference_completions_cost": 0.0011764
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2884,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

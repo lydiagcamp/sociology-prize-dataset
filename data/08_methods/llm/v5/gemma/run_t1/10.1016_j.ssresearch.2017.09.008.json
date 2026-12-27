@@ -1,0 +1,156 @@
+{
+ "key": "10.1016_j.ssresearch.2017.09.008",
+ "promptbook": "v5",
+ "promptbook_sha256": "5436b22911cd947ad307a9c1460d50231a1b73b458d34bbdb5165d0ec1ffd992",
+ "text_sha256": "8b4b7e91cb01db50938b1e6f520c5e6488ac4750a2cd16a8fbad07cabfb0d316",
+ "sent_at_utc": "2026-12-27T22:00:36+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408780-odgUg4NFmAFuMEwf815l",
+  "object": "chat.completion",
+  "created": 1798408780,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I used ordered logistic regression in Stata to model changes in political attitudes.\"\n    },\n    {\n      \"label\": \"cluster_or_dimension_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Factor analysis supported the differentiation of three latent factors (see results in Table 1): ethno-national identification, nation-state chauvinism, and patriotism\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The paper uses structural equation modeling (SEM), which is included under the label observational_regression.\"\n}",
+     "refusal": null,
+     "reasoning": "Classify research methods of a sociology article.\nA full-text article titled \"One flag, two rallies: Mechanisms of public opinion in Israel during the 2014 Gaza war\".\n\n        1. Report all methods used to produce results (including abstract, footnotes, appendix).\n        2. Exclude robustness checks, results not shown, methods of cited papers, background examples.\n        3. Main method first.\n        4. List all methods, even related ones.\n        5. Use specific labels provided.\n        6. `only_theory` = 1 if no results from data/simulation; else 0.\n        7. Return only JSON.\n\n    *   *Abstract:* Mentions \"panel data were collected from a representative sample... during and after the war.\"\n    *   *Introduction/Theoretical Background:* Discusses \"rally-round-the-flag\" (RRTF). Sets up hypotheses.\n    *   *Data and Analytical Approach (Section 3):*\n        *   Research design: \"I collected survey data from a representative sample of the Jewish population in Israel... conducted in two waves.\" (Wave 1: during war; Wave 2: four months after). This is clearly *panel data*.\n        *   Sampling: \"The sample of 1007 respondents was created by matching the distributions... (N = 758 in panel)\".\n    *   *Outcome/Explanatory Variables (Section 3.2/3.3):*\n        *   \"Factor analysis supported the differentiation of three latent factors (see results in Table 1).\" -> This is *cluster_or_dimension_analysis*.\n    *   *Findings and Discussion (Section 4):*\n        *   \"I first conduct regressions that test direct effects\" (Section 4.1).\n        *   \"I used ordered logistic regression in Stata to model changes in political attitudes.\" -> This is *observational_regression*.\n        *   \"To account for the non-independence of information collected from the same respondent in two time periods, robust standard errors were clustered on the respondent's identification number.\" -> This is a specific technique within regression, but the data structure is panel.\n        *   Wait, look closer at the regression: \"The regression equation is as follows... $\\Delta Y = Y_{t1} + b_0 + b_1X_{t1} + b_2\\Delta X$\". This is a regression on change scores (difference scores) using panel data. Does this count as `panel_fixed_effects`?\n            *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time\".\n            *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\".\n            *   The author is using *difference scores* (Wave 2 - Wave 1) as the dependent variable. This is a standard way to analyze panel data but is not technically \"fixed effects\" (which typically uses dummy variables for individuals or the within-transformation). However, the prompt's label for `panel_fixed_effects` specifically mentions \"regression with fixed effects for units observed repeatedly over time\".\n            *   Let's re-read the prompt: `observational_regression` includes \"lagged dependent variable\".\n            *   The author's model includes $Y_{t1}$ (the autoregressor). This is essentially a lagged dependent variable model or a first-difference model.\n            *   Actually, looking at the labels: `panel_fixed_effects` is for fixed effects. `observational_regression` is the catch-all. Let's check if this is \"fixed effects\". It's not. It's a regression of change on change.\n            *   Wait, let me double-check the `panel_fixed_effects` definition again: \"regression with fixed effects for units observed repeatedly over time... with or without time fixed effects\".\n            *   This paper uses a representative sample at two points in time (panel), but doesn't use FE estimators. It uses Ordered Logistic Regression on the difference.\n            *   Conclusion: `observational_regression`.\n        *   \"I then estimate structural equation models that test an integrated model including both direct and indirect effects\" (Section 4).\n        *   \"I estimated structural equation models (SEM) via STATA... generalized version of SEM (GSEM)\" (Section 4.2).\n        *   `observational_regression` label includes \"structural equation\". So SEM falls under `observational_regression`.\n        *   \"Factor analysis supported the differentiation of three latent factors (see results in Table 1).\" -> This is `cluster_or_dimension_analysis` (\"factor or correspondence analysis\").\n\n    *   *Main Method:* The core of the paper is the regression analysis (and SEM) on panel survey data.\n    *   *Method 1:* `observational_regression` (Ordered Logistic Regression and GSEM).\n    *   *Method 2:* `cluster_or_dimension_analysis` (Factor Analysis used to create the scales/dimensions).\n\n    *   *Refining Method 1 (Observational Regression):*\n        *   Quote: \"I used ordered logistic regression in Stata to model changes in political attitudes.\" or \"I estimated structural equation models (SEM) via STATA.\"\n    *   *Refining Method 2 (Cluster or Dimension Analysis):*\n        *   Quote: \"Factor analysis supported the differentiation of three latent factors (see results in Table 1): ethno-national identification, nation-state chauvinism, and patriotism\"\n\n    *   Does the paper use `panel_fixed_effects`? No, it uses change scores ($\\Delta Y$), not FE.\n    *   Does it use `difference_in_differences`? No, it's not comparing a treated vs. control group; it's a single group over time.\n    *   Does it use `experiment`? No.\n    *   Does it use `descriptive_quantitative`? It reports means, percentages (Table 2), and trends, but since it reports regressions, `descriptive_quantitative` should *not* be listed per rule (\"never list it together with another quantitative method\").\n    *   `only_theory`? No, it has data. Set to 0.\n\n    *   `observational_regression`: \"I used ordered logistic regression in Stata to model changes in political attitudes.\"\n    *   `cluster_or_dimension_analysis`: \"Factor analysis supported the differentiation of three latent factors (see results in Table 1): ethno-national identification, nation-state chauvinism, and patriotism\"\n\n    *   Main method first? Yes (Regression).\n    *   All methods? Yes (Regression/SEM and Factor Analysis).\n    *   Labels from list? Yes.\n    *   `only_theory` correct? Yes (0).\n    *   Quote exact? Yes.\n    *   JSON format? Yes.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods of a sociology article.\nA full-text article titled \"One flag, two rallies: Mechanisms of public opinion in Israel during the 2014 Gaza war\".\n\n        1. Report all methods used to produce results (including abstract, footnotes, appendix).\n        2. Exclude robustness checks, results not shown, methods of cited papers, background examples.\n        3. Main method first.\n        4. List all methods, even related ones.\n        5. Use specific labels provided.\n        6. `only_theory` = 1 if no results from data/simulation; else 0.\n        7. Return only JSON.\n\n    *   *Abstract:* Mentions \"panel data were collected from a representative sample... during and after the war.\"\n    *   *Introduction/Theoretical Background:* Discusses \"rally-round-the-flag\" (RRTF). Sets up hypotheses.\n    *   *Data and Analytical Approach (Section 3):*\n        *   Research design: \"I collected survey data from a representative sample of the Jewish population in Israel... conducted in two waves.\" (Wave 1: during war; Wave 2: four months after). This is clearly *panel data*.\n        *   Sampling: \"The sample of 1007 respondents was created by matching the distributions... (N = 758 in panel)\".\n    *   *Outcome/Explanatory Variables (Section 3.2/3.3):*\n        *   \"Factor analysis supported the differentiation of three latent factors (see results in Table 1).\" -> This is *cluster_or_dimension_analysis*.\n    *   *Findings and Discussion (Section 4):*\n        *   \"I first conduct regressions that test direct effects\" (Section 4.1).\n        *   \"I used ordered logistic regression in Stata to model changes in political attitudes.\" -> This is *observational_regression*.\n        *   \"To account for the non-independence of information collected from the same respondent in two time periods, robust standard errors were clustered on the respondent's identification number.\" -> This is a specific technique within regression, but the data structure is panel.\n        *   Wait, look closer at the regression: \"The regression equation is as follows... $\\Delta Y = Y_{t1} + b_0 + b_1X_{t1} + b_2\\Delta X$\". This is a regression on change scores (difference scores) using panel data. Does this count as `panel_fixed_effects`?\n            *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time\".\n            *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\".\n            *   The author is using *difference scores* (Wave 2 - Wave 1) as the dependent variable. This is a standard way to analyze panel data but is not technically \"fixed effects\" (which typically uses dummy variables for individuals or the within-transformation). However, the prompt's label for `panel_fixed_effects` specifically mentions \"regression with fixed effects for units observed repeatedly over time\".\n            *   Let's re-read the prompt: `observational_regression` includes \"lagged dependent variable\".\n            *   The author's model includes $Y_{t1}$ (the autoregressor). This is essentially a lagged dependent variable model or a first-difference model.\n            *   Actually, looking at the labels: `panel_fixed_effects` is for fixed effects. `observational_regression` is the catch-all. Let's check if this is \"fixed effects\". It's not. It's a regression of change on change.\n            *   Wait, let me double-check the `panel_fixed_effects` definition again: \"regression with fixed effects for units observed repeatedly over time... with or without time fixed effects\".\n            *   This paper uses a representative sample at two points in time (panel), but doesn't use FE estimators. It uses Ordered Logistic Regression on the difference.\n            *   Conclusion: `observational_regression`.\n        *   \"I then estimate structural equation models that test an integrated model including both direct and indirect effects\" (Section 4).\n        *   \"I estimated structural equation models (SEM) via STATA... generalized version of SEM (GSEM)\" (Section 4.2).\n        *   `observational_regression` label includes \"structural equation\". So SEM falls under `observational_regression`.\n        *   \"Factor analysis supported the differentiation of three latent factors (see results in Table 1).\" -> This is `cluster_or_dimension_analysis` (\"factor or correspondence analysis\").\n\n    *   *Main Method:* The core of the paper is the regression analysis (and SEM) on panel survey data.\n    *   *Method 1:* `observational_regression` (Ordered Logistic Regression and GSEM).\n    *   *Method 2:* `cluster_or_dimension_analysis` (Factor Analysis used to create the scales/dimensions).\n\n    *   *Refining Method 1 (Observational Regression):*\n        *   Quote: \"I used ordered logistic regression in Stata to model changes in political attitudes.\" or \"I estimated structural equation models (SEM) via STATA.\"\n    *   *Refining Method 2 (Cluster or Dimension Analysis):*\n        *   Quote: \"Factor analysis supported the differentiation of three latent factors (see results in Table 1): ethno-national identification, nation-state chauvinism, and patriotism\"\n\n    *   Does the paper use `panel_fixed_effects`? No, it uses change scores ($\\Delta Y$), not FE.\n    *   Does it use `difference_in_differences`? No, it's not comparing a treated vs. control group; it's a single group over time.\n    *   Does it use `experiment`? No.\n    *   Does it use `descriptive_quantitative`? It reports means, percentages (Table 2), and trends, but since it reports regressions, `descriptive_quantitative` should *not* be listed per rule (\"never list it together with another quantitative method\").\n    *   `only_theory`? No, it has data. Set to 0.\n\n    *   `observational_regression`: \"I used ordered logistic regression in Stata to model changes in political attitudes.\"\n    *   `cluster_or_dimension_analysis`: \"Factor analysis supported the differentiation of three latent factors (see results in Table 1): ethno-national identification, nation-state chauvinism, and patriotism\"\n\n    *   Main method first? Yes (Regression).\n    *   All methods? Yes (Regression/SEM and Factor Analysis).\n    *   Labels from list? Yes.\n    *   `only_theory` correct? Yes (0).\n    *   Quote exact? Yes.\n    *   JSON format? Yes.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 22045,
+   "completion_tokens": 1690,
+   "total_tokens": 23735,
+   "cost": 0.00390211,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00390211,
+    "upstream_inference_prompt_cost": 0.00322611,
+    "upstream_inference_completions_cost": 0.000676
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1511,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

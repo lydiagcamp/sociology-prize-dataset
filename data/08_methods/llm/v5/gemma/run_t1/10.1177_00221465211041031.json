@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00221465211041031",
+ "promptbook": "v5",
+ "promptbook_sha256": "5436b22911cd947ad307a9c1460d50231a1b73b458d34bbdb5165d0ec1ffd992",
+ "text_sha256": "318667f9626b081cc01222d9bddc543a4ca480791ac689a4e099f3f0f2b1d069",
+ "sent_at_utc": "2026-12-27T22:06:17+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798409148-dac5oLjqPEJdtxvLiPDS",
+  "object": "chat.completion",
+  "created": 1798409148,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The paper also uses Linear Probability Models and parametric mediation analysis, both of which fall under observational_regression as they are regressions on non-experimental data and decompositions based on regression.\"\n}",
+     "refusal": null,
+     "reasoning": "Classify research methods of a sociology article (KEY PAPER).\n\n        1.  Report every method used for results.\n        2.  No robustness checks, \"not shown\" results, or methods of cited papers.\n        3.  Judge action, not just words.\n        4.  Main method first.\n        5.  Use specific labels.\n        6.  `only_theory` = 1 if no data/simulation results.\n\n        *   `observational_regression` (general regression, matching, etc.)\n        *   `panel_fixed_effects` (repeated obs over time)\n        *   `difference_in_differences`\n        *   `instrumental_variable`\n        *   `regression_discontinuity`\n        *   `experiment`\n        *   `network_analysis`\n        *   `computational_text_analysis`\n        *   `cluster_or_dimension_analysis` (latent class, factor analysis *if reported as result or used as variable*)\n        *   `simulation`\n        *   `descriptive_quantitative` (only if no other quantitative methods)\n        *   `qualitative_interviews`\n        *   `ethnography`\n        *   `document_or_content_analysis`\n        *   `other`\n\n    *   *Data Source:* Nashville Stress and Health Study (NSAHS) - population-based sample.\n    *   *Descriptives:* \"First, we ran weighted descriptive statistics to describe the analytic sample (Table 1).\" -> This is descriptive, but they use regressions later, so `descriptive_quantitative` is excluded per rules (\"never list it together with another quantitative method\").\n    *   *Regressions:*\n        *   \"We then used separate regressions to specify the association between race and each coping resource, with controls in the model (Table 2).\"\n        *   \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\"\n        *   \"In analyses of any DSM-IV disorder, we used a linear probability model (LPM).\"\n        *   These are `observational_regression`.\n    *   *Mediation Analysis:* \"To formally assess the indirect effect... we employed parametric mediation methods in the counterfactual framework using the paramed command in Stata 14.\"\n        *   Is this `observational_regression`? Yes, it's based on parametric regression models. The rules say \"any regression on non-experimental data... including... decompositions based on a regression.\" Mediation is essentially a decomposition of the total effect.\n    *   *Factor Analysis:* \"To ensure that there was not confounding between items comprising the psychological distress and self-esteem scales, we conducted a principal components factor analysis.\"\n        *   Rule check for `cluster_or_dimension_analysis`: \"not when it only checks that the items of a scale belong together\". This seems to be a check for scale validity/confounding, not used as a result or a variable in the subsequent regression. Therefore, I should *not* list `cluster_or_dimension_analysis`.\n    *   *Other checks:*\n        *   \"Results were also robust using binary logistic regression\" -> Robustness check (Rule 1: exclude).\n        *   \"Supplemental analyses (not shown)\" -> Rule 1: exclude.\n\n    *   Main method: `observational_regression`.\n    *   `only_theory`: 0 (they have data).\n\n    *   `methods`:\n        *   `label`: `observational_regression`\n        *   `quote`: \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\" (or \"In analyses of any DSM-IV disorder, we used a linear probability model (LPM).\")\n\n    *   Does \"parametric mediation\" need its own label?\n        *   Looking at labels: `observational_regression` covers regressions on non-experimental data and decompositions. Causal mediation via parametric regression is a form of regression analysis.\n    *   Wait, the prompt says: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        *   Is mediation separate from OLS/LPM regression?\n        *   In many coding schemes, \"Mediation\" is a specific analytic goal, but here the *method* is parametric regression. However, the instructions say \"If a method fits none of them, use other\".\n        *   But mediation via parametric regression is essentially just a set of regressions (or a specific formula based on them). It fits `observational_regression`.\n        *   Let's look at the `observational_regression` definition: \"any regression on non-experimental data... including... decompositions based on a regression\". Mediation is a decomposition of the total effect into direct and indirect effects. So it fits.\n\n    *   Wait, they used:\n        1. Ordinary Least Squares (OLS) for depressive symptoms.\n        2. Linear Probability Model (LPM) for disorder.\n        3. Parametric mediation for the indirect effects.\n\n    All three are forms of `observational_regression`. I will list it once as the main method.\n\n    Let's double-check `cluster_or_dimension_analysis` again.\n    \"we conducted a principal components factor analysis. The eigenvalue for a two-factor model was over 1.000, suggesting the items loaded onto two distinct factors.\"\n    Rule: \"not when it only checks that the items of a scale belong together\".\n    The purpose here was \"To ensure that there was not confounding between items\". This is exactly the \"checks that items belong together\" (or don't belong together) exception. So I omit it.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, should I list `observational_regression` multiple times? No, the labels are categories.\n    *   Is there anything else?\n        *   Survey data? Yes, but that's data collection, not an analysis method unless it's an `experiment`.\n        *   Weights? \"we ran weighted descriptive statistics\" - part of the regression/descriptive process.\n    *   Is parametric mediation \"other\"?\n        *   The rule for `observational_regression` explicitly mentions \"decompositions based on a regression\". Causal mediation analysis is exactly that.\n\n    *   Check for any qualitative methods: None.\n    *   Check for networks, text, simulations: None.\n    *   Check for fixed effects: Not mentioned (cross-sectional data).\n\n    Wait, is there a chance \"parametric mediation\" should be listed as `other`?\n    The instructions say \"Use only the labels below.\"\n    If I consider it a \"decomposition based on a regression\", it is `observational_regression`.\n\n    Let's re-read the \"Parametric Mediation\" section.\n    \"we employed parametric mediation methods in the counterfactual framework using the paramed command in Stata 14... specifically, we used estimates from two parametric regression models to construct the natural direct effect and the natural indirect effect.\"\n    This is definitely a regression-based decomposition.\n\n    The main result of the paper is the mediation analysis and the OLS/LPM regression.\n\n    Final check:\n    `only_theory`: 0\n    `methods`: `observational_regression`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods of a sociology article (KEY PAPER).\n\n        1.  Report every method used for results.\n        2.  No robustness checks, \"not shown\" results, or methods of cited papers.\n        3.  Judge action, not just words.\n        4.  Main method first.\n        5.  Use specific labels.\n        6.  `only_theory` = 1 if no data/simulation results.\n\n        *   `observational_regression` (general regression, matching, etc.)\n        *   `panel_fixed_effects` (repeated obs over time)\n        *   `difference_in_differences`\n        *   `instrumental_variable`\n        *   `regression_discontinuity`\n        *   `experiment`\n        *   `network_analysis`\n        *   `computational_text_analysis`\n        *   `cluster_or_dimension_analysis` (latent class, factor analysis *if reported as result or used as variable*)\n        *   `simulation`\n        *   `descriptive_quantitative` (only if no other quantitative methods)\n        *   `qualitative_interviews`\n        *   `ethnography`\n        *   `document_or_content_analysis`\n        *   `other`\n\n    *   *Data Source:* Nashville Stress and Health Study (NSAHS) - population-based sample.\n    *   *Descriptives:* \"First, we ran weighted descriptive statistics to describe the analytic sample (Table 1).\" -> This is descriptive, but they use regressions later, so `descriptive_quantitative` is excluded per rules (\"never list it together with another quantitative method\").\n    *   *Regressions:*\n        *   \"We then used separate regressions to specify the association between race and each coping resource, with controls in the model (Table 2).\"\n        *   \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\"\n        *   \"In analyses of any DSM-IV disorder, we used a linear probability model (LPM).\"\n        *   These are `observational_regression`.\n    *   *Mediation Analysis:* \"To formally assess the indirect effect... we employed parametric mediation methods in the counterfactual framework using the paramed command in Stata 14.\"\n        *   Is this `observational_regression`? Yes, it's based on parametric regression models. The rules say \"any regression on non-experimental data... including... decompositions based on a regression.\" Mediation is essentially a decomposition of the total effect.\n    *   *Factor Analysis:* \"To ensure that there was not confounding between items comprising the psychological distress and self-esteem scales, we conducted a principal components factor analysis.\"\n        *   Rule check for `cluster_or_dimension_analysis`: \"not when it only checks that the items of a scale belong together\". This seems to be a check for scale validity/confounding, not used as a result or a variable in the subsequent regression. Therefore, I should *not* list `cluster_or_dimension_analysis`.\n    *   *Other checks:*\n        *   \"Results were also robust using binary logistic regression\" -> Robustness check (Rule 1: exclude).\n        *   \"Supplemental analyses (not shown)\" -> Rule 1: exclude.\n\n    *   Main method: `observational_regression`.\n    *   `only_theory`: 0 (they have data).\n\n    *   `methods`:\n        *   `label`: `observational_regression`\n        *   `quote`: \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\" (or \"In analyses of any DSM-IV disorder, we used a linear probability model (LPM).\")\n\n    *   Does \"parametric mediation\" need its own label?\n        *   Looking at labels: `observational_regression` covers regressions on non-experimental data and decompositions. Causal mediation via parametric regression is a form of regression analysis.\n    *   Wait, the prompt says: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        *   Is mediation separate from OLS/LPM regression?\n        *   In many coding schemes, \"Mediation\" is a specific analytic goal, but here the *method* is parametric regression. However, the instructions say \"If a method fits none of them, use other\".\n        *   But mediation via parametric regression is essentially just a set of regressions (or a specific formula based on them). It fits `observational_regression`.\n        *   Let's look at the `observational_regression` definition: \"any regression on non-experimental data... including... decompositions based on a regression\". Mediation is a decomposition of the total effect into direct and indirect effects. So it fits.\n\n    *   Wait, they used:\n        1. Ordinary Least Squares (OLS) for depressive symptoms.\n        2. Linear Probability Model (LPM) for disorder.\n        3. Parametric mediation for the indirect effects.\n\n    All three are forms of `observational_regression`. I will list it once as the main method.\n\n    Let's double-check `cluster_or_dimension_analysis` again.\n    \"we conducted a principal components factor analysis. The eigenvalue for a two-factor model was over 1.000, suggesting the items loaded onto two distinct factors.\"\n    Rule: \"not when it only checks that the items of a scale belong together\".\n    The purpose here was \"To ensure that there was not confounding between items\". This is exactly the \"checks that items belong together\" (or don't belong together) exception. So I omit it.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"For analyses involving depressive symptoms as the dependent variable, ordinary least squares regression was used.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, should I list `observational_regression` multiple times? No, the labels are categories.\n    *   Is there anything else?\n        *   Survey data? Yes, but that's data collection, not an analysis method unless it's an `experiment`.\n        *   Weights? \"we ran weighted descriptive statistics\" - part of the regression/descriptive process.\n    *   Is parametric mediation \"other\"?\n        *   The rule for `observational_regression` explicitly mentions \"decompositions based on a regression\". Causal mediation analysis is exactly that.\n\n    *   Check for any qualitative methods: None.\n    *   Check for networks, text, simulations: None.\n    *   Check for fixed effects: Not mentioned (cross-sectional data).\n\n    Wait, is there a chance \"parametric mediation\" should be listed as `other`?\n    The instructions say \"Use only the labels below.\"\n    If I consider it a \"decomposition based on a regression\", it is `observational_regression`.\n\n    Let's re-read the \"Parametric Mediation\" section.\n    \"we employed parametric mediation methods in the counterfactual framework using the paramed command in Stata 14... specifically, we used estimates from two parametric regression models to construct the natural direct effect and the natural indirect effect.\"\n    This is definitely a regression-based decomposition.\n\n    The main result of the paper is the mediation analysis and the OLS/LPM regression.\n\n    Final check:\n    `only_theory`: 0\n    `methods`: `observational_regression`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17203,
+   "completion_tokens": 1784,
+   "total_tokens": 18987,
+   "cost": 0.00321341,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00321341,
+    "upstream_inference_prompt_cost": 0.00249981,
+    "upstream_inference_completions_cost": 0.0007136
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1662,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

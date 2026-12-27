@@ -1,0 +1,156 @@
+{
+ "key": "10.1287_mnsc.1110.1333",
+ "promptbook": "v5",
+ "promptbook_sha256": "5436b22911cd947ad307a9c1460d50231a1b73b458d34bbdb5165d0ec1ffd992",
+ "text_sha256": "532dc310e8b7190cb4f4b43ec7decfa173730c80a60b5ed95a27b7670e2f9d49",
+ "sent_at_utc": "2026-12-27T22:05:30+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798409086-QC1E9is4yhCNCMgqJU0O",
+  "object": "chat.completion",
+  "created": 1798409086,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"for the majority of the analyses we use logit models with robust errors clustered by individual\"\n    },\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"some models include candidate or vacancy fixed effects.\"\n    },\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we had numerous conversations with the staffing firm's managers\"\n    },\n    {\n      \"label\": \"ethnography\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"the first author spent two full days at the research site, shadowing placement consultants.\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The notes include some information on the reasons why candidates did not move from Step 1 to Step 2.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Anticipatory Sorting and Gender Segregation in Temporary Employment\").\n\n    *   *Data:* Longitudinal data set of candidates considered for temporary projects at a staffing firm. 23,355 candidates, 6,705 vacancies, 2,331 client firms, 52,611 observations.\n    *   *Key Analyses:*\n        *   OLS regression predicting Log Pay Rate of Vacancies (Table 2).\n        *   Logit regressions predicting if a candidate is shortlisted by the staffing firm (Table 3). Includes interaction terms (pay rate x female) and fixed effects (candidate FE, vacancy FE).\n        *   Logit regressions predicting if a candidate is interviewed by the client (Table 5). Includes interaction terms and fixed effects.\n        *   Logit regressions predicting if a candidate is hired (Table 6).\n        *   Negative binomial regression predicting the number of candidates in the queue.\n        *   Descriptive statistics (means, percentages, t-tests) are reported (Table 1, text).\n        *   Mention of \"numerous conversations with the staffing firm's managers,\" \"access to the database interface... detailed notes on candidates,\" and \"first author spent two full days at the research site, shadowing placement consultants.\"\n        *   The authors explicitly state they use \"database notes and these field observations to improve our understanding of the mechanisms driving the quantitative results.\"\n        *   The authors analyzed the database notes (categorizing reasons why candidates were not shortlisted in Table 4).\n\n    *   *Quantitative Methods:*\n        *   The authors use OLS and Logit regressions on non-experimental (observational) data. This fits `observational_regression`.\n        *   They use \"candidate fixed effects\" and \"vacancy fixed effects\" in some models (Table 3, Model 4 and 5). Does this fit `panel_fixed_effects`? The data is longitudinal (candidates considered for multiple vacancies over time). Model 4 (Candidate FE) removes time-invariant unobserved heterogeneity. This is a textbook case of `panel_fixed_effects`.\n        *   They report descriptive stats (means, percentages), but since they use regressions, `descriptive_quantitative` should not be listed (per Rule 5/Method list: \"never list it together with another quantitative method\").\n\n    *   *Qualitative Methods:*\n        *   `qualitative_interviews`: They mention \"numerous conversations with the staffing firm's managers\" and an \"Interview with placement consultant\" (quoted in the text).\n        *   `ethnography`: The first author spent \"two full days at the research site, shadowing placement consultants.\" While brief, this is a form of observation/participation in a setting.\n        *   `document_or_content_analysis`: They read and interpret \"detailed notes on candidates, vacancies, clients\" in the database interface. They specifically categorize these notes into themes (Table 4: \"Unsuitable,\" \"Consultant select,\" etc.).\n\n    *   *Main Method:* The core of the paper is the regression analysis of the hiring pipeline data. So `observational_regression` or `panel_fixed_effects` should be first. `observational_regression` is the broader category, but they use specific fixed effects models. However, the overall strategy is regression on observational data. Let's list `observational_regression` and `panel_fixed_effects`.\n\n    *   *Refining Qualitative:*\n        *   The \"two days of shadowing\" might be too short for full \"ethnography\" usually, but it's observation in a setting.\n        *   The \"conversations with managers\" are qualitative interviews.\n        *   The analysis of database notes is clearly `document_or_content_analysis`.\n\n    *   `observational_regression`: \"for the majority of the analyses we use logit models with robust errors clustered by individual\"\n    *   `panel_fixed_effects`: \"some models include candidate or vacancy fixed effects.\" (Specifically Model 4 and 5 in Table 3).\n    *   `qualitative_interviews`: \"we had numerous conversations with the staffing firm's managers\"\n    *   `ethnography`: \"the first author spent two full days at the research site, shadowing placement consultants.\"\n    *   `document_or_content_analysis`: \"We draw on both the database notes and these field observations to improve our understanding of the mechanisms driving the quantitative results.\" (Or the part about analyzing reasons for not being shortlisted in Table 4).\n\n    *   `only_theory`: 0 (They have lots of data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `panel_fixed_effects`\n        3.  `qualitative_interviews`\n        4.  `ethnography`\n        5.  `document_or_content_analysis`\n\n    *   *Wait*, Rule 1: \"Report every method... wherever it is described.\"\n    *   *Wait*, Rule 5: `descriptive_quantitative` should *not* be listed if another quantitative method is present. (Regression is present).\n    *   *Check `panel_fixed_effects` definition:* \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The candidates are the units, and they are observed across different vacancies over 9 years. Correct.\n    *   *Check `observational_regression` definition:* \"any regression on non-experimental data that is not one of the designs below\". Logit/OLS on this data fits.\n\n    *   *Double checking ethnography:* \"spent two full days... shadowing\". Is this enough? The rules say \"observation or participation in a setting over time\". Two days is short, but it's the only thing that fits. However, the prompt asks to \"judge what the authors did\". They explicitly used field observations.\n    *   *Double checking document analysis:* They read database notes to categorize them and derive insights. This fits `document_or_content_analysis`.\n\n    *   `observational_regression`: \"for the majority of the analyses we use logit models with robust errors clustered by individual\"\n    *   `panel_fixed_effects`: \"some models include candidate or vacancy fixed effects.\"\n    *   `qualitative_interviews`: \"we had numerous conversations with the staffing firm's managers\"\n    *   `ethnography`: \"the first author spent two full days at the research site, shadowing placement consultants.\"\n    *   `document_or_content_analysis`: \"We draw on both the database notes and these field observations to improve our understanding of the mechanisms driving the quantitative results.\"\n\n    *Self-Correction on Order:* The regression is definitely the main method.\n\n    *One more check on fixed effects:* The paper uses \"candidate fixed effects\" and \"vacancy fixed effects\". Candidate fixed effects are used for candidates observed multiple times (panel). Vacancy fixed effects are used for vacancies with multiple candidates. This fits the definition.\n\n    *Refining Document Analysis Quote:* \"We draw on both the database notes and these field observations to improve our understanding of the mechanisms driving the quantitative results.\" This mentions both. Better quote for just document analysis: \"The notes include some information on the reasons why candidates did not move from Step 1 to Step 2.\" (Referencing the analysis in Table 4).\n\n    *Refining Qualitative Interviews Quote:* \"we had numerous conversations with the staffing firm's managers\"\n\n    *Refining Ethnography Quote:* \"the first author spent two full days at the research site, shadowing placement consultants.\"\n\n    *Refining Panel Fixed Effects Quote:* \"some models include candidate or vacancy fixed effects.\"\n\n    *Refining Observational Regression Quote:* \"for the majority of the analyses we use logit models with robust errors clustered by individual\"\n\n    *Only Theory:* 0.\n\n    *Final check on Rules:*\n    - Report every method: Yes.\n    - No robustness checks only: The fixed effects models are used to rule out unobserved heterogeneity, which is a core part of the results/argument, not just a \"check\" (they are listed in the main results tables).\n    - Main method first: Yes.\n    - Use labels: Yes.\n    - Only theory: 0.\n\n    *Wait, is the Negative Binomial regression listed separately?* No, it falls under `observational_regression`.\n\n    *Is the a logic for \"Other\"?* No, these labels cover it.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Anticipatory Sorting and Gender Segregation in Temporary Employment\").\n\n    *   *Data:* Longitudinal data set of candidates considered for temporary projects at a staffing firm. 23,355 candidates, 6,705 vacancies, 2,331 client firms, 52,611 observations.\n    *   *Key Analyses:*\n        *   OLS regression predicting Log Pay Rate of Vacancies (Table 2).\n        *   Logit regressions predicting if a candidate is shortlisted by the staffing firm (Table 3). Includes interaction terms (pay rate x female) and fixed effects (candidate FE, vacancy FE).\n        *   Logit regressions predicting if a candidate is interviewed by the client (Table 5). Includes interaction terms and fixed effects.\n        *   Logit regressions predicting if a candidate is hired (Table 6).\n        *   Negative binomial regression predicting the number of candidates in the queue.\n        *   Descriptive statistics (means, percentages, t-tests) are reported (Table 1, text).\n        *   Mention of \"numerous conversations with the staffing firm's managers,\" \"access to the database interface... detailed notes on candidates,\" and \"first author spent two full days at the research site, shadowing placement consultants.\"\n        *   The authors explicitly state they use \"database notes and these field observations to improve our understanding of the mechanisms driving the quantitative results.\"\n        *   The authors analyzed the database notes (categorizing reasons why candidates were not shortlisted in Table 4).\n\n    *   *Quantitative Methods:*\n        *   The authors use OLS and Logit regressions on non-experimental (observational) data. This fits `observational_regression`.\n        *   They use \"candidate fixed effects\" and \"vacancy fixed effects\" in some models (Table 3, Model 4 and 5). Does this fit `panel_fixed_effects`? The data is longitudinal (candidates considered for multiple vacancies over time). Model 4 (Candidate FE) removes time-invariant unobserved heterogeneity. This is a textbook case of `panel_fixed_effects`.\n        *   They report descriptive stats (means, percentages), but since they use regressions, `descriptive_quantitative` should not be listed (per Rule 5/Method list: \"never list it together with another quantitative method\").\n\n    *   *Qualitative Methods:*\n        *   `qualitative_interviews`: They mention \"numerous conversations with the staffing firm's managers\" and an \"Interview with placement consultant\" (quoted in the text).\n        *   `ethnography`: The first author spent \"two full days at the research site, shadowing placement consultants.\" While brief, this is a form of observation/participation in a setting.\n        *   `document_or_content_analysis`: They read and interpret \"detailed notes on candidates, vacancies, clients\" in the database interface. They specifically categorize these notes into themes (Table 4: \"Unsuitable,\" \"Consultant select,\" etc.).\n\n    *   *Main Method:* The core of the paper is the regression analysis of the hiring pipeline data. So `observational_regression` or `panel_fixed_effects` should be first. `observational_regression` is the broader category, but they use specific fixed effects models. However, the overall strategy is regression on observational data. Let's list `observational_regression` and `panel_fixed_effects`.\n\n    *   *Refining Qualitative:*\n        *   The \"two days of shadowing\" might be too short for full \"ethnography\" usually, but it's observation in a setting.\n        *   The \"conversations with managers\" are qualitative interviews.\n        *   The analysis of database notes is clearly `document_or_content_analysis`.\n\n    *   `observational_regression`: \"for the majority of the analyses we use logit models with robust errors clustered by individual\"\n    *   `panel_fixed_effects`: \"some models include candidate or vacancy fixed effects.\" (Specifically Model 4 and 5 in Table 3).\n    *   `qualitative_interviews`: \"we had numerous conversations with the staffing firm's managers\"\n    *   `ethnography`: \"the first author spent two full days at the research site, shadowing placement consultants.\"\n    *   `document_or_content_analysis`: \"We draw on both the database notes and these field observations to improve our understanding of the mechanisms driving the quantitative results.\" (Or the part about analyzing reasons for not being shortlisted in Table 4).\n\n    *   `only_theory`: 0 (They have lots of data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `panel_fixed_effects`\n        3.  `qualitative_interviews`\n        4.  `ethnography`\n        5.  `document_or_content_analysis`\n\n    *   *Wait*, Rule 1: \"Report every method... wherever it is described.\"\n    *   *Wait*, Rule 5: `descriptive_quantitative` should *not* be listed if another quantitative method is present. (Regression is present).\n    *   *Check `panel_fixed_effects` definition:* \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The candidates are the units, and they are observed across different vacancies over 9 years. Correct.\n    *   *Check `observational_regression` definition:* \"any regression on non-experimental data that is not one of the designs below\". Logit/OLS on this data fits.\n\n    *   *Double checking ethnography:* \"spent two full days... shadowing\". Is this enough? The rules say \"observation or participation in a setting over time\". Two days is short, but it's the only thing that fits. However, the prompt asks to \"judge what the authors did\". They explicitly used field observations.\n    *   *Double checking document analysis:* They read database notes to categorize them and derive insights. This fits `document_or_content_analysis`.\n\n    *   `observational_regression`: \"for the majority of the analyses we use logit models with robust errors clustered by individual\"\n    *   `panel_fixed_effects`: \"some models include candidate or vacancy fixed effects.\"\n    *   `qualitative_interviews`: \"we had numerous conversations with the staffing firm's managers\"\n    *   `ethnography`: \"the first author spent two full days at the research site, shadowing placement consultants.\"\n    *   `document_or_content_analysis`: \"We draw on both the database notes and these field observations to improve our understanding of the mechanisms driving the quantitative results.\"\n\n    *Self-Correction on Order:* The regression is definitely the main method.\n\n    *One more check on fixed effects:* The paper uses \"candidate fixed effects\" and \"vacancy fixed effects\". Candidate fixed effects are used for candidates observed multiple times (panel). Vacancy fixed effects are used for vacancies with multiple candidates. This fits the definition.\n\n    *Refining Document Analysis Quote:* \"We draw on both the database notes and these field observations to improve our understanding of the mechanisms driving the quantitative results.\" This mentions both. Better quote for just document analysis: \"The notes include some information on the reasons why candidates did not move from Step 1 to Step 2.\" (Referencing the analysis in Table 4).\n\n    *Refining Qualitative Interviews Quote:* \"we had numerous conversations with the staffing firm's managers\"\n\n    *Refining Ethnography Quote:* \"the first author spent two full days at the research site, shadowing placement consultants.\"\n\n    *Refining Panel Fixed Effects Quote:* \"some models include candidate or vacancy fixed effects.\"\n\n    *Refining Observational Regression Quote:* \"for the majority of the analyses we use logit models with robust errors clustered by individual\"\n\n    *Only Theory:* 0.\n\n    *Final check on Rules:*\n    - Report every method: Yes.\n    - No robustness checks only: The fixed effects models are used to rule out unobserved heterogeneity, which is a core part of the results/argument, not just a \"check\" (they are listed in the main results tables).\n    - Main method first: Yes.\n    - Use labels: Yes.\n    - Only theory: 0.\n\n    *Wait, is the Negative Binomial regression listed separately?* No, it falls under `observational_regression`.\n\n    *Is the a logic for \"Other\"?* No, these labels cover it.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 26897,
+   "completion_tokens": 2151,
+   "total_tokens": 29048,
+   "cost": 0.00481431,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00481431,
+    "upstream_inference_prompt_cost": 0.00395391,
+    "upstream_inference_completions_cost": 0.0008604
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1845,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

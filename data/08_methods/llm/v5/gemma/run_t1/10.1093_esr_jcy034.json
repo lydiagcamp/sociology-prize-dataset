@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_esr_jcy034",
+ "promptbook": "v5",
+ "promptbook_sha256": "5436b22911cd947ad307a9c1460d50231a1b73b458d34bbdb5165d0ec1ffd992",
+ "text_sha256": "020e82eb539f7ab9717e44549f9734740c5c92b681671e9029634873095dd014",
+ "sent_at_utc": "2026-12-27T21:59:16+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408716-UmASGiByIfZQdVUg5eMY",
+  "object": "chat.completion",
+  "created": 1798408716,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"network_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We analysed the data using graph-level segregation indices, as well as exponential random graph models.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to identify all research methods used to produce the results in the provided key paper.\n\n    *   *Abstract*: Mention of collecting and analyzing student networks in 61 integrated classrooms. Specifically mentions \"graph-level segregation indices\" and \"exponential random graph models\" (ERGMs).\n    *   *Introduction*: Mentions comparing ethnic segregation levels in friendship networks in multicultural vs. assimilationist schools.\n    *   *Data*: 1,276 students in 61 classes in 14 schools. Questionnaires were used to determine friendship (behavioral manifestations and trust).\n    *   *Variables, Measurement, and Descriptive Statistics*:\n        *   \"We factor-analysed the responses to these six items... granting sufficient support that these questions converge to one phenomenon that we label 'friendship'.\" (Factor analysis is used for measurement/scale validation).\n        *   \"Descriptive statistics of the data... are presented in Table 1.\" (Includes means, SD, counts, etc.).\n    *   *Analyses and Results*:\n        *   \"Newman’s assortativity index (Newman, 2002)\": Used to measure ethnic segregation at the network level.\n        *   \"exponential random graph (ERG) models\": Used to model friendship formation as a function of attributes (ethnicity, gender) and social processes (reciprocity, clustering).\n        *   Mention of \"meta-analysis of ERG models\" (estimating 366 models across 61 classes).\n    *   *Refuting Alternative Explanations*:\n        *   Comparison of segregation levels between school types among a subset of \"more heterogeneous classes\" (Figure 3 and Figure 4). This is a filtered version of the main analysis.\n\n    *   *Network Analysis*: The paper extensively uses network analysis techniques (Newman's assortativity index and Exponential Random Graph Models). The label `network_analysis` fits perfectly.\n    *   *Descriptive Quantitative*: Table 1 contains descriptive statistics (means, percentages, counts). However, the rules state: \"never list it together with another quantitative method\" if it's just counts/percentages and the author reports no regression. But the author *does* report regressions/models (ERGM). Wait, let's re-read: \"descriptive_quantitative: ... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method\". Since they used ERGMs (which are a form of regression on network ties), `descriptive_quantitative` should *not* be listed.\n    *   *Cluster or Dimension Analysis*: They performed a factor analysis on the friendship items. \"not when it only checks that the items of a scale belong together\". They say: \"The analysis found a single factor... granting sufficient support that these questions converge to one phenomenon that we label 'friendship'.\" This sounds like scale validation, not finding underlying dimensions in the data to use as variables or as a result. So, skip `cluster_or_dimension_analysis`.\n    *   *Observational Regression*: ERGMs are specific to network analysis. While they are regressions, they fit the `network_analysis` label better. The prompt asks for `observational_regression` for \"any regression on non-experimental data that is not one of the designs below\". ERGM is a network model. Is there any other regression? They check if heterogeneity is a confounder, but they do this by splitting the sample (Figure 3/4) and running more ERGMs.\n\n    *   `network_analysis`: Clearly the main method.\n        *   Quote: \"We analysed the data using graph-level segregation indices, as well as exponential random graph models.\"\n    *   Are there others?\n        *   `observational_regression`: ERGMs are technically regressions. However, usually, in these taxonomies, if a specific network analysis label exists, that's the priority. Let's check if there's any standard OLS/Logit/etc. outside the ERGM. No, the main results and the robustness checks are ERGMs and assortativity indices.\n        *   `experiment`: No.\n        *   `difference_in_differences`: No.\n        *   `panel_fixed_effects`: No.\n        *   `instrumental_variable`: No.\n        *   `regression_discontinuity`: No.\n        *   `computational_text_analysis`: No.\n        *   `simulation`: No.\n        *   `qualitative_interviews`: No.\n        *   `ethnography`: No.\n        *   `document_or_content_analysis`: No.\n\n    *   *Main Method*: `network_analysis`.\n    *   *Only Theory*: 0 (they have data).\n\n    *   The author uses both Newman's assortativity index (a summary statistic for networks) and ERGMs (a statistical model for networks). Both are core to `network_analysis`.\n\n    *   JSON format.\n    *   `methods`: list with `label`, `other_name`, `other_kind`, `quote`.\n    *   `only_theory`: 0.\n    *   `note`: empty or brief.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to identify all research methods used to produce the results in the provided key paper.\n\n    *   *Abstract*: Mention of collecting and analyzing student networks in 61 integrated classrooms. Specifically mentions \"graph-level segregation indices\" and \"exponential random graph models\" (ERGMs).\n    *   *Introduction*: Mentions comparing ethnic segregation levels in friendship networks in multicultural vs. assimilationist schools.\n    *   *Data*: 1,276 students in 61 classes in 14 schools. Questionnaires were used to determine friendship (behavioral manifestations and trust).\n    *   *Variables, Measurement, and Descriptive Statistics*:\n        *   \"We factor-analysed the responses to these six items... granting sufficient support that these questions converge to one phenomenon that we label 'friendship'.\" (Factor analysis is used for measurement/scale validation).\n        *   \"Descriptive statistics of the data... are presented in Table 1.\" (Includes means, SD, counts, etc.).\n    *   *Analyses and Results*:\n        *   \"Newman’s assortativity index (Newman, 2002)\": Used to measure ethnic segregation at the network level.\n        *   \"exponential random graph (ERG) models\": Used to model friendship formation as a function of attributes (ethnicity, gender) and social processes (reciprocity, clustering).\n        *   Mention of \"meta-analysis of ERG models\" (estimating 366 models across 61 classes).\n    *   *Refuting Alternative Explanations*:\n        *   Comparison of segregation levels between school types among a subset of \"more heterogeneous classes\" (Figure 3 and Figure 4). This is a filtered version of the main analysis.\n\n    *   *Network Analysis*: The paper extensively uses network analysis techniques (Newman's assortativity index and Exponential Random Graph Models). The label `network_analysis` fits perfectly.\n    *   *Descriptive Quantitative*: Table 1 contains descriptive statistics (means, percentages, counts). However, the rules state: \"never list it together with another quantitative method\" if it's just counts/percentages and the author reports no regression. But the author *does* report regressions/models (ERGM). Wait, let's re-read: \"descriptive_quantitative: ... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method\". Since they used ERGMs (which are a form of regression on network ties), `descriptive_quantitative` should *not* be listed.\n    *   *Cluster or Dimension Analysis*: They performed a factor analysis on the friendship items. \"not when it only checks that the items of a scale belong together\". They say: \"The analysis found a single factor... granting sufficient support that these questions converge to one phenomenon that we label 'friendship'.\" This sounds like scale validation, not finding underlying dimensions in the data to use as variables or as a result. So, skip `cluster_or_dimension_analysis`.\n    *   *Observational Regression*: ERGMs are specific to network analysis. While they are regressions, they fit the `network_analysis` label better. The prompt asks for `observational_regression` for \"any regression on non-experimental data that is not one of the designs below\". ERGM is a network model. Is there any other regression? They check if heterogeneity is a confounder, but they do this by splitting the sample (Figure 3/4) and running more ERGMs.\n\n    *   `network_analysis`: Clearly the main method.\n        *   Quote: \"We analysed the data using graph-level segregation indices, as well as exponential random graph models.\"\n    *   Are there others?\n        *   `observational_regression`: ERGMs are technically regressions. However, usually, in these taxonomies, if a specific network analysis label exists, that's the priority. Let's check if there's any standard OLS/Logit/etc. outside the ERGM. No, the main results and the robustness checks are ERGMs and assortativity indices.\n        *   `experiment`: No.\n        *   `difference_in_differences`: No.\n        *   `panel_fixed_effects`: No.\n        *   `instrumental_variable`: No.\n        *   `regression_discontinuity`: No.\n        *   `computational_text_analysis`: No.\n        *   `simulation`: No.\n        *   `qualitative_interviews`: No.\n        *   `ethnography`: No.\n        *   `document_or_content_analysis`: No.\n\n    *   *Main Method*: `network_analysis`.\n    *   *Only Theory*: 0 (they have data).\n\n    *   The author uses both Newman's assortativity index (a summary statistic for networks) and ERGMs (a statistical model for networks). Both are core to `network_analysis`.\n\n    *   JSON format.\n    *   `methods`: list with `label`, `other_name`, `other_kind`, `quote`.\n    *   `only_theory`: 0.\n    *   `note`: empty or brief.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 14212,
+   "completion_tokens": 1210,
+   "total_tokens": 15422,
+   "cost": 0.00253516,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00253516,
+    "upstream_inference_prompt_cost": 0.00205116,
+    "upstream_inference_completions_cost": 0.000484
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1122,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

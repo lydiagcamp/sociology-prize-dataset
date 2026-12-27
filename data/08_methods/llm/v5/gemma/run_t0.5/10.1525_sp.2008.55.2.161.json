@@ -1,0 +1,156 @@
+{
+ "key": "10.1525_sp.2008.55.2.161",
+ "promptbook": "v5",
+ "promptbook_sha256": "5436b22911cd947ad307a9c1460d50231a1b73b458d34bbdb5165d0ec1ffd992",
+ "text_sha256": "c1b82f5c813ada9ed2f8975df32aa4b3ac268bcef09783abbed4229b4ce496bb",
+ "sent_at_utc": "2026-12-27T22:00:59+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408801-EbZZQCco0j9TUkgRksuK",
+  "object": "chat.completion",
+  "created": 1798408801,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"With the assistance of NVivo software, we coded individual paragraphs as our unit of analysis.\"\n    },\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Results of bivariate regression of code on conflict period noted when significant.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"descriptive_quantitative was omitted because the authors performed bivariate regressions.\"\n}",
+     "refusal": null,
+     "reasoning": "*   Goal: Classify research methods of the provided sociology article (KEY PAPER).\n    *   Rules:\n        1.  Report every method used for results. Exclude robustness checks, \"not shown\" results, or methods from cited papers. Background/examples are not methods.\n        2.  Judge based on action, not just words.\n        3.  Main method first.\n        4.  List all methods, even if related.\n        5.  Use only provided labels. Use `other` if none fit.\n        6.  `only_theory = 1` if no results from data/simulation. Otherwise 0.\n\n    *   *Abstract:* \"Using longitudinal and comparative organizational analyses, we analyze how this discursive legacy was engaged by U.S. peace movement organizations (PMOs).\"\n    *   *Method Section:*\n        *   \"Our research is primarily based on two original data sets... official statements of five major U.S. peace movement organizations... and an additional nine U.S. PMOs... total of 405 documents.\"\n        *   \"we read and utilized social and cultural histories of the Vietnam War-era U.S. peace movement in order to set the historical context...\" (This is background/context setting, not a primary method for the *results* of the paper's core analysis of the Gulf/Iraq wars).\n        *   \"With the assistance of NVivo software, we coded individual paragraphs as our unit of analysis.\" -> This is content analysis.\n        *   \"The codes were generated through both deductive and inductive approaches.\"\n        *   \"In order to conduct meaningful organizational and longitudinal comparisons of coding frequencies, we created a series of weights...\"\n        *   \"We triangulated our analysis by examining code frequencies and correlations... provides quantitative evidence of discursive legacies.\" -> This is descriptive quantitative analysis (counts, frequencies, correlations).\n        *   \"we conducted proximity searches to determine the frequency that a code would appear within the same paragraph as troops-related codes... The searches yield two measures of correlation...\" -> Still descriptive quantitative/content analysis.\n        *   \"results of bivariate regression of code on conflict period noted when significant\" (from Table 1 notes). -> This is a regression. Since it's non-experimental data, it's `observational_regression`.\n\n    *   *Method 1: Document/Content Analysis.* The authors read and coded 405 official statements from PMOs.\n        *   Label: `document_or_content_analysis`.\n        *   Quote: \"With the assistance of NVivo software, we coded individual paragraphs as our unit of analysis.\"\n\n    *   *Method 2: Descriptive Quantitative.* They report weighted frequencies, counts, and correlations (Table 1, Table 2, Table 3, Table 4).\n        *   Label: `descriptive_quantitative`.\n        *   Quote: \"We triangulated our analysis by examining code frequencies and correlations both between organizations within a conﬂict period and across conﬂict periods.\"\n        *   *Self-Correction:* Rule 4 says list all, even if related. Rule 5 says \"never list [descriptive_quantitative] together with another quantitative method\".\n        *   Wait, did they use another quantitative method? Yes, bivariate regression.\n        *   Let's check the regression: Table 1 notes say \"Results of bivariate regression of code on conflict period noted when significant.\"\n        *   If I list `observational_regression`, I cannot list `descriptive_quantitative`.\n\n    *   *Method 3: Observational Regression.*\n        *   Label: `observational_regression`.\n        *   Quote: \"Results of bivariate regression of code on conflict period noted when significant.\"\n\n    *   *Main Method:* The core of the paper is the coding and interpretation of the documents. The quantitative part (frequencies and the simple bivariate regression) supports the qualitative findings. However, the process of coding documents is `document_or_content_analysis`.\n\n    *   *Re-evaluating `descriptive_quantitative` vs `observational_regression`:*\n        The paper uses both. But the rule says: \"never list [descriptive_quantitative] together with another quantitative method\".\n        Since `observational_regression` is present (bivariate regression in Table 1), `descriptive_quantitative` must be omitted.\n\n    *   *Checking for other methods:*\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `experiment`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? They used NVivo for coding, but the description says \"we read all the data, adding new codes... dialogue between the two coders... established the final coding.\" This is human coding (content analysis), not algorithmic/computational text analysis (like LDA or Word2Vec).\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n\n    *   Main method: `document_or_content_analysis`.\n    *   Secondary method: `observational_regression`.\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1.  `document_or_content_analysis`\n        2.  `observational_regression`\n\n    *   *Wait, is the regression the \"main\" method?* No, the paper is framed as a discursive analysis. The regression is a minor tool used to check significance of frequency differences.\n    *   *Wait, is the content analysis the main method?* Yes.\n\n    *   *Check quotes:*\n        *   Content analysis: \"With the assistance of NVivo software, we coded individual paragraphs as our unit of analysis.\"\n        *   Regression: \"Results of bivariate regression of code on conflict period noted when significant.\"\n\n    *   *Refining the list:*\n        1. `document_or_content_analysis`\n        2. `observational_regression`\n\n    *   *Check \"only_theory\":* 0.\n\n    *   *Note:* Mention the exclusion of `descriptive_quantitative` due to the presence of regression.\n\n    *   `document_or_content_analysis`: \"With the assistance of NVivo software, we coded individual paragraphs as our unit of analysis.\"\n    *   `observational_regression`: \"Results of bivariate regression of code on conflict period noted when significant.\"\n\n    *   Wait, looking at the \"METHODS\" list:\n        `observational_regression`: \"any regression on non-experimental data... including... decompositions based on a regression\".\n        `descriptive_quantitative`: \"counts, percentages... are the only quantitative results, and the authors report no regression results\".\n        Since they report regression results (Table 1), `descriptive_quantitative` is forbidden.\n\n    *   Is there anything else?\n        \"longitudinal and comparative organizational analyses\" -> This is the general approach, implemented via content analysis and regression.\n\n    *   Final check on labels:\n        `document_or_content_analysis` - Yes.\n        `observational_regression` - Yes.\n\n    *   Wait, did they do `computational_text_analysis`?\n        \"Using NVivo, we conducted proximity searches...\"\n        NVivo is a tool for qualitative analysis, but proximity searches are a basic function. Usually, \"computational text analysis\" refers to NLP, machine learning, or automated coding. Here, the coding was manual (\"dialogue between the two coders... established the final coding\"). So `document_or_content_analysis` is correct.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Classify research methods of the provided sociology article (KEY PAPER).\n    *   Rules:\n        1.  Report every method used for results. Exclude robustness checks, \"not shown\" results, or methods from cited papers. Background/examples are not methods.\n        2.  Judge based on action, not just words.\n        3.  Main method first.\n        4.  List all methods, even if related.\n        5.  Use only provided labels. Use `other` if none fit.\n        6.  `only_theory = 1` if no results from data/simulation. Otherwise 0.\n\n    *   *Abstract:* \"Using longitudinal and comparative organizational analyses, we analyze how this discursive legacy was engaged by U.S. peace movement organizations (PMOs).\"\n    *   *Method Section:*\n        *   \"Our research is primarily based on two original data sets... official statements of five major U.S. peace movement organizations... and an additional nine U.S. PMOs... total of 405 documents.\"\n        *   \"we read and utilized social and cultural histories of the Vietnam War-era U.S. peace movement in order to set the historical context...\" (This is background/context setting, not a primary method for the *results* of the paper's core analysis of the Gulf/Iraq wars).\n        *   \"With the assistance of NVivo software, we coded individual paragraphs as our unit of analysis.\" -> This is content analysis.\n        *   \"The codes were generated through both deductive and inductive approaches.\"\n        *   \"In order to conduct meaningful organizational and longitudinal comparisons of coding frequencies, we created a series of weights...\"\n        *   \"We triangulated our analysis by examining code frequencies and correlations... provides quantitative evidence of discursive legacies.\" -> This is descriptive quantitative analysis (counts, frequencies, correlations).\n        *   \"we conducted proximity searches to determine the frequency that a code would appear within the same paragraph as troops-related codes... The searches yield two measures of correlation...\" -> Still descriptive quantitative/content analysis.\n        *   \"results of bivariate regression of code on conflict period noted when significant\" (from Table 1 notes). -> This is a regression. Since it's non-experimental data, it's `observational_regression`.\n\n    *   *Method 1: Document/Content Analysis.* The authors read and coded 405 official statements from PMOs.\n        *   Label: `document_or_content_analysis`.\n        *   Quote: \"With the assistance of NVivo software, we coded individual paragraphs as our unit of analysis.\"\n\n    *   *Method 2: Descriptive Quantitative.* They report weighted frequencies, counts, and correlations (Table 1, Table 2, Table 3, Table 4).\n        *   Label: `descriptive_quantitative`.\n        *   Quote: \"We triangulated our analysis by examining code frequencies and correlations both between organizations within a conﬂict period and across conﬂict periods.\"\n        *   *Self-Correction:* Rule 4 says list all, even if related. Rule 5 says \"never list [descriptive_quantitative] together with another quantitative method\".\n        *   Wait, did they use another quantitative method? Yes, bivariate regression.\n        *   Let's check the regression: Table 1 notes say \"Results of bivariate regression of code on conflict period noted when significant.\"\n        *   If I list `observational_regression`, I cannot list `descriptive_quantitative`.\n\n    *   *Method 3: Observational Regression.*\n        *   Label: `observational_regression`.\n        *   Quote: \"Results of bivariate regression of code on conflict period noted when significant.\"\n\n    *   *Main Method:* The core of the paper is the coding and interpretation of the documents. The quantitative part (frequencies and the simple bivariate regression) supports the qualitative findings. However, the process of coding documents is `document_or_content_analysis`.\n\n    *   *Re-evaluating `descriptive_quantitative` vs `observational_regression`:*\n        The paper uses both. But the rule says: \"never list [descriptive_quantitative] together with another quantitative method\".\n        Since `observational_regression` is present (bivariate regression in Table 1), `descriptive_quantitative` must be omitted.\n\n    *   *Checking for other methods:*\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `experiment`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? They used NVivo for coding, but the description says \"we read all the data, adding new codes... dialogue between the two coders... established the final coding.\" This is human coding (content analysis), not algorithmic/computational text analysis (like LDA or Word2Vec).\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n\n    *   Main method: `document_or_content_analysis`.\n    *   Secondary method: `observational_regression`.\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1.  `document_or_content_analysis`\n        2.  `observational_regression`\n\n    *   *Wait, is the regression the \"main\" method?* No, the paper is framed as a discursive analysis. The regression is a minor tool used to check significance of frequency differences.\n    *   *Wait, is the content analysis the main method?* Yes.\n\n    *   *Check quotes:*\n        *   Content analysis: \"With the assistance of NVivo software, we coded individual paragraphs as our unit of analysis.\"\n        *   Regression: \"Results of bivariate regression of code on conflict period noted when significant.\"\n\n    *   *Refining the list:*\n        1. `document_or_content_analysis`\n        2. `observational_regression`\n\n    *   *Check \"only_theory\":* 0.\n\n    *   *Note:* Mention the exclusion of `descriptive_quantitative` due to the presence of regression.\n\n    *   `document_or_content_analysis`: \"With the assistance of NVivo software, we coded individual paragraphs as our unit of analysis.\"\n    *   `observational_regression`: \"Results of bivariate regression of code on conflict period noted when significant.\"\n\n    *   Wait, looking at the \"METHODS\" list:\n        `observational_regression`: \"any regression on non-experimental data... including... decompositions based on a regression\".\n        `descriptive_quantitative`: \"counts, percentages... are the only quantitative results, and the authors report no regression results\".\n        Since they report regression results (Table 1), `descriptive_quantitative` is forbidden.\n\n    *   Is there anything else?\n        \"longitudinal and comparative organizational analyses\" -> This is the general approach, implemented via content analysis and regression.\n\n    *   Final check on labels:\n        `document_or_content_analysis` - Yes.\n        `observational_regression` - Yes.\n\n    *   Wait, did they do `computational_text_analysis`?\n        \"Using NVivo, we conducted proximity searches...\"\n        NVivo is a tool for qualitative analysis, but proximity searches are a basic function. Usually, \"computational text analysis\" refers to NLP, machine learning, or automated coding. Here, the coding was manual (\"dialogue between the two coders... established the final coding\"). So `document_or_content_analysis` is correct.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 26488,
+   "completion_tokens": 1820,
+   "total_tokens": 28308,
+   "cost": 0.00462056,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00462056,
+    "upstream_inference_prompt_cost": 0.00389256,
+    "upstream_inference_completions_cost": 0.000728
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1664,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

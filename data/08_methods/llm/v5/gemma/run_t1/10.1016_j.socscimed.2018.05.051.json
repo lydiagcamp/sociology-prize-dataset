@@ -1,0 +1,156 @@
+{
+ "key": "10.1016_j.socscimed.2018.05.051",
+ "promptbook": "v5",
+ "promptbook_sha256": "5436b22911cd947ad307a9c1460d50231a1b73b458d34bbdb5165d0ec1ffd992",
+ "text_sha256": "59467800b5147fcd2ece060b3efe04db0345dc509824d13e244de74db7532361",
+ "sent_at_utc": "2026-12-27T21:59:34+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408734-Xc2NEatLiZJBzHAWC9UI",
+  "object": "chat.completion",
+  "created": 1798408734,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Given the various levels of analysis and a binary outcome, we use multilevel logistic regression models, also known as mixed effects models, to estimate the effects of policy and denormalization on young adult smoking.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Classify research methods of the provided sociology article.\n    *   Rules:\n        1.  Report all methods used for results. Exclude robustness checks, \"not shown\" results, or cited papers.\n        2.  Judge by action, not just words.\n        3.  Main method first.\n        4.  List all methods even if related (e.g., diff-in-diff and observational regression).\n        5.  Use only specific labels provided.\n        6.  `only_theory` is 1 if no results from data/simulation; otherwise 0.\n\n    *   *Abstract:* Mentions merging data from NLSY97, TUS-CPS, ANRF, and Census. Examines independent effects, mediation, and moderation.\n    *   *Implementation of smoke-free air laws...:* Literature review.\n    *   *Denormalization processes...:* Literature review.\n    *   *Methods Section (Individual-Level Data):* Uses NLSY97. Mentions \"random-effects hierarchical models\" and \"multilevel logistic regression models\".\n    *   *Methods Section (Policy Data):* Uses ANRF database.\n    *   *Methods Section (Denormalization Data):* Uses TUS-CPS. Aggregates measures to the metro area level (percentage of residents who believe smoking is totally unacceptable).\n    *   *Methods Section (City-Level Controls):* Uses U.S. Census data.\n    *   *Methods Section (Detailed Analysis):* \"we use multilevel logistic regression models, also known as mixed effects models... observations are nested within individuals, who are nested within cities... our three level model thus includes random intercepts for both individual-level (Level 2) and city-level (Level 3).\"\n    *   *Results Section:*\n        *   Figure 1: Trends over time (percentage of respondents in cities with bans, average percentage of residents indicating unacceptability).\n        *   Table 2: Multilevel Logistic Regression results (Odds Ratios). Tests for independent effects, mediation (by checking if adding denormalization reduces the effect of the ban), and moderation (using an interaction term `Ban*Denormalization`).\n        *   Robustness checks: Mentioned but excluded by Rule 1.\n\n    *   *Observational Regression?* Yes. The paper uses multilevel logistic regression on non-experimental data. The label `observational_regression` covers \"any regression on non-experimental data... including multilevel\".\n    *   *Panel Fixed Effects?* The authors use \"random-effects hierarchical models\" and \"random intercepts\". They specifically mention \"xtmelogit\" (which is for random effects, not fixed effects in the way `panel_fixed_effects` usually implies, though it is panel data). The label `panel_fixed_effects` is for regressions with *fixed effects* for units. Here they use random effects. So, it stays under `observational_regression`.\n    *   *Difference-in-Differences?* No.\n    *   *Instrumental Variable?* No.\n    *   *Regression Discontinuity?* No.\n    *   *Experiment?* No.\n    *   *Network Analysis?* No.\n    *   *Computational Text Analysis?* No.\n    *   *Cluster/Dimension Analysis?* No.\n    *   *Simulation?* No.\n    *   *Descriptive Quantitative?* They report counts, percentages, and trends (Figure 1). However, they also report regression results. Rule: \"never list it together with another quantitative method\". Since they use `observational_regression`, I must not list `descriptive_quantitative`.\n    *   *Qualitative methods?* None.\n    *   *Only Theory?* No, they report results from data. `only_theory = 0`.\n\n    *   Main method: Multilevel logistic regression.\n    *   Label: `observational_regression`.\n    *   Quote: \"Given the various levels of analysis and a binary outcome, we use multilevel logistic regression models, also known as mixed effects models, to estimate the effects of policy and denormalization on young adult smoking.\"\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Given the various levels of analysis and a binary outcome, we use multilevel logistic regression models, also known as mixed effects models, to estimate the effects of policy and denormalization on young adult smoking.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\" (No specific difficulty).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Classify research methods of the provided sociology article.\n    *   Rules:\n        1.  Report all methods used for results. Exclude robustness checks, \"not shown\" results, or cited papers.\n        2.  Judge by action, not just words.\n        3.  Main method first.\n        4.  List all methods even if related (e.g., diff-in-diff and observational regression).\n        5.  Use only specific labels provided.\n        6.  `only_theory` is 1 if no results from data/simulation; otherwise 0.\n\n    *   *Abstract:* Mentions merging data from NLSY97, TUS-CPS, ANRF, and Census. Examines independent effects, mediation, and moderation.\n    *   *Implementation of smoke-free air laws...:* Literature review.\n    *   *Denormalization processes...:* Literature review.\n    *   *Methods Section (Individual-Level Data):* Uses NLSY97. Mentions \"random-effects hierarchical models\" and \"multilevel logistic regression models\".\n    *   *Methods Section (Policy Data):* Uses ANRF database.\n    *   *Methods Section (Denormalization Data):* Uses TUS-CPS. Aggregates measures to the metro area level (percentage of residents who believe smoking is totally unacceptable).\n    *   *Methods Section (City-Level Controls):* Uses U.S. Census data.\n    *   *Methods Section (Detailed Analysis):* \"we use multilevel logistic regression models, also known as mixed effects models... observations are nested within individuals, who are nested within cities... our three level model thus includes random intercepts for both individual-level (Level 2) and city-level (Level 3).\"\n    *   *Results Section:*\n        *   Figure 1: Trends over time (percentage of respondents in cities with bans, average percentage of residents indicating unacceptability).\n        *   Table 2: Multilevel Logistic Regression results (Odds Ratios). Tests for independent effects, mediation (by checking if adding denormalization reduces the effect of the ban), and moderation (using an interaction term `Ban*Denormalization`).\n        *   Robustness checks: Mentioned but excluded by Rule 1.\n\n    *   *Observational Regression?* Yes. The paper uses multilevel logistic regression on non-experimental data. The label `observational_regression` covers \"any regression on non-experimental data... including multilevel\".\n    *   *Panel Fixed Effects?* The authors use \"random-effects hierarchical models\" and \"random intercepts\". They specifically mention \"xtmelogit\" (which is for random effects, not fixed effects in the way `panel_fixed_effects` usually implies, though it is panel data). The label `panel_fixed_effects` is for regressions with *fixed effects* for units. Here they use random effects. So, it stays under `observational_regression`.\n    *   *Difference-in-Differences?* No.\n    *   *Instrumental Variable?* No.\n    *   *Regression Discontinuity?* No.\n    *   *Experiment?* No.\n    *   *Network Analysis?* No.\n    *   *Computational Text Analysis?* No.\n    *   *Cluster/Dimension Analysis?* No.\n    *   *Simulation?* No.\n    *   *Descriptive Quantitative?* They report counts, percentages, and trends (Figure 1). However, they also report regression results. Rule: \"never list it together with another quantitative method\". Since they use `observational_regression`, I must not list `descriptive_quantitative`.\n    *   *Qualitative methods?* None.\n    *   *Only Theory?* No, they report results from data. `only_theory = 0`.\n\n    *   Main method: Multilevel logistic regression.\n    *   Label: `observational_regression`.\n    *   Quote: \"Given the various levels of analysis and a binary outcome, we use multilevel logistic regression models, also known as mixed effects models, to estimate the effects of policy and denormalization on young adult smoking.\"\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Given the various levels of analysis and a binary outcome, we use multilevel logistic regression models, also known as mixed effects models, to estimate the effects of policy and denormalization on young adult smoking.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\" (No specific difficulty).",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 15265,
+   "completion_tokens": 1106,
+   "total_tokens": 16371,
+   "cost": 0.00136127,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 15232,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00136127,
+    "upstream_inference_prompt_cost": 0.00091887,
+    "upstream_inference_completions_cost": 0.0004424
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1001,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

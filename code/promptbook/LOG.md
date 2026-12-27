@@ -43,8 +43,11 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       Agreement on all methods: v4 18 and 16 of 20, v5 17 and 18 of 20
       The new sentence worked (Lei 2016, both times). Two identical runs gave different methods for 2 (v4) and 3 (v5) of the
       20 articles, so a difference of 1 or 2 articles between versions means little
-- [ ] 11l. Read, approve and freeze the two rewordings of v5
-- [ ] 12. Round 2: 10 more
+- [x] 11l. Read, approved and froze the two rewordings of v5 (2026-12-27)
+- [x] 12. Round 2: ran the other 130 articles five times with v5 and its rewordings, and chose 10 to code:
+      8 where the answers disagreed the most and 2 at random (2026-12-27)
+- [ ] 12b. Hand-code the 10 round 2 articles, before seeing any model answer for them
+- [ ] 12c. Compare with the model, and decide whether v6 and a third round are needed
 - [ ] 13. Round 3: 10 more
 - [ ] 14. Compare models on the 40 hand-coded articles and choose one
 - [ ] 15. Freeze the final promptbook and model

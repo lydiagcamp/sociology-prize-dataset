@@ -149,6 +149,9 @@ def chosen_keys(sample):
         return [r["Key"] for r in rows if r["Role"] == "pilot"]
     if sample == "pool":  # the development articles that are not in the pilot
         return [r["Key"] for r in rows if r["Role"] == "pool"]
+    if sample == "uncoded":  # the pool without the articles chosen in earlier rounds
+        done = {k for p in DATA.glob("round_*_selection.csv") for k in chosen_keys(p.name.removesuffix("_selection.csv"))}
+        return [r["Key"] for r in rows if r["Role"] == "pool" and r["Key"] not in done]
     if sample == "development":
         return [r["Key"] for r in rows if r["Sample"] == "development"]
     if sample == "held_out":
@@ -164,7 +167,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompt", required=True, help="promptbook version, for example v1")
     ap.add_argument("--model", required=True, choices=MODELS)
-    ap.add_argument("--sample", required=True, choices=["pilot", "pool", "round_1", "round_2", "round_3", "development", "held_out",
+    ap.add_argument("--sample", required=True, choices=["pilot", "pool", "uncoded", "round_1", "round_2", "round_3", "development", "held_out",
                                                               "all"])
     ap.add_argument("--run", default="1", help="number of the repeat, to measure stability")
     ap.add_argument("--temperature", type=float, help="instead of the usual one, to find uncertain articles; "

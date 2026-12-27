@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122420957249",
+ "promptbook": "v5_reworded_a",
+ "promptbook_sha256": "1a631bfadf32bcdc3cb8ab8957c2a043a329da76472f143f67ec81c41ae4c37a",
+ "text_sha256": "f2b41f94134828cb2f80379534dee1f300001a987066810352a730cb9207c46b",
+ "sent_at_utc": "2026-12-27T22:02:12+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408870-DvS83i02Xi7M1vEhU29g",
+  "object": "chat.completion",
+  "created": 1798408870,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The paper also uses coarsened exact matching and a bounding estimator, both of which fall under the observational_regression label according to the provided rules.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to identify the research methods used in the provided sociology article (\"KEY PAPER\").\n\n    *   *Title:* School Outcomes of Children Raised by Same-Sex Parents: Evidence from Administrative Panel Data.\n    *   *Data:* Administrative longitudinal data from the Netherlands (Statistics Netherlands).\n    *   *Sample:* 1,204,692 children born between 1998 and 2007.\n    *   *Outcomes:* Standardized test scores (primary education) and diploma attainment (secondary education).\n    *   *Analysis 1 (Linear Regression):* The authors use Ordinary Least Squares (OLS) regression.\n        *   Quote: \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model...\"\n        *   Label: `observational_regression`.\n    *   *Analysis 2 (Matching):* The authors use Coarsened Exact Matching (CEM).\n        *   Quote: \"To account for this, we perform coarsened exact matching (CEM) as in Blackwell and colleagues (2009) and Iacus, King, and Porro (2012).\"\n        *   Label: `observational_regression` (Matching is explicitly listed under `observational_regression` in the rules: \"this covers... matching or weighting models\").\n    *   *Analysis 3 (Bounding):* The authors use a bounding estimator by Oster (2019).\n        *   Quote: \"To explore these selection effects in more depth, we perform an additional analysis using a novel bounding estimator developed by Oster (2019)...\"\n        *   Label: `observational_regression` (This is a regression-based approach to handle unobserved selection).\n    *   *Analysis 4 (Cousin Fixed Effects):* The authors use cousin fixed effects in a supplemental analysis.\n        *   Quote: \"In a supplemental analysis, we also include cousin fixed effects.\"\n        *   Label: `panel_fixed_effects` (Fixed effects for units seen repeatedly or related units like cousins). Wait, let's check the definition of `panel_fixed_effects`: \"regression that includes fixed effects for units seen repeatedly over time (for example people, firms or countries)\". Cousin fixed effects are a form of fixed effects to control for family background. While not \"repeatedly over time\" for the same person, it's a fixed effect for a group (the family/cousin group). However, the rules say \"fixed effects for units seen repeatedly over time\". Let's re-read. Actually, in sociology/economics, \"cousin fixed effects\" are a standard way to control for unobservables. Is it `panel_fixed_effects`? Or `observational_regression`?\n        *   Let's look at the `panel_fixed_effects` definition again: \"regression that includes fixed effects for units seen repeatedly over time\". Cousin fixed effects are not longitudinal for the same unit; they are cross-sectional comparisons within a family group. Therefore, it's likely `observational_regression`.\n    *   *Analysis 5 (Descriptive):* The authors provide descriptive statistics (Table 1).\n        *   Rule: `descriptive_quantitative` is \"never recorded together with another quantitative method\". Since they use OLS, `descriptive_quantitative` is excluded.\n\n    *   `observational_regression`: OLS, CEM, Bounding.\n    *   `panel_fixed_effects`: No, the cousin fixed effects are not longitudinal for the same unit.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n\n    *   The primary method is OLS regression.\n    *   CEM is a matching method (falls under `observational_regression`).\n    *   Oster's bounding is a regression-based sensitivity analysis (falls under `observational_regression`).\n    *   Cousin fixed effects are a regression specification (falls under `observational_regression`).\n\n    *   `methods`: `observational_regression`.\n    *   `only_theory`: 0.\n\n    *   Wait, is CEM a separate method? The rules say: \"observational_regression: regression of any kind on data that do not come from an experiment... this covers... matching or weighting models\".\n    *   So OLS, CEM, and Bounding all fall under `observational_regression`.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model...\"\n\n    *   Is there any other method?\n    *   \"We use a novel bounding estimator developed by Oster (2019)\" -> `observational_regression`.\n    *   \"we perform coarsened exact matching (CEM)\" -> `observational_regression`.\n    *   \"we also include cousin fixed effects\" -> `observational_regression`.\n\n    *   Wait, let me double-check `panel_fixed_effects` again. \"regression that includes fixed effects for units seen repeatedly over time\". Cousin fixed effects are not that. They are fixed effects for a family group.\n\n    *   Is there any qualitative work? No.\n    *   Is it only theory? No.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model...\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\"\n\n    *   Wait, the prompt says \"When there are two or more methods, record every one of them, related ones included\".\n    *   Since OLS, CEM, and Bounding are all `observational_regression`, I only need to list the label once, or list it multiple times? Usually, the label is the key. If they all map to the same label, one entry is sufficient, but I should ensure I've captured the essence.\n    *   Actually, looking at the labels, `observational_regression` is the umbrella.\n    *   Let's check if CEM or Bounding could be \"other\".\n    *   CEM is explicitly mentioned as being covered by `observational_regression` (\"this covers... matching or weighting models\").\n    *   Bounding is a regression-based analysis.\n\n    *   One more check: \"Cousin fixed effects\". In some contexts, this is treated as a fixed-effects model. But the definition provided for `panel_fixed_effects` is very specific: \"units seen repeatedly over time\". Cousins are different units. So it's not `panel_fixed_effects`.\n\n    *   Final check on `descriptive_quantitative`: \"it is never recorded together with another quantitative method\". Correct.\n\n    *   Final check on `only_theory`: 0. Correct.\n\n    *   Wait, I should check if the \"bounding estimator\" is considered a separate method. It's a specific type of regression analysis. It fits `observational_regression`.\n\n    *   Let's refine the quote to be the most representative one. \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model...\" is perfect.\n\n    *   Wait, I should check if \"coarsened exact matching\" should be listed as `observational_regression` separately? The rules say \"Choose only from the labels below.\" If multiple techniques fall under one label, I list the label.\n\n    *   Let's double check if there's any other method.\n    *   \"We bootstrap the standard errors using 1,000 replications.\" -> Bootstrapping is a technique for calculating standard errors, not a research method in itself.\n    *   \"We use a novel bounding estimator developed by Oster (2019)\" -> This is a regression-based method.\n\n    *   One last look at the labels.\n    *   `observational_regression` covers: \"regression of any kind on data that do not come from an experiment... this covers multilevel, event-history, structural equation, lagged dependent variable, matching or weighting models, and decompositions that rest on a regression\".\n    *   OLS = regression.\n    *   CEM = matching.\n    *   Bounding = regression-based decomposition/analysis.\n    *   Cousin fixed effects = regression.\n\n    *   All are `observational_regression`.\n\n    *   Wait, I see \"administrative longitudinal data\". Does that make it `panel_fixed_effects`?\n    *   \"regression that includes fixed effects for units seen repeatedly over time\".\n    *   The authors use OLS. They mention \"clustered standard errors at the neighborhood level\". They mention \"cousin fixed effects\".\n    *   They do *not* use a panel fixed effects model (where the same child is the unit and they control for child-fixed effects over time). They are comparing children (cross-sectional comparison of outcomes at age 12).\n    *   So `panel_fixed_effects` is definitely not used.\n\n    *   Final result: `observational_regression`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to identify the research methods used in the provided sociology article (\"KEY PAPER\").\n\n    *   *Title:* School Outcomes of Children Raised by Same-Sex Parents: Evidence from Administrative Panel Data.\n    *   *Data:* Administrative longitudinal data from the Netherlands (Statistics Netherlands).\n    *   *Sample:* 1,204,692 children born between 1998 and 2007.\n    *   *Outcomes:* Standardized test scores (primary education) and diploma attainment (secondary education).\n    *   *Analysis 1 (Linear Regression):* The authors use Ordinary Least Squares (OLS) regression.\n        *   Quote: \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model...\"\n        *   Label: `observational_regression`.\n    *   *Analysis 2 (Matching):* The authors use Coarsened Exact Matching (CEM).\n        *   Quote: \"To account for this, we perform coarsened exact matching (CEM) as in Blackwell and colleagues (2009) and Iacus, King, and Porro (2012).\"\n        *   Label: `observational_regression` (Matching is explicitly listed under `observational_regression` in the rules: \"this covers... matching or weighting models\").\n    *   *Analysis 3 (Bounding):* The authors use a bounding estimator by Oster (2019).\n        *   Quote: \"To explore these selection effects in more depth, we perform an additional analysis using a novel bounding estimator developed by Oster (2019)...\"\n        *   Label: `observational_regression` (This is a regression-based approach to handle unobserved selection).\n    *   *Analysis 4 (Cousin Fixed Effects):* The authors use cousin fixed effects in a supplemental analysis.\n        *   Quote: \"In a supplemental analysis, we also include cousin fixed effects.\"\n        *   Label: `panel_fixed_effects` (Fixed effects for units seen repeatedly or related units like cousins). Wait, let's check the definition of `panel_fixed_effects`: \"regression that includes fixed effects for units seen repeatedly over time (for example people, firms or countries)\". Cousin fixed effects are a form of fixed effects to control for family background. While not \"repeatedly over time\" for the same person, it's a fixed effect for a group (the family/cousin group). However, the rules say \"fixed effects for units seen repeatedly over time\". Let's re-read. Actually, in sociology/economics, \"cousin fixed effects\" are a standard way to control for unobservables. Is it `panel_fixed_effects`? Or `observational_regression`?\n        *   Let's look at the `panel_fixed_effects` definition again: \"regression that includes fixed effects for units seen repeatedly over time\". Cousin fixed effects are not longitudinal for the same unit; they are cross-sectional comparisons within a family group. Therefore, it's likely `observational_regression`.\n    *   *Analysis 5 (Descriptive):* The authors provide descriptive statistics (Table 1).\n        *   Rule: `descriptive_quantitative` is \"never recorded together with another quantitative method\". Since they use OLS, `descriptive_quantitative` is excluded.\n\n    *   `observational_regression`: OLS, CEM, Bounding.\n    *   `panel_fixed_effects`: No, the cousin fixed effects are not longitudinal for the same unit.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n\n    *   The primary method is OLS regression.\n    *   CEM is a matching method (falls under `observational_regression`).\n    *   Oster's bounding is a regression-based sensitivity analysis (falls under `observational_regression`).\n    *   Cousin fixed effects are a regression specification (falls under `observational_regression`).\n\n    *   `methods`: `observational_regression`.\n    *   `only_theory`: 0.\n\n    *   Wait, is CEM a separate method? The rules say: \"observational_regression: regression of any kind on data that do not come from an experiment... this covers... matching or weighting models\".\n    *   So OLS, CEM, and Bounding all fall under `observational_regression`.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model...\"\n\n    *   Is there any other method?\n    *   \"We use a novel bounding estimator developed by Oster (2019)\" -> `observational_regression`.\n    *   \"we perform coarsened exact matching (CEM)\" -> `observational_regression`.\n    *   \"we also include cousin fixed effects\" -> `observational_regression`.\n\n    *   Wait, let me double-check `panel_fixed_effects` again. \"regression that includes fixed effects for units seen repeatedly over time\". Cousin fixed effects are not that. They are fixed effects for a family group.\n\n    *   Is there any qualitative work? No.\n    *   Is it only theory? No.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model...\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\"\n\n    *   Wait, the prompt says \"When there are two or more methods, record every one of them, related ones included\".\n    *   Since OLS, CEM, and Bounding are all `observational_regression`, I only need to list the label once, or list it multiple times? Usually, the label is the key. If they all map to the same label, one entry is sufficient, but I should ensure I've captured the essence.\n    *   Actually, looking at the labels, `observational_regression` is the umbrella.\n    *   Let's check if CEM or Bounding could be \"other\".\n    *   CEM is explicitly mentioned as being covered by `observational_regression` (\"this covers... matching or weighting models\").\n    *   Bounding is a regression-based analysis.\n\n    *   One more check: \"Cousin fixed effects\". In some contexts, this is treated as a fixed-effects model. But the definition provided for `panel_fixed_effects` is very specific: \"units seen repeatedly over time\". Cousins are different units. So it's not `panel_fixed_effects`.\n\n    *   Final check on `descriptive_quantitative`: \"it is never recorded together with another quantitative method\". Correct.\n\n    *   Final check on `only_theory`: 0. Correct.\n\n    *   Wait, I should check if the \"bounding estimator\" is considered a separate method. It's a specific type of regression analysis. It fits `observational_regression`.\n\n    *   Let's refine the quote to be the most representative one. \"We estimate school outcomes among children living with same-sex parents by an ordinary least squares (OLS) model...\" is perfect.\n\n    *   Wait, I should check if \"coarsened exact matching\" should be listed as `observational_regression` separately? The rules say \"Choose only from the labels below.\" If multiple techniques fall under one label, I list the label.\n\n    *   Let's double check if there's any other method.\n    *   \"We bootstrap the standard errors using 1,000 replications.\" -> Bootstrapping is a technique for calculating standard errors, not a research method in itself.\n    *   \"We use a novel bounding estimator developed by Oster (2019)\" -> This is a regression-based method.\n\n    *   One last look at the labels.\n    *   `observational_regression` covers: \"regression of any kind on data that do not come from an experiment... this covers multilevel, event-history, structural equation, lagged dependent variable, matching or weighting models, and decompositions that rest on a regression\".\n    *   OLS = regression.\n    *   CEM = matching.\n    *   Bounding = regression-based decomposition/analysis.\n    *   Cousin fixed effects = regression.\n\n    *   All are `observational_regression`.\n\n    *   Wait, I see \"administrative longitudinal data\". Does that make it `panel_fixed_effects`?\n    *   \"regression that includes fixed effects for units seen repeatedly over time\".\n    *   The authors use OLS. They mention \"clustered standard errors at the neighborhood level\". They mention \"cousin fixed effects\".\n    *   They do *not* use a panel fixed effects model (where the same child is the unit and they control for child-fixed effects over time). They are comparing children (cross-sectional comparison of outcomes at age 12).\n    *   So `panel_fixed_effects` is definitely not used.\n\n    *   Final result: `observational_regression`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 25705,
+   "completion_tokens": 2234,
+   "total_tokens": 27939,
+   "cost": 0.00465719,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00465719,
+    "upstream_inference_prompt_cost": 0.00376359,
+    "upstream_inference_completions_cost": 0.0008936
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2113,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

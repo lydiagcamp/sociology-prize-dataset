@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00031224251325259",
+ "promptbook": "v5",
+ "promptbook_sha256": "5436b22911cd947ad307a9c1460d50231a1b73b458d34bbdb5165d0ec1ffd992",
+ "text_sha256": "36ce2f94ac8740b08079a62462c4af26c187a56bf1c7fdcde9740f0753e3b95e",
+ "sent_at_utc": "2026-12-27T21:56:57+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408580-DnKM8ZuMNj3bmjw1bNes",
+  "object": "chat.completion",
+  "created": 1798408580,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "Classify research methods of a sociology article (the KEY PAPER).\n\n        1.  Report every method used to produce results.\n        2.  Exclude robustness checks, \"not shown\" results, and methods of cited papers.\n        3.  Main method first.\n        4.  List all methods, even if related.\n        5.  Use specific labels provided.\n        6.  `only_theory = 1` if no results from data/simulation; otherwise `0`.\n        7.  Return JSON only.\n\n    *   *Abstract:* Mentions testing hypotheses using the full-count 1940 Census matched to the 1930 Census.\n    *   *Methods - Data:* Uses IPUMS Linked Representative Samples (1930 and 1940 full-count samples).\n    *   *Analytic Strategies:*\n        *   Dependent variables: years of schooling, high school diploma (dummy), bachelor's degree (dummy).\n        *   Models: OLS (Ordinary Least Squares) or linear probability models (LPM).\n        *   Independent variables: parents' years of schooling, selectivity-adjusted years of parental schooling, group dummies, control variables (gender, age, etc.), county fixed effects.\n        *   Equation 1: $y_{ij} = \\alpha + \\beta G_j + \\gamma P_{ij} + \\delta (G_j \\times P_{ij}) + X'\\Lambda + C_k$. This is a regression on non-experimental data.\n        *   Equation 2: Tests associations with local community characteristics (Asian population size, density, proportion of bachelor's degree holders, race-specific return to education). This is also a regression.\n        *   Mincerian model: Used to calculate race-specific returns to education (log-transformed salary as dependent variable).\n    *   *Empirical Findings:*\n        *   Table 1: Descriptive statistics (means, percentages).\n        *   Table 2: OLS and LPM estimates.\n        *   Table 3: Gender-separated OLS/LPM estimates.\n        *   Table 4: Ethnic group OLS/LPM estimates.\n        *   Table 5: Regression results for community characteristics.\n        *   Table 6: Predicted advantages by population size/region.\n\n    *   *Observational Regression:* The paper uses OLS and LPM regressions on Census data. This fits `observational_regression`.\n    *   *Panel Fixed Effects:* The author uses \"County fixed effects\" ($C_k$). However, the data is a cross-section of individuals in 1940 (linked to 1930 for parental info), not the same units observed repeatedly over time in a panel sense (it's not a panel of people/firms/countries over time, but rather a cross-sectional analysis with fixed effects for a geographic unit). The rule for `panel_fixed_effects` says \"regression with fixed effects for units observed repeatedly over time\". Here, the units are individuals. The county fixed effects are just controls for geographic location. This is `observational_regression`.\n    *   *Descriptive Quantitative:* The paper reports means and percentages (Table 1). However, the rule says \"never list it together with another quantitative method\". Since there are regressions, `descriptive_quantitative` is excluded.\n    *   *Other methods:* No experiments, no network analysis, no text analysis, no cluster analysis, no simulations, no qualitative interviews, no ethnography, no document/content analysis.\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\" or \"Equation 1 shows the model...\"\n    *   `only_theory`: 0 (it uses data).\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Did I include robustness checks? No.\n    *   Did I include cited papers? No.\n    *   Is it only theory? No.\n    *   Is the label correct? Yes.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods of a sociology article (the KEY PAPER).\n\n        1.  Report every method used to produce results.\n        2.  Exclude robustness checks, \"not shown\" results, and methods of cited papers.\n        3.  Main method first.\n        4.  List all methods, even if related.\n        5.  Use specific labels provided.\n        6.  `only_theory = 1` if no results from data/simulation; otherwise `0`.\n        7.  Return JSON only.\n\n    *   *Abstract:* Mentions testing hypotheses using the full-count 1940 Census matched to the 1930 Census.\n    *   *Methods - Data:* Uses IPUMS Linked Representative Samples (1930 and 1940 full-count samples).\n    *   *Analytic Strategies:*\n        *   Dependent variables: years of schooling, high school diploma (dummy), bachelor's degree (dummy).\n        *   Models: OLS (Ordinary Least Squares) or linear probability models (LPM).\n        *   Independent variables: parents' years of schooling, selectivity-adjusted years of parental schooling, group dummies, control variables (gender, age, etc.), county fixed effects.\n        *   Equation 1: $y_{ij} = \\alpha + \\beta G_j + \\gamma P_{ij} + \\delta (G_j \\times P_{ij}) + X'\\Lambda + C_k$. This is a regression on non-experimental data.\n        *   Equation 2: Tests associations with local community characteristics (Asian population size, density, proportion of bachelor's degree holders, race-specific return to education). This is also a regression.\n        *   Mincerian model: Used to calculate race-specific returns to education (log-transformed salary as dependent variable).\n    *   *Empirical Findings:*\n        *   Table 1: Descriptive statistics (means, percentages).\n        *   Table 2: OLS and LPM estimates.\n        *   Table 3: Gender-separated OLS/LPM estimates.\n        *   Table 4: Ethnic group OLS/LPM estimates.\n        *   Table 5: Regression results for community characteristics.\n        *   Table 6: Predicted advantages by population size/region.\n\n    *   *Observational Regression:* The paper uses OLS and LPM regressions on Census data. This fits `observational_regression`.\n    *   *Panel Fixed Effects:* The author uses \"County fixed effects\" ($C_k$). However, the data is a cross-section of individuals in 1940 (linked to 1930 for parental info), not the same units observed repeatedly over time in a panel sense (it's not a panel of people/firms/countries over time, but rather a cross-sectional analysis with fixed effects for a geographic unit). The rule for `panel_fixed_effects` says \"regression with fixed effects for units observed repeatedly over time\". Here, the units are individuals. The county fixed effects are just controls for geographic location. This is `observational_regression`.\n    *   *Descriptive Quantitative:* The paper reports means and percentages (Table 1). However, the rule says \"never list it together with another quantitative method\". Since there are regressions, `descriptive_quantitative` is excluded.\n    *   *Other methods:* No experiments, no network analysis, no text analysis, no cluster analysis, no simulations, no qualitative interviews, no ethnography, no document/content analysis.\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\" or \"Equation 1 shows the model...\"\n    *   `only_theory`: 0 (it uses data).\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Did I include robustness checks? No.\n    *   Did I include cited papers? No.\n    *   Is it only theory? No.\n    *   Is the label correct? Yes.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 28309,
+   "completion_tokens": 1034,
+   "total_tokens": 29343,
+   "cost": 0.00457931,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00457931,
+    "upstream_inference_prompt_cost": 0.00416571,
+    "upstream_inference_completions_cost": 0.0004136
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 946,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

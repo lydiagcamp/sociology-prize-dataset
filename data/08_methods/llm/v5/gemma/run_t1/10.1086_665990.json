@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_665990",
+ "promptbook": "v5",
+ "promptbook_sha256": "5436b22911cd947ad307a9c1460d50231a1b73b458d34bbdb5165d0ec1ffd992",
+ "text_sha256": "d72b2fc7a47676b271926b9ed1e7ab5117537ffb13138b1cb44e9d9bd621c722",
+ "sent_at_utc": "2026-12-27T22:04:31+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 1.0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408978-LRDRsaIaftK8eLQ8ypqm",
+  "object": "chat.completion",
+  "created": 1798408978,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Including period-speciﬁc intercepts is equivalent to modeling temporal ﬁxed effects, and including both period-speciﬁc and unit-speciﬁc intercepts is analogous to estimating a two-way ﬁxed-effects model (Baum 2006, pp. 224–25).\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods of a sociology article (the KEY PAPER).\n\n        1. Report all methods used to produce results (including abstract, footnotes, appendices).\n        2. Exclude robustness checks, \"not shown\" results, and cited papers' methods.\n        3. Main method first.\n        4. List all methods, even related ones.\n        5. Use specific labels. If none fit, use `other` (with `other_name` and `other_kind`).\n        6. `only_theory = 1` if no data/simulation results are reported.\nJSON format.\n\n    *   *Abstract:* Mentions \"cross-national panel analyses of three measures of carbon dioxide emissions\" and \"interactions between economic development and time.\"\n    *   *Introduction:* \"we conduct cross-national panel analyses from 1960 to 2005... employ appropriate interactions between economic development and time.\"\n    *   *Model Estimation Technique:*\n        *   \"We use a time-series cross-sectional Prais-Winsten (PW) regression model with panel-corrected standard errors (PCSE)...\"\n        *   \"We correct for AR(1) disturbances... within panels...\"\n        *   \"We control for both period-specific and unit-specific disturbances.\"\n        *   \"The unit-specific intercepts approach is analogous to the dummy variable fixed-effects model... referred to as one-way fixed effects.\"\n        *   \"Including period-specific intercepts is equivalent to modeling temporal fixed effects, and including both... is analogous to estimating a two-way fixed-effects model.\"\n    *   *Dependent Variables:* Logged total emissions, per capita emissions, and emissions per unit of GDP.\n    *   *Independent Variables:* Logged GDP per capita, Urban population, Trade as % of GDP, Total population (for total emissions model).\n    *   *Model Specifics:*\n        *   Model A: Linear effects.\n        *   Model B: Interaction between GDP per capita and LDC (Less Developed Countries) dummy.\n        *   Model C: Interactions between GDP per capita and each time point (years).\n    *   *Results:* Tables 2, 3, and 4 report regression coefficients.\n    *   *Appendix/Robustness:*\n        *   Footnote 14 mentions `xtregar` as a sensitivity check. (Rule 1: Exclude robustness checks).\n        *   Footnote 16 mentions sensitivity analyses for other predictors (available on request). (Rule 1: Exclude).\n        *   Footnote 17 mentions PPP adjusted GDP sensitivity analyses (available on request). (Rule 1: Exclude).\n        *   Footnote 21 mentions first-difference (FD) baseline models (reported in App Table A6). (Wait, is this a robustness check or a primary result? The text says \"to assess whether the PW model estimates are spurious... the results of the FD baseline models are entirely consistent with the reported PW model A estimates.\" This sounds like a robustness check/diagnostic for unit roots).\n\n    *   The authors use a panel regression model.\n    *   They specifically use \"unit-specific intercepts\" and \"period-specific intercepts,\" which they explicitly describe as \"analogous to the dummy variable fixed-effects model\" and \"two-way fixed-effects model.\"\n    *   This fits `panel_fixed_effects`.\n    *   They also use interactions in their regressions. The instructions say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Does `panel_fixed_effects` cover the PW regression with PCSE? Yes, because the core logic used to control for heterogeneity is the fixed-effects (unit/period intercepts) approach.\n    *   Is it also `observational_regression`? The prompt says \"any regression on non-experimental data that is not one of the designs below\". Since it *is* a panel fixed effects design, usually one might just list `panel_fixed_effects`. However, many of these prompts want both if they are distinct but related. Let's look at the labels: `panel_fixed_effects` is for regressions with fixed effects for units observed repeatedly. This fits perfectly.\n    *   Wait, is there any other method?\n        *   Descriptive stats? Table A1, A2, A3, A4, A5 show means and correlations. But Rule 5 says \"never list [descriptive_quantitative] together with another quantitative method.\" Since they have regressions, `descriptive_quantitative` is excluded.\n        *   Are there any qualitative methods? No.\n        *   Theory? They have a theoretical framework, but they report results, so `only_theory = 0`.\n\n    *   Method: `panel_fixed_effects`\n    *   Quote: \"The unit-speciﬁc intercepts approach is analogous to the dummy variable ﬁxed-effects model (Allison 2009, pp. 14– 16), often referred to as one-way ﬁxed effects (Baum 2006).\" or \"Including period-speciﬁc intercepts is equivalent to modeling temporal ﬁxed effects, and including both period-speciﬁc and unit-speciﬁc intercepts is analogous to estimating a two-way ﬁxed-effects model (Baum 2006, pp. 224–25).\"\n\n    *   Is it `observational_regression` as well? The PW regression is a specific type of observational regression. The prompt says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Difference-in-differences is a specific *type* of observational regression. Similarly, panel fixed effects is a specific *type* of observational regression.\n    *   Usually, in these tasks, if a specific design (like `panel_fixed_effects`) is used, that is the primary label. But since they do a standard OLS-style regression (PW) with fixed effects, listing both captures the nature of the analysis. However, the prompt says \"any regression... that is *not* one of the designs below\". This implies `observational_regression` is a catch-all for regressions that *aren't* panel FE, DiD, IV, or RD.\n    *   Therefore, since this *is* a panel FE design, `observational_regression` should *not* be listed.\n\n    *   `methods`: `[{\"label\": \"panel_fixed_effects\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Including period-speciﬁc intercepts is equivalent to modeling temporal ﬁxed effects, and including both period-speciﬁc and unit-speciﬁc intercepts is analogous to estimating a two-way ﬁxed-effects model (Baum 2006, pp. 224–25).\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, did I miss anything?\n    *   Prais-Winsten is a method for time-series cross-sectional data. Is that `panel_fixed_effects`?\n    *   The authors explicitly state: \"The unit-speciﬁc intercepts approach is analogous to the dummy variable ﬁxed-effects model... referred to as one-way ﬁxed effects... including both period-speciﬁc and unit-speciﬁc intercepts is analogous to estimating a two-way ﬁxed-effects model.\"\n    *   This confirms `panel_fixed_effects`.\n\n    *   Check for any other methods:\n        *   Computational text analysis? No.\n        *   Network analysis? No.\n        *   Experiment? No.\n        *   IV/RD? No.\n        *   Simulation? No.\n        *   Qualitative? No.\n\n    *   Final check on `only_theory`: They report regression results (Tables 2, 3, 4). So `only_theory` = 0.\n\n    *   One last look at the quote. The quote should be a short sentence.\n    *   \"Including period-speciﬁc intercepts is equivalent to modeling temporal ﬁxed effects, and including both period-speciﬁc and unit-speciﬁc intercepts is analogous to estimating a two-way ﬁxed-effects model (Baum 2006, pp. 224–25).\" (A bit long, but accurate).\n    *   Alternatively: \"The unit-speciﬁc intercepts approach is analogous to the dummy variable ﬁxed-effects model (Allison 2009, pp. 14– 16), often referred to as one-way ﬁxed effects (Baum 2006).\"\n\n    *   Wait, I see they used \"interactions between GDP per capita and each time point\". Is this a separate method? No, it's part of the regression specification.\n\n    *   Check the \"First-Difference\" model in Table A6.\n    *   The text says: \"Thus, we also estimate ﬁrst-difference (FD) baseline models... to assess whether the PW model estimates are spurious for such reasons [unit roots].\"\n    *   Rule 1: \"Do not report methods used only for robustness checks\".\n    *   Estimating FD models to check for spuriousness/unit roots is a classic robustness/diagnostic check. I will omit it.\n\n    *   Is \"Prais-Winsten regression\" an `observational_regression`?\n    *   The list says: `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\".\n    *   Designs below: `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`.\n    *   Since they use unit-specific and period-specific intercepts (which they define as fixed effects), it *is* one of the designs below.\n    *   Therefore, only `panel_fixed_effects`.\n\n    *   Final check on labels. `panel_fixed_effects` is definitely correct.\n\n    *   One more check: did they do any `cluster_or_dimension_analysis`? No. `computational_text_analysis`? No.\n\n    *   Final JSON structure:\n        `methods`: list of one dict.\n        `only_theory`: 0.\n        `note`: \"\".",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods of a sociology article (the KEY PAPER).\n\n        1. Report all methods used to produce results (including abstract, footnotes, appendices).\n        2. Exclude robustness checks, \"not shown\" results, and cited papers' methods.\n        3. Main method first.\n        4. List all methods, even related ones.\n        5. Use specific labels. If none fit, use `other` (with `other_name` and `other_kind`).\n        6. `only_theory = 1` if no data/simulation results are reported.\nJSON format.\n\n    *   *Abstract:* Mentions \"cross-national panel analyses of three measures of carbon dioxide emissions\" and \"interactions between economic development and time.\"\n    *   *Introduction:* \"we conduct cross-national panel analyses from 1960 to 2005... employ appropriate interactions between economic development and time.\"\n    *   *Model Estimation Technique:*\n        *   \"We use a time-series cross-sectional Prais-Winsten (PW) regression model with panel-corrected standard errors (PCSE)...\"\n        *   \"We correct for AR(1) disturbances... within panels...\"\n        *   \"We control for both period-specific and unit-specific disturbances.\"\n        *   \"The unit-specific intercepts approach is analogous to the dummy variable fixed-effects model... referred to as one-way fixed effects.\"\n        *   \"Including period-specific intercepts is equivalent to modeling temporal fixed effects, and including both... is analogous to estimating a two-way fixed-effects model.\"\n    *   *Dependent Variables:* Logged total emissions, per capita emissions, and emissions per unit of GDP.\n    *   *Independent Variables:* Logged GDP per capita, Urban population, Trade as % of GDP, Total population (for total emissions model).\n    *   *Model Specifics:*\n        *   Model A: Linear effects.\n        *   Model B: Interaction between GDP per capita and LDC (Less Developed Countries) dummy.\n        *   Model C: Interactions between GDP per capita and each time point (years).\n    *   *Results:* Tables 2, 3, and 4 report regression coefficients.\n    *   *Appendix/Robustness:*\n        *   Footnote 14 mentions `xtregar` as a sensitivity check. (Rule 1: Exclude robustness checks).\n        *   Footnote 16 mentions sensitivity analyses for other predictors (available on request). (Rule 1: Exclude).\n        *   Footnote 17 mentions PPP adjusted GDP sensitivity analyses (available on request). (Rule 1: Exclude).\n        *   Footnote 21 mentions first-difference (FD) baseline models (reported in App Table A6). (Wait, is this a robustness check or a primary result? The text says \"to assess whether the PW model estimates are spurious... the results of the FD baseline models are entirely consistent with the reported PW model A estimates.\" This sounds like a robustness check/diagnostic for unit roots).\n\n    *   The authors use a panel regression model.\n    *   They specifically use \"unit-specific intercepts\" and \"period-specific intercepts,\" which they explicitly describe as \"analogous to the dummy variable fixed-effects model\" and \"two-way fixed-effects model.\"\n    *   This fits `panel_fixed_effects`.\n    *   They also use interactions in their regressions. The instructions say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Does `panel_fixed_effects` cover the PW regression with PCSE? Yes, because the core logic used to control for heterogeneity is the fixed-effects (unit/period intercepts) approach.\n    *   Is it also `observational_regression`? The prompt says \"any regression on non-experimental data that is not one of the designs below\". Since it *is* a panel fixed effects design, usually one might just list `panel_fixed_effects`. However, many of these prompts want both if they are distinct but related. Let's look at the labels: `panel_fixed_effects` is for regressions with fixed effects for units observed repeatedly. This fits perfectly.\n    *   Wait, is there any other method?\n        *   Descriptive stats? Table A1, A2, A3, A4, A5 show means and correlations. But Rule 5 says \"never list [descriptive_quantitative] together with another quantitative method.\" Since they have regressions, `descriptive_quantitative` is excluded.\n        *   Are there any qualitative methods? No.\n        *   Theory? They have a theoretical framework, but they report results, so `only_theory = 0`.\n\n    *   Method: `panel_fixed_effects`\n    *   Quote: \"The unit-speciﬁc intercepts approach is analogous to the dummy variable ﬁxed-effects model (Allison 2009, pp. 14– 16), often referred to as one-way ﬁxed effects (Baum 2006).\" or \"Including period-speciﬁc intercepts is equivalent to modeling temporal ﬁxed effects, and including both period-speciﬁc and unit-speciﬁc intercepts is analogous to estimating a two-way ﬁxed-effects model (Baum 2006, pp. 224–25).\"\n\n    *   Is it `observational_regression` as well? The PW regression is a specific type of observational regression. The prompt says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Difference-in-differences is a specific *type* of observational regression. Similarly, panel fixed effects is a specific *type* of observational regression.\n    *   Usually, in these tasks, if a specific design (like `panel_fixed_effects`) is used, that is the primary label. But since they do a standard OLS-style regression (PW) with fixed effects, listing both captures the nature of the analysis. However, the prompt says \"any regression... that is *not* one of the designs below\". This implies `observational_regression` is a catch-all for regressions that *aren't* panel FE, DiD, IV, or RD.\n    *   Therefore, since this *is* a panel FE design, `observational_regression` should *not* be listed.\n\n    *   `methods`: `[{\"label\": \"panel_fixed_effects\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Including period-speciﬁc intercepts is equivalent to modeling temporal ﬁxed effects, and including both period-speciﬁc and unit-speciﬁc intercepts is analogous to estimating a two-way ﬁxed-effects model (Baum 2006, pp. 224–25).\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, did I miss anything?\n    *   Prais-Winsten is a method for time-series cross-sectional data. Is that `panel_fixed_effects`?\n    *   The authors explicitly state: \"The unit-speciﬁc intercepts approach is analogous to the dummy variable ﬁxed-effects model... referred to as one-way ﬁxed effects... including both period-speciﬁc and unit-speciﬁc intercepts is analogous to estimating a two-way ﬁxed-effects model.\"\n    *   This confirms `panel_fixed_effects`.\n\n    *   Check for any other methods:\n        *   Computational text analysis? No.\n        *   Network analysis? No.\n        *   Experiment? No.\n        *   IV/RD? No.\n        *   Simulation? No.\n        *   Qualitative? No.\n\n    *   Final check on `only_theory`: They report regression results (Tables 2, 3, 4). So `only_theory` = 0.\n\n    *   One last look at the quote. The quote should be a short sentence.\n    *   \"Including period-speciﬁc intercepts is equivalent to modeling temporal ﬁxed effects, and including both period-speciﬁc and unit-speciﬁc intercepts is analogous to estimating a two-way ﬁxed-effects model (Baum 2006, pp. 224–25).\" (A bit long, but accurate).\n    *   Alternatively: \"The unit-speciﬁc intercepts approach is analogous to the dummy variable ﬁxed-effects model (Allison 2009, pp. 14– 16), often referred to as one-way ﬁxed effects (Baum 2006).\"\n\n    *   Wait, I see they used \"interactions between GDP per capita and each time point\". Is this a separate method? No, it's part of the regression specification.\n\n    *   Check the \"First-Difference\" model in Table A6.\n    *   The text says: \"Thus, we also estimate ﬁrst-difference (FD) baseline models... to assess whether the PW model estimates are spurious for such reasons [unit roots].\"\n    *   Rule 1: \"Do not report methods used only for robustness checks\".\n    *   Estimating FD models to check for spuriousness/unit roots is a classic robustness/diagnostic check. I will omit it.\n\n    *   Is \"Prais-Winsten regression\" an `observational_regression`?\n    *   The list says: `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\".\n    *   Designs below: `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`.\n    *   Since they use unit-specific and period-specific intercepts (which they define as fixed effects), it *is* one of the designs below.\n    *   Therefore, only `panel_fixed_effects`.\n\n    *   Final check on labels. `panel_fixed_effects` is definitely correct.\n\n    *   One more check: did they do any `cluster_or_dimension_analysis`? No. `computational_text_analysis`? No.\n\n    *   Final JSON structure:\n        `methods`: list of one dict.\n        `only_theory`: 0.\n        `note`: \"\".",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 30531,
+   "completion_tokens": 2443,
+   "total_tokens": 32974,
+   "cost": 0.00281509,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 30464,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00281509,
+    "upstream_inference_prompt_cost": 0.00183789,
+    "upstream_inference_completions_cost": 0.0009772
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2309,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

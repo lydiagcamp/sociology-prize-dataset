@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0891243214554799",
+ "promptbook": "v5_reworded_b",
+ "promptbook_sha256": "e58d3728e70aa26b410aa4d6c05137374d049cfdf9ff1d26b37bc0ea46ba230c",
+ "text_sha256": "48e74673f5e2dd3b731955caa6bf4828013c9b36bd777f5685db9bea2677a483",
+ "sent_at_utc": "2026-12-27T21:56:05+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408526-ouiAdKOpTRJp81NrDIoI",
+  "object": "chat.completion",
+  "created": 1798408526,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis, including gun enthusiasts (n = 40) and firearms instructors (n = 20).\"}, {\"label\": \"ethnography\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods used in the provided sociology article and determine if it's \"only theory\".\n    *   Rules:\n        1.  Method counts if used for results (abstract, footnote, appendix). Not for robustness checks, \"not shown\" results, or cited papers. Background quotes don't count.\n        2.  Go by what was done, not just the words used.\n        3.  Main method first.\n        4.  List all methods.\n        5.  Use specific labels.\n        6.  `only_theory` = 1 if no results from data/simulation.\n\n    *   Title: \"Mourning Mayberry: Guns, Masculinity, and Socioeconomic Decline\"\n    *   Abstract: \"This study uses in-depth interviews and participant observation with gun carriers in Michigan...\"\n    *   Introduction: Mentions \"Focusing on 60 interviews with male gun carriers and participant observation conducted in Michigan...\"\n    *   Methods Section:\n        *   \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\"\n        *   \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis...\"\n        *   \"Interviews lasted between one and five hours and were semi-structured.\"\n        *   \"I analyzed data using ATLAS.ti, and I inductively developed my coding scheme...\"\n    *   Results/Analysis: The paper presents narratives from interviewees (Frankie, Nate, Joseph, Gerald, Fred, Christopher, Marlin, Rusty, Butch, Brent, Austin, etc.) and discusses findings based on these interviews and observations.\n\n    *   *Qualitative Interviews*: The author explicitly states they conducted 60 semi-structured in-depth interviews. This is a primary method.\n    *   *Ethnography*: The author explicitly states they conducted \"ethnographic research\" and \"five months of participant observation\". This is a primary method.\n    *   *Document/Content Analysis*: The author mentions using ATLAS.ti to code the interviews. However, the rules state: \"not the coding of their own interviews or field notes\". So, coding interviews doesn't count as `document_or_content_analysis`.\n    *   *Descriptive Quantitative*: The author provides some percentages about the sample (e.g., \"85 percent\" white, \"46 percent\" blue-collar). However, the rules say: \"never list it together with another quantitative method\". But it *can* be listed with qualitative methods. Wait, the rule says: \"if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed\". Are the sample demographics \"results\"? Usually, sample descriptions are not the \"results\" of the study, but the \"results\" of the analysis of the data. However, the author also mentions some external statistics (Bureau of Labor Statistics, etc.) as background. The sample percentages are descriptive. Let's check if there are other quantitative results. No regressions, no t-tests. Just sample descriptions. Usually, in these tasks, sample demographics aren't counted as the \"results\" of the paper unless the paper is *about* those demographics. The results here are the qualitative themes (narratives of decline, masculine protectionism). I will stick to the qualitative methods.\n\n    *   `qualitative_interviews`: \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis, including gun enthusiasts (n = 40) and firearms instructors (n = 20).\"\n    *   `ethnography`: \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\"\n\n    *   Does it report results from data? Yes (interviews and observation).\n    *   `only_theory`: 0.\n\n    *   Main method: Qualitative interviews (the author says the analysis \"mainly relies\" on them).\n    *   Second method: Ethnography (participant observation).\n\n    *   `methods`:\n        1.  `label`: `qualitative_interviews`, `quote`: \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis, including gun enthusiasts (n = 40) and firearms instructors (n = 20).\"\n        2.  `label`: `ethnography`, `quote`: \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\".\n\n    *   Did I miss any?\n        *   `document_or_content_analysis`? No, coding own interviews is excluded.\n        *   `descriptive_quantitative`? The author reports some percentages of the sample. Does this count as \"results\"? The rule says \"if they report counts or percentages as results\". The core results are the qualitative findings. The sample description is just that—a description of the sample. I'll omit it to be safe, as the primary results are qualitative.\n    *   Is it only theory? No.\n\n    *   `qualitative_interviews` quote: \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis, including gun enthusiasts (n = 40) and firearms instructors (n = 20).\"\n    *   `ethnography` quote: \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods used in the provided sociology article and determine if it's \"only theory\".\n    *   Rules:\n        1.  Method counts if used for results (abstract, footnote, appendix). Not for robustness checks, \"not shown\" results, or cited papers. Background quotes don't count.\n        2.  Go by what was done, not just the words used.\n        3.  Main method first.\n        4.  List all methods.\n        5.  Use specific labels.\n        6.  `only_theory` = 1 if no results from data/simulation.\n\n    *   Title: \"Mourning Mayberry: Guns, Masculinity, and Socioeconomic Decline\"\n    *   Abstract: \"This study uses in-depth interviews and participant observation with gun carriers in Michigan...\"\n    *   Introduction: Mentions \"Focusing on 60 interviews with male gun carriers and participant observation conducted in Michigan...\"\n    *   Methods Section:\n        *   \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\"\n        *   \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis...\"\n        *   \"Interviews lasted between one and five hours and were semi-structured.\"\n        *   \"I analyzed data using ATLAS.ti, and I inductively developed my coding scheme...\"\n    *   Results/Analysis: The paper presents narratives from interviewees (Frankie, Nate, Joseph, Gerald, Fred, Christopher, Marlin, Rusty, Butch, Brent, Austin, etc.) and discusses findings based on these interviews and observations.\n\n    *   *Qualitative Interviews*: The author explicitly states they conducted 60 semi-structured in-depth interviews. This is a primary method.\n    *   *Ethnography*: The author explicitly states they conducted \"ethnographic research\" and \"five months of participant observation\". This is a primary method.\n    *   *Document/Content Analysis*: The author mentions using ATLAS.ti to code the interviews. However, the rules state: \"not the coding of their own interviews or field notes\". So, coding interviews doesn't count as `document_or_content_analysis`.\n    *   *Descriptive Quantitative*: The author provides some percentages about the sample (e.g., \"85 percent\" white, \"46 percent\" blue-collar). However, the rules say: \"never list it together with another quantitative method\". But it *can* be listed with qualitative methods. Wait, the rule says: \"if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed\". Are the sample demographics \"results\"? Usually, sample descriptions are not the \"results\" of the study, but the \"results\" of the analysis of the data. However, the author also mentions some external statistics (Bureau of Labor Statistics, etc.) as background. The sample percentages are descriptive. Let's check if there are other quantitative results. No regressions, no t-tests. Just sample descriptions. Usually, in these tasks, sample demographics aren't counted as the \"results\" of the paper unless the paper is *about* those demographics. The results here are the qualitative themes (narratives of decline, masculine protectionism). I will stick to the qualitative methods.\n\n    *   `qualitative_interviews`: \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis, including gun enthusiasts (n = 40) and firearms instructors (n = 20).\"\n    *   `ethnography`: \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\"\n\n    *   Does it report results from data? Yes (interviews and observation).\n    *   `only_theory`: 0.\n\n    *   Main method: Qualitative interviews (the author says the analysis \"mainly relies\" on them).\n    *   Second method: Ethnography (participant observation).\n\n    *   `methods`:\n        1.  `label`: `qualitative_interviews`, `quote`: \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis, including gun enthusiasts (n = 40) and firearms instructors (n = 20).\"\n        2.  `label`: `ethnography`, `quote`: \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\".\n\n    *   Did I miss any?\n        *   `document_or_content_analysis`? No, coding own interviews is excluded.\n        *   `descriptive_quantitative`? The author reports some percentages of the sample. Does this count as \"results\"? The rule says \"if they report counts or percentages as results\". The core results are the qualitative findings. The sample description is just that—a description of the sample. I'll omit it to be safe, as the primary results are qualitative.\n    *   Is it only theory? No.\n\n    *   `qualitative_interviews` quote: \"My analysis here mainly relies on interviews with 60 men who carried firearms on a regular basis, including gun enthusiasts (n = 40) and firearms instructors (n = 20).\"\n    *   `ethnography` quote: \"I conducted ethnographic research and in-depth interviews with gun carriers, engaging in five months of participant observation at activist events, shooting ranges, and concealed pistol licensing classes.\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 15040,
+   "completion_tokens": 1377,
+   "total_tokens": 16417,
+   "cost": 0.00272616,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00272616,
+    "upstream_inference_prompt_cost": 0.00217536,
+    "upstream_inference_completions_cost": 0.0005508
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1235,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

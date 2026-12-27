@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122420930018",
+ "promptbook": "v5_reworded_b",
+ "promptbook_sha256": "e58d3728e70aa26b410aa4d6c05137374d049cfdf9ff1d26b37bc0ea46ba230c",
+ "text_sha256": "b01a2c174845206e6c351df97733764058f0c2f4810c01671a2945bbe5a4365b",
+ "sent_at_utc": "2026-12-27T21:55:26+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408457-oohxZT7geFad6nOjyVUe",
+  "object": "chat.completion",
+  "created": 1798408457,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods used in the provided sociology article and determine if it's \"only theory\".\n    *   Key Paper: \"What Explains Racial/Ethnic Inequality in Job Quality in the Service Sector?\" by Storer, Schneider, and Harknett.\n    *   Rules:\n        1.  Method counts if used for results in the paper (abstract, footnotes, appendix).\n        2.  Robustness checks, \"not shown\" results, or cited papers don't count.\n        3.  Background/examples don't count.\n        4.  Go by what was done, not just words.\n        5.  Main method first.\n        6.  List all methods.\n        7.  Use specific labels.\n        8.  `only_theory`: 1 if no results from data/simulation, 0 otherwise.\n\n    *   *Data Source:* \"We draw on innovative survey data from The Shift Project... Our analysis draws on data on more than 32,000 hourly workers employed at 123 of the largest retail and food-service firms in the United States.\"\n    *   *Analysis 1 (Descriptive):* \"Table 1 presents descriptive statistics... we find that non-white workers report worse job quality.\" (Counts as `descriptive_quantitative`? Wait, rule says \"never list it together with another quantitative method\").\n    *   *Analysis 2 (Regression):* \"We estimate a series of linear probability models... regress it on the dichotomous indicator for race/ethnicity... we include a set of employer fixed-effects... we include a series of demographic characteristics as controls... we include a set of controls for human capital... we control for multiple characteristics of the labor market... occupation fixed-effects are included.\"\n    *   *Analysis 3 (Decomposition):* \"we next conduct an Oaxaca-Blinder decomposition of the racial/ethnic gap.\"\n    *   *Analysis 4 (Fixed Effects):* The paper explicitly mentions \"employer fixed-effects\" to account for firm-level sorting.\n    *   *Analysis 5 (Other models):* \"For the binary schedule characteristics, we also present logit and probit decompositions in Appendix Table A4.\"\n\n    *   *Observational Regression:* The authors use linear probability models (LPM), logit, and probit regressions on non-experimental survey data. This fits `observational_regression`.\n    *   *Panel Fixed Effects:* The authors use \"employer fixed-effects\". However, the data is cross-sectional (\"The Shift Project data are cross-sectional rather than longitudinal\"). `panel_fixed_effects` is for units observed *repeatedly over time*. Since this is cross-sectional data with units (employees) nested in firms, and they use firm fixed effects, is it `panel_fixed_effects`?\n        *   Label definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n        *   The data here is *not* observed repeatedly over time. It's a matched employer-employee sample.\n        *   Therefore, it's `observational_regression`.\n    *   *Descriptive Quantitative:* They report means and percentages in Table 1. But they also report regressions. Rule: \"never list it together with another quantitative method\". So, `descriptive_quantitative` is excluded.\n    *   *Oaxaca-Blinder Decomposition:* This is a specific technique to decompose a gap. Does it fit `observational_regression`?\n        *   Label definition for `observational_regression`: \"any regression on non-experimental data that is not one of the other designs listed here... including... decompositions based on a regression\".\n        *   Yes, Oaxaca-Blinder is a decomposition based on regression.\n    *   *Only Theory:* The paper reports results from a dataset of 32,000 workers. `only_theory` = 0.\n\n    *   Main method: Observational regression (LPM, logit, probit, and Oaxaca-Blinder decomposition).\n    *   Quote for `observational_regression`: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\" or \"we next conduct an Oaxaca-Blinder decomposition of the racial/ethnic gap.\"\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Did they use `panel_fixed_effects`? No, data is cross-sectional.\n    *   Did they use `experiment`? No.\n    *   Did they use `simulation`? No.\n    *   Did they use `document_or_content_analysis`? No.\n    *   Did they use `qualitative_interviews`? No.\n    *   Did they use `ethnography`? No.\n    *   Did they use `computational_text_analysis`? No.\n    *   Did they use `network_analysis`? No.\n    *   Did they use `cluster_or_dimension_analysis`? No.\n    *   Did they use `regression_discontinuity`? No.\n    *   Did they use `instrumental_variable`? No.\n    *   Did they use `difference_in_differences`? No.\n\n    The paper uses linear probability models, logit, and probit regressions, as well as Oaxaca-Blinder decompositions. All of these fall under `observational_regression`.\n\n    Wait, let me double-check the \"employer fixed-effects\" part.\n    \"To account for this sorting in our models, we introduce a set of employer fixed-effects that isolate within-firm variation from between-firm variation.\"\n    In a cross-sectional matched employer-employee dataset, using firm fixed effects is a standard observational regression technique (often called a \"fixed effects model\" in a broad sense, but not \"panel fixed effects\" because there's no time dimension).\n\n    Final check on `descriptive_quantitative`: \"never list it together with another quantitative method\". Since `observational_regression` is present, `descriptive_quantitative` must be omitted.\n\n    Final check on `only_theory`: 0.\n\n    Quote selection: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\" is a clear statement of the method.\n\n    One more check: Did they do any qualitative work?\n    \"Using workers’ open-ended responses for their job title, we coded workers into one of 10 occupations...\"\n    Is this `document_or_content_analysis`?\n    Label definition: \"the researchers themselves read and interpret documents... includes open-ended written survey answers analyzed for their content... not the coding of their own interviews or field notes\".\n    Wait, \"not the coding of their own interviews or field notes\". This is coding survey responses (job titles).\n    However, the coding of job titles into BLS categories is usually a data preparation step (creating a variable), not a primary method for producing the *results* of the paper. The results are the gaps in job quality, not the distribution of occupations.\n    Actually, the rule says: \"A method counts if the authors use it to produce the key paper's results\". The coding of occupations is used to create the `Occ` variable used in the regressions.\n    Is coding a variable a \"method\" in the sense of `document_or_content_analysis`? Usually, content analysis refers to the *analysis* of the text as the primary result (e.g., \"the themes found in the texts were...\"). Here, the text is just converted into a categorical variable for a regression.\n    I will stick with `observational_regression`.\n\n    Wait, let me re-read the `document_or_content_analysis` definition: \"the researchers themselves read and interpret documents... even if they also count what they find... includes open-ended written survey answers analyzed for their content\".\n    Coding job titles is technically analyzing open-ended survey answers for their content. But is it a *method* that produced the results, or just a way to clean the data?\n    In sociology, if the primary analysis is regression, the variable construction (even if it involves coding) is generally not listed as a separate qualitative method unless the paper is *about* the coding process or reports the coding results as a primary finding.\n    The results here are the coefficients and decomposition percentages.\n\n    One more check: \"We draw on innovative survey data from The Shift Project\". This is a survey. Survey analysis is `observational_regression` (if regressions are used).\n\n    Final decision: `observational_regression`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods used in the provided sociology article and determine if it's \"only theory\".\n    *   Key Paper: \"What Explains Racial/Ethnic Inequality in Job Quality in the Service Sector?\" by Storer, Schneider, and Harknett.\n    *   Rules:\n        1.  Method counts if used for results in the paper (abstract, footnotes, appendix).\n        2.  Robustness checks, \"not shown\" results, or cited papers don't count.\n        3.  Background/examples don't count.\n        4.  Go by what was done, not just words.\n        5.  Main method first.\n        6.  List all methods.\n        7.  Use specific labels.\n        8.  `only_theory`: 1 if no results from data/simulation, 0 otherwise.\n\n    *   *Data Source:* \"We draw on innovative survey data from The Shift Project... Our analysis draws on data on more than 32,000 hourly workers employed at 123 of the largest retail and food-service firms in the United States.\"\n    *   *Analysis 1 (Descriptive):* \"Table 1 presents descriptive statistics... we find that non-white workers report worse job quality.\" (Counts as `descriptive_quantitative`? Wait, rule says \"never list it together with another quantitative method\").\n    *   *Analysis 2 (Regression):* \"We estimate a series of linear probability models... regress it on the dichotomous indicator for race/ethnicity... we include a set of employer fixed-effects... we include a series of demographic characteristics as controls... we include a set of controls for human capital... we control for multiple characteristics of the labor market... occupation fixed-effects are included.\"\n    *   *Analysis 3 (Decomposition):* \"we next conduct an Oaxaca-Blinder decomposition of the racial/ethnic gap.\"\n    *   *Analysis 4 (Fixed Effects):* The paper explicitly mentions \"employer fixed-effects\" to account for firm-level sorting.\n    *   *Analysis 5 (Other models):* \"For the binary schedule characteristics, we also present logit and probit decompositions in Appendix Table A4.\"\n\n    *   *Observational Regression:* The authors use linear probability models (LPM), logit, and probit regressions on non-experimental survey data. This fits `observational_regression`.\n    *   *Panel Fixed Effects:* The authors use \"employer fixed-effects\". However, the data is cross-sectional (\"The Shift Project data are cross-sectional rather than longitudinal\"). `panel_fixed_effects` is for units observed *repeatedly over time*. Since this is cross-sectional data with units (employees) nested in firms, and they use firm fixed effects, is it `panel_fixed_effects`?\n        *   Label definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n        *   The data here is *not* observed repeatedly over time. It's a matched employer-employee sample.\n        *   Therefore, it's `observational_regression`.\n    *   *Descriptive Quantitative:* They report means and percentages in Table 1. But they also report regressions. Rule: \"never list it together with another quantitative method\". So, `descriptive_quantitative` is excluded.\n    *   *Oaxaca-Blinder Decomposition:* This is a specific technique to decompose a gap. Does it fit `observational_regression`?\n        *   Label definition for `observational_regression`: \"any regression on non-experimental data that is not one of the other designs listed here... including... decompositions based on a regression\".\n        *   Yes, Oaxaca-Blinder is a decomposition based on regression.\n    *   *Only Theory:* The paper reports results from a dataset of 32,000 workers. `only_theory` = 0.\n\n    *   Main method: Observational regression (LPM, logit, probit, and Oaxaca-Blinder decomposition).\n    *   Quote for `observational_regression`: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\" or \"we next conduct an Oaxaca-Blinder decomposition of the racial/ethnic gap.\"\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Did they use `panel_fixed_effects`? No, data is cross-sectional.\n    *   Did they use `experiment`? No.\n    *   Did they use `simulation`? No.\n    *   Did they use `document_or_content_analysis`? No.\n    *   Did they use `qualitative_interviews`? No.\n    *   Did they use `ethnography`? No.\n    *   Did they use `computational_text_analysis`? No.\n    *   Did they use `network_analysis`? No.\n    *   Did they use `cluster_or_dimension_analysis`? No.\n    *   Did they use `regression_discontinuity`? No.\n    *   Did they use `instrumental_variable`? No.\n    *   Did they use `difference_in_differences`? No.\n\n    The paper uses linear probability models, logit, and probit regressions, as well as Oaxaca-Blinder decompositions. All of these fall under `observational_regression`.\n\n    Wait, let me double-check the \"employer fixed-effects\" part.\n    \"To account for this sorting in our models, we introduce a set of employer fixed-effects that isolate within-firm variation from between-firm variation.\"\n    In a cross-sectional matched employer-employee dataset, using firm fixed effects is a standard observational regression technique (often called a \"fixed effects model\" in a broad sense, but not \"panel fixed effects\" because there's no time dimension).\n\n    Final check on `descriptive_quantitative`: \"never list it together with another quantitative method\". Since `observational_regression` is present, `descriptive_quantitative` must be omitted.\n\n    Final check on `only_theory`: 0.\n\n    Quote selection: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\" is a clear statement of the method.\n\n    One more check: Did they do any qualitative work?\n    \"Using workers’ open-ended responses for their job title, we coded workers into one of 10 occupations...\"\n    Is this `document_or_content_analysis`?\n    Label definition: \"the researchers themselves read and interpret documents... includes open-ended written survey answers analyzed for their content... not the coding of their own interviews or field notes\".\n    Wait, \"not the coding of their own interviews or field notes\". This is coding survey responses (job titles).\n    However, the coding of job titles into BLS categories is usually a data preparation step (creating a variable), not a primary method for producing the *results* of the paper. The results are the gaps in job quality, not the distribution of occupations.\n    Actually, the rule says: \"A method counts if the authors use it to produce the key paper's results\". The coding of occupations is used to create the `Occ` variable used in the regressions.\n    Is coding a variable a \"method\" in the sense of `document_or_content_analysis`? Usually, content analysis refers to the *analysis* of the text as the primary result (e.g., \"the themes found in the texts were...\"). Here, the text is just converted into a categorical variable for a regression.\n    I will stick with `observational_regression`.\n\n    Wait, let me re-read the `document_or_content_analysis` definition: \"the researchers themselves read and interpret documents... even if they also count what they find... includes open-ended written survey answers analyzed for their content\".\n    Coding job titles is technically analyzing open-ended survey answers for their content. But is it a *method* that produced the results, or just a way to clean the data?\n    In sociology, if the primary analysis is regression, the variable construction (even if it involves coding) is generally not listed as a separate qualitative method unless the paper is *about* the coding process or reports the coding results as a primary finding.\n    The results here are the coefficients and decomposition percentages.\n\n    One more check: \"We draw on innovative survey data from The Shift Project\". This is a survey. Survey analysis is `observational_regression` (if regressions are used).\n\n    Final decision: `observational_regression`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 34614,
+   "completion_tokens": 1986,
+   "total_tokens": 36600,
+   "cost": 0.0059865,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0059865,
+    "upstream_inference_prompt_cost": 0.0051921,
+    "upstream_inference_completions_cost": 0.0007944
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1923,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

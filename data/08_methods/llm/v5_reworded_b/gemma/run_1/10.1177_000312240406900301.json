@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_000312240406900301",
+ "promptbook": "v5_reworded_b",
+ "promptbook_sha256": "e58d3728e70aa26b410aa4d6c05137374d049cfdf9ff1d26b37bc0ea46ba230c",
+ "text_sha256": "7611b5e922bbdfc5ef38dfba09bdb637011c5445202537311e05e3ffb1b09fc4",
+ "sent_at_utc": "2026-12-27T21:59:40+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408718-ETsKb471mzNDEHu0BTdk",
+  "object": "chat.completion",
+  "created": 1798408718,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n    },\n    {\n      \"label\": \"qualitative_interviews\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Interview items were open-ended, tape recorded, and transcribed.\"\n    },\n    {\n      \"label\": \"cluster_or_dimension_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster based on having ties to the same client corporations and banks\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods used in the provided sociology article and determine if it's \"only theory\".\n    *   Rules:\n        1.  Method counts if used for results (abstract, footnote, appendix). Not for robustness checks, \"not shown\" results, or cited papers. Background quotes don't count.\n        2.  Focus on what was done, not just the words used.\n        3.  Main method first.\n        4.  List all methods.\n        5.  Use specific labels.\n        6.  `only_theory` = 1 if no results from data/simulation; 0 otherwise.\n\n    *   *Abstract/Introduction:* Mentions \"original fieldwork at large law firms\" and \"separate longitudinal dataset on the pricing of legal services\".\n    *   *Fieldwork Section:*\n        *   \"we were granted interviews at three law firms and at two corporations\"\n        *   \"Interview items were open-ended, tape recorded, and transcribed.\"\n        *   \"To analyze the data, we first organized the distribution of responses into variables relevant to the study of pricing. This task centered on a content analysis and frequency count of each interviewee’s response data.\"\n        *   Results from this are used to \"flesh out the mechanisms\" and \"provide case-based evidence for the plausibility of our argument\".\n    *   *Data Section:*\n        *   \"Our data came from the National Law Journal’s (NLJ) annual survey...\"\n        *   \"panel includes data on 133 unique law firms for the seven-year period 1989 to 1995.\"\n        *   \"we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster...\" (This is used to create the \"status\" variable).\n    *   *Statistical Model Section:*\n        *   \"we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n        *   \"our models use the standard Huber-White robust variance estimator...\"\n    *   *Results Section:*\n        *   Reports coefficients, R2, and p-values in Tables 2 and 3.\n        *   Discusses the effects of \"Embedded Ties\", \"Board Memberships\", and \"Law Firm Relational Status\" on partner and associate prices.\n\n    *   *Method 1: Regression.* The authors use a \"seemingly unrelated random effects pooled cross-sectional time series regression model\". This fits `observational_regression`.\n    *   *Method 2: Interviews.* The authors conducted open-ended interviews with partners, associates, and executives. This fits `qualitative_interviews`.\n    *   *Method 3: Content Analysis.* The authors state: \"This task centered on a content analysis and frequency count of each interviewee’s response data.\" This fits `document_or_content_analysis`. Since they report frequency counts as part of the analysis of the interviews, and it's a qualitative method, I need to check if `descriptive_quantitative` is needed. However, the rule says \"never list it together with another quantitative method\". Since `observational_regression` is present, `descriptive_quantitative` is excluded.\n    *   *Method 4: Cluster Analysis.* The authors used a \"single-link hierarchical cluster algorithm\" to create the status variable. The rule for `cluster_or_dimension_analysis` says: \"finds groups or underlying dimensions in data... when the groups or dimensions are reported as a result or used as variables in the analysis\". Here, the clusters are used as a variable (\"Law Firm Relational Status\") in the regression. So this counts.\n\n    *   `observational_regression`: \"we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n    *   `qualitative_interviews`: \"Interview items were open-ended, tape recorded, and transcribed.\"\n    *   `document_or_content_analysis`: \"This task centered on a content analysis and frequency count of each interviewee’s response data.\"\n    *   `cluster_or_dimension_analysis`: \"we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster based on having ties to the same client corporations and banks\"\n\n    *   The paper reports results from a dataset (Tables 2 and 3) and from interviews.\n    *   `only_theory`: 0.\n\n    *   Main method: Regression.\n    *   Other methods: Interviews, Content Analysis, Cluster Analysis.\n    *   Check labels:\n        *   `observational_regression` (Correct)\n        *   `qualitative_interviews` (Correct)\n        *   `document_or_content_analysis` (Correct)\n        *   `cluster_or_dimension_analysis` (Correct)\n\n    *   *Wait, is the content analysis just coding the interviews?*\n        The rule for `document_or_content_analysis` says: \"not the coding of their own interviews or field notes\".\n        The text says: \"To analyze the data [the interviews], we first organized the distribution of responses into variables relevant to the study of pricing. This task centered on a content analysis and frequency count of each interviewee’s response data.\"\n        This sounds exactly like coding their own interviews. Therefore, `document_or_content_analysis` should be **excluded**.\n\n    *   *Re-evaluating Cluster Analysis:*\n        \"we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster... we then ordered the status clusters from low to high...\". This variable is then used in the regression. This fits the definition.\n\n    *   *Re-evaluating Interviews:*\n        \"we were granted interviews at three law firms and at two corporations... Interview items were open-ended, tape recorded, and transcribed.\" This fits `qualitative_interviews`.\n\n    *   *Re-evaluating Regression:*\n        \"we used a seemingly unrelated random effects pooled cross-sectional time series regression model\". This fits `observational_regression`.\n\n    *   `observational_regression`\n    *   `qualitative_interviews`\n    *   `cluster_or_dimension_analysis`\n\n    *   `observational_regression`: \"we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n    *   `qualitative_interviews`: \"Interview items were open-ended, tape recorded, and transcribed.\"\n    *   `cluster_or_dimension_analysis`: \"we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster based on having ties to the same client corporations and banks\"\n\n    *   `only_theory`: 0.\n\n    *   Main method first? Yes (Regression).\n    *   All methods listed? Yes.\n    *   Correct labels? Yes.\n    *   `only_theory` correct? Yes.\n    *   Quotes exact? Yes.\n    *   No robustness checks? The \"interval regression\" mentioned in the dependent variables section is described as a check (\"We also checked our operationalization with an interval regression... This analysis confirmed the reported results\"), so that is excluded. The \"post hoc analyses\" are also robustness checks.\n\n    *   `observational_regression`\n    *   `qualitative_interviews`\n    *   `cluster_or_dimension_analysis`\n\n    Wait, let me double check the `cluster_or_dimension_analysis` rule: \"not when it only checks that the items of a scale belong together; if the groups or dimensions are used in a regression, list both\".\n    The clusters were used to create the \"Law Firm Relational Status\" variable used in the regression. So it counts.\n\n    One more check on `document_or_content_analysis`: \"not the coding of their own interviews or field notes\".\n    The authors say: \"To analyze the data [the interviews], we first organized the distribution of responses into variables... This task centered on a content analysis and frequency count of each interviewee’s response data.\"\n    This is definitely coding their own interviews. So I will exclude it.\n\n    Final list:\n    1. `observational_regression`\n    2. `qualitative_interviews`\n    3. `cluster_or_dimension_analysis`",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods used in the provided sociology article and determine if it's \"only theory\".\n    *   Rules:\n        1.  Method counts if used for results (abstract, footnote, appendix). Not for robustness checks, \"not shown\" results, or cited papers. Background quotes don't count.\n        2.  Focus on what was done, not just the words used.\n        3.  Main method first.\n        4.  List all methods.\n        5.  Use specific labels.\n        6.  `only_theory` = 1 if no results from data/simulation; 0 otherwise.\n\n    *   *Abstract/Introduction:* Mentions \"original fieldwork at large law firms\" and \"separate longitudinal dataset on the pricing of legal services\".\n    *   *Fieldwork Section:*\n        *   \"we were granted interviews at three law firms and at two corporations\"\n        *   \"Interview items were open-ended, tape recorded, and transcribed.\"\n        *   \"To analyze the data, we first organized the distribution of responses into variables relevant to the study of pricing. This task centered on a content analysis and frequency count of each interviewee’s response data.\"\n        *   Results from this are used to \"flesh out the mechanisms\" and \"provide case-based evidence for the plausibility of our argument\".\n    *   *Data Section:*\n        *   \"Our data came from the National Law Journal’s (NLJ) annual survey...\"\n        *   \"panel includes data on 133 unique law firms for the seven-year period 1989 to 1995.\"\n        *   \"we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster...\" (This is used to create the \"status\" variable).\n    *   *Statistical Model Section:*\n        *   \"we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n        *   \"our models use the standard Huber-White robust variance estimator...\"\n    *   *Results Section:*\n        *   Reports coefficients, R2, and p-values in Tables 2 and 3.\n        *   Discusses the effects of \"Embedded Ties\", \"Board Memberships\", and \"Law Firm Relational Status\" on partner and associate prices.\n\n    *   *Method 1: Regression.* The authors use a \"seemingly unrelated random effects pooled cross-sectional time series regression model\". This fits `observational_regression`.\n    *   *Method 2: Interviews.* The authors conducted open-ended interviews with partners, associates, and executives. This fits `qualitative_interviews`.\n    *   *Method 3: Content Analysis.* The authors state: \"This task centered on a content analysis and frequency count of each interviewee’s response data.\" This fits `document_or_content_analysis`. Since they report frequency counts as part of the analysis of the interviews, and it's a qualitative method, I need to check if `descriptive_quantitative` is needed. However, the rule says \"never list it together with another quantitative method\". Since `observational_regression` is present, `descriptive_quantitative` is excluded.\n    *   *Method 4: Cluster Analysis.* The authors used a \"single-link hierarchical cluster algorithm\" to create the status variable. The rule for `cluster_or_dimension_analysis` says: \"finds groups or underlying dimensions in data... when the groups or dimensions are reported as a result or used as variables in the analysis\". Here, the clusters are used as a variable (\"Law Firm Relational Status\") in the regression. So this counts.\n\n    *   `observational_regression`: \"we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n    *   `qualitative_interviews`: \"Interview items were open-ended, tape recorded, and transcribed.\"\n    *   `document_or_content_analysis`: \"This task centered on a content analysis and frequency count of each interviewee’s response data.\"\n    *   `cluster_or_dimension_analysis`: \"we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster based on having ties to the same client corporations and banks\"\n\n    *   The paper reports results from a dataset (Tables 2 and 3) and from interviews.\n    *   `only_theory`: 0.\n\n    *   Main method: Regression.\n    *   Other methods: Interviews, Content Analysis, Cluster Analysis.\n    *   Check labels:\n        *   `observational_regression` (Correct)\n        *   `qualitative_interviews` (Correct)\n        *   `document_or_content_analysis` (Correct)\n        *   `cluster_or_dimension_analysis` (Correct)\n\n    *   *Wait, is the content analysis just coding the interviews?*\n        The rule for `document_or_content_analysis` says: \"not the coding of their own interviews or field notes\".\n        The text says: \"To analyze the data [the interviews], we first organized the distribution of responses into variables relevant to the study of pricing. This task centered on a content analysis and frequency count of each interviewee’s response data.\"\n        This sounds exactly like coding their own interviews. Therefore, `document_or_content_analysis` should be **excluded**.\n\n    *   *Re-evaluating Cluster Analysis:*\n        \"we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster... we then ordered the status clusters from low to high...\". This variable is then used in the regression. This fits the definition.\n\n    *   *Re-evaluating Interviews:*\n        \"we were granted interviews at three law firms and at two corporations... Interview items were open-ended, tape recorded, and transcribed.\" This fits `qualitative_interviews`.\n\n    *   *Re-evaluating Regression:*\n        \"we used a seemingly unrelated random effects pooled cross-sectional time series regression model\". This fits `observational_regression`.\n\n    *   `observational_regression`\n    *   `qualitative_interviews`\n    *   `cluster_or_dimension_analysis`\n\n    *   `observational_regression`: \"we used a seemingly unrelated random effects pooled cross-sectional time series regression model (Greene 2000).\"\n    *   `qualitative_interviews`: \"Interview items were open-ended, tape recorded, and transcribed.\"\n    *   `cluster_or_dimension_analysis`: \"we used a single-link hierarchical cluster algorithm that assigns law firms to the same status cluster based on having ties to the same client corporations and banks\"\n\n    *   `only_theory`: 0.\n\n    *   Main method first? Yes (Regression).\n    *   All methods listed? Yes.\n    *   Correct labels? Yes.\n    *   `only_theory` correct? Yes.\n    *   Quotes exact? Yes.\n    *   No robustness checks? The \"interval regression\" mentioned in the dependent variables section is described as a check (\"We also checked our operationalization with an interval regression... This analysis confirmed the reported results\"), so that is excluded. The \"post hoc analyses\" are also robustness checks.\n\n    *   `observational_regression`\n    *   `qualitative_interviews`\n    *   `cluster_or_dimension_analysis`\n\n    Wait, let me double check the `cluster_or_dimension_analysis` rule: \"not when it only checks that the items of a scale belong together; if the groups or dimensions are used in a regression, list both\".\n    The clusters were used to create the \"Law Firm Relational Status\" variable used in the regression. So it counts.\n\n    One more check on `document_or_content_analysis`: \"not the coding of their own interviews or field notes\".\n    The authors say: \"To analyze the data [the interviews], we first organized the distribution of responses into variables... This task centered on a content analysis and frequency count of each interviewee’s response data.\"\n    This is definitely coding their own interviews. So I will exclude it.\n\n    Final list:\n    1. `observational_regression`\n    2. `qualitative_interviews`\n    3. `cluster_or_dimension_analysis`",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 25882,
+   "completion_tokens": 2038,
+   "total_tokens": 27920,
+   "cost": 0.00461686,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00461686,
+    "upstream_inference_prompt_cost": 0.00380166,
+    "upstream_inference_completions_cost": 0.0008152
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1819,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

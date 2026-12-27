@@ -19,7 +19,7 @@ Writes  data/08_methods/round_<n>_codes.csv       empty coding sheet, in mixed o
 
 Usage: python3 code/build/08h_choose_articles.py --round 1 --model gemma --prompts v3 v3_reworded_a v3_reworded_b
            --temperatures 0.5 1
-       (after 08e with --sample pool, and 08f, for each prompt, and for the first prompt at each temperature;
+       (after 08e with --sample pool, or uncoded from round 2 on, and 08f, for each prompt, and for the first prompt at each temperature;
        the first prompt at its usual temperature, 0, counts in both comparisons)
 """
 

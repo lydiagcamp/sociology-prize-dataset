@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00031224251325259",
+ "promptbook": "v5_reworded_b",
+ "promptbook_sha256": "e58d3728e70aa26b410aa4d6c05137374d049cfdf9ff1d26b37bc0ea46ba230c",
+ "text_sha256": "36ce2f94ac8740b08079a62462c4af26c187a56bf1c7fdcde9740f0753e3b95e",
+ "sent_at_utc": "2026-12-27T21:57:17+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "document_or_content_analysis",
+           "ethnography",
+           "qualitative_interviews",
+           "descriptive_quantitative",
+           "simulation",
+           "cluster_or_dimension_analysis",
+           "computational_text_analysis",
+           "network_analysis",
+           "experiment",
+           "regression_discontinuity",
+           "instrumental_variable",
+           "difference_in_differences",
+           "panel_fixed_effects",
+           "observational_regression",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408598-eykmzhtPepdXJtYvyf1z",
+  "object": "chat.completion",
+  "created": 1798408598,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Identify research methods used in the provided sociology article and determine if it's \"only theory\".\n    *   Rules:\n        1.  Method counts if used for results (abstract, footnote, appendix). Not for robustness checks, \"not shown\" results, or cited papers. Background quotes don't count.\n        2.  Go by what was done, not just words used.\n        3.  Main method first.\n        4.  List all methods.\n        5.  Use specific labels.\n        6.  `only_theory` = 1 if no results from data/simulation; 0 otherwise.\n\n    *   *Abstract:* Mentions testing hypotheses using the full-count 1940 Census matched to the 1930 Census. Reports results consistent with cultural explanation.\n    *   *Methods Section - Data:* Uses IPUMS Linked Representative Samples (1930 and 1940 full-count samples). Links 18-28 year olds in 1940 to parents in 1930.\n    *   *Analytic Strategies:*\n        *   Dependent variables: years of schooling, high school diploma (dummy), bachelor's degree (dummy).\n        *   Models: OLS (Ordinary Least Squares) or linear probability models (LPM).\n        *   Independent variables: parents' years of schooling, selectivity-adjusted years of parental schooling.\n        *   Equation 1: $y_{ij} = \\alpha + \\beta G_j + \\gamma P_{ij} + \\delta (G_j \\times P_{ij}) + X'\\Lambda + \\epsilon_{ij}$. This is a regression model with group dummies and interaction terms.\n        *   Control variables: gender, age, parents' ages, occupation, siblings, family size, absence of parents, and *county fixed effects*.\n        *   Equation 2: Tests associations with local community characteristics (Asian population size, density, proportion of bachelor's degree holders, race-specific return to education).\n        *   Mincerian model: Used to calculate race-specific returns to education (log-transformed salary as dependent variable).\n    *   *Empirical Findings:*\n        *   Table 1: Descriptive statistics (means, percentages).\n        *   Table 2: OLS and LPM estimates (regression results).\n        *   Table 3: Gender-separated regressions.\n        *   Table 4: Ethnic group regressions.\n        *   Table 5: Regressions on community characteristics.\n        *   Table 6: Predicted advantages by population size/region.\n\n    *   *Descriptive Quantitative:* The paper reports means and percentages (Table 1), but it also reports regression results. According to the rules: \"never list it together with another quantitative method\". Since there are regressions, `descriptive_quantitative` is excluded.\n    *   *Observational Regression:* The author uses OLS and LPM on non-experimental census data. This fits `observational_regression`.\n    *   *Panel Fixed Effects:* The author uses \"county fixed effects\". However, the rule for `panel_fixed_effects` says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Here, the fixed effects are for *counties* (geographic units), not the units of analysis (individuals) observed repeatedly. The individuals are not observed repeatedly in a panel; the data is a cross-section of 1940 linked to 1930 to get parental data. The county fixed effects are used to control for geographic variation. This is a standard feature of `observational_regression` (or specifically, a fixed-effects model, but not a *panel* fixed-effects model in the sense of longitudinal unit tracking).\n    *   *Other methods:* The Mincerian model is a type of regression.\n\n    *   `only_theory`: 0 (The paper reports extensive results from Census data).\n    *   `methods`:\n        *   `observational_regression`: The core of the paper is OLS and LPM regressions.\n        *   Quote: \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\" or \"Table 2 presents the main regression results.\"\n\n    *   Is it `panel_fixed_effects`? No, the individuals aren't the fixed effect; the counties are.\n    *   Is it `descriptive_quantitative`? No, because regressions are present.\n    *   Is it `experiment`? No.\n    *   Is it `difference_in_differences`? No.\n    *   Is it `instrumental_variable`? No.\n    *   Is it `regression_discontinuity`? No.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"\n    *   `only_theory`: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Identify research methods used in the provided sociology article and determine if it's \"only theory\".\n    *   Rules:\n        1.  Method counts if used for results (abstract, footnote, appendix). Not for robustness checks, \"not shown\" results, or cited papers. Background quotes don't count.\n        2.  Go by what was done, not just words used.\n        3.  Main method first.\n        4.  List all methods.\n        5.  Use specific labels.\n        6.  `only_theory` = 1 if no results from data/simulation; 0 otherwise.\n\n    *   *Abstract:* Mentions testing hypotheses using the full-count 1940 Census matched to the 1930 Census. Reports results consistent with cultural explanation.\n    *   *Methods Section - Data:* Uses IPUMS Linked Representative Samples (1930 and 1940 full-count samples). Links 18-28 year olds in 1940 to parents in 1930.\n    *   *Analytic Strategies:*\n        *   Dependent variables: years of schooling, high school diploma (dummy), bachelor's degree (dummy).\n        *   Models: OLS (Ordinary Least Squares) or linear probability models (LPM).\n        *   Independent variables: parents' years of schooling, selectivity-adjusted years of parental schooling.\n        *   Equation 1: $y_{ij} = \\alpha + \\beta G_j + \\gamma P_{ij} + \\delta (G_j \\times P_{ij}) + X'\\Lambda + \\epsilon_{ij}$. This is a regression model with group dummies and interaction terms.\n        *   Control variables: gender, age, parents' ages, occupation, siblings, family size, absence of parents, and *county fixed effects*.\n        *   Equation 2: Tests associations with local community characteristics (Asian population size, density, proportion of bachelor's degree holders, race-specific return to education).\n        *   Mincerian model: Used to calculate race-specific returns to education (log-transformed salary as dependent variable).\n    *   *Empirical Findings:*\n        *   Table 1: Descriptive statistics (means, percentages).\n        *   Table 2: OLS and LPM estimates (regression results).\n        *   Table 3: Gender-separated regressions.\n        *   Table 4: Ethnic group regressions.\n        *   Table 5: Regressions on community characteristics.\n        *   Table 6: Predicted advantages by population size/region.\n\n    *   *Descriptive Quantitative:* The paper reports means and percentages (Table 1), but it also reports regression results. According to the rules: \"never list it together with another quantitative method\". Since there are regressions, `descriptive_quantitative` is excluded.\n    *   *Observational Regression:* The author uses OLS and LPM on non-experimental census data. This fits `observational_regression`.\n    *   *Panel Fixed Effects:* The author uses \"county fixed effects\". However, the rule for `panel_fixed_effects` says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Here, the fixed effects are for *counties* (geographic units), not the units of analysis (individuals) observed repeatedly. The individuals are not observed repeatedly in a panel; the data is a cross-section of 1940 linked to 1930 to get parental data. The county fixed effects are used to control for geographic variation. This is a standard feature of `observational_regression` (or specifically, a fixed-effects model, but not a *panel* fixed-effects model in the sense of longitudinal unit tracking).\n    *   *Other methods:* The Mincerian model is a type of regression.\n\n    *   `only_theory`: 0 (The paper reports extensive results from Census data).\n    *   `methods`:\n        *   `observational_regression`: The core of the paper is OLS and LPM regressions.\n        *   Quote: \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\" or \"Table 2 presents the main regression results.\"\n\n    *   Is it `panel_fixed_effects`? No, the individuals aren't the fixed effect; the counties are.\n    *   Is it `descriptive_quantitative`? No, because regressions are present.\n    *   Is it `experiment`? No.\n    *   Is it `difference_in_differences`? No.\n    *   Is it `instrumental_variable`? No.\n    *   Is it `regression_discontinuity`? No.\n\n    *   Method: `observational_regression`.\n    *   Quote: \"Depending on the dependent variables, I estimate OLS or linear probability models (LPM).\"\n    *   `only_theory`: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 28359,
+   "completion_tokens": 1139,
+   "total_tokens": 29498,
+   "cost": 0.00461729,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1024,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00461729,
+    "upstream_inference_prompt_cost": 0.00416169,
+    "upstream_inference_completions_cost": 0.0004556
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1076,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

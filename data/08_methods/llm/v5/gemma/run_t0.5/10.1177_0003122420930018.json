@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122420930018",
+ "promptbook": "v5",
+ "promptbook_sha256": "5436b22911cd947ad307a9c1460d50231a1b73b458d34bbdb5165d0ec1ffd992",
+ "text_sha256": "b01a2c174845206e6c351df97733764058f0c2f4810c01671a2945bbe5a4365b",
+ "sent_at_utc": "2026-12-27T21:55:14+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408457-Vjj4lukYE8LJJ7nKVk5h",
+  "object": "chat.completion",
+  "created": 1798408457,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"The authors use linear probability models, logit/probit models, and Oaxaca-Blinder decompositions, all of which fall under observational_regression; the firm fixed effects are used on cross-sectional data, not panel data.\"}",
+     "refusal": null,
+     "reasoning": "Classify research methods of a sociology article (KEY PAPER).\n\n        1. Report every method used to produce results.\n        2. No robustness checks, \"not shown\" results, or cited papers' methods.\n        3. Main method first.\n        4. List all related methods (e.g., diff-in-diff and observational regression).\n        5. Use specific labels. If none fit, use `other`.\n        6. `only_theory = 1` if no data/simulation results are reported.\n\n        *   `observational_regression`: Non-experimental regression (multilevel, SEM, etc.).\n        *   `panel_fixed_effects`: Fixed effects for units observed repeatedly over time.\n        *   `difference_in_differences`: Changes over time between treated/untreated.\n        *   `instrumental_variable`: Uses an instrument.\n        *   `regression_discontinuity`: Cutoff comparison.\n        *   `experiment`: Random assignment.\n        *   `network_analysis`: Ties between actors.\n        *   `computational_text_analysis`: Algorithms for text.\n        *   `cluster_or_dimension_analysis`: Latent class, factor, etc.\n        *   `simulation`: Computer model generating data.\n        *   `descriptive_quantitative`: Counts/percentages ONLY (no regression).\n        *   `qualitative_interviews`: Open-ended/semi-structured interviews.\n        *   `ethnography`: Observation/participation over time.\n        *   `document_or_content_analysis`: Reading/interpreting documents/texts.\n        *   `other`: Anything else.\n\n    *   *Abstract:* Mentions \"matched employer-employee data from The Shift Project\", \"estimate racial/ethnic gaps\", \"examine the contribution of firm-level sorting and intra-organizational dynamics\".\n    *   *Data section:* \"Our analysis draws on data on more than 32,000 hourly workers employed at 123 of the largest retail and food-service firms... matched employer-employee sample\".\n    *   *Analytic Approach:*\n        *   \"We estimate a series of linear probability models... regress it on the dichotomous indicator for race/ethnicity\". (This is `observational_regression`).\n        *   \"Next, we account for... firm-level sorting by introducing a firm fixed-effect, $\\gamma_f$\". (Wait, is this `panel_fixed_effects`? Rule: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The data is cross-sectional (\"The Shift Project data are cross-sectional rather than longitudinal\"), but they use firm fixed effects to control for between-firm variation. However, the label `panel_fixed_effects` specifically mentions units observed *repeatedly over time*. This is a cross-sectional dataset where employees are nested in firms. This is a multilevel structure or a regression with fixed effects for the group. Let's re-read the label for `observational_regression`: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\". Since it's not a panel (no repeated observations of the same unit over time), it's `observational_regression`).\n        *   \"conduct an Oaxaca-Blinder decomposition\". (This is a specific statistical technique. Does it fit `observational_regression`? Yes, it's based on regressions. Is it `other`? Usually, decomposition is considered a regression-based method. Let's check if it fits `observational_regression` or needs `other`. The rules say \"any regression on non-experimental data... including... decompositions based on a regression\". So Oaxaca-Blinder fits `observational_regression`).\n    *   *Results:*\n        *   \"Table 1 presents descriptive statistics\". (Rule: \"never list [descriptive_quantitative] together with another quantitative method\"). Since they use regressions, `descriptive_quantitative` is excluded.\n        *   \"Table 2... unadjusted regression models and models that control for an array of explanatory variables\".\n        *   \"Table 3... Oaxaca-Blinder decomposition\".\n        *   \"Table 4... decompose the job quality gap using the precarious scheduling scale\".\n\n    *   *Method 1: Observational Regression.* They use linear probability models (LPM), logit, and probit models. They also use Oaxaca-Blinder decompositions.\n    *   *Is it Panel Fixed Effects?* No. The text explicitly says \"The Shift Project data are cross-sectional rather than longitudinal\".\n    *   *Is it an Experiment?* No.\n    *   *Is it Qualitative?* No.\n\n    *   `methods`:\n        *   Label: `observational_regression`\n        *   Quote: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\" (or something about the decomposition).\n    *   `only_theory`: 0.\n    *   `note`: \"The authors use firm fixed effects in a cross-sectional dataset, which falls under observational_regression rather than panel_fixed_effects.\"\n\n    *   Wait, they mention \"employer fixed-effects\". Does that make it `panel_fixed_effects`?\n    *   Label definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   The paper says: \"The Shift Project data are cross-sectional rather than longitudinal\".\n    *   Therefore, they are not observing the *same* firm repeatedly over time in a panel sense; they are observing many employees within firms at one point in time. This is a nested/multilevel structure.\n    *   `observational_regression` includes \"multilevel\".\n    *   Conclusion: `observational_regression` is the correct label.\n\n    *   What about Oaxaca-Blinder?\n    *   Label definition for `observational_regression`: \"...including... decompositions based on a regression\".\n    *   Conclusion: `observational_regression` covers this.\n\n    *   Any other methods?\n    *   They mention \"multiple imputation to account for individuals with missing data\". This is a data cleaning/preprocessing step, not a primary research method for producing results in the way the labels intend.\n    *   They mention \"F-test of the joint firm fixed-effects\". This is part of the regression analysis.\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"The authors use firm fixed effects on cross-sectional data and Oaxaca-Blinder decompositions, both of which fall under observational_regression.\"\n\n    *   Wait, let me double check the \"descriptive_quantitative\" rule. \"never list it together with another quantitative method\". Correct.\n    *   Check \"only_theory\". They have data. Correct.\n    *   Check \"main method first\". Only one method here. Correct.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods of a sociology article (KEY PAPER).\n\n        1. Report every method used to produce results.\n        2. No robustness checks, \"not shown\" results, or cited papers' methods.\n        3. Main method first.\n        4. List all related methods (e.g., diff-in-diff and observational regression).\n        5. Use specific labels. If none fit, use `other`.\n        6. `only_theory = 1` if no data/simulation results are reported.\n\n        *   `observational_regression`: Non-experimental regression (multilevel, SEM, etc.).\n        *   `panel_fixed_effects`: Fixed effects for units observed repeatedly over time.\n        *   `difference_in_differences`: Changes over time between treated/untreated.\n        *   `instrumental_variable`: Uses an instrument.\n        *   `regression_discontinuity`: Cutoff comparison.\n        *   `experiment`: Random assignment.\n        *   `network_analysis`: Ties between actors.\n        *   `computational_text_analysis`: Algorithms for text.\n        *   `cluster_or_dimension_analysis`: Latent class, factor, etc.\n        *   `simulation`: Computer model generating data.\n        *   `descriptive_quantitative`: Counts/percentages ONLY (no regression).\n        *   `qualitative_interviews`: Open-ended/semi-structured interviews.\n        *   `ethnography`: Observation/participation over time.\n        *   `document_or_content_analysis`: Reading/interpreting documents/texts.\n        *   `other`: Anything else.\n\n    *   *Abstract:* Mentions \"matched employer-employee data from The Shift Project\", \"estimate racial/ethnic gaps\", \"examine the contribution of firm-level sorting and intra-organizational dynamics\".\n    *   *Data section:* \"Our analysis draws on data on more than 32,000 hourly workers employed at 123 of the largest retail and food-service firms... matched employer-employee sample\".\n    *   *Analytic Approach:*\n        *   \"We estimate a series of linear probability models... regress it on the dichotomous indicator for race/ethnicity\". (This is `observational_regression`).\n        *   \"Next, we account for... firm-level sorting by introducing a firm fixed-effect, $\\gamma_f$\". (Wait, is this `panel_fixed_effects`? Rule: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The data is cross-sectional (\"The Shift Project data are cross-sectional rather than longitudinal\"), but they use firm fixed effects to control for between-firm variation. However, the label `panel_fixed_effects` specifically mentions units observed *repeatedly over time*. This is a cross-sectional dataset where employees are nested in firms. This is a multilevel structure or a regression with fixed effects for the group. Let's re-read the label for `observational_regression`: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\". Since it's not a panel (no repeated observations of the same unit over time), it's `observational_regression`).\n        *   \"conduct an Oaxaca-Blinder decomposition\". (This is a specific statistical technique. Does it fit `observational_regression`? Yes, it's based on regressions. Is it `other`? Usually, decomposition is considered a regression-based method. Let's check if it fits `observational_regression` or needs `other`. The rules say \"any regression on non-experimental data... including... decompositions based on a regression\". So Oaxaca-Blinder fits `observational_regression`).\n    *   *Results:*\n        *   \"Table 1 presents descriptive statistics\". (Rule: \"never list [descriptive_quantitative] together with another quantitative method\"). Since they use regressions, `descriptive_quantitative` is excluded.\n        *   \"Table 2... unadjusted regression models and models that control for an array of explanatory variables\".\n        *   \"Table 3... Oaxaca-Blinder decomposition\".\n        *   \"Table 4... decompose the job quality gap using the precarious scheduling scale\".\n\n    *   *Method 1: Observational Regression.* They use linear probability models (LPM), logit, and probit models. They also use Oaxaca-Blinder decompositions.\n    *   *Is it Panel Fixed Effects?* No. The text explicitly says \"The Shift Project data are cross-sectional rather than longitudinal\".\n    *   *Is it an Experiment?* No.\n    *   *Is it Qualitative?* No.\n\n    *   `methods`:\n        *   Label: `observational_regression`\n        *   Quote: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\" (or something about the decomposition).\n    *   `only_theory`: 0.\n    *   `note`: \"The authors use firm fixed effects in a cross-sectional dataset, which falls under observational_regression rather than panel_fixed_effects.\"\n\n    *   Wait, they mention \"employer fixed-effects\". Does that make it `panel_fixed_effects`?\n    *   Label definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   The paper says: \"The Shift Project data are cross-sectional rather than longitudinal\".\n    *   Therefore, they are not observing the *same* firm repeatedly over time in a panel sense; they are observing many employees within firms at one point in time. This is a nested/multilevel structure.\n    *   `observational_regression` includes \"multilevel\".\n    *   Conclusion: `observational_regression` is the correct label.\n\n    *   What about Oaxaca-Blinder?\n    *   Label definition for `observational_regression`: \"...including... decompositions based on a regression\".\n    *   Conclusion: `observational_regression` covers this.\n\n    *   Any other methods?\n    *   They mention \"multiple imputation to account for individuals with missing data\". This is a data cleaning/preprocessing step, not a primary research method for producing results in the way the labels intend.\n    *   They mention \"F-test of the joint firm fixed-effects\". This is part of the regression analysis.\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We estimate a series of linear probability models to describe the racial/ethnic gap in job quality.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"The authors use firm fixed effects on cross-sectional data and Oaxaca-Blinder decompositions, both of which fall under observational_regression.\"\n\n    *   Wait, let me double check the \"descriptive_quantitative\" rule. \"never list it together with another quantitative method\". Correct.\n    *   Check \"only_theory\". They have data. Correct.\n    *   Check \"main method first\". Only one method here. Correct.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 34564,
+   "completion_tokens": 1723,
+   "total_tokens": 36287,
+   "cost": 0.00579316,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00579316,
+    "upstream_inference_prompt_cost": 0.00510396,
+    "upstream_inference_completions_cost": 0.0006892
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1595,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0197918318801059",
+ "promptbook": "v5",
+ "promptbook_sha256": "5436b22911cd947ad307a9c1460d50231a1b73b458d34bbdb5165d0ec1ffd992",
+ "text_sha256": "21e9aaba2b48b9948a2f8272b970df81344e09606b8ff7aef7de760809b91bdf",
+ "sent_at_utc": "2026-12-27T22:02:22+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0.5,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798408877-J20ywIMPv9UssBWD8m6k",
+  "object": "chat.completion",
+  "created": 1798408877,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data, in which individuals and households are nested within survey communities, and we predict the odds of undocumented relative to documented migration.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Immigration Enforcement and Migrant Precarity\").\n\n    *   *Abstract:* Mentions \"individual-level data from the Mexican Migration Project merged with municipal-level data from the Mexican Census\" and \"Using multilevel models\".\n    *   *Introduction:* Confirms the use of the Mexican Migration Project (MMP) and municipal-level data from the Mexican Census. Mentions \"Using multilevel models\".\n    *   *Data and Methodology:*\n        *   Data: MMP survey data (individual/household) + Mexican Census (municipal).\n        *   Analytic Strategy: \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data... and we predict the odds of undocumented relative to documented migration.\"\n        *   Model 1: \"two-level logistic regression with individuals at the first level and communities at the second.\"\n        *   Model 2: \"three-level multinomial logistic regression with individuals at the first level, households at the second level, and communities at the third level to predict three possible outcomes: not migrating, migrating undocumented, or migrating documented.\"\n        *   Alternative model mentioned: \"single-level Heckman probit selection model with clustered errors by community\" (but this is described as an alternative that yielded similar results; however, the prompt says \"Report every method the authors use to produce the key paper's results\"). Wait, the rules say \"Do not report methods used only for robustness checks\". The Heckman model is described as an \"alternative model specification\" to evaluate the migration decision. Usually, if the main results are from the multilevel models and the others are just to show the results are \"substantively similar\", they might be robustness checks. Let's look closer.\n        *   The primary results are presented in Table 3 (Two-Level Logistic Regression) and Table 4 (Three-Level Multinomial Regression).\n        *   The authors also report descriptive statistics (Table 1 and Table 2) using t-tests.\n\n    *   *Multilevel models/Logistic regression/Multinomial logistic regression:* These are regressions on non-experimental data.\n    *   *Observational regression:* This is the broad category.\n    *   *Panel fixed effects:* Not used. The data is cross-sectional (or merged survey/census), not following the same units over time in a panel regression sense.\n    *   *Difference-in-differences:* Not used.\n    *   *Instrumental variable:* Not used.\n    *   *Regression discontinuity:* Not used.\n    *   *Experiment:* Not used.\n    *   *Network analysis:* Not used (they use network variables, but not network analysis as a method).\n    *   *Computational text analysis:* Not used.\n    *   *Cluster/Dimension analysis:* Not used.\n    *   *Simulation:* Not used.\n    *   *Descriptive quantitative:* They have t-tests and means, but they *do* have regressions. Rule: \"never list it together with another quantitative method\". So, `descriptive_quantitative` is out.\n\n    *   *Qualitative interviews:* Not used.\n    *   *Ethnography:* Not used.\n    *   *Document or content analysis:* Not used.\n\n    *   The core method is multilevel modeling (HLM), which is a form of observational regression.\n    *   Specifically, they use logistic regression and multinomial logistic regression.\n    *   Does it fit `observational_regression`? Yes.\n    *   Does it fit `panel_fixed_effects`? No.\n    *   The authors mention \"two-level logistic regression\" and \"three-level multinomial logistic regression\".\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data, in which individuals and households are nested within survey communities, and we predict the odds of undocumented relative to documented migration.\"}]`\n    *   `only_theory`: 0 (they have data results).\n    *   `note`: The paper uses multilevel modeling, which falls under observational regression.\n\n    *   *Rule 1:* Report every method. I found multilevel models.\n    *   *Rule 2:* Judge what authors did. They did regressions on survey/census data.\n    *   *Rule 3:* Main method first. Multilevel regression is the main method.\n    *   *Rule 4:* List all. Only one main category here.\n    *   *Rule 5:* Use labels. `observational_regression` fits.\n    *   *Rule 6:* `only_theory` = 0.\n\n    *Self-Correction on Heckman Probit:* The prompt says \"Do not report methods used only for robustness checks\". The Heckman model is described as \"we also evaluated an alternative model specification... results are substantively similar and available upon request.\" Since the results aren't in the paper and it's used to validate the main approach, it's a robustness check.\n\n    *Self-Correction on Descriptive Quantitative:* They have Table 1 and 2 with t-tests. However, the rule says \"never list it together with another quantitative method\". Since they have regressions, `descriptive_quantitative` must be omitted.\n\n    *Check on \"Multilevel Models\":* The label `observational_regression` explicitly includes \"multilevel\".\n\n    *Quote selection:* \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data, in which individuals and households are nested within survey communities, and we predict the odds of undocumented relative to documented migration.\" (Perfect).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Immigration Enforcement and Migrant Precarity\").\n\n    *   *Abstract:* Mentions \"individual-level data from the Mexican Migration Project merged with municipal-level data from the Mexican Census\" and \"Using multilevel models\".\n    *   *Introduction:* Confirms the use of the Mexican Migration Project (MMP) and municipal-level data from the Mexican Census. Mentions \"Using multilevel models\".\n    *   *Data and Methodology:*\n        *   Data: MMP survey data (individual/household) + Mexican Census (municipal).\n        *   Analytic Strategy: \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data... and we predict the odds of undocumented relative to documented migration.\"\n        *   Model 1: \"two-level logistic regression with individuals at the first level and communities at the second.\"\n        *   Model 2: \"three-level multinomial logistic regression with individuals at the first level, households at the second level, and communities at the third level to predict three possible outcomes: not migrating, migrating undocumented, or migrating documented.\"\n        *   Alternative model mentioned: \"single-level Heckman probit selection model with clustered errors by community\" (but this is described as an alternative that yielded similar results; however, the prompt says \"Report every method the authors use to produce the key paper's results\"). Wait, the rules say \"Do not report methods used only for robustness checks\". The Heckman model is described as an \"alternative model specification\" to evaluate the migration decision. Usually, if the main results are from the multilevel models and the others are just to show the results are \"substantively similar\", they might be robustness checks. Let's look closer.\n        *   The primary results are presented in Table 3 (Two-Level Logistic Regression) and Table 4 (Three-Level Multinomial Regression).\n        *   The authors also report descriptive statistics (Table 1 and Table 2) using t-tests.\n\n    *   *Multilevel models/Logistic regression/Multinomial logistic regression:* These are regressions on non-experimental data.\n    *   *Observational regression:* This is the broad category.\n    *   *Panel fixed effects:* Not used. The data is cross-sectional (or merged survey/census), not following the same units over time in a panel regression sense.\n    *   *Difference-in-differences:* Not used.\n    *   *Instrumental variable:* Not used.\n    *   *Regression discontinuity:* Not used.\n    *   *Experiment:* Not used.\n    *   *Network analysis:* Not used (they use network variables, but not network analysis as a method).\n    *   *Computational text analysis:* Not used.\n    *   *Cluster/Dimension analysis:* Not used.\n    *   *Simulation:* Not used.\n    *   *Descriptive quantitative:* They have t-tests and means, but they *do* have regressions. Rule: \"never list it together with another quantitative method\". So, `descriptive_quantitative` is out.\n\n    *   *Qualitative interviews:* Not used.\n    *   *Ethnography:* Not used.\n    *   *Document or content analysis:* Not used.\n\n    *   The core method is multilevel modeling (HLM), which is a form of observational regression.\n    *   Specifically, they use logistic regression and multinomial logistic regression.\n    *   Does it fit `observational_regression`? Yes.\n    *   Does it fit `panel_fixed_effects`? No.\n    *   The authors mention \"two-level logistic regression\" and \"three-level multinomial logistic regression\".\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data, in which individuals and households are nested within survey communities, and we predict the odds of undocumented relative to documented migration.\"}]`\n    *   `only_theory`: 0 (they have data results).\n    *   `note`: The paper uses multilevel modeling, which falls under observational regression.\n\n    *   *Rule 1:* Report every method. I found multilevel models.\n    *   *Rule 2:* Judge what authors did. They did regressions on survey/census data.\n    *   *Rule 3:* Main method first. Multilevel regression is the main method.\n    *   *Rule 4:* List all. Only one main category here.\n    *   *Rule 5:* Use labels. `observational_regression` fits.\n    *   *Rule 6:* `only_theory` = 0.\n\n    *Self-Correction on Heckman Probit:* The prompt says \"Do not report methods used only for robustness checks\". The Heckman model is described as \"we also evaluated an alternative model specification... results are substantively similar and available upon request.\" Since the results aren't in the paper and it's used to validate the main approach, it's a robustness check.\n\n    *Self-Correction on Descriptive Quantitative:* They have Table 1 and 2 with t-tests. However, the rule says \"never list it together with another quantitative method\". Since they have regressions, `descriptive_quantitative` must be omitted.\n\n    *Check on \"Multilevel Models\":* The label `observational_regression` explicitly includes \"multilevel\".\n\n    *Quote selection:* \"We use HLM software, version 6.331, to estimate a series of multilevel models to account for the hierarchical structure of the data, in which individuals and households are nested within survey communities, and we predict the odds of undocumented relative to documented migration.\" (Perfect).",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 30746,
+   "completion_tokens": 1401,
+   "total_tokens": 32147,
+   "cost": 0.0024075,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 30720,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0024075,
+    "upstream_inference_prompt_cost": 0.0018471,
+    "upstream_inference_completions_cost": 0.0005604
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1277,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}
