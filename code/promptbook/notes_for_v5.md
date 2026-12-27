@@ -1,3 +1,4 @@
 # Notes for v5
 
 1. (2026-12-27, from the v4 check, not decided yet) The model coded a literature review as document analysis plus counts, because it names themes in earlier research and counts articles in two volumes of a journal (Mauldin 2021). Wait for round 2 to see whether this happens with other reviews before adding a rule.
+2. (2026-12-27, from the v4 check on the pilot, not decided yet) The model missed descriptive_quantitative in a content analysis whose counts and percentages are main results (Lei 2016); v3 had found it. The likely reason is v4's new wording, "even if they also count what they find", which can be read as "the counts are already included". Possible repair: "if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed".
