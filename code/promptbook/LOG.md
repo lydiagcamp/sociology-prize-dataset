@@ -46,8 +46,11 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
 - [x] 11l. Read, approved and froze the two rewordings of v5 (2026-12-27)
 - [x] 12. Round 2: ran the other 130 articles five times with v5 and its rewordings, and chose 10 to code:
       8 where the answers disagreed the most and 2 at random (2026-12-27)
-- [ ] 12b. Hand-code the 10 round 2 articles, before seeing any model answer for them
-- [ ] 12c. Compare with the model, and decide whether v6 and a third round are needed
+- [x] 12b. Hand-coded the 10 round 2 articles, before seeing any model answer for them (2026-12-27)
+- [x] 12c. Compared v5 with my first codes (2026-12-27)
+      Agreement: all methods 4 of 10, type of paper 8 of 10, only theory 9 of 10
+      8 of the 10 were chosen because they are hard, so this looks worse than it would on ordinary articles
+- [ ] 12d. Go through the disagreements, and decide whether v6 and a third round are needed
 - [ ] 13. Round 3: 10 more
 - [ ] 14. Compare models on the 40 hand-coded articles and choose one
 - [ ] 15. Freeze the final promptbook and model
