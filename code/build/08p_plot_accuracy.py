@@ -22,7 +22,6 @@ score = importlib.import_module("08l_score_review")
 
 NAMES = {"gemma": "Gemma 4 31B", "luna": "GPT-5.6 Luna", "terra": "GPT-5.6 Terra", "hand": "First hand codes"}
 HAND = "#7d848d"
-COLUMNS = (1.09, 1.19, 1.29)  # where the numbers on the right are, as a share of the width of the plot
 
 
 def main():
@@ -42,14 +41,12 @@ def main():
             low, high = score.interval(k, n)
             ax.hlines(y, 100 * low, 100 * high, color=color, lw=2, zorder=3)
             ax.scatter(100 * k / n, y, s=42, color=color, linewidth=0, zorder=5)
-            for x, text in zip(COLUMNS, (f"{k}/{n}", f"{100 * k / n:.0f}", f"[{100 * low:.0f}, {100 * high:.0f}]")):
-                ax.text(x, y, text, transform=right, ha="center", va="center", fontsize=10)
+            ax.text(1.09, y, f"{k}/{n}", transform=right, ha="center", va="center", fontsize=10)
             ticks.append(y)
             names.append(NAMES[who])
         y += 1.6
     bottom = ticks[-1] + 0.7
-    for x, text in zip(COLUMNS, ("Articles", "%", "[95% CI]")):
-        ax.text(x, 0, text, transform=right, ha="center", va="center", fontsize=10)
+    ax.text(1.09, 0, "Articles", transform=right, ha="center", va="center", fontproperties=plot.BOLD, fontsize=11)
     ax.set_yticks(ticks, names)
     ax.set_ylim(bottom, -0.6)
     ax.set_xlim(0, 101)
