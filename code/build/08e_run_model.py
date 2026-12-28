@@ -165,10 +165,10 @@ def chosen_keys(sample):
     if sample == "held_out":
         return [r["Key"] for r in rows if r["Role"] == "code"]
     if sample == "held_out_30":  # numbers 7 to 36; only once the hand codes are finished and frozen
-        codes = (DATA / "held_out_30_codes.csv").read_text(encoding="utf-8")
-        if fingerprints(DATA / "hand_codes_SHA256SUMS.txt").get("held_out_30_codes.csv") != sha(codes):
+        codes = (DATA / "held_out_30_codes.csv").read_bytes()
+        if fingerprints(DATA / "hand_codes_SHA256SUMS.txt").get("held_out_30_codes.csv") != hashlib.sha256(codes).hexdigest():
             sys.exit("The hand codes of the held-out articles are not frozen or were changed after they were frozen.")
-        return [r["Key"] for r in csv.DictReader(codes.splitlines())]
+        return [r["Key"] for r in csv.DictReader(codes.decode("utf-8").splitlines())]
     if sample.startswith("round_"):  # the articles of one round of active sampling
         with open(DATA / f"{sample}_selection.csv", newline="") as f:
             return [r["Key"] for r in csv.DictReader(f)]
