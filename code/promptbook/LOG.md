@@ -76,5 +76,12 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       Outside the held-out sample, all three runs gave the same methods for 947 of 1,168 articles (81%)
       The other 221 have the flag "runs disagree" in data/articles_with_methods.csv
 - [x] 16d. Removed the empty column Primary_Method from step 3b on, and rebuilt articles.csv; nothing else changed (2026-12-27)
-- [ ] 17. Hand-code the 40 held-out articles, without seeing the model's answers for them
-- [ ] 18. Score the model once against my first codes. Then review the disagreements blind, and report both numbers
+- [x] 16e. Changed how the 40 held-out articles are used, before seeing any model answer for them (2026-12-28)
+      Old plan: code them blind, then compare. New plan: check the model's codes for all 40 against the article and promptbook v6
+      Why: it takes less time, many articles have more than one defensible coding, and I sometimes miss methods myself
+      The cost: I see the model's codes, so I may lean toward them. This is an expert review by one person,
+      not agreement with independent hand codes, and it is reported that way
+      Decided in advance: an article is acceptable when no method is wrong and none is missing (borderline is allowed),
+      borderline is also reported separately, and promptbook v6 does not change because of these 40 articles
+- [ ] 17. Check the model's codes for the 40 held-out articles in data/08_methods/held_out_review.csv (made by step 8k)
+- [ ] 18. Count the verdicts (step 8l) and report them

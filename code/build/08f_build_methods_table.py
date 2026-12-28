@@ -11,8 +11,8 @@ The model's codes are copied as they are. The script only adds what follows from
                   "other without a name", "method listed twice", "quote not found" (not in the article's text)
                   The flags about causality only exist for v1 to v3, the versions that ask for a causal claim.
 
-The held-out articles that are coded by hand (Role "code" in coding_samples.csv) are left out until --with-held-out is
-given, so that nobody sees the model's answers for them before they are coded.
+The held-out articles that are checked by hand (Role "code" in coding_samples.csv, see 08k) are left out until
+--with-held-out is given.
 
 Merge with data/articles.csv on Key (built from the DOI, see 08c), and check that DOI agrees.
 
@@ -75,7 +75,7 @@ def main():
     ap.add_argument("--prompt", required=True)
     ap.add_argument("--model", required=True)
     ap.add_argument("--run", default="1")
-    ap.add_argument("--with-held-out", action="store_true", help="only after the held-out articles are coded by hand")
+    ap.add_argument("--with-held-out", action="store_true", help="only after the held-out articles are checked by hand")
     a = ap.parse_args()
     folder = OUT / a.prompt / a.model / f"run_{a.run}"
     with open(DATA / "text_check.csv", newline="") as f:
@@ -115,7 +115,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     if hidden:
-        print(f"{hidden} held-out articles left out until they are coded by hand (--with-held-out)")
+        print(f"{hidden} held-out articles left out until they are checked by hand (--with-held-out)")
     print(f"{len(rows)} articles, {sum(bool(r['Flags']) for r in rows)} with a flag: {path.relative_to(OUT.parent)}")
 
 

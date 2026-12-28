@@ -1,7 +1,7 @@
 """Step 8d: draw the articles that are coded by hand, before any model is run.
 
 All articles are put in one random order (by the SHA-256 of the seed and the article's Key), then split:
-    held_out      the first 150. The first 40 are coded by hand and used once, to score the final prompt.
+    held_out      the first 150. The first 40 are used once, to check the final prompt (see 08k).
                   (The plan was 60; it became 40 before any of them was coded or scored.)
                   Numbers 41-150 are a reserve: coding can continue down the list, in order, before scoring.
                   These articles are never used to improve the prompt.

@@ -8,7 +8,7 @@ which is built from the DOI (see 08c), and the DOI is checked too. articles.csv 
     Method_Type      quantitative, qualitative, mixed, theory, or uncertain
     Method_Flags     things to look at, see 08f and 08i ("runs disagree": these codes are less certain)
     Method_Votes     with --run majority: how many of the runs list each method
-    Method_Status    "model", or "held out" for the articles whose codes stay hidden until they are coded by hand
+    Method_Status    "model", or "held out" for the articles whose codes stay hidden until they are checked by hand
     Notes            the notes of articles.csv, moved to the end
 
 Reads   data/articles.csv, data/08_methods/coding_samples.csv
