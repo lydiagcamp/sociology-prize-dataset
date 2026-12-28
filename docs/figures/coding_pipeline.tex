@@ -1,0 +1,63 @@
+% How the methods of each article were coded. Build, from docs/figures:
+%   pdflatex coding_pipeline.tex
+%   pdftoppm -r 300 -png -singlefile coding_pipeline.pdf coding_pipeline
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=-1
+\definecolor{autoline}{HTML}{34558B}
+\definecolor{autofill}{HTML}{EBEEF4}
+\definecolor{handline}{HTML}{A33B3B}
+\definecolor{handfill}{HTML}{F7ECEB}
+\definecolor{ink}{HTML}{222222}
+\definecolor{edge}{HTML}{666666}
+\begin{document}
+\sffamily
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=4pt, line width=0.8pt, align=center, text=ink,
+              minimum height=1.55cm, text width=4.1cm, inner sep=5pt, font=\small},
+  auto box/.style={box, draw=autoline, fill=autofill},
+  hand box/.style={box, draw=handline, fill=handfill},
+  tag/.style={font=\scriptsize\bfseries, anchor=south west, inner sep=1.5pt},
+  flow/.style={-{Stealth[length=6pt]}, draw=edge, line width=0.9pt},
+  note/.style={font=\footnotesize\itshape, text=edge, align=center}]
+
+  \node[auto box] (corpus) at (0,0)      {\textbf{Prize-winning articles}\\ full text of 1,208 articles};
+  \node[auto box] (llm)    at (6.4,0)    {\textbf{\large LLM}\\ Gemma 4 31B\\ (open-weight, temp.\ 0)};
+  \node[auto box] (draft)  at (12.8,0)   {\textbf{Draft codes}\\ methods used in\\ each article};
+  \node[hand box] (prompt) at (6.4,3.1)  {\textbf{Promptbook}\\ task, rules and 15 method\\ categories (v1 to v6)};
+  \node[hand box] (active) at (12.8,3.1) {\textbf{Active sampling}\\ hand-code uncertain articles,\\ review disagreements};
+  \node[hand box] (held)   at (0,-3.3)   {\textbf{Held-out sample}\\ hand-code 30 random articles\\ before seeing model codes};
+  \node[hand box] (eval)   at (6.4,-3.3) {\textbf{Held-out evaluation}\\ compare hand codes\\ with model codes};
+  \node[auto box] (final)  at (12.8,-3.3){\textbf{Final coding}\\ 3 runs on all articles,\\ majority vote, stability ($\alpha$)};
+  \node[auto box, line width=1.4pt, fill=autoline!22, minimum height=1.1cm] (data) at (6.4,-5.9) {\textbf{Dataset of methods}};
+
+  \foreach \n/\t/\c in {corpus/INPUT/autoline, llm/MODEL/autoline, draft/OUTPUT/autoline, prompt/PROMPT/handline,
+      active/OPTIMIZATION/handline, held/TEST SET/handline, eval/VALIDATION/handline, final/FULL RUN/autoline, data/RESULT/autoline}
+    \node[tag, text=\c] at (\n.north west) {\t};
+
+  \draw[flow] (corpus) -- node[note, above=1pt] {development\\ sample} (llm);
+  \draw[flow] (prompt) -- (llm);
+  \draw[flow] (llm) -- (draft);
+  \draw[flow] (draft) -- (active);
+  \draw[flow, dashed, draw=autoline] (active) -- node[note, above=1pt, text=autoline] {revise} (prompt);
+  \draw[flow] (draft) -- node[note, right=3pt] {once the promptbook\\ is final (v6)} (final);
+  \draw[flow] (corpus) -- node[note, right=3pt] {set aside at the start} (held);
+  \draw[flow] (held) -- (eval);
+  \draw[flow] (final) -- (eval);
+  \draw[flow] (eval) -- (data);
+
+  % the loop: draft codes, active sampling, promptbook, model
+  \draw[-{Stealth[length=5pt]}, draw=edge!80, line width=0.8pt] (9.6,1.82) ++(60:0.27) arc[start angle=60, end angle=370, radius=0.27];
+  \node[note, font=\footnotesize] at (9.6,1.22) {repeat};
+
+  \begin{scope}[shift={(-1.95,3.5)}]
+    \node[draw=autoline, fill=autofill, rounded corners=2pt, line width=0.8pt, minimum size=9pt, inner sep=0] (a) at (0,0) {};
+    \node[font=\footnotesize, right=4pt of a] {Automated step};
+    \node[draw=handline, fill=handfill, rounded corners=2pt, line width=0.8pt, minimum size=9pt, inner sep=0] (h) at (0,-0.6) {};
+    \node[font=\footnotesize, right=4pt of h] {Researcher step};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

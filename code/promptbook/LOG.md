@@ -104,6 +104,8 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       Drafted a second figure, stability by number of runs, Gemma and Luna on the 30 development articles (step 8o)
       With three runs, type of paper: Gemma 0.93, Luna 0.93; exact set of methods: Gemma 0.74, Luna 0.75
 - [x] 16j. Redrew the figure by number of runs with Gemma only and all 1,208 articles, without Luna (2026-12-28)
+- [x] 16k. Removed the figure by number of runs (step 8o), because three runs give only two points, and drew the coding
+      process: docs/figures/coding_pipeline.tex, .pdf and .png (2026-12-28)
 - [ ] 17. Hand-code articles 7 to 36 in data/08_methods/held_out_codes.csv with promptbook v6, without seeing any model answer,
       and commit these first codes before comparing
 - [ ] 18. Run Luna and Terra on the 30 articles, once the cost and the key are settled
