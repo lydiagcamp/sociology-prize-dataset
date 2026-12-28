@@ -12,7 +12,7 @@ which is built from the DOI (see 08c), and the DOI is checked too. articles.csv 
 
 Reads   data/articles.csv, data/08_methods/coding_samples.csv
         data/08_methods/llm/<promptbook>/<model>/run_<n>.csv    made by 08f, or by 08i for --run majority
-Writes  data/08_methods/articles_with_methods.csv
+Writes  data/articles_with_methods.csv
 
 Usage: python3 code/build/08j_merge_methods.py --prompt v6 --model gemma --run majority
 """
@@ -53,7 +53,7 @@ def main():
                     "Only_Theory": x["Only_Theory"] if x else "", "Method_Type": x["Type"] if x else "",
                     "Method_Flags": x["Flags"] if x else "",
                     "Method_Votes": x.get("Votes", "") if x else "", "Method_Status": "model" if x else "held out"})
-    path = compare.DATA / "articles_with_methods.csv"
+    path = compare.ROOT / "data/articles_with_methods.csv"
     draw.write(path, out)
     print(f"{len(out)} rows, {len(keys)} articles, {len(held_out - set(found))} of them held out: {path.relative_to(compare.ROOT)}")
 
