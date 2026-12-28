@@ -16,7 +16,7 @@ from matplotlib.font_manager import FontProperties
 
 ROOT = Path(__file__).resolve().parents[2]
 SCORES, OUT = ROOT / "data/08_methods/llm", ROOT / "docs/figures"
-INK, GRAY, GRID, BLUE, ORANGE = "#191919", "#666666", "#e7e7e7", "#257de0", "#f47230"
+INK, GRAY, GRID, BLUE = "#191919", "#666666", "#e7e7e7", "#1f3d73"  # the blue of coding_pipeline.tex
 BOLD = FontProperties(family="cmb10")
 OVERALL = {"type": "Type of paper", "all methods": "Exact set of methods", "mean of methods": "Average across methods"}
 NAMES = {"document_or_content_analysis": "Document or content analysis",
