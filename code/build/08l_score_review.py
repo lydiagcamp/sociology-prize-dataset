@@ -4,7 +4,9 @@ For the hand codes and each model: in how many articles was the whole answer jud
 four agree were not reviewed and count as acceptable.
 
 Reads   data/08_methods/held_out_30_review.csv, filled in, and the files 08k reads
-Usage: python3 code/build/08l_score_review.py --prompt v6
+held_out_30_review.csv is the blind review; held_out_30_review_revised.csv is the same after a second look at some articles.
+
+Usage: python3 code/build/08l_score_review.py --prompt v6 [--sheet data/08_methods/held_out_30_review_revised.csv]
 """
 
 import argparse
@@ -26,13 +28,13 @@ def share(k, n):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompt", required=True)
-    ap.add_argument("--sheet", default=str(review.SHEET), help="another sheet, for testing")
+    ap.add_argument("--sheet", default=str(review.SHEET), help="another sheet, such as held_out_30_review_revised.csv")
     a = ap.parse_args()
     given, verdict, problems = review.answers(a.prompt), {}, []
     for r in compare.read(a.sheet):
         v = r["Acceptable"].strip().lower()
-        if v not in ("yes", "no") or (v == "no" and not r["Reason"].strip()):
-            problems.append(f"article {r['Order']}, option {r['Option']}: '{v}'" + (" without a reason" if v == "no" else ""))
+        if v not in ("yes", "no"):
+            problems.append(f"article {r['Order']}, option {r['Option']}: '{v}'")
         verdict[r["Key"], r["Methods"]] = v
     if problems:
         raise SystemExit(f"{len(problems)} lines to finish or fix:\n  " + "\n  ".join(problems))

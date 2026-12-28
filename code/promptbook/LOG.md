@@ -116,7 +116,14 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       Gemma 18 of 30 (60%, 95% interval 42% to 75%), Luna 17 (57%, 39% to 73%), Terra 14 (47%, 30% to 64%)
       Type of paper: Gemma 23, Luna 21, Terra 21. Only theory: 28 each
       Same methods in all three runs: Gemma 27, Luna 22, Terra 19
-- [ ] 20. Blind review of the 18 articles on which the hand codes and the models are not all the same:
-      data/08_methods/held_out_30_review.csv (made by step 8k, counted by step 8l; both rewritten for this plan)
-      Decided in advance: an answer is acceptable or not as a whole, by promptbook v6, and several can be acceptable.
-      The other 12 articles count as acceptable for all. This number is reported next to the first one, not instead of it
+- [x] 20. Blind review of the 18 articles on which the hand codes and the models are not all the same (2026-12-28)
+      Frozen before counting: data/08_methods/held_out_30_review.csv (made by step 8k, counted by step 8l)
+      Acceptable answers, of 30: Gemma 26 (87%, 95% interval 70% to 95%), Terra 25, Luna 24, my own first codes 23
+      An answer was judged as a whole, by promptbook v6, and several could be acceptable. The other 12 articles, on which all
+      four agree, were not reviewed and count as acceptable for all
+      The sheet did not show whose answer was whose, but I had coded the articles the same day and may have recognized mine.
+      It also did not say what the method "other" was
+- [x] 20b. Second look, before seeing any count (2026-12-28). Claude (an AI, which had seen my first codes) searched the articles
+      and flagged some verdicts; I changed those of 10, 12, 18, 19 and 31, in held_out_30_review_revised.csv
+      Gemma 28, Luna 27, Terra 27, my first codes 21. This is secondary, because an AI prompted the changes
+- [x] 21. Added the methods of the 40 held-out articles to data/articles_with_methods.csv (Gemma's majority, like the others) (2026-12-28)

@@ -23,7 +23,7 @@
 
 ## `data/articles_with_methods.csv` (1,400 rows, provisional)
 
-All columns of `articles.csv`, plus the methods of each article, coded by a language model (step 8, see `code/promptbook/LOG.md`). Provisional until the codes of the 40 held-out articles are checked by hand.
+All columns of `articles.csv`, plus the methods of each article, coded by a language model (step 8, see `code/promptbook/LOG.md`). On 30 random held-out articles, the exact set of methods matched the hand codes for 18, and was judged acceptable for 26 in a blind review.
 
 | Column | Description |
 |---|---|
@@ -34,7 +34,7 @@ All columns of `articles.csv`, plus the methods of each article, coded by a lang
 | `Method_Type` | `quantitative`, `qualitative`, `mixed`, `theory` or `uncertain` |
 | `Method_Flags` | `runs disagree` when the three runs did not give the same methods |
 | `Method_Votes` | How many of the three runs listed each method |
-| `Method_Status` | `model`, or `held out`: the methods of these 40 articles are blank until they are checked by hand |
+| `Method_Status` | `model`: coded by the language model (`held out` was used while 40 articles were kept hidden for the accuracy check) |
 | `Notes` | The notes of `articles.csv`, in the last column |
 
 ## `data/awards.csv` (66 rows — one per award/prize)
