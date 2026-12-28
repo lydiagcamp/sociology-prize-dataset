@@ -10,7 +10,7 @@
 | `Title` | Article title |
 | `Author_1`...`Author_9` | Author names in order; blank if the article has fewer authors |
 | `Author_1_Gender`...`Author_9_Gender` | Gender code for the corresponding author: `male`, `female`, `nonbinary`, or `unknown` (researched but undeterminable) |
-| `Author_1_Institution`...`Author_9_Institution` | Institution the author gave on the article, from OpenAlex (step 5c); several are separated by `; `. Blank if the article has fewer authors or OpenAlex has no institution (113 of 2,142 authors, 5.3%; more than half of those on articles published before 2000) |
+| `Author_1_Institution`...`Author_9_Institution` | Institution the author gave on the article, from OpenAlex, or from the article itself where OpenAlex has none (step 5c); several are separated by `; `. Blank if the article has fewer authors, for 4 independent authors, and for 3 authors whose institution was not found |
 | `Year_Won` | Year the prize was awarded |
 | `Year_Published` | Year the article was first published, online or in print (the earlier of the publisher's dates) |
 | `Journal` | Journal of publication, with one spelling per journal (193 distinct journals) |
@@ -128,7 +128,8 @@ Title style: words are capitalised except small words (a, of, the…) that are n
 | File | Description |
 |---|---|
 | `openalex_answers_2026-12-28.jsonl.gz` | The OpenAlex answers, one per DOI, with only the fields used and without e-mail addresses |
-| `institutions.csv` | One row per article and author (2,142): `Status` (found, or why not), `Institution`, `Country`, `Institution_ID` (OpenAlex), `Printed_Affiliation` (as OpenAlex has it from the article), `OpenAlex_Name`, and `Matched_By` (how the name was matched) |
+| `institutions.csv` | One row per article and author (2,142): `Status` (whether OpenAlex has an institution, or why not), `Institution`, `Source` (OpenAlex, or that of `filled_gaps.csv`; blank if missing), `Country`, `Institution_ID` (OpenAlex), `Printed_Affiliation` (as OpenAlex has it from the article), `OpenAlex_Name`, and `Matched_By` (how the name was matched) |
+| `filled_gaps.csv` | The 110 authors without an institution in OpenAlex whose articles were read by an AI (Claude): `Institution`, `Source` (the article, 104; the affiliation as OpenAlex has it, 4; another paper by the author, 2), the words that show it (`Evidence`), and a `Note`, which starts with `CHECK` for 4 doubtful ones. `Checked_By` is blank until a person has checked the row |
 
 The institution is the one printed on the article, which can differ from where the work was done or where the author was when the prize was won. The names are the standard names of OpenAlex, matched by a computer. One university can appear under more than one name, such as a campus and its system (`Indiana University Bloomington; Indiana University`).
 

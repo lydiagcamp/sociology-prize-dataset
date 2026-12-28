@@ -11,14 +11,18 @@ and adds Author_1_Institution ... Author_9_Institution to data/articles.csv.
     the list. Matched_By says how: the same name; the same surname and first initial; one surname
     inside the other name ("Garcia" and "Garcia Lopez"); or the same first name at the same place,
     in an article with the same number of authors (a changed surname).
-  - Where OpenAlex has no institution, the cell is blank. Nothing is filled in from other sources.
+  - Where OpenAlex has no institution, the one in data/05_institutions/filled_gaps.csv is used. That
+    file was filled in by reading the articles; each row gives the source and the words that show it.
+    A row without an institution is an independent author. A row for an author who is not in the
+    table, or who has an institution in OpenAlex, stops the script.
 
 Every answer is saved in data/05_institutions/openalex_answers_2026-12-28.jsonl.gz, with only the
 fields used here and without e-mail addresses. With that file the script needs no internet and gives
 the same result. To ask OpenAlex again, change the date in ANSWERS; the answers may then differ.
 
-Reads   data/articles.csv
-Writes  data/05_institutions/institutions.csv   one row per article and author, with Status:
+Reads   data/articles.csv, data/05_institutions/filled_gaps.csv
+Writes  data/05_institutions/institutions.csv   one row per article and author, with Source
+                                                (OpenAlex, or that of filled_gaps.csv) and Status, what OpenAlex has:
             found                    an institution was found
             no institution matched   OpenAlex has the printed affiliation, but no standard institution for it
             no affiliation           OpenAlex has the author, but no affiliation
@@ -46,6 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 dois = importlib.import_module("03a_find_dois")
 ROOT = Path(__file__).resolve().parents[2]
 ARTICLES, OUT = ROOT / "data/articles.csv", ROOT / "data/05_institutions"
+FILLED = OUT / "filled_gaps.csv"
 ANSWERS = OUT / "openalex_answers_2026-12-28.jsonl.gz"
 SLOTS = range(1, 10)
 EMAIL = re.compile(r"\S+@\S+")
@@ -139,6 +144,9 @@ def main():
         articles = list(csv.DictReader(f))
     records = answers({r["DOI"].lower() for r in articles if r["DOI"]})
 
+    with open(FILLED, newline="", encoding="utf-8") as f:
+        filled = {(r["DOI"].lower() or dois.title_key(r["Title"]), r["Author"]): r for r in csv.DictReader(f)}
+
     rows, cells = [], {}
     for r in articles:
         key = r["DOI"].lower() or dois.title_key(r["Title"])
@@ -154,13 +162,19 @@ def main():
             state = ("found" if places else "no DOI" if not r["DOI"] else "not in OpenAlex" if not record
                      else "author not matched" if not them else "no institution matched" if them["affiliations"]
                      else "no affiliation")
-            cells[key][n] = "; ".join(i["name"] for i in places)
+            gap = filled.pop((key, name), None)
+            if gap and places:
+                raise SystemExit(f"filled_gaps.csv: {name} already has an institution in OpenAlex ({key})")
+            cells[key][n] = gap["Institution"] if gap else "; ".join(i["name"] for i in places)
             rows.append({"DOI": r["DOI"], "Title": r["Title"], "Year_Published": r["Year_Published"], "Author_Number": n,
                          "Author": name, "Status": state, "Institution": cells[key][n],
-                         "Country": "; ".join(i["country"] for i in places),
-                         "Institution_ID": "; ".join(i["id"] for i in places),
+                         "Source": "OpenAlex" if places else "" if not gap else gap["Source"] if gap["Institution"] else "independent author",
+                         "Country": gap["Country"] if gap else "; ".join(i["country"] for i in places),
+                         "Institution_ID": gap["Institution_ID"] if gap else "; ".join(i["id"] for i in places),
                          "Printed_Affiliation": " | ".join(them.get("affiliations", [])),
                          "OpenAlex_Name": them.get("printed_name") or them.get("name", ""), "Matched_By": how})
+    if filled:
+        raise SystemExit(f"filled_gaps.csv has authors that are not in the table: {sorted(filled)}")
     OUT.mkdir(exist_ok=True)
     with open(OUT / "institutions.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, list(rows[0]))
@@ -184,9 +198,10 @@ def main():
         w.writerows(table)
 
     def missing(rs):
-        k = sum(x["Status"] != "found" for x in rs)
+        k = sum(not x["Source"] for x in rs)
         return f"{k} of {len(rs)} missing ({k / len(rs):.1%})"
-    print("All authors:  ", missing(rows), dict(Counter(x["Status"] for x in rows)))
+    print("All authors:  ", missing(rows), dict(Counter(x["Source"] or "missing" for x in rows)))
+    print("In OpenAlex:  ", dict(Counter(x["Status"] for x in rows)))
     print("First authors:", missing([x for x in rows if x["Author_Number"] == 1]))
     print("Matched by:", dict(Counter(x["Matched_By"] for x in rows if x["Matched_By"])))
     print(f"Wrote data/articles.csv: {len(table)} rows")
