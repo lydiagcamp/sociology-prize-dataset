@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122420960691",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "dec61185023035ff101e7fc77a5878340dfed3465dadf19f6ead6b889a786f05",
+ "sent_at_utc": "2026-12-27T23:38:40+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414697-kqSO0tdfZBXXgltaDiWc",
+  "object": "chat.completion",
+  "created": 1798414697,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"The first uses ordinary least squares regression of districts while considering the characteristics of neighboring districts; the second is a multilevel regression analysis of schools nested in school districts.\"\n  },\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"The first author conducted 11 semi-structured interviews with parents of elementary school children in Santa Monica (n = 7) and Orange County (n = 4) in June 2016.\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"The paper uses both OLS and multilevel regression, both of which are categorized under observational_regression.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Opting Out: Individualism and Vaccine Refusal in Pockets of Socioeconomic Homogeneity\").\n\n    *   *Abstract:* Mentions \"quantitative data on personal belief exemptions (PBEs) from school-based vaccination requirements in California schools and districts\" and \"findings from parent interviews.\"\n    *   *Data and Methods Section:*\n        *   \"We evaluate our argument using quantitative data on schools and school districts, as well as qualitative data from parent interviews.\"\n        *   \"Quantitative school/district data are well-suited for identifying spatial patterns... interview data reveal underlying parental motivations.\"\n    *   *Quantitative Analysis:*\n        *   \"The first uses ordinary least squares regression of districts while considering the characteristics of neighboring districts...\" -> `observational_regression`.\n        *   \"the second is a multilevel regression analysis of schools nested in school districts.\" -> `observational_regression` (multilevel is explicitly listed under this label).\n        *   \"We estimate district-level models using an OLS regression.\" -> `observational_regression`.\n        *   \"we estimated mixed-effects linear regression models, treating school attributes as level-one and district attributes as level-two covariates.\" -> `observational_regression`.\n        *   \"We begin by examining cross-tabulations...\" -> `descriptive_quantitative`? Wait, the rules say: \"never list it together with another quantitative method\". Since they use regressions, I cannot list `descriptive_quantitative`.\n    *   *Qualitative Analysis:*\n        *   \"The first author conducted 11 semi-structured interviews with parents of elementary school children in Santa Monica (n = 7) and Orange County (n = 4) in June 2016.\" -> `qualitative_interviews`.\n        *   \"Interviews were recorded and later transcribed. Initial analysis involved open coding... We later re-analyzed all transcripts looking specifically for codes suggested by our pockets-of-homogeneity argument...\" -> This is the analysis of the interviews, not a separate method like content analysis of documents.\n\n    *   *Main Method:* The paper uses a mixed-methods design. The quantitative part (regressions) is presented as the primary test of hypotheses.\n    *   *Method 1:* `observational_regression`. (Covers OLS and multilevel/mixed-effects models).\n    *   *Method 2:* `qualitative_interviews`. (Semi-structured interviews with parents).\n\n    *   `observational_regression`: \"The first uses ordinary least squares regression of districts while considering the characteristics of neighboring districts; the second is a multilevel regression analysis of schools nested in school districts.\"\n    *   `qualitative_interviews`: \"The first author conducted 11 semi-structured interviews with parents of elementary school children in Santa Monica (n = 7) and Orange County (n = 4) in June 2016.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `note`: The paper uses both OLS and multilevel regression, both of which fall under `observational_regression`.\n\n    *   Rule 1: Report every method. (Regression and Interviews).\n    *   Rule 3: Main method first. (Quantitative regression is the primary test).\n    *   Rule 4: List all related methods. (OLS and Multilevel are both `observational_regression`).\n    *   Rule 5: Use labels. (`observational_regression`, `qualitative_interviews`).\n    *   Rule 6: `only_theory` = 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Opting Out: Individualism and Vaccine Refusal in Pockets of Socioeconomic Homogeneity\").\n\n    *   *Abstract:* Mentions \"quantitative data on personal belief exemptions (PBEs) from school-based vaccination requirements in California schools and districts\" and \"findings from parent interviews.\"\n    *   *Data and Methods Section:*\n        *   \"We evaluate our argument using quantitative data on schools and school districts, as well as qualitative data from parent interviews.\"\n        *   \"Quantitative school/district data are well-suited for identifying spatial patterns... interview data reveal underlying parental motivations.\"\n    *   *Quantitative Analysis:*\n        *   \"The first uses ordinary least squares regression of districts while considering the characteristics of neighboring districts...\" -> `observational_regression`.\n        *   \"the second is a multilevel regression analysis of schools nested in school districts.\" -> `observational_regression` (multilevel is explicitly listed under this label).\n        *   \"We estimate district-level models using an OLS regression.\" -> `observational_regression`.\n        *   \"we estimated mixed-effects linear regression models, treating school attributes as level-one and district attributes as level-two covariates.\" -> `observational_regression`.\n        *   \"We begin by examining cross-tabulations...\" -> `descriptive_quantitative`? Wait, the rules say: \"never list it together with another quantitative method\". Since they use regressions, I cannot list `descriptive_quantitative`.\n    *   *Qualitative Analysis:*\n        *   \"The first author conducted 11 semi-structured interviews with parents of elementary school children in Santa Monica (n = 7) and Orange County (n = 4) in June 2016.\" -> `qualitative_interviews`.\n        *   \"Interviews were recorded and later transcribed. Initial analysis involved open coding... We later re-analyzed all transcripts looking specifically for codes suggested by our pockets-of-homogeneity argument...\" -> This is the analysis of the interviews, not a separate method like content analysis of documents.\n\n    *   *Main Method:* The paper uses a mixed-methods design. The quantitative part (regressions) is presented as the primary test of hypotheses.\n    *   *Method 1:* `observational_regression`. (Covers OLS and multilevel/mixed-effects models).\n    *   *Method 2:* `qualitative_interviews`. (Semi-structured interviews with parents).\n\n    *   `observational_regression`: \"The first uses ordinary least squares regression of districts while considering the characteristics of neighboring districts; the second is a multilevel regression analysis of schools nested in school districts.\"\n    *   `qualitative_interviews`: \"The first author conducted 11 semi-structured interviews with parents of elementary school children in Santa Monica (n = 7) and Orange County (n = 4) in June 2016.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `note`: The paper uses both OLS and multilevel regression, both of which fall under `observational_regression`.\n\n    *   Rule 1: Report every method. (Regression and Interviews).\n    *   Rule 3: Main method first. (Quantitative regression is the primary test).\n    *   Rule 4: List all related methods. (OLS and Multilevel are both `observational_regression`).\n    *   Rule 5: Use labels. (`observational_regression`, `qualitative_interviews`).\n    *   Rule 6: `only_theory` = 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 30120,
+   "completion_tokens": 981,
+   "total_tokens": 31101,
+   "cost": 0.00482976,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00482976,
+    "upstream_inference_prompt_cost": 0.00443736,
+    "upstream_inference_completions_cost": 0.0003924
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 784,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

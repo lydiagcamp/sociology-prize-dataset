@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122419844992",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "4a694d9371191b6727d058cf8507486ec0030d667993a992ae4f71a077afc749",
+ "sent_at_utc": "2026-12-27T23:38:27+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414679-in8Xq9fCUnWN3jb8buE9",
+  "object": "chat.completion",
+  "created": 1798414679,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To assess conditional mobility (Equation 3), we can simply estimate the intergenerational rank-rank slope from a linear regression of adult income rank (Y) on parental income rank (X) among college graduates.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The author uses a specific reweighting technique (residual balancing) to prepare the data, but the results are produced via observational regressions.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Equalization or Selection? Reassessing the 'Meritocratic Power' of a College Degree in Intergenerational Income Mobility\" by Xiang Zhou).\n\n    *   *Abstract:* Mentions a \"novel reweighting technique\" to estimate intergenerational income mobility among college graduates, purging selection processes. Uses data from the National Longitudinal Survey of Youth 1979 (NLSY79).\n    *   *Introduction/Theory:* Discusses intergenerational mobility, the \"college premium,\" and the \"selection problem.\" Mentions DAGs (Directed Acyclic Graphs) to illustrate the problem.\n    *   *Method Section:*\n        *   \"To assess conditional mobility... we can simply estimate the intergenerational rank-rank slope from a linear regression of adult income rank (Y) on parental income rank (X) among college graduates.\" -> This is a regression on non-experimental data.\n        *   \"To obtain comparable estimates of controlled mobility... I use a reweighting method called 'residual balancing' (Zhou and Wodtke 2018).\"\n        *   The process involves:\n            1.  Fitting linear/logit models of covariates on parental income rank.\n            2.  Constructing weights to make residuals uncorrelated with college graduation and parental income.\n            3.  Estimating controlled mobility using a \"weighted regression of adult income rank (Y) on parental income rank (X), college graduation (C), and their interaction term (XC).\"\n        *   Mentions that IPW (Inverse Probability Weighting) and PSM (Propensity Score Matching) were used for robustness checks (Rule 1: \"Do not report methods used only for robustness checks\").\n    *   *Data and Measures:* Uses NLSY79. Transforms income to percentile ranks.\n    *   *Results Section:*\n        *   \"I fit a linear/logit regression of each of the covariates Zj... as a natural cubic spline function of parental income rank... for both college graduates and the full sample.\" (Figure 3).\n        *   \"I fit a linear model of adult income rank on parental income rank, college graduation, and their interaction for the original sample and for the reweighted sample.\" (Table 2).\n        *   \"I next use the dichotomous measure of institutional selectivity... I fit a rank-rank regression with interactions between parental income rank and college selectivity for the original sample and for the reweighted sample.\" (Table 3).\n        *   \"I now exclude respondents who had received a graduate degree... and rerun the previous analyses.\" (Table 4).\n        *   \"I thus conduct a sensitivity analysis... for each of the nine covariates we adjusted for, we can estimate its θ3 by fitting Model 5 in the original sample, and estimate its γ by fitting Model 6 in the reweighted sample.\" (Table 5).\n\n    *   *observational_regression:* The author uses linear regressions to estimate the rank-rank slope (intergenerational mobility) and interaction effects. This is the core of the analysis.\n    *   *panel_fixed_effects:* No. The data is from a panel (NLSY79), but the analysis is on rank-rank slopes (cross-sectional snapshots of origin vs. destination), not fixed effects for units over time.\n    *   *difference_in_differences:* No.\n    *   *instrumental_variable:* No.\n    *   *regression_discontinuity:* No.\n    *   *experiment:* No.\n    *   *network_analysis:* No.\n    *   *computational_text_analysis:* No.\n    *   *cluster_or_dimension_analysis:* No.\n    *   *simulation:* The author mentions simulation in the context of other papers or as a robustness check in the supplement (Note 1, Note 19), but the main results are not from a simulation.\n    *   *descriptive_quantitative:* The author reports means (Table 1), but since they report regressions, `descriptive_quantitative` should not be listed (Rule: \"never list it together with another quantitative method\").\n    *   *Qualitative methods:* None.\n\n    *   The main method is the use of linear regressions (rank-rank slopes) combined with a specific weighting technique (residual balancing) to handle selection bias.\n    *   The weighting technique is a way to prepare the data for the regression. The actual results are produced via regression.\n    *   Label: `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"To assess conditional mobility (Equation 3), we can simply estimate the intergenerational rank-rank slope from a linear regression of adult income rank (Y) on parental income rank (X) among college graduates.\"}]`\n    *   `only_theory`: 0 (The paper reports results from NLSY79 data).\n    *   `note`: The \"residual balancing\" is a weighting method used to prepare the data for the observational regression.\n\n    *   Did I include robustness checks? No (IPW/PSM mentioned as robustness).\n    *   Did I include background studies? No.\n    *   Is it only theory? No.\n    *   Is the main method first? Yes.\n    *   Are the labels correct? Yes.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Equalization or Selection? Reassessing the 'Meritocratic Power' of a College Degree in Intergenerational Income Mobility\" by Xiang Zhou).\n\n    *   *Abstract:* Mentions a \"novel reweighting technique\" to estimate intergenerational income mobility among college graduates, purging selection processes. Uses data from the National Longitudinal Survey of Youth 1979 (NLSY79).\n    *   *Introduction/Theory:* Discusses intergenerational mobility, the \"college premium,\" and the \"selection problem.\" Mentions DAGs (Directed Acyclic Graphs) to illustrate the problem.\n    *   *Method Section:*\n        *   \"To assess conditional mobility... we can simply estimate the intergenerational rank-rank slope from a linear regression of adult income rank (Y) on parental income rank (X) among college graduates.\" -> This is a regression on non-experimental data.\n        *   \"To obtain comparable estimates of controlled mobility... I use a reweighting method called 'residual balancing' (Zhou and Wodtke 2018).\"\n        *   The process involves:\n            1.  Fitting linear/logit models of covariates on parental income rank.\n            2.  Constructing weights to make residuals uncorrelated with college graduation and parental income.\n            3.  Estimating controlled mobility using a \"weighted regression of adult income rank (Y) on parental income rank (X), college graduation (C), and their interaction term (XC).\"\n        *   Mentions that IPW (Inverse Probability Weighting) and PSM (Propensity Score Matching) were used for robustness checks (Rule 1: \"Do not report methods used only for robustness checks\").\n    *   *Data and Measures:* Uses NLSY79. Transforms income to percentile ranks.\n    *   *Results Section:*\n        *   \"I fit a linear/logit regression of each of the covariates Zj... as a natural cubic spline function of parental income rank... for both college graduates and the full sample.\" (Figure 3).\n        *   \"I fit a linear model of adult income rank on parental income rank, college graduation, and their interaction for the original sample and for the reweighted sample.\" (Table 2).\n        *   \"I next use the dichotomous measure of institutional selectivity... I fit a rank-rank regression with interactions between parental income rank and college selectivity for the original sample and for the reweighted sample.\" (Table 3).\n        *   \"I now exclude respondents who had received a graduate degree... and rerun the previous analyses.\" (Table 4).\n        *   \"I thus conduct a sensitivity analysis... for each of the nine covariates we adjusted for, we can estimate its θ3 by fitting Model 5 in the original sample, and estimate its γ by fitting Model 6 in the reweighted sample.\" (Table 5).\n\n    *   *observational_regression:* The author uses linear regressions to estimate the rank-rank slope (intergenerational mobility) and interaction effects. This is the core of the analysis.\n    *   *panel_fixed_effects:* No. The data is from a panel (NLSY79), but the analysis is on rank-rank slopes (cross-sectional snapshots of origin vs. destination), not fixed effects for units over time.\n    *   *difference_in_differences:* No.\n    *   *instrumental_variable:* No.\n    *   *regression_discontinuity:* No.\n    *   *experiment:* No.\n    *   *network_analysis:* No.\n    *   *computational_text_analysis:* No.\n    *   *cluster_or_dimension_analysis:* No.\n    *   *simulation:* The author mentions simulation in the context of other papers or as a robustness check in the supplement (Note 1, Note 19), but the main results are not from a simulation.\n    *   *descriptive_quantitative:* The author reports means (Table 1), but since they report regressions, `descriptive_quantitative` should not be listed (Rule: \"never list it together with another quantitative method\").\n    *   *Qualitative methods:* None.\n\n    *   The main method is the use of linear regressions (rank-rank slopes) combined with a specific weighting technique (residual balancing) to handle selection bias.\n    *   The weighting technique is a way to prepare the data for the regression. The actual results are produced via regression.\n    *   Label: `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"To assess conditional mobility (Equation 3), we can simply estimate the intergenerational rank-rank slope from a linear regression of adult income rank (Y) on parental income rank (X) among college graduates.\"}]`\n    *   `only_theory`: 0 (The paper reports results from NLSY79 data).\n    *   `note`: The \"residual balancing\" is a weighting method used to prepare the data for the observational regression.\n\n    *   Did I include robustness checks? No (IPW/PSM mentioned as robustness).\n    *   Did I include background studies? No.\n    *   Is it only theory? No.\n    *   Is the main method first? Yes.\n    *   Are the labels correct? Yes.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 22966,
+   "completion_tokens": 1304,
+   "total_tokens": 24270,
+   "cost": 0.00388586,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00388586,
+    "upstream_inference_prompt_cost": 0.00336426,
+    "upstream_inference_completions_cost": 0.0005216
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1165,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

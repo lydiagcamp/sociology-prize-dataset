@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122413512316",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "fd4e944f4eb46947800638acd28bb7f5682469742eaf3f070606425f5b99a658",
+ "sent_at_utc": "2026-12-27T23:37:45+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414625-Htdphh5k1G5OgctxClSh",
+  "object": "chat.completion",
+  "created": 1798414625,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Models 1 through 3 in Table 2 show results from logistic regressions of auction success on sellers’ positive and negative ratings.\"\n    },\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We estimate models with seller fixed effects for new and used mobile phones (Models 7 and 8) and a model with crossed fixed effects for sellers and titles for DVDs (Model 10).\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Reputation Formation and the Evolution of Cooperation in Anonymous Online Markets\").\n\n    *   *Abstract:* Mentions a \"large dataset comprising 14,627 mobile phone auctions and 339,517 DVD auctions.\" Mentions \"statistical analyses\" showing effects of reputation on sales and prices. Mentions \"feedback system\" analysis.\n    *   *Introduction/Theory:* Discusses theoretical arguments, hypotheses about reputation, and feedback motives.\n    *   *Data Section:* Data from German eBay platform (mobile phones and DVDs).\n    *   *Results - Effect of Reputation on Auction Success:*\n        *   \"Models 1 through 3 in Table 2 show results from logistic regressions of auction success on sellers’ positive and negative ratings.\" -> `observational_regression`.\n        *   \"Table 2 also reports results from linear regressions of selling price on sellers’ positive and negative ratings (Models 4 through 6).\" -> `observational_regression`.\n        *   \"We replicate our analysis using a model with fixed effects for movie titles (Model 9).\" -> `panel_fixed_effects` (Wait, title fixed effects are for units, but are they observed repeatedly over time? Yes, the titles are the units. However, the rule says \"fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Movie titles fit this).\n        *   \"We estimate models with seller fixed effects for new and used mobile phones (Models 7 and 8) and a model with crossed fixed effects for sellers and titles for DVDs (Model 10).\" -> `panel_fixed_effects`.\n    *   *Results - Participation in the Feedback System:*\n        *   \"The survival functions (upper panel) show how the proportions of buyers and sellers who have not yet given feedback decrease over time; the hazard rates... (the middle and lower panel, respectively)\" -> `descriptive_quantitative` (Wait, the rule says \"never list it together with another quantitative method\"). Let's check if these are just descriptive or part of a larger model.\n        *   \"To analyze the effects of covariates, we divide the process time into days and approximate the hazard rates using discrete-time linear probability models... containing indicator variables for different segments of the process time.\" -> `observational_regression`.\n        *   \"We also include two-way buyer and seller fixed effects in the models to control for unobserved buyer and seller characteristics...\" -> `panel_fixed_effects`.\n\n    *   `observational_regression`: Used for logistic regressions (auction success) and linear regressions (selling price) and discrete-time linear probability models (feedback).\n    *   `panel_fixed_effects`: Used for seller fixed effects, title fixed effects, and two-way buyer/seller fixed effects.\n    *   `descriptive_quantitative`: The paper reports means, standard deviations (Table 1), and survival/hazard curves (Figure 1). However, the rule says \"never list it together with another quantitative method\". Since `observational_regression` and `panel_fixed_effects` are present, `descriptive_quantitative` must be omitted.\n    *   `experiment`: No random assignment by the authors.\n    *   `difference_in_differences`: Not used.\n    *   `instrumental_variable`: Not used.\n    *   `regression_discontinuity`: Not used.\n    *   `network_analysis`: Not used (they discuss networks theoretically, but don't perform network analysis on the data).\n    *   `computational_text_analysis`: Not used.\n    *   `cluster_or_dimension_analysis`: Not used.\n    *   `simulation`: Not used.\n    *   `qualitative_interviews`: Not used.\n    *   `ethnography`: Not used.\n    *   `document_or_content_analysis`: Not used.\n\n    *   Main method: The paper is primarily a quantitative analysis of eBay data using regressions.\n    *   `observational_regression`: \"Models 1 through 3 in Table 2 show results from logistic regressions of auction success on sellers’ positive and negative ratings.\"\n    *   `panel_fixed_effects`: \"We estimate models with seller fixed effects for new and used mobile phones (Models 7 and 8) and a model with crossed fixed effects for sellers and titles for DVDs (Model 10).\"\n\n    *   `only_theory`: 0 (it has data results).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `panel_fixed_effects`\n\n    *   Wait, are the \"discrete-time linear probability models\" `observational_regression`? Yes.\n    *   Are the \"fixed effects\" `panel_fixed_effects`? Yes, they are used for sellers and buyers observed over multiple transactions.\n\n    *   `observational_regression`: \"Models 1 through 3 in Table 2 show results from logistic regressions of auction success on sellers’ positive and negative ratings.\"\n    *   `panel_fixed_effects`: \"We estimate models with seller fixed effects for new and used mobile phones (Models 7 and 8) and a model with crossed fixed effects for sellers and titles for DVDs (Model 10).\"\n\n    *   Rule 1: Report every method. (Checked)\n    *   Rule 2: Judge what authors did. (Checked)\n    *   Rule 3: Main method first. (Observational regression is the broader category, but fixed effects are a specific type. Usually, the general regression is listed first or the most prominent. Here, both are used extensively).\n    *   Rule 4: List all related methods. (Checked)\n    *   Rule 5: Use labels. (Checked)\n    *   Rule 6: `only_theory` = 0. (Checked)\n\n    *   `observational_regression`\n    *   `panel_fixed_effects`\n\n    *Self-Correction on `descriptive_quantitative`:* The rule says \"never list it together with another quantitative method\". Since I have regressions, I cannot list it.\n\n    *Self-Correction on `panel_fixed_effects`:* The authors use fixed effects for sellers, buyers, and titles. These are units observed repeatedly. This fits the definition perfectly.\n\n    *Self-Correction on `observational_regression`:* The logistic and linear regressions without fixed effects fit this.\n\n    *Final check on quotes:*\n    - \"Models 1 through 3 in Table 2 show results from logistic regressions of auction success on sellers’ positive and negative ratings.\"\n    - \"We estimate models with seller fixed effects for new and used mobile phones (Models 7 and 8) and a model with crossed fixed effects for sellers and titles for DVDs (Model 10).\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Reputation Formation and the Evolution of Cooperation in Anonymous Online Markets\").\n\n    *   *Abstract:* Mentions a \"large dataset comprising 14,627 mobile phone auctions and 339,517 DVD auctions.\" Mentions \"statistical analyses\" showing effects of reputation on sales and prices. Mentions \"feedback system\" analysis.\n    *   *Introduction/Theory:* Discusses theoretical arguments, hypotheses about reputation, and feedback motives.\n    *   *Data Section:* Data from German eBay platform (mobile phones and DVDs).\n    *   *Results - Effect of Reputation on Auction Success:*\n        *   \"Models 1 through 3 in Table 2 show results from logistic regressions of auction success on sellers’ positive and negative ratings.\" -> `observational_regression`.\n        *   \"Table 2 also reports results from linear regressions of selling price on sellers’ positive and negative ratings (Models 4 through 6).\" -> `observational_regression`.\n        *   \"We replicate our analysis using a model with fixed effects for movie titles (Model 9).\" -> `panel_fixed_effects` (Wait, title fixed effects are for units, but are they observed repeatedly over time? Yes, the titles are the units. However, the rule says \"fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Movie titles fit this).\n        *   \"We estimate models with seller fixed effects for new and used mobile phones (Models 7 and 8) and a model with crossed fixed effects for sellers and titles for DVDs (Model 10).\" -> `panel_fixed_effects`.\n    *   *Results - Participation in the Feedback System:*\n        *   \"The survival functions (upper panel) show how the proportions of buyers and sellers who have not yet given feedback decrease over time; the hazard rates... (the middle and lower panel, respectively)\" -> `descriptive_quantitative` (Wait, the rule says \"never list it together with another quantitative method\"). Let's check if these are just descriptive or part of a larger model.\n        *   \"To analyze the effects of covariates, we divide the process time into days and approximate the hazard rates using discrete-time linear probability models... containing indicator variables for different segments of the process time.\" -> `observational_regression`.\n        *   \"We also include two-way buyer and seller fixed effects in the models to control for unobserved buyer and seller characteristics...\" -> `panel_fixed_effects`.\n\n    *   `observational_regression`: Used for logistic regressions (auction success) and linear regressions (selling price) and discrete-time linear probability models (feedback).\n    *   `panel_fixed_effects`: Used for seller fixed effects, title fixed effects, and two-way buyer/seller fixed effects.\n    *   `descriptive_quantitative`: The paper reports means, standard deviations (Table 1), and survival/hazard curves (Figure 1). However, the rule says \"never list it together with another quantitative method\". Since `observational_regression` and `panel_fixed_effects` are present, `descriptive_quantitative` must be omitted.\n    *   `experiment`: No random assignment by the authors.\n    *   `difference_in_differences`: Not used.\n    *   `instrumental_variable`: Not used.\n    *   `regression_discontinuity`: Not used.\n    *   `network_analysis`: Not used (they discuss networks theoretically, but don't perform network analysis on the data).\n    *   `computational_text_analysis`: Not used.\n    *   `cluster_or_dimension_analysis`: Not used.\n    *   `simulation`: Not used.\n    *   `qualitative_interviews`: Not used.\n    *   `ethnography`: Not used.\n    *   `document_or_content_analysis`: Not used.\n\n    *   Main method: The paper is primarily a quantitative analysis of eBay data using regressions.\n    *   `observational_regression`: \"Models 1 through 3 in Table 2 show results from logistic regressions of auction success on sellers’ positive and negative ratings.\"\n    *   `panel_fixed_effects`: \"We estimate models with seller fixed effects for new and used mobile phones (Models 7 and 8) and a model with crossed fixed effects for sellers and titles for DVDs (Model 10).\"\n\n    *   `only_theory`: 0 (it has data results).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `panel_fixed_effects`\n\n    *   Wait, are the \"discrete-time linear probability models\" `observational_regression`? Yes.\n    *   Are the \"fixed effects\" `panel_fixed_effects`? Yes, they are used for sellers and buyers observed over multiple transactions.\n\n    *   `observational_regression`: \"Models 1 through 3 in Table 2 show results from logistic regressions of auction success on sellers’ positive and negative ratings.\"\n    *   `panel_fixed_effects`: \"We estimate models with seller fixed effects for new and used mobile phones (Models 7 and 8) and a model with crossed fixed effects for sellers and titles for DVDs (Model 10).\"\n\n    *   Rule 1: Report every method. (Checked)\n    *   Rule 2: Judge what authors did. (Checked)\n    *   Rule 3: Main method first. (Observational regression is the broader category, but fixed effects are a specific type. Usually, the general regression is listed first or the most prominent. Here, both are used extensively).\n    *   Rule 4: List all related methods. (Checked)\n    *   Rule 5: Use labels. (Checked)\n    *   Rule 6: `only_theory` = 0. (Checked)\n\n    *   `observational_regression`\n    *   `panel_fixed_effects`\n\n    *Self-Correction on `descriptive_quantitative`:* The rule says \"never list it together with another quantitative method\". Since I have regressions, I cannot list it.\n\n    *Self-Correction on `panel_fixed_effects`:* The authors use fixed effects for sellers, buyers, and titles. These are units observed repeatedly. This fits the definition perfectly.\n\n    *Self-Correction on `observational_regression`:* The logistic and linear regressions without fixed effects fit this.\n\n    *Final check on quotes:*\n    - \"Models 1 through 3 in Table 2 show results from logistic regressions of auction success on sellers’ positive and negative ratings.\"\n    - \"We estimate models with seller fixed effects for new and used mobile phones (Models 7 and 8) and a model with crossed fixed effects for sellers and titles for DVDs (Model 10).\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 19496,
+   "completion_tokens": 1660,
+   "total_tokens": 21156,
+   "cost": 0.00350776,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00350776,
+    "upstream_inference_prompt_cost": 0.00284376,
+    "upstream_inference_completions_cost": 0.000664
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1484,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

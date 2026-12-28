@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_01902725211042313",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "b3063bfbe7ce8095de2f45ad2c903a1882f7c88d6bb00cd49d27cbf59092b48d",
+ "sent_at_utc": "2026-12-27T23:40:42+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414827-R1DHP0jIcoTRw0hwbFCq",
+  "object": "chat.completion",
+  "created": 1798414827,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"A series of crowdsourced experiments finds that status spreads to a person from a former interaction partner.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"When Does Status Transfer between People? A Crowdsourced Experiment on the Scope of Status by Association\").\n\n    *   *Abstract:* Mentions \"A series of crowdsourced experiments\".\n    *   *Methodological Approach:* Mentions \"factorial design\", \"crowdsourcing platform, like Amazon Mechanical Turk (mTurk)\", \"standard experiment (described in detail by Berger 2014)\".\n    *   *Study 1:*\n        *   Participants: 362 American adults via mTurk.\n        *   Design: Factorial experiment (3x3x3).\n        *   Procedure: Participants interact with a simulated partner on a \"black-white game\" (contrast sensitivity task).\n        *   Analysis: One-way ANOVA, t-tests, linear mixed-modeling (regression).\n    *   *Study 2:*\n        *   Participants: 288 participants via mTurk.\n        *   Design: Factorial design identical to Study 1.\n        *   Measures: Attitudinal measures (status value and performance expectations) using slider scales.\n        *   Analysis: Linear mixed models (regression), Confirmatory Factor Analysis (CFA).\n\n    *   *Experiment:* The authors explicitly state they conducted \"crowdsourced experiments\" and used a \"factorial design\" where they manipulated conditions (predecessor status, task relevance). This fits the `experiment` label.\n    *   *Observational Regression:* The authors used \"linear mixed-modeling techniques\" and \"linear mixed regression models\" to analyze the experimental data. According to the rules, if a paper uses two or more methods, list them all, even if related (e.g., `difference_in_differences` and `observational_regression`). Wait, the rule says \"any regression on non-experimental data that is not one of the designs below\". Since this is experimental data, does it count as `observational_regression`?\n        *   Rule for `observational_regression`: \"any regression on non-experimental data\".\n        *   The data here is *experimental*. Therefore, `observational_regression` is *not* appropriate.\n    *   *Cluster or Dimension Analysis:* Study 2 uses \"confirmatory factor analysis\" (CFA) to check if status value and performance expectations are distinct constructs.\n        *   Rule for `cluster_or_dimension_analysis`: \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis, when the groups or dimensions are reported as a result or used as variables in the analysis; not when it only checks that the items of a scale belong together\".\n        *   In Study 2, the CFA is used to show that the measures \"fit the data better as two distinct constructs, rather than one\". This is essentially checking that the items of the scales belong together (construct validity). The rule says \"not when it only checks that the items of a scale belong together\". So, `cluster_or_dimension_analysis` should likely be excluded.\n    *   *Descriptive Quantitative:* The authors report means, standard deviations, and percentages. However, the rule says \"never list it together with another quantitative method\". Since `experiment` is a quantitative method, `descriptive_quantitative` is excluded.\n\n    *   Main method: `experiment`.\n    *   Quote for `experiment`: \"A series of crowdsourced experiments finds that status spreads to a person from a former interaction partner.\" or \"Deploying these studies via a crowdsourcing platform, like Amazon Mechanical Turk (mTurk), allows a large design while studying actual behavior.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`: `experiment`.\n\n    *   Did I miss any other methods?\n        *   Linear mixed models are used, but they are the analysis for the experiment.\n        *   CFA was used, but for scale validation (excluded by rule).\n        *   ANOVA/t-tests are used, but they are part of the experimental analysis.\n    *   Is it `observational_regression`? No, the data is experimental.\n    *   Is it `simulation`? No.\n    *   Is it `computational_text_analysis`? No.\n    *   Is it `qualitative`? No.\n\n    *   Label: `experiment`\n    *   Quote: \"A series of crowdsourced experiments finds that status spreads to a person from a former interaction partner.\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"When Does Status Transfer between People? A Crowdsourced Experiment on the Scope of Status by Association\").\n\n    *   *Abstract:* Mentions \"A series of crowdsourced experiments\".\n    *   *Methodological Approach:* Mentions \"factorial design\", \"crowdsourcing platform, like Amazon Mechanical Turk (mTurk)\", \"standard experiment (described in detail by Berger 2014)\".\n    *   *Study 1:*\n        *   Participants: 362 American adults via mTurk.\n        *   Design: Factorial experiment (3x3x3).\n        *   Procedure: Participants interact with a simulated partner on a \"black-white game\" (contrast sensitivity task).\n        *   Analysis: One-way ANOVA, t-tests, linear mixed-modeling (regression).\n    *   *Study 2:*\n        *   Participants: 288 participants via mTurk.\n        *   Design: Factorial design identical to Study 1.\n        *   Measures: Attitudinal measures (status value and performance expectations) using slider scales.\n        *   Analysis: Linear mixed models (regression), Confirmatory Factor Analysis (CFA).\n\n    *   *Experiment:* The authors explicitly state they conducted \"crowdsourced experiments\" and used a \"factorial design\" where they manipulated conditions (predecessor status, task relevance). This fits the `experiment` label.\n    *   *Observational Regression:* The authors used \"linear mixed-modeling techniques\" and \"linear mixed regression models\" to analyze the experimental data. According to the rules, if a paper uses two or more methods, list them all, even if related (e.g., `difference_in_differences` and `observational_regression`). Wait, the rule says \"any regression on non-experimental data that is not one of the designs below\". Since this is experimental data, does it count as `observational_regression`?\n        *   Rule for `observational_regression`: \"any regression on non-experimental data\".\n        *   The data here is *experimental*. Therefore, `observational_regression` is *not* appropriate.\n    *   *Cluster or Dimension Analysis:* Study 2 uses \"confirmatory factor analysis\" (CFA) to check if status value and performance expectations are distinct constructs.\n        *   Rule for `cluster_or_dimension_analysis`: \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis, when the groups or dimensions are reported as a result or used as variables in the analysis; not when it only checks that the items of a scale belong together\".\n        *   In Study 2, the CFA is used to show that the measures \"fit the data better as two distinct constructs, rather than one\". This is essentially checking that the items of the scales belong together (construct validity). The rule says \"not when it only checks that the items of a scale belong together\". So, `cluster_or_dimension_analysis` should likely be excluded.\n    *   *Descriptive Quantitative:* The authors report means, standard deviations, and percentages. However, the rule says \"never list it together with another quantitative method\". Since `experiment` is a quantitative method, `descriptive_quantitative` is excluded.\n\n    *   Main method: `experiment`.\n    *   Quote for `experiment`: \"A series of crowdsourced experiments finds that status spreads to a person from a former interaction partner.\" or \"Deploying these studies via a crowdsourcing platform, like Amazon Mechanical Turk (mTurk), allows a large design while studying actual behavior.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`: `experiment`.\n\n    *   Did I miss any other methods?\n        *   Linear mixed models are used, but they are the analysis for the experiment.\n        *   CFA was used, but for scale validation (excluded by rule).\n        *   ANOVA/t-tests are used, but they are part of the experimental analysis.\n    *   Is it `observational_regression`? No, the data is experimental.\n    *   Is it `simulation`? No.\n    *   Is it `computational_text_analysis`? No.\n    *   Is it `qualitative`? No.\n\n    *   Label: `experiment`\n    *   Quote: \"A series of crowdsourced experiments finds that status spreads to a person from a former interaction partner.\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 16890,
+   "completion_tokens": 1066,
+   "total_tokens": 17956,
+   "cost": 0.00287926,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00287926,
+    "upstream_inference_prompt_cost": 0.00245286,
+    "upstream_inference_completions_cost": 0.0004264
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 980,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

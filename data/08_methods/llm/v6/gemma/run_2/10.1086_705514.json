@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_705514",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "3002df6496aa83e6ac4aadf588457d3381b2e91cfa0a476845d7069ea281df65",
+ "sent_at_utc": "2026-12-27T23:32:24+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414282-KDMkpDEEnXpTyTt83sXK",
+  "object": "chat.completion",
+  "created": 1798414282,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Because we have large population data, we have no such limitations and need not rely on this often-violated assumption... we use fixed-effects regression and have confidence in the results.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Gender Pay Gaps in U.S. Federal Science Agencies: An Organizational Approach\").\n\n    *   *Data Source:* Population data from the OPM (Office of Personnel Management) on federal workers from 1994 to 2008.\n    *   *Sample:* 16 million records total, 2.8 million in seven science agencies.\n    *   *Analysis Strategy:*\n        *   Descriptive analysis (counts, percentages, trends).\n        *   Nested regression models (M1, M2, M3).\n        *   M1: Baseline gender pay gap.\n        *   M2: Controls for individual characteristics (education, age, race).\n        *   M3: Adds fixed effects for occupation and pay grade.\n    *   *Specifics on Regression:*\n        *   The authors state: \"Because we have large population data... we have confidence in the results... we use fixed-effects regression.\"\n        *   They mention: \"By running models separately for each agency and each year, we are effectively fixing effects at all levels, over time.\"\n        *   They explicitly mention \"fixed effects for occupation and pay grade.\"\n        *   They mention \"fixed-effects regression\" and \"fixed effects at all levels.\"\n    *   *Other methods mentioned:*\n        *   \"descriptive analysis to establish the existence of organizational variation\" (counts, percentages).\n        *   \"decomposition of the gap\" (this is a result of the sequential regression models).\n\n    *   *observational_regression:* Yes, they use regressions on non-experimental data.\n    *   *panel_fixed_effects:* The authors use fixed effects for units (occupations, pay grades) and run models separately for each agency and year. They explicitly say \"we use fixed-effects regression\" and \"fixing effects at all levels, over time.\" However, the data is a population snapshot per year, but they don't track the *same individual* across years (\"we cannot identify the same individual across years\"). Panel fixed effects usually require tracking the same unit over time. But they use fixed effects for *occupations* and *pay grades* within agencies. Let's look closer.\n        *   \"fixed effects for units observed repeatedly over time (such as people, firms or countries)\" -> They don't have individual fixed effects.\n        *   \"regression with fixed effects for units... or for pairs of twins... with or without time fixed effects\" -> They use fixed effects for occupations and pay grades.\n        *   Wait, the definition of `panel_fixed_effects` says \"regression with fixed effects for units observed repeatedly over time\". Occupations and pay grades are units observed repeatedly over time.\n        *   However, they also use `observational_regression` (the general category).\n        *   Let's check if it's `panel_fixed_effects` or `observational_regression`. They run models separately for each agency and year. This is essentially a cross-sectional regression for each slice, but they use fixed effects for occupation and pay grade *within* those models.\n        *   Actually, the text says: \"we use fixed-effects regression... By running models separately for each agency and each year, we are effectively fixing effects at all levels, over time.\"\n        *   The fixed effects are for *occupations* and *pay grades*. These are categories, not necessarily \"units\" in the sense of a panel of individuals.\n        *   Let's re-read the `panel_fixed_effects` definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Occupations are not usually considered \"units\" in the same way people or firms are, but they are categories.\n        *   Actually, the most accurate label for a regression with fixed effects for categories (like occupation) is often just `observational_regression` unless it's a true panel (tracking the same entity). Since they explicitly say they *cannot* identify the same individual across years, it's not a panel of people.\n        *   Is it `panel_fixed_effects` for the agencies? They run models *separately* for each agency.\n        *   Let's look at the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below... including... matching or weighting models\".\n        *   The authors use a sequential regression approach to decompose the pay gap. This is a standard observational regression technique.\n\n    *   *descriptive_quantitative:* They do descriptive analysis (Table 1, Table 2, Table 3, Figure 1, etc.). However, the rules say: \"never list it together with another quantitative method\". Since they use regression, `descriptive_quantitative` must be excluded.\n\n    *   *Other methods:*\n        *   Experiment? No.\n        *   IV? No.\n        *   RD? No.\n        *   Network? No.\n        *   Text analysis? No.\n        *   Cluster/Dimension? No.\n        *   Simulation? No.\n        *   Qualitative? No.\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"we use fixed-effects regression and have confidence in the results.\" or \"In line with our theoretical approach, we developed statistical models to identify these three mechanisms and their organizational dynamics across the 15-year study period in the population of U.S. federal science agencies.\"\n\n    *   Wait, let me double-check the `panel_fixed_effects` vs `observational_regression` again.\n    *   \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\"\n    *   The authors use fixed effects for *occupations* and *pay grades*. These are not \"units\" like people or firms; they are categorical variables.\n    *   They run the models *separately* for each agency and year.\n    *   Therefore, it is `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Because we have large population data, we have no such limitations and need not rely on this often-violated assumption... we use fixed-effects regression and have confidence in the results.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\" (The decision is straightforward once the panel definition is checked).\n\n    *   Did I miss any other methods?\n    *   They mention \"decomposition of the gap\". This is done via the sequential regressions (M1 -> M2 -> M3). This is part of the regression analysis.\n    *   They mention \"descriptive analysis\". Rule: \"never list it together with another quantitative method\".\n    *   They mention \"tests of statistical significance are not appropriate\" because it's population data. This confirms it's not a sample-based inference but a population analysis using regression.\n\n    *   Wait, let me check the quote again. \"we use fixed-effects regression and have confidence in the results.\" This is a very clear statement.\n\n    *   One more check on `panel_fixed_effects`. If they used fixed effects for *agencies* across time in one big model, it would be panel. But they ran models *separately* for each agency and year. This is a series of cross-sectional regressions.\n\n    *   Final check on labels: `observational_regression` fits perfectly.\n\n    *   Wait, I should check if they used any qualitative methods.\n    *   They cite qualitative studies (e.g., Salzinger 2003, Smith-Doerr 2004), but they didn't *do* any qualitative work for *this* paper.\n    *   They used OPM data.\n\n    *   Result: `observational_regression`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Gender Pay Gaps in U.S. Federal Science Agencies: An Organizational Approach\").\n\n    *   *Data Source:* Population data from the OPM (Office of Personnel Management) on federal workers from 1994 to 2008.\n    *   *Sample:* 16 million records total, 2.8 million in seven science agencies.\n    *   *Analysis Strategy:*\n        *   Descriptive analysis (counts, percentages, trends).\n        *   Nested regression models (M1, M2, M3).\n        *   M1: Baseline gender pay gap.\n        *   M2: Controls for individual characteristics (education, age, race).\n        *   M3: Adds fixed effects for occupation and pay grade.\n    *   *Specifics on Regression:*\n        *   The authors state: \"Because we have large population data... we have confidence in the results... we use fixed-effects regression.\"\n        *   They mention: \"By running models separately for each agency and each year, we are effectively fixing effects at all levels, over time.\"\n        *   They explicitly mention \"fixed effects for occupation and pay grade.\"\n        *   They mention \"fixed-effects regression\" and \"fixed effects at all levels.\"\n    *   *Other methods mentioned:*\n        *   \"descriptive analysis to establish the existence of organizational variation\" (counts, percentages).\n        *   \"decomposition of the gap\" (this is a result of the sequential regression models).\n\n    *   *observational_regression:* Yes, they use regressions on non-experimental data.\n    *   *panel_fixed_effects:* The authors use fixed effects for units (occupations, pay grades) and run models separately for each agency and year. They explicitly say \"we use fixed-effects regression\" and \"fixing effects at all levels, over time.\" However, the data is a population snapshot per year, but they don't track the *same individual* across years (\"we cannot identify the same individual across years\"). Panel fixed effects usually require tracking the same unit over time. But they use fixed effects for *occupations* and *pay grades* within agencies. Let's look closer.\n        *   \"fixed effects for units observed repeatedly over time (such as people, firms or countries)\" -> They don't have individual fixed effects.\n        *   \"regression with fixed effects for units... or for pairs of twins... with or without time fixed effects\" -> They use fixed effects for occupations and pay grades.\n        *   Wait, the definition of `panel_fixed_effects` says \"regression with fixed effects for units observed repeatedly over time\". Occupations and pay grades are units observed repeatedly over time.\n        *   However, they also use `observational_regression` (the general category).\n        *   Let's check if it's `panel_fixed_effects` or `observational_regression`. They run models separately for each agency and year. This is essentially a cross-sectional regression for each slice, but they use fixed effects for occupation and pay grade *within* those models.\n        *   Actually, the text says: \"we use fixed-effects regression... By running models separately for each agency and each year, we are effectively fixing effects at all levels, over time.\"\n        *   The fixed effects are for *occupations* and *pay grades*. These are categories, not necessarily \"units\" in the sense of a panel of individuals.\n        *   Let's re-read the `panel_fixed_effects` definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Occupations are not usually considered \"units\" in the same way people or firms are, but they are categories.\n        *   Actually, the most accurate label for a regression with fixed effects for categories (like occupation) is often just `observational_regression` unless it's a true panel (tracking the same entity). Since they explicitly say they *cannot* identify the same individual across years, it's not a panel of people.\n        *   Is it `panel_fixed_effects` for the agencies? They run models *separately* for each agency.\n        *   Let's look at the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below... including... matching or weighting models\".\n        *   The authors use a sequential regression approach to decompose the pay gap. This is a standard observational regression technique.\n\n    *   *descriptive_quantitative:* They do descriptive analysis (Table 1, Table 2, Table 3, Figure 1, etc.). However, the rules say: \"never list it together with another quantitative method\". Since they use regression, `descriptive_quantitative` must be excluded.\n\n    *   *Other methods:*\n        *   Experiment? No.\n        *   IV? No.\n        *   RD? No.\n        *   Network? No.\n        *   Text analysis? No.\n        *   Cluster/Dimension? No.\n        *   Simulation? No.\n        *   Qualitative? No.\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"we use fixed-effects regression and have confidence in the results.\" or \"In line with our theoretical approach, we developed statistical models to identify these three mechanisms and their organizational dynamics across the 15-year study period in the population of U.S. federal science agencies.\"\n\n    *   Wait, let me double-check the `panel_fixed_effects` vs `observational_regression` again.\n    *   \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\"\n    *   The authors use fixed effects for *occupations* and *pay grades*. These are not \"units\" like people or firms; they are categorical variables.\n    *   They run the models *separately* for each agency and year.\n    *   Therefore, it is `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Because we have large population data, we have no such limitations and need not rely on this often-violated assumption... we use fixed-effects regression and have confidence in the results.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\" (The decision is straightforward once the panel definition is checked).\n\n    *   Did I miss any other methods?\n    *   They mention \"decomposition of the gap\". This is done via the sequential regressions (M1 -> M2 -> M3). This is part of the regression analysis.\n    *   They mention \"descriptive analysis\". Rule: \"never list it together with another quantitative method\".\n    *   They mention \"tests of statistical significance are not appropriate\" because it's population data. This confirms it's not a sample-based inference but a population analysis using regression.\n\n    *   Wait, let me check the quote again. \"we use fixed-effects regression and have confidence in the results.\" This is a very clear statement.\n\n    *   One more check on `panel_fixed_effects`. If they used fixed effects for *agencies* across time in one big model, it would be panel. But they ran models *separately* for each agency and year. This is a series of cross-sectional regressions.\n\n    *   Final check on labels: `observational_regression` fits perfectly.\n\n    *   Wait, I should check if they used any qualitative methods.\n    *   They cite qualitative studies (e.g., Salzinger 2003, Smith-Doerr 2004), but they didn't *do* any qualitative work for *this* paper.\n    *   They used OPM data.\n\n    *   Result: `observational_regression`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 28176,
+   "completion_tokens": 1838,
+   "total_tokens": 30014,
+   "cost": 0.00488096,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00488096,
+    "upstream_inference_prompt_cost": 0.00414576,
+    "upstream_inference_completions_cost": 0.0007352
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1731,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

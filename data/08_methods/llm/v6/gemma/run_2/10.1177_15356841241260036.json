@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_15356841241260036",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "a74a1dac9fc76af2dbef0e717927571d5b0f2c71de5fd77ef7a7a30feddcbf9b",
+ "sent_at_utc": "2026-12-27T23:42:07+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414904-DNQvp3BPveOIltcZR2iV",
+  "object": "chat.completion",
+  "created": 1798414904,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we estimate two-way fixed-effects models which include both tract- and year-fixed effects\"\n    },\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we estimate pooled OLS models with year-fixed effects\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The authors use pooled OLS for initial hypotheses and two-way fixed effects and first difference models for the main analysis of neighborhood change.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Who Owns the Neighborhood? Ethnoracial Composition of Property Ownership and Neighborhood Trajectories in San Francisco\").\n\n    *   *Data Source 1:* CoreLogic database (residential transactions in San Francisco, 1990-2017).\n    *   *Data Source 2:* Longitudinal Tract Database (LTDB) and American Community Surveys (ACS).\n    *   *Method 1 (Race Prediction):* Used a \"fully Bayesian prediction algorithm (fBISG)\" to estimate race based on name and geolocation. (This is a data preparation step, but the results of the paper depend on it. However, the *analysis* of the data is what usually counts as the method. Let's see if it fits \"computational_text_analysis\" or \"other\". Actually, it's a prediction algorithm for a variable. Usually, this is part of the data construction. Let's look at the actual analysis).\n    *   *Analysis 1 (Descriptive):* \"Figure 1 presents the distribution and mean of divergence... Figure 2 presents the spatial distribution... Table 1 presents how the owner and resident racial compositions... vary by quartiles\". These are descriptive quantitative results.\n    *   *Analysis 2 (Pooled OLS):* \"we estimate pooled OLS models with year-fixed effects... to test our three hypotheses on which neighborhood characteristics are associated with the mismatch\". This is `observational_regression`.\n    *   *Analysis 3 (Two-way Fixed Effects):* \"we estimate two-way fixed-effects models which include both tract- and year-fixed effects... to account for both tract-specific and time-invariant and time-specific and tract-invariant unobserved confounders\". This is `panel_fixed_effects`.\n    *   *Analysis 4 (First Difference Models):* \"we estimate first difference models to determine how... divergence changes\". First difference models are a form of regression on panel data. In the context of the provided labels, this fits `observational_regression` or `panel_fixed_effects`. However, the prompt says \"list them all, even when they are related\". First differencing is a specific technique. Let's check the labels. `panel_fixed_effects` is for regression with fixed effects for units observed repeatedly. First differencing is mathematically equivalent to fixed effects for a two-period panel, but here it's used for changes over time. It's a regression on non-experimental data.\n\n    *   *observational_regression:* Yes (Pooled OLS).\n    *   *panel_fixed_effects:* Yes (Two-way fixed-effects models).\n    *   *difference_in_differences:* No.\n    *   *instrumental_variable:* No.\n    *   *regression_discontinuity:* No.\n    *   *experiment:* No.\n    *   *network_analysis:* No.\n    *   *computational_text_analysis:* No (The name prediction is an algorithm, but not \"text analysis\" in the sense of measuring/classifying themes or sentiment in text; it's variable imputation).\n    *   *cluster_or_dimension_analysis:* No.\n    *   *simulation:* No.\n    *   *descriptive_quantitative:* The paper reports counts, percentages, and distributions (Figures 1, 2, Table 1). However, the rule says: \"never list it together with another quantitative method\". Since they use regressions, `descriptive_quantitative` must be excluded.\n    *   *qualitative_interviews:* No.\n    *   *ethnography:* No.\n    *   *document_or_content_analysis:* No.\n\n    *   Main method: The paper is primarily a quantitative analysis using regression models on panel data.\n    *   Method 1: `panel_fixed_effects` (Two-way fixed effects).\n    *   Method 2: `observational_regression` (Pooled OLS and First Difference models).\n\n    *   *Panel Fixed Effects:* \"we estimate two-way fixed-effects models which include both tract- and year-fixed effects\"\n    *   *Observational Regression:* \"we estimate pooled OLS models with year-fixed effects\" (or \"we estimate first difference models\").\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `panel_fixed_effects`\n        2.  `observational_regression`\n\n    *   Wait, is \"first difference models\" a separate label? No. It falls under `observational_regression` or `panel_fixed_effects`. Since it's a regression on non-experimental data, `observational_regression` is the catch-all.\n    *   Is the Bayesian prediction algorithm a method? It's a way to create the variable. The prompt asks for methods used to \"produce the key paper's results\". The results are the regression coefficients. The prediction is a data processing step. Usually, in these tasks, we focus on the statistical analysis.\n\n    *   Main method: `panel_fixed_effects` (used for the core findings on neighborhood change).\n    *   Secondary method: `observational_regression` (used for the initial hypotheses on racial composition).\n\n    *   `panel_fixed_effects`: \"we estimate two-way fixed-effects models which include both tract- and year-fixed effects\"\n    *   `observational_regression`: \"we estimate pooled OLS models with year-fixed effects\"\n\n    *   `only_theory`: 0.\n    *   `note`: \"The paper uses both pooled OLS and two-way fixed effects models.\"\n\n    *   Rule 1: Report every method. (Pooled OLS, Two-way FE, First Difference).\n    *   Rule 3: Main method first. (Two-way FE is the core of the \"neighborhood trajectories\" part).\n    *   Rule 4: List all even if related. (Pooled OLS and Panel FE are both regressions).\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.\n\n    *   *Self-Correction on First Difference:* First difference models are often grouped with fixed effects. I will list `panel_fixed_effects` and `observational_regression`.\n\n    *   *Wait, is the Bayesian prediction algorithm \"computational_text_analysis\"?* \"uses algorithms to measure or classify text\". The algorithm classifies *names* (which are text) into racial categories. However, in sociology, this is usually considered a data imputation/measurement technique rather than \"text analysis\" (which usually refers to NLP, topic modeling, etc.). I'll stick to the regressions.\n\n    *   *Wait, is the Divergence Index a method?* It's a measure/metric. Not a method like regression or ethnography.\n\n    *   *Final check on labels:*\n        - `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)...\" -> Fits perfectly (tracts over time).\n        - `observational_regression`: \"any regression on non-experimental data that is not one of the designs below...\" -> Fits pooled OLS.\n\n    *   *Order:*\n        1. `panel_fixed_effects` (Main analysis of trajectories).\n        2. `observational_regression` (Initial analysis of composition).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Who Owns the Neighborhood? Ethnoracial Composition of Property Ownership and Neighborhood Trajectories in San Francisco\").\n\n    *   *Data Source 1:* CoreLogic database (residential transactions in San Francisco, 1990-2017).\n    *   *Data Source 2:* Longitudinal Tract Database (LTDB) and American Community Surveys (ACS).\n    *   *Method 1 (Race Prediction):* Used a \"fully Bayesian prediction algorithm (fBISG)\" to estimate race based on name and geolocation. (This is a data preparation step, but the results of the paper depend on it. However, the *analysis* of the data is what usually counts as the method. Let's see if it fits \"computational_text_analysis\" or \"other\". Actually, it's a prediction algorithm for a variable. Usually, this is part of the data construction. Let's look at the actual analysis).\n    *   *Analysis 1 (Descriptive):* \"Figure 1 presents the distribution and mean of divergence... Figure 2 presents the spatial distribution... Table 1 presents how the owner and resident racial compositions... vary by quartiles\". These are descriptive quantitative results.\n    *   *Analysis 2 (Pooled OLS):* \"we estimate pooled OLS models with year-fixed effects... to test our three hypotheses on which neighborhood characteristics are associated with the mismatch\". This is `observational_regression`.\n    *   *Analysis 3 (Two-way Fixed Effects):* \"we estimate two-way fixed-effects models which include both tract- and year-fixed effects... to account for both tract-specific and time-invariant and time-specific and tract-invariant unobserved confounders\". This is `panel_fixed_effects`.\n    *   *Analysis 4 (First Difference Models):* \"we estimate first difference models to determine how... divergence changes\". First difference models are a form of regression on panel data. In the context of the provided labels, this fits `observational_regression` or `panel_fixed_effects`. However, the prompt says \"list them all, even when they are related\". First differencing is a specific technique. Let's check the labels. `panel_fixed_effects` is for regression with fixed effects for units observed repeatedly. First differencing is mathematically equivalent to fixed effects for a two-period panel, but here it's used for changes over time. It's a regression on non-experimental data.\n\n    *   *observational_regression:* Yes (Pooled OLS).\n    *   *panel_fixed_effects:* Yes (Two-way fixed-effects models).\n    *   *difference_in_differences:* No.\n    *   *instrumental_variable:* No.\n    *   *regression_discontinuity:* No.\n    *   *experiment:* No.\n    *   *network_analysis:* No.\n    *   *computational_text_analysis:* No (The name prediction is an algorithm, but not \"text analysis\" in the sense of measuring/classifying themes or sentiment in text; it's variable imputation).\n    *   *cluster_or_dimension_analysis:* No.\n    *   *simulation:* No.\n    *   *descriptive_quantitative:* The paper reports counts, percentages, and distributions (Figures 1, 2, Table 1). However, the rule says: \"never list it together with another quantitative method\". Since they use regressions, `descriptive_quantitative` must be excluded.\n    *   *qualitative_interviews:* No.\n    *   *ethnography:* No.\n    *   *document_or_content_analysis:* No.\n\n    *   Main method: The paper is primarily a quantitative analysis using regression models on panel data.\n    *   Method 1: `panel_fixed_effects` (Two-way fixed effects).\n    *   Method 2: `observational_regression` (Pooled OLS and First Difference models).\n\n    *   *Panel Fixed Effects:* \"we estimate two-way fixed-effects models which include both tract- and year-fixed effects\"\n    *   *Observational Regression:* \"we estimate pooled OLS models with year-fixed effects\" (or \"we estimate first difference models\").\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `panel_fixed_effects`\n        2.  `observational_regression`\n\n    *   Wait, is \"first difference models\" a separate label? No. It falls under `observational_regression` or `panel_fixed_effects`. Since it's a regression on non-experimental data, `observational_regression` is the catch-all.\n    *   Is the Bayesian prediction algorithm a method? It's a way to create the variable. The prompt asks for methods used to \"produce the key paper's results\". The results are the regression coefficients. The prediction is a data processing step. Usually, in these tasks, we focus on the statistical analysis.\n\n    *   Main method: `panel_fixed_effects` (used for the core findings on neighborhood change).\n    *   Secondary method: `observational_regression` (used for the initial hypotheses on racial composition).\n\n    *   `panel_fixed_effects`: \"we estimate two-way fixed-effects models which include both tract- and year-fixed effects\"\n    *   `observational_regression`: \"we estimate pooled OLS models with year-fixed effects\"\n\n    *   `only_theory`: 0.\n    *   `note`: \"The paper uses both pooled OLS and two-way fixed effects models.\"\n\n    *   Rule 1: Report every method. (Pooled OLS, Two-way FE, First Difference).\n    *   Rule 3: Main method first. (Two-way FE is the core of the \"neighborhood trajectories\" part).\n    *   Rule 4: List all even if related. (Pooled OLS and Panel FE are both regressions).\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.\n\n    *   *Self-Correction on First Difference:* First difference models are often grouped with fixed effects. I will list `panel_fixed_effects` and `observational_regression`.\n\n    *   *Wait, is the Bayesian prediction algorithm \"computational_text_analysis\"?* \"uses algorithms to measure or classify text\". The algorithm classifies *names* (which are text) into racial categories. However, in sociology, this is usually considered a data imputation/measurement technique rather than \"text analysis\" (which usually refers to NLP, topic modeling, etc.). I'll stick to the regressions.\n\n    *   *Wait, is the Divergence Index a method?* It's a measure/metric. Not a method like regression or ethnography.\n\n    *   *Final check on labels:*\n        - `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)...\" -> Fits perfectly (tracts over time).\n        - `observational_regression`: \"any regression on non-experimental data that is not one of the designs below...\" -> Fits pooled OLS.\n\n    *   *Order:*\n        1. `panel_fixed_effects` (Main analysis of trajectories).\n        2. `observational_regression` (Initial analysis of composition).",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 20470,
+   "completion_tokens": 1797,
+   "total_tokens": 22267,
+   "cost": 0.00370866,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00370866,
+    "upstream_inference_prompt_cost": 0.00298986,
+    "upstream_inference_completions_cost": 0.0007188
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1628,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

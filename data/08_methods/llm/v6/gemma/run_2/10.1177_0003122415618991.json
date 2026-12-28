@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122415618991",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "cdbcb478ba88c51cffca40dd5231b074bfc4b1db455973cc1074c5739c164a74",
+ "sent_at_utc": "2026-12-27T23:38:21+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414643-4GV4qvYBRyXmjrWjM5I0",
+  "object": "chat.completion",
+  "created": 1798414643,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Given a dichotomous dependent measure, we estimated logistic regression models (Long 1997).\"\n  },\n  {\n    \"label\": \"document_or_content_analysis\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study reveal that both structural and incidental grievances were implicated in mutiny (see Table 1).\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Grievances and the Genesis of Rebellion: Mutiny in the Royal Navy, 1740 to 1820\").\n\n    *   *Abstract:* Mentions \"case-control analysis of incidents of mutiny compared with controls drawn from a unique database of Royal Navy voyages from 1740 to 1820\" and \"a wealth of qualitative evidence.\"\n    *   *Introduction/Theory:* Discusses structural vs. incidental grievances.\n    *   *Mutiny in the Royal Navy section:* Mentions \"first systematic study of naval mutiny,\" \"compares a sample of mutinies... with a random sample drawn from the much larger population of ships that had no such rebellion.\"\n    *   *Anatomy of Mutiny section:* Mentions \"extensive collection of qualitative data... drawn from primary and secondary historical sources.\"\n    *   *Of Illness and Ill-Usage section:* Mentions \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study.\" It reports counts/percentages (Table 1).\n    *   *A Case-Control Analysis of Mutiny section:* Explains the case-control method. \"We assembled a reliable set of completed mutinies... we drew a population-based sample from the risk-set of ship-years selected at random.\"\n    *   *Data Sources and Variables section:* Lists sources: Captains' logs, masters' logs, muster books, courts-martial records, physical characteristics from Lyon (1993).\n    *   *Findings section:* \"Given a dichotomous dependent measure, we estimated logistic regression models (Long 1997).\" Table 3 shows logistic regression coefficients.\n    *   *Discussion/Conclusion:* Confirms the use of multiple indicators and case-control methods.\n\n    *   *Method 1: Logistic Regression.* The authors use logistic regression to analyze the odds of mutiny based on various covariates. This fits `observational_regression`.\n    *   *Method 2: Case-Control Analysis.* The authors explicitly state they used a case-control design to handle rare events. While this is a sampling strategy for the regression, the prompt asks for every method used to produce results. However, the actual *analysis* performed on this sample is logistic regression. Is \"case-control\" a separate label? No. It falls under `observational_regression` (as it's a regression on non-experimental data).\n    *   *Method 3: Content Analysis.* The authors state: \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study reveal that both structural and incidental grievances were implicated in mutiny (see Table 1).\" This fits `document_or_content_analysis`.\n    *   *Method 4: Descriptive Quantitative.* Table 1 provides counts and percentages of motives. The rules say: \"if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed.\" Since `observational_regression` is listed, I should *not* list `descriptive_quantitative` if it's just supporting the regression. Wait, the rule says: \"never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n    *   *Wait, let's re-read the `descriptive_quantitative` rule:* \"never list it together with another quantitative method, but it can be listed with qualitative methods.\" Since I have `observational_regression`, I cannot list `descriptive_quantitative`.\n    *   *Method 5: Document Analysis.* The authors read and interpret logs, muster books, and transcripts. This is `document_or_content_analysis`.\n\n    *   Main method: The logistic regression (quantitative analysis of the case-control sample) is the core of the \"Findings\" section.\n    *   Secondary method: The qualitative content analysis of documents used to build the \"Anatomy of Mutiny\" and Table 1.\n\n    *   `observational_regression`: \"Given a dichotomous dependent measure, we estimated logistic regression models (Long 1997).\"\n    *   `document_or_content_analysis`: \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study reveal that both structural and incidental grievances were implicated in mutiny (see Table 1).\"\n\n    *   `only_theory`: 0 (they have data and results).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `document_or_content_analysis`\n\n    *   Did they use `panel_fixed_effects`? No.\n    *   `difference_in_differences`? No.\n    *   `instrumental_variable`? No.\n    *   `regression_discontinuity`? No.\n    *   `experiment`? No.\n    *   `network_analysis`? They mention \"proxy for social network structures\" (Prior Service), but they don't perform network analysis (measuring ties as a network). They just use a variable in a regression.\n    *   `computational_text_analysis`? No, they did manual content analysis.\n    *   `cluster_or_dimension_analysis`? No.\n    *   `simulation`? No.\n    *   `qualitative_interviews`? No.\n    *   `ethnography`? No.\n\n    *   `observational_regression`: \"Given a dichotomous dependent measure, we estimated logistic regression models (Long 1997).\"\n    *   `document_or_content_analysis`: \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study reveal that both structural and incidental grievances were implicated in mutiny (see Table 1).\"\n\n    *   The case-control design is a sampling method for the regression.\n    *   The content analysis is used to identify motives and provide qualitative evidence.\n\n    *   `methods`: [\n        {\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Given a dichotomous dependent measure, we estimated logistic regression models (Long 1997).\"},\n        {\"label\": \"document_or_content_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study reveal that both structural and incidental grievances were implicated in mutiny (see Table 1).\"}\n    ]\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, the prompt says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Is \"case-control analysis\" a separate method from \"observational_regression\"?\n    *   Looking at the labels: `observational_regression` covers \"any regression on non-experimental data... including... matching or weighting models\". Case-control is a form of matching/sampling for regression. There is no specific \"case-control\" label. So it stays under `observational_regression`.\n\n    *   Check `document_or_content_analysis` again: \"the researchers themselves read and interpret documents... even if they also count what they find\". This fits perfectly.\n\n    *   Check `descriptive_quantitative`: \"never list it together with another quantitative method\". Since I have `observational_regression`, I must omit `descriptive_quantitative`.\n\n    *   Final check on quotes:\n        *   Regression: \"Given a dichotomous dependent measure, we estimated logistic regression models (Long 1997).\"\n        *   Content Analysis: \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study reveal that both structural and incidental grievances were implicated in mutiny (see Table 1).\"\n\n    *   Wait, is there any other method?\n        *   \"Multiple imputations\" (MICE) is used for missing data. This is a data cleaning/preprocessing step for the regression, not a separate research method for producing results in the sense of the labels provided.\n        *   \"Semi-parametric regression model replacing the traditional parametric estimate with a smoothing spline\" - this is still a regression on non-experimental data, so it's `observational_regression`.\n\n    *   The order: Main method first. The regression is the primary way they test their hypotheses.\n\n    *   JSON structure:\n        ```json\n        {\n          \"methods\": [\n            {\n              \"label\": \"observational_regression\",\n              \"other_name\": \"\",\n              \"other_kind\": \"\",\n              \"quote\": \"Given a dichotomous dependent measure, we estimated logistic regression models (Long 1997).\"\n            },\n            {\n              \"label\": \"document_or_content_analysis\",\n              \"other_name\": \"\",\n              \"other_kind\": \"\",\n              \"quote\": \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study reveal that both structural and incidental grievances were implicated in mutiny (see Table 1).\"\n            }\n          ],\n          \"only_theory\": 0,\n          \"note\": \"\"\n        }\n        ```",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Grievances and the Genesis of Rebellion: Mutiny in the Royal Navy, 1740 to 1820\").\n\n    *   *Abstract:* Mentions \"case-control analysis of incidents of mutiny compared with controls drawn from a unique database of Royal Navy voyages from 1740 to 1820\" and \"a wealth of qualitative evidence.\"\n    *   *Introduction/Theory:* Discusses structural vs. incidental grievances.\n    *   *Mutiny in the Royal Navy section:* Mentions \"first systematic study of naval mutiny,\" \"compares a sample of mutinies... with a random sample drawn from the much larger population of ships that had no such rebellion.\"\n    *   *Anatomy of Mutiny section:* Mentions \"extensive collection of qualitative data... drawn from primary and secondary historical sources.\"\n    *   *Of Illness and Ill-Usage section:* Mentions \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study.\" It reports counts/percentages (Table 1).\n    *   *A Case-Control Analysis of Mutiny section:* Explains the case-control method. \"We assembled a reliable set of completed mutinies... we drew a population-based sample from the risk-set of ship-years selected at random.\"\n    *   *Data Sources and Variables section:* Lists sources: Captains' logs, masters' logs, muster books, courts-martial records, physical characteristics from Lyon (1993).\n    *   *Findings section:* \"Given a dichotomous dependent measure, we estimated logistic regression models (Long 1997).\" Table 3 shows logistic regression coefficients.\n    *   *Discussion/Conclusion:* Confirms the use of multiple indicators and case-control methods.\n\n    *   *Method 1: Logistic Regression.* The authors use logistic regression to analyze the odds of mutiny based on various covariates. This fits `observational_regression`.\n    *   *Method 2: Case-Control Analysis.* The authors explicitly state they used a case-control design to handle rare events. While this is a sampling strategy for the regression, the prompt asks for every method used to produce results. However, the actual *analysis* performed on this sample is logistic regression. Is \"case-control\" a separate label? No. It falls under `observational_regression` (as it's a regression on non-experimental data).\n    *   *Method 3: Content Analysis.* The authors state: \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study reveal that both structural and incidental grievances were implicated in mutiny (see Table 1).\" This fits `document_or_content_analysis`.\n    *   *Method 4: Descriptive Quantitative.* Table 1 provides counts and percentages of motives. The rules say: \"if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed.\" Since `observational_regression` is listed, I should *not* list `descriptive_quantitative` if it's just supporting the regression. Wait, the rule says: \"never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n    *   *Wait, let's re-read the `descriptive_quantitative` rule:* \"never list it together with another quantitative method, but it can be listed with qualitative methods.\" Since I have `observational_regression`, I cannot list `descriptive_quantitative`.\n    *   *Method 5: Document Analysis.* The authors read and interpret logs, muster books, and transcripts. This is `document_or_content_analysis`.\n\n    *   Main method: The logistic regression (quantitative analysis of the case-control sample) is the core of the \"Findings\" section.\n    *   Secondary method: The qualitative content analysis of documents used to build the \"Anatomy of Mutiny\" and Table 1.\n\n    *   `observational_regression`: \"Given a dichotomous dependent measure, we estimated logistic regression models (Long 1997).\"\n    *   `document_or_content_analysis`: \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study reveal that both structural and incidental grievances were implicated in mutiny (see Table 1).\"\n\n    *   `only_theory`: 0 (they have data and results).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `document_or_content_analysis`\n\n    *   Did they use `panel_fixed_effects`? No.\n    *   `difference_in_differences`? No.\n    *   `instrumental_variable`? No.\n    *   `regression_discontinuity`? No.\n    *   `experiment`? No.\n    *   `network_analysis`? They mention \"proxy for social network structures\" (Prior Service), but they don't perform network analysis (measuring ties as a network). They just use a variable in a regression.\n    *   `computational_text_analysis`? No, they did manual content analysis.\n    *   `cluster_or_dimension_analysis`? No.\n    *   `simulation`? No.\n    *   `qualitative_interviews`? No.\n    *   `ethnography`? No.\n\n    *   `observational_regression`: \"Given a dichotomous dependent measure, we estimated logistic regression models (Long 1997).\"\n    *   `document_or_content_analysis`: \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study reveal that both structural and incidental grievances were implicated in mutiny (see Table 1).\"\n\n    *   The case-control design is a sampling method for the regression.\n    *   The content analysis is used to identify motives and provide qualitative evidence.\n\n    *   `methods`: [\n        {\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Given a dichotomous dependent measure, we estimated logistic regression models (Long 1997).\"},\n        {\"label\": \"document_or_content_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study reveal that both structural and incidental grievances were implicated in mutiny (see Table 1).\"}\n    ]\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, the prompt says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Is \"case-control analysis\" a separate method from \"observational_regression\"?\n    *   Looking at the labels: `observational_regression` covers \"any regression on non-experimental data... including... matching or weighting models\". Case-control is a form of matching/sampling for regression. There is no specific \"case-control\" label. So it stays under `observational_regression`.\n\n    *   Check `document_or_content_analysis` again: \"the researchers themselves read and interpret documents... even if they also count what they find\". This fits perfectly.\n\n    *   Check `descriptive_quantitative`: \"never list it together with another quantitative method\". Since I have `observational_regression`, I must omit `descriptive_quantitative`.\n\n    *   Final check on quotes:\n        *   Regression: \"Given a dichotomous dependent measure, we estimated logistic regression models (Long 1997).\"\n        *   Content Analysis: \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study reveal that both structural and incidental grievances were implicated in mutiny (see Table 1).\"\n\n    *   Wait, is there any other method?\n        *   \"Multiple imputations\" (MICE) is used for missing data. This is a data cleaning/preprocessing step for the regression, not a separate research method for producing results in the sense of the labels provided.\n        *   \"Semi-parametric regression model replacing the traditional parametric estimate with a smoothing spline\" - this is still a regression on non-experimental data, so it's `observational_regression`.\n\n    *   The order: Main method first. The regression is the primary way they test their hypotheses.\n\n    *   JSON structure:\n        ```json\n        {\n          \"methods\": [\n            {\n              \"label\": \"observational_regression\",\n              \"other_name\": \"\",\n              \"other_kind\": \"\",\n              \"quote\": \"Given a dichotomous dependent measure, we estimated logistic regression models (Long 1997).\"\n            },\n            {\n              \"label\": \"document_or_content_analysis\",\n              \"other_name\": \"\",\n              \"other_kind\": \"\",\n              \"quote\": \"Content analysis of the thousands of pages of official documents, court-martial transcripts, and witness accounts assembled for this study reveal that both structural and incidental grievances were implicated in mutiny (see Table 1).\"\n            }\n          ],\n          \"only_theory\": 0,\n          \"note\": \"\"\n        }\n        ```",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 24116,
+   "completion_tokens": 2225,
+   "total_tokens": 26341,
+   "cost": 0.00442676,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00442676,
+    "upstream_inference_prompt_cost": 0.00353676,
+    "upstream_inference_completions_cost": 0.00089
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2060,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

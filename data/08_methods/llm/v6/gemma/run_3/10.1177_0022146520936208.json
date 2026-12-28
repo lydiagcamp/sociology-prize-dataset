@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0022146520936208",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "2db84b9c973ad8a48952fd26324a199781733cc37619ab142371b1778782c28d",
+ "sent_at_utc": "2026-12-28T00:00:57+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798416000-ABzLXkUy5hMqVSCJmffc",
+  "object": "chat.completion",
+  "created": 1798416000,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I examined the associations between the incarceration-related measures (ever incarcerated, age of incarceration, duration of incarceration, and incarceration dosage) and the outcomes using generalized linear models (ordinary least squares [OLS] for log CRP models and negative binomial models for depressive symptoms).\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Criminal Justice Contacts and Psychophysiological Functioning in Early Adulthood: Health Inequality in the Carceral State\" by Courtney E. Boen).\n\n    *   *Data Source:* National Longitudinal Study of Adolescent to Adult Health (Add Health). This is a large-scale survey/longitudinal dataset.\n    *   *Outcomes:* C-reactive protein (CRP) and depressive symptoms (CES-D).\n    *   *Exposures:* Incarceration history, age at first incarceration, duration, dosage, police stops, arrests, convictions.\n    *   *Analytic Strategy 1 (Descriptive):* \"I begin with descriptive analyses... to provide preliminary evidence...\" (Table 1).\n    *   *Analytic Strategy 2 (Incarceration and Health - Stage 1):* \"I examined the associations... using generalized linear models (ordinary least squares [OLS] for log CRP models and negative binomial models for depressive symptoms).\" $\\rightarrow$ This is `observational_regression`.\n    *   *Analytic Strategy 3 (Incarceration and Health - Stage 2):* \"I used individuals who had been convicted but not incarcerated as the comparison group... I restricted the sample to only individuals who had been convicted of a crime and regressed the outcomes on the incarceration-related measures...\" $\\rightarrow$ This is a quasi-experimental design, but still essentially a regression on non-experimental data. However, the prompt asks for specific labels. Is it `difference_in_differences`? No. `regression_discontinuity`? No. `instrumental_variable`? No. It's a restricted sample regression.\n    *   *Analytic Strategy 4 (Incarceration and Health - Stage 3):* \"the third stage of the incarceration analysis utilized the restricted treatment–control groups and also included inverse probability of treatment weighting (IPTW) with regression adjustment.\" $\\rightarrow$ IPTW is a weighting method used in `observational_regression`.\n    *   *Analytic Strategy 5 (Preincarceration contacts):* \"I assessed whether police stops, arrests, and convictions were associated with the psychophysiological outcomes... using generalized linear models (OLS models for log CRP and negative binomial models for CES-D).\" $\\rightarrow$ `observational_regression`.\n    *   *Analytic Strategy 6 (Mediation Analysis):* \"I assessed whether disparities in criminal justice contacts mediated racial disparities in the outcomes using parametric regression models for causal mediation analysis.\" $\\rightarrow$ Mediation analysis based on regression is `observational_regression`.\n\n    *   `observational_regression`: Yes. The paper uses OLS, negative binomial, and IPTW (weighting).\n    *   `panel_fixed_effects`: No. While the data is longitudinal (Add Health), the author doesn't mention using fixed effects for units over time in the regressions. They use \"prospective regression models\" and \"generalized linear models,\" but not specifically panel fixed effects.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `descriptive_quantitative`: Yes, but the rules say: \"never list it together with another quantitative method\". Since `observational_regression` is present, I must omit `descriptive_quantitative`.\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n    *   `other`: No.\n\n    *   Main method: `observational_regression`.\n    *   Quote for `observational_regression`: \"I examined the associations between the incarceration-related measures (ever incarcerated, age of incarceration, duration of incarceration, and incarceration dosage) and the outcomes using generalized linear models (ordinary least squares [OLS] for log CRP models and negative binomial models for depressive symptoms).\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`: `observational_regression`.\n\n    *   Wait, did the author use any other method?\n    *   \"quasi-treatment–control design\": This is a way of selecting the sample for the regression.\n    *   \"treatment-weighting procedures\" (IPTW): This is a specific type of `observational_regression` (weighting models).\n    *   \"mediation analyses\": These are \"parametric regression models for causal mediation analysis,\" which falls under `observational_regression`.\n    *   The rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Are IPTW or Mediation separate labels? No. They both fall under `observational_regression`.\n    *   Is \"quasi-treatment-control design\" a separate label? No. It's not an experiment (no random assignment). It's not DiD or RD. It's a restricted sample regression.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"I examined the associations between the incarceration-related measures (ever incarcerated, age of incarceration, duration of incarceration, and incarceration dosage) and the outcomes using generalized linear models (ordinary least squares [OLS] for log CRP models and negative binomial models for depressive symptoms).\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Rule 1: Report every method. (Checked)\n    *   Rule 2: Judge what authors did. (Checked)\n    *   Rule 3: Main method first. (Checked)\n    *   Rule 4: List all methods. (Checked - only one label fits)\n    *   Rule 5: Use only labels. (Checked)\n    *   Rule 6: `only_theory` logic. (Checked)\n\n    *Self-Correction on `descriptive_quantitative`:* The author does descriptive stats (Table 1), but since they do regressions, I must not list `descriptive_quantitative`.\n\n    *Self-Correction on `panel_fixed_effects`:* The data is longitudinal, but the analysis described is cross-sectional at Wave IV (or using baseline covariates from Wave I), not a panel fixed effects model (which would require multiple observations of the outcome for the same person over time). The author says \"prospective regression models,\" but the results are presented as associations at a specific point (Wave IV).\n\n    *Final check on labels:*\n    - `observational_regression`: \"any regression on non-experimental data... including... weighting models\". IPTW is a weighting model. Mediation is regression. OLS/NB are regressions. This fits perfectly.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Criminal Justice Contacts and Psychophysiological Functioning in Early Adulthood: Health Inequality in the Carceral State\" by Courtney E. Boen).\n\n    *   *Data Source:* National Longitudinal Study of Adolescent to Adult Health (Add Health). This is a large-scale survey/longitudinal dataset.\n    *   *Outcomes:* C-reactive protein (CRP) and depressive symptoms (CES-D).\n    *   *Exposures:* Incarceration history, age at first incarceration, duration, dosage, police stops, arrests, convictions.\n    *   *Analytic Strategy 1 (Descriptive):* \"I begin with descriptive analyses... to provide preliminary evidence...\" (Table 1).\n    *   *Analytic Strategy 2 (Incarceration and Health - Stage 1):* \"I examined the associations... using generalized linear models (ordinary least squares [OLS] for log CRP models and negative binomial models for depressive symptoms).\" $\\rightarrow$ This is `observational_regression`.\n    *   *Analytic Strategy 3 (Incarceration and Health - Stage 2):* \"I used individuals who had been convicted but not incarcerated as the comparison group... I restricted the sample to only individuals who had been convicted of a crime and regressed the outcomes on the incarceration-related measures...\" $\\rightarrow$ This is a quasi-experimental design, but still essentially a regression on non-experimental data. However, the prompt asks for specific labels. Is it `difference_in_differences`? No. `regression_discontinuity`? No. `instrumental_variable`? No. It's a restricted sample regression.\n    *   *Analytic Strategy 4 (Incarceration and Health - Stage 3):* \"the third stage of the incarceration analysis utilized the restricted treatment–control groups and also included inverse probability of treatment weighting (IPTW) with regression adjustment.\" $\\rightarrow$ IPTW is a weighting method used in `observational_regression`.\n    *   *Analytic Strategy 5 (Preincarceration contacts):* \"I assessed whether police stops, arrests, and convictions were associated with the psychophysiological outcomes... using generalized linear models (OLS models for log CRP and negative binomial models for CES-D).\" $\\rightarrow$ `observational_regression`.\n    *   *Analytic Strategy 6 (Mediation Analysis):* \"I assessed whether disparities in criminal justice contacts mediated racial disparities in the outcomes using parametric regression models for causal mediation analysis.\" $\\rightarrow$ Mediation analysis based on regression is `observational_regression`.\n\n    *   `observational_regression`: Yes. The paper uses OLS, negative binomial, and IPTW (weighting).\n    *   `panel_fixed_effects`: No. While the data is longitudinal (Add Health), the author doesn't mention using fixed effects for units over time in the regressions. They use \"prospective regression models\" and \"generalized linear models,\" but not specifically panel fixed effects.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `descriptive_quantitative`: Yes, but the rules say: \"never list it together with another quantitative method\". Since `observational_regression` is present, I must omit `descriptive_quantitative`.\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n    *   `other`: No.\n\n    *   Main method: `observational_regression`.\n    *   Quote for `observational_regression`: \"I examined the associations between the incarceration-related measures (ever incarcerated, age of incarceration, duration of incarceration, and incarceration dosage) and the outcomes using generalized linear models (ordinary least squares [OLS] for log CRP models and negative binomial models for depressive symptoms).\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`: `observational_regression`.\n\n    *   Wait, did the author use any other method?\n    *   \"quasi-treatment–control design\": This is a way of selecting the sample for the regression.\n    *   \"treatment-weighting procedures\" (IPTW): This is a specific type of `observational_regression` (weighting models).\n    *   \"mediation analyses\": These are \"parametric regression models for causal mediation analysis,\" which falls under `observational_regression`.\n    *   The rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Are IPTW or Mediation separate labels? No. They both fall under `observational_regression`.\n    *   Is \"quasi-treatment-control design\" a separate label? No. It's not an experiment (no random assignment). It's not DiD or RD. It's a restricted sample regression.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"I examined the associations between the incarceration-related measures (ever incarcerated, age of incarceration, duration of incarceration, and incarceration dosage) and the outcomes using generalized linear models (ordinary least squares [OLS] for log CRP models and negative binomial models for depressive symptoms).\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Rule 1: Report every method. (Checked)\n    *   Rule 2: Judge what authors did. (Checked)\n    *   Rule 3: Main method first. (Checked)\n    *   Rule 4: List all methods. (Checked - only one label fits)\n    *   Rule 5: Use only labels. (Checked)\n    *   Rule 6: `only_theory` logic. (Checked)\n\n    *Self-Correction on `descriptive_quantitative`:* The author does descriptive stats (Table 1), but since they do regressions, I must not list `descriptive_quantitative`.\n\n    *Self-Correction on `panel_fixed_effects`:* The data is longitudinal, but the analysis described is cross-sectional at Wave IV (or using baseline covariates from Wave I), not a panel fixed effects model (which would require multiple observations of the outcome for the same person over time). The author says \"prospective regression models,\" but the results are presented as associations at a specific point (Wave IV).\n\n    *Final check on labels:*\n    - `observational_regression`: \"any regression on non-experimental data... including... weighting models\". IPTW is a weighting model. Mediation is regression. OLS/NB are regressions. This fits perfectly.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18190,
+   "completion_tokens": 1659,
+   "total_tokens": 19849,
+   "cost": 0.00331146,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00331146,
+    "upstream_inference_prompt_cost": 0.00264786,
+    "upstream_inference_completions_cost": 0.0006636
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1537,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

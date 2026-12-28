@@ -1,0 +1,156 @@
+{
+ "key": "10.1007_s13524-019-00788-0",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "a9e56c28205bec79e3f85787c52ce6055e9a4ff5914937ec0510efd22e3032c0",
+ "sent_at_utc": "2026-12-27T23:27:01+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798413987-ZkAjcE16qEho2QposYLi",
+  "object": "chat.completion",
+  "created": 1798413987,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"descriptive_quantitative\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We generate population estimates of the size of the population of U.S.-born minors from 2000-2015 by age, recency of migration, and state/region of residence in Mexico.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "*   Goal: Classify research methods of a sociology article (KEY PAPER).\n    *   Rules:\n        1.  Report every method used to produce results.\n        2.  Include methods in abstract, footnotes, appendices.\n        3.  Exclude robustness checks, \"not shown\" results, methods of cited papers, background examples.\n        4.  Judge by action, not just words.\n        5.  Main method first.\n        6.  Use specific labels provided.\n        7.  `only_theory` = 1 if no data/simulation results; otherwise 0.\n        8.  Return JSON.\n\n    *   *Abstract:* \"We analyze Mexican census data from 2000 to 2015 to estimate the size and characteristics of the population of U.S.-born minors residing in Mexico.\" -> Quantitative analysis of census data.\n    *   *Introduction:* \"In this research note, we document the size and characteristics... using data from the 2000 and 2010 Mexican censuses and the 2015 Mexico Intercensal Survey.\" -> Descriptive analysis.\n    *   *Data Section:* \"We use harmonized data from the 10% samples of the 2000 and 2010 Mexican censuses as well as the 2015 Mexico Intercensal Survey... We generate population estimates of the size of the population of U.S.-born minors from 2000-2015 by age, recency of migration, and state/region of residence in Mexico.\" -> Population estimates, counts, percentages.\n    *   *Results Section:*\n        *   \"Figure 1 shows rapid growth... In 2000, just over a quarter million (258,000)...\" -> Descriptive quantitative.\n        *   \"In analyses not shown, we examined the proportion of migrants... using the 2009 and 2014 National Survey of Demographic Dynamics (ENADID).\" -> Rule 1: \"Do not report methods used only for robustness checks, results described as 'not shown'\". This is \"not shown\", so ignore.\n        *   \"The mean age of the population was 6.2 years in 2000...\" -> Descriptive quantitative.\n        *   \"In all years, the Mexican states with the largest stocks... (Fig. 3).\" -> Descriptive quantitative.\n        *   \"In 2015, 260,000 U.S.-born minors lived in the border region...\" -> Descriptive quantitative.\n        *   \"In 2010 and 2015, a majority (58% to 60%) of U.S.-born minors... lived with two Mexican-born parents... (Table 1).\" -> Descriptive quantitative.\n    *   *Conclusion:* Summarizes the descriptive findings.\n\n    *   The authors use census data to calculate population sizes, percentages, means, and distributions.\n    *   There are no regressions (no coefficients, no p-values, no models mentioned).\n    *   There are no experiments, IVs, DiDs, etc.\n    *   There is no qualitative work (interviews, ethnography, content analysis).\n    *   The results are entirely descriptive (counts, percentages, trends).\n\n    *   `descriptive_quantitative`: \"counts, percentages, trends, cross-tabulations, t-tests, decompositions of rates or percentages, or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\".\n    *   This fits perfectly.\n\n    *   `methods`: `[{\"label\": \"descriptive_quantitative\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We generate population estimates of the size of the population of U.S.-born minors from 2000-2015 by age, recency of migration, and state/region of residence in Mexico.\"}]`\n    *   `only_theory`: 0 (they use data).\n    *   `note`: \"\" (straightforward).\n\n    *   Did I include \"not shown\" results? No (ENADID was excluded).\n    *   Did I include cited papers? No.\n    *   Is it only theory? No.\n    *   Is the label correct? Yes.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Classify research methods of a sociology article (KEY PAPER).\n    *   Rules:\n        1.  Report every method used to produce results.\n        2.  Include methods in abstract, footnotes, appendices.\n        3.  Exclude robustness checks, \"not shown\" results, methods of cited papers, background examples.\n        4.  Judge by action, not just words.\n        5.  Main method first.\n        6.  Use specific labels provided.\n        7.  `only_theory` = 1 if no data/simulation results; otherwise 0.\n        8.  Return JSON.\n\n    *   *Abstract:* \"We analyze Mexican census data from 2000 to 2015 to estimate the size and characteristics of the population of U.S.-born minors residing in Mexico.\" -> Quantitative analysis of census data.\n    *   *Introduction:* \"In this research note, we document the size and characteristics... using data from the 2000 and 2010 Mexican censuses and the 2015 Mexico Intercensal Survey.\" -> Descriptive analysis.\n    *   *Data Section:* \"We use harmonized data from the 10% samples of the 2000 and 2010 Mexican censuses as well as the 2015 Mexico Intercensal Survey... We generate population estimates of the size of the population of U.S.-born minors from 2000-2015 by age, recency of migration, and state/region of residence in Mexico.\" -> Population estimates, counts, percentages.\n    *   *Results Section:*\n        *   \"Figure 1 shows rapid growth... In 2000, just over a quarter million (258,000)...\" -> Descriptive quantitative.\n        *   \"In analyses not shown, we examined the proportion of migrants... using the 2009 and 2014 National Survey of Demographic Dynamics (ENADID).\" -> Rule 1: \"Do not report methods used only for robustness checks, results described as 'not shown'\". This is \"not shown\", so ignore.\n        *   \"The mean age of the population was 6.2 years in 2000...\" -> Descriptive quantitative.\n        *   \"In all years, the Mexican states with the largest stocks... (Fig. 3).\" -> Descriptive quantitative.\n        *   \"In 2015, 260,000 U.S.-born minors lived in the border region...\" -> Descriptive quantitative.\n        *   \"In 2010 and 2015, a majority (58% to 60%) of U.S.-born minors... lived with two Mexican-born parents... (Table 1).\" -> Descriptive quantitative.\n    *   *Conclusion:* Summarizes the descriptive findings.\n\n    *   The authors use census data to calculate population sizes, percentages, means, and distributions.\n    *   There are no regressions (no coefficients, no p-values, no models mentioned).\n    *   There are no experiments, IVs, DiDs, etc.\n    *   There is no qualitative work (interviews, ethnography, content analysis).\n    *   The results are entirely descriptive (counts, percentages, trends).\n\n    *   `descriptive_quantitative`: \"counts, percentages, trends, cross-tabulations, t-tests, decompositions of rates or percentages, or curves fitted to a distribution are the only quantitative results, and the authors report no regression results\".\n    *   This fits perfectly.\n\n    *   `methods`: `[{\"label\": \"descriptive_quantitative\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We generate population estimates of the size of the population of U.S.-born minors from 2000-2015 by age, recency of migration, and state/region of residence in Mexico.\"}]`\n    *   `only_theory`: 0 (they use data).\n    *   `note`: \"\" (straightforward).\n\n    *   Did I include \"not shown\" results? No (ENADID was excluded).\n    *   Did I include cited papers? No.\n    *   Is it only theory? No.\n    *   Is the label correct? Yes.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 7502,
+   "completion_tokens": 1059,
+   "total_tokens": 8561,
+   "cost": 0.00146826,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00146826,
+    "upstream_inference_prompt_cost": 0.00104466,
+    "upstream_inference_completions_cost": 0.0004236
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 944,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

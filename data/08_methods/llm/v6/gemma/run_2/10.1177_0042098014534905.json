@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0042098014534905",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "1a8a812088b7264e2aae22a7c05919695e4ff4bbdfd11f82ed7250c00d6ef523",
+ "sent_at_utc": "2026-12-27T23:40:57+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414805-Jk4MEWwm1GrZ7qOEMe2W",
+  "object": "chat.completion",
+  "created": 1798414805,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"document_or_content_analysis\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Based on content analysis of films from four public spaces over a 30-year period, the behaviour and characteristics of 143,593 people were coded.\"\n  },\n  {\n    \"label\": \"descriptive_quantitative\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"The results show that over the past 30 years in the majority of public spaces, there has been a decline in the tendency for people to spend time alone and a corresponding increase in the proportion of people in groups (Table 1).\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"ANOVA is treated as part of descriptive_quantitative as it is an extension of the t-test and no formal regression models were reported.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Change in the social life of urban public spaces...\").\n\n    *   *Abstract:* Mentions \"content analysis of films from four public spaces over a 30-year period,\" coding behavior and characteristics of 143,593 people.\n    *   *Method Section:*\n        *   Longitudinal study.\n        *   Data source: Time-lapse films (1979-1980) and videos (2008-2010) of four public spaces.\n        *   Process: Digitalizing films, sampling at 15-second intervals.\n        *   Coding: Researchers coded individuals for gender, group size, lingering, and mobile phone use.\n        *   Reliability: Used Krippendorff’s Alpha.\n    *   *Findings Section:*\n        *   Reports percentages (e.g., \"32% of people... did so alone\").\n        *   Reports proportional changes.\n        *   Reports means and ANOVA results for lingering time (e.g., \"mean lingering time... ANOVA, p < 0.001\").\n        *   Reports likelihood ratios (e.g., \"2.87 times higher\").\n\n    *   *Content Analysis of Films:* The authors read/interpreted visual records (films/videos) and coded them. This fits `document_or_content_analysis`.\n    *   *Quantitative Analysis:*\n        *   They report counts, percentages, and trends.\n        *   They use ANOVA to compare means of lingering time.\n        *   Wait, is ANOVA a regression? ANOVA is a linear model, but usually, if the results are primarily counts, percentages, and t-tests/ANOVA without a full regression model (like OLS, Logit, etc.) on non-experimental data, it might be `descriptive_quantitative`.\n        *   However, the rules say: \"descriptive_quantitative: counts, percentages, trends, cross-tabulations, t-tests... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method\".\n        *   Do they report regression results? They report ANOVA p-values. ANOVA is technically a type of linear regression (comparing means). But in sociology classification tasks like this, ANOVA is often grouped with descriptive/basic stats unless it's part of a larger regression framework.\n        *   Let's look closer: \"The likelihood of a mobile phone user lingering... was 2.87 times higher... (all p < 0.001)\". This sounds like a odds ratio or a relative risk, often derived from a logistic regression or a chi-square test.\n        *   \"The mean lingering time... (ANOVA, p < 0.001)\".\n        *   The bulk of the results are percentages and proportions (Table 1).\n        *   Is there an `observational_regression`? They don't explicitly mention a regression equation, but ANOVA and the \"times higher\" (likelihood) suggest statistical testing beyond simple counts.\n        *   However, the prompt defines `descriptive_quantitative` as including \"t-tests\" and \"counts, percentages, trends\". ANOVA is the extension of a t-test.\n        *   If they only do ANOVA and percentages, and no \"regression\" in the sense of $Y = \\beta X + \\epsilon$ with multiple controls, it's `descriptive_quantitative`.\n        *   Let's re-read the `observational_regression` definition: \"any regression on non-experimental data... including... decompositions based on a regression\".\n        *   The paper focuses on comparing proportions over time and comparing means (ANOVA). This is generally considered descriptive/basic inferential statistics in these classification schemes unless a formal regression model is specified.\n        *   Wait, \"The likelihood... was 2.87 times higher... (all p < 0.001)\". This is a result of a statistical test.\n        *   Let's check if `document_or_content_analysis` is appropriate. Yes, they coded films.\n        *   The rules for `document_or_content_analysis`: \"if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed\".\n        *   Since they report percentages and ANOVA (which is a t-test equivalent), and no complex regression, `descriptive_quantitative` is the correct partner for `document_or_content_analysis`.\n\n    *   `document_or_content_analysis`: \"Based on content analysis of films from four public spaces over a 30-year period, the behaviour and characteristics of 143,593 people were coded.\"\n    *   `descriptive_quantitative`: \"The results show that over the past 30 years in the majority of public spaces, there has been a decline in the tendency for people to spend time alone and a corresponding increase in the proportion of people in groups (Table 1).\" (Or the ANOVA quote).\n\n    *   Main method: Content analysis of the films.\n    *   Quantitative part: Descriptive stats and ANOVA.\n    *   `only_theory`: 0 (they have data).\n\n    *   `document_or_content_analysis`: Yes.\n    *   `descriptive_quantitative`: Yes (counts, percentages, ANOVA).\n    *   `observational_regression`: No (ANOVA is usually treated as descriptive/basic in these specific labeling tasks unless it's a full regression model).\n    *   `experiment`: No.\n    *   `panel_fixed_effects`: No.\n    *   `difference_in_differences`: No (they compare two time points, but it's not a formal DiD regression).\n\n    *   Method 1: `document_or_content_analysis`\n    *   Method 2: `descriptive_quantitative`\n    *   `only_theory`: 0\n\n    *Self-Correction on ANOVA:* Does ANOVA count as `observational_regression`?\n    In many academic contexts, ANOVA is a linear model. However, the prompt's definition of `descriptive_quantitative` explicitly includes \"t-tests\". ANOVA is essentially a t-test for more than two groups. Given the heavy reliance on percentages and the absence of a regression table (only a summary table of proportions), `descriptive_quantitative` is the most fitting label.\n\n    *Quote for content analysis:* \"Based on content analysis of films from four public spaces over a 30-year period, the behaviour and characteristics of 143,593 people were coded.\"\n    *Quote for descriptive quantitative:* \"The results show that over the past 30 years in the majority of public spaces, there has been a decline in the tendency for people to spend time alone and a corresponding increase in the proportion of people in groups (Table 1).\"\n\n    *Wait, check the \"likelihood\" part again:* \"The likelihood of a mobile phone user lingering, relative to other people, was 2.87 times higher on Chestnut Street... (all p < 0.001)\". This is a relative risk or odds ratio. This often comes from a chi-square or logistic regression. But again, the paper presents it as a simple comparison of proportions. I will stick with `descriptive_quantitative` as it's the most dominant quantitative approach here.\n\n    *Final check on labels:*\n    - `document_or_content_analysis`: \"the researchers themselves read and interpret documents, historical records, texts, images, media or existing recordings, even if they also count what they find\" -> Fits perfectly (coding films).\n    - `descriptive_quantitative`: \"counts, percentages, trends, cross-tabulations, t-tests... are the only quantitative results, and the authors report no regression results\" -> Fits (ANOVA/t-tests and percentages).\n\n    *Order:* Content analysis is the primary way they generated the data.\n\n    *JSON structure:*\n    `methods`: [\n      {`label`: \"document_or_content_analysis\", ...},\n      {`label`: \"descriptive_quantitative\", ...}\n    ]\n    `only_theory`: 0\n\n    *Double check \"only_theory\":* They report results from data. So 0.\n\n    *Double check \"other\":* No other methods.\n\n    *Double check \"observational_regression\":* No regression equations or tables provided.\n\n    *One more look at the ANOVA:* \"The mean lingering time for mobile phone users at Bryant Park was 175% longer than for those who did not use a phone (x = 167.55s; ANOVA, p < 0.001)\". This is a comparison of means. This falls under the \"t-tests\" umbrella of `descriptive_quantitative`.\n\n    *Final Quote Selection:*\n    Content analysis: \"Based on content analysis of films from four public spaces over a 30-year period, the behaviour and characteristics of 143,593 people were coded.\"\n    Descriptive: \"The results show that over the past 30 years in the majority of public spaces, there has been a decline in the tendency for people to spend time alone and a corresponding increase in the proportion of people in groups (Table 1).\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Change in the social life of urban public spaces...\").\n\n    *   *Abstract:* Mentions \"content analysis of films from four public spaces over a 30-year period,\" coding behavior and characteristics of 143,593 people.\n    *   *Method Section:*\n        *   Longitudinal study.\n        *   Data source: Time-lapse films (1979-1980) and videos (2008-2010) of four public spaces.\n        *   Process: Digitalizing films, sampling at 15-second intervals.\n        *   Coding: Researchers coded individuals for gender, group size, lingering, and mobile phone use.\n        *   Reliability: Used Krippendorff’s Alpha.\n    *   *Findings Section:*\n        *   Reports percentages (e.g., \"32% of people... did so alone\").\n        *   Reports proportional changes.\n        *   Reports means and ANOVA results for lingering time (e.g., \"mean lingering time... ANOVA, p < 0.001\").\n        *   Reports likelihood ratios (e.g., \"2.87 times higher\").\n\n    *   *Content Analysis of Films:* The authors read/interpreted visual records (films/videos) and coded them. This fits `document_or_content_analysis`.\n    *   *Quantitative Analysis:*\n        *   They report counts, percentages, and trends.\n        *   They use ANOVA to compare means of lingering time.\n        *   Wait, is ANOVA a regression? ANOVA is a linear model, but usually, if the results are primarily counts, percentages, and t-tests/ANOVA without a full regression model (like OLS, Logit, etc.) on non-experimental data, it might be `descriptive_quantitative`.\n        *   However, the rules say: \"descriptive_quantitative: counts, percentages, trends, cross-tabulations, t-tests... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method\".\n        *   Do they report regression results? They report ANOVA p-values. ANOVA is technically a type of linear regression (comparing means). But in sociology classification tasks like this, ANOVA is often grouped with descriptive/basic stats unless it's part of a larger regression framework.\n        *   Let's look closer: \"The likelihood of a mobile phone user lingering... was 2.87 times higher... (all p < 0.001)\". This sounds like a odds ratio or a relative risk, often derived from a logistic regression or a chi-square test.\n        *   \"The mean lingering time... (ANOVA, p < 0.001)\".\n        *   The bulk of the results are percentages and proportions (Table 1).\n        *   Is there an `observational_regression`? They don't explicitly mention a regression equation, but ANOVA and the \"times higher\" (likelihood) suggest statistical testing beyond simple counts.\n        *   However, the prompt defines `descriptive_quantitative` as including \"t-tests\" and \"counts, percentages, trends\". ANOVA is the extension of a t-test.\n        *   If they only do ANOVA and percentages, and no \"regression\" in the sense of $Y = \\beta X + \\epsilon$ with multiple controls, it's `descriptive_quantitative`.\n        *   Let's re-read the `observational_regression` definition: \"any regression on non-experimental data... including... decompositions based on a regression\".\n        *   The paper focuses on comparing proportions over time and comparing means (ANOVA). This is generally considered descriptive/basic inferential statistics in these classification schemes unless a formal regression model is specified.\n        *   Wait, \"The likelihood... was 2.87 times higher... (all p < 0.001)\". This is a result of a statistical test.\n        *   Let's check if `document_or_content_analysis` is appropriate. Yes, they coded films.\n        *   The rules for `document_or_content_analysis`: \"if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed\".\n        *   Since they report percentages and ANOVA (which is a t-test equivalent), and no complex regression, `descriptive_quantitative` is the correct partner for `document_or_content_analysis`.\n\n    *   `document_or_content_analysis`: \"Based on content analysis of films from four public spaces over a 30-year period, the behaviour and characteristics of 143,593 people were coded.\"\n    *   `descriptive_quantitative`: \"The results show that over the past 30 years in the majority of public spaces, there has been a decline in the tendency for people to spend time alone and a corresponding increase in the proportion of people in groups (Table 1).\" (Or the ANOVA quote).\n\n    *   Main method: Content analysis of the films.\n    *   Quantitative part: Descriptive stats and ANOVA.\n    *   `only_theory`: 0 (they have data).\n\n    *   `document_or_content_analysis`: Yes.\n    *   `descriptive_quantitative`: Yes (counts, percentages, ANOVA).\n    *   `observational_regression`: No (ANOVA is usually treated as descriptive/basic in these specific labeling tasks unless it's a full regression model).\n    *   `experiment`: No.\n    *   `panel_fixed_effects`: No.\n    *   `difference_in_differences`: No (they compare two time points, but it's not a formal DiD regression).\n\n    *   Method 1: `document_or_content_analysis`\n    *   Method 2: `descriptive_quantitative`\n    *   `only_theory`: 0\n\n    *Self-Correction on ANOVA:* Does ANOVA count as `observational_regression`?\n    In many academic contexts, ANOVA is a linear model. However, the prompt's definition of `descriptive_quantitative` explicitly includes \"t-tests\". ANOVA is essentially a t-test for more than two groups. Given the heavy reliance on percentages and the absence of a regression table (only a summary table of proportions), `descriptive_quantitative` is the most fitting label.\n\n    *Quote for content analysis:* \"Based on content analysis of films from four public spaces over a 30-year period, the behaviour and characteristics of 143,593 people were coded.\"\n    *Quote for descriptive quantitative:* \"The results show that over the past 30 years in the majority of public spaces, there has been a decline in the tendency for people to spend time alone and a corresponding increase in the proportion of people in groups (Table 1).\"\n\n    *Wait, check the \"likelihood\" part again:* \"The likelihood of a mobile phone user lingering, relative to other people, was 2.87 times higher on Chestnut Street... (all p < 0.001)\". This is a relative risk or odds ratio. This often comes from a chi-square or logistic regression. But again, the paper presents it as a simple comparison of proportions. I will stick with `descriptive_quantitative` as it's the most dominant quantitative approach here.\n\n    *Final check on labels:*\n    - `document_or_content_analysis`: \"the researchers themselves read and interpret documents, historical records, texts, images, media or existing recordings, even if they also count what they find\" -> Fits perfectly (coding films).\n    - `descriptive_quantitative`: \"counts, percentages, trends, cross-tabulations, t-tests... are the only quantitative results, and the authors report no regression results\" -> Fits (ANOVA/t-tests and percentages).\n\n    *Order:* Content analysis is the primary way they generated the data.\n\n    *JSON structure:*\n    `methods`: [\n      {`label`: \"document_or_content_analysis\", ...},\n      {`label`: \"descriptive_quantitative\", ...}\n    ]\n    `only_theory`: 0\n\n    *Double check \"only_theory\":* They report results from data. So 0.\n\n    *Double check \"other\":* No other methods.\n\n    *Double check \"observational_regression\":* No regression equations or tables provided.\n\n    *One more look at the ANOVA:* \"The mean lingering time for mobile phone users at Bryant Park was 175% longer than for those who did not use a phone (x = 167.55s; ANOVA, p < 0.001)\". This is a comparison of means. This falls under the \"t-tests\" umbrella of `descriptive_quantitative`.\n\n    *Final Quote Selection:*\n    Content analysis: \"Based on content analysis of films from four public spaces over a 30-year period, the behaviour and characteristics of 143,593 people were coded.\"\n    Descriptive: \"The results show that over the past 30 years in the majority of public spaces, there has been a decline in the tendency for people to spend time alone and a corresponding increase in the proportion of people in groups (Table 1).\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 13678,
+   "completion_tokens": 2239,
+   "total_tokens": 15917,
+   "cost": 0.00286666,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00286666,
+    "upstream_inference_prompt_cost": 0.00197106,
+    "upstream_inference_completions_cost": 0.0008956
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2023,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

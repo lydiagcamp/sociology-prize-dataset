@@ -1,0 +1,156 @@
+{
+ "key": "10.1016_j.ssresearch.2012.03.011",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "7538f6d886895267bd064356e6ae7857bc0d150b832cf9061fa21e57e495524f",
+ "sent_at_utc": "2026-12-27T23:49:06+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415289-huxin6dyLltiCaztnTun",
+  "object": "chat.completion",
+  "created": 1798415289,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I use the xtnbreg, re command in the Stata software (Release 10; StataCorp., 2007) to obtain the RENB estimates, with standard errors adjusted for clustering within countries.\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"all organizational entries in the 1966/1967, 1970/1971, 1977, 1981, 1986/1987, 1991/1992, 1996/1997, 2001/2002, and 2006/2007 volumes of the Yearbook (Union of International Associations, various years) were reviewed.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The author uses random effects for the panel units and fixed effects for time, which falls under observational_regression per the rules.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Participation in international human rights NGOs: The effect of democracy and state capacity\").\n\n    *   *Abstract:* Mentions \"random effects negative binomial models.\"\n    *   *Introduction:* Mentions using a \"large dataset on national memberships in human rights INGOs, which includes 162 countries from 1966 through 2006.\"\n    *   *Data and Methods (Section 4):*\n        *   Dependent variable: Memberships in human rights INGOs (count data).\n        *   Explanatory variables: Democracy score (Polity IV), State capacity (binary dummy), Human rights practices (Freedom House).\n        *   Control variables: GDP per capita, population, economic openness, IGO ties, INGO ties, world system status, civilization type, lagged memberships, regional average.\n        *   Method: \"Random effects negative binomial (RENB) models.\"\n        *   Software: Stata (`xtnbreg, re`).\n        *   Year fixed effects are included.\n    *   *Results (Section 5):*\n        *   Descriptive statistics (Table 1).\n        *   Correlations (Table 3).\n        *   RENB regression models (Table 4).\n        *   Interaction terms (Democracy $\\times$ State Capacity).\n        *   Change over time analysis (linear year term and year-by-covariate interaction terms).\n    *   *Robustness Checks (Section 5.5):*\n        *   Fixed effects negative binomial.\n        *   Logged dependent variable with fixed/random effects.\n        *   Arellano-Bond GMM estimator.\n        *   Zero-inflated negative binomial (ZINB).\n        *   *Rule check:* \"Do not report methods used only for robustness checks.\" So, I will ignore these unless they are the main method.\n\n    *   The main method is a regression on non-experimental panel data.\n    *   Specifically, it's a \"random effects negative binomial model.\"\n    *   Does it fit `panel_fixed_effects`? No, the author explicitly uses *random effects* (`xtnbreg, re`). The rules say `panel_fixed_effects` is for \"regression with fixed effects for units observed repeatedly over time.\" This is random effects.\n    *   Does it fit `observational_regression`? Yes. \"any regression on non-experimental data that is not one of the designs below... including... matching or weighting models.\"\n    *   Wait, let's check `panel_fixed_effects` again. \"regression with fixed effects for units observed repeatedly over time... with time fixed effects only (such as year or month), use observational_regression.\"\n    *   The author uses random effects for countries and fixed effects for years.\n    *   Therefore, it falls under `observational_regression`.\n\n    *   The author reports means, standard deviations, and coefficients of variation (Fig 4).\n    *   The author reports correlations (Table 3).\n    *   *Rule check:* \"descriptive_quantitative: counts, percentages, trends... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method.\"\n    *   Since the author reports regression results, `descriptive_quantitative` must *not* be listed.\n\n    *   `observational_regression`: Yes.\n    *   `panel_fixed_effects`: No (it's random effects).\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No.\n    *   `network_analysis`: No. (The author uses data *from* network studies for world system status, but doesn't perform network analysis themselves).\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: The author mentions: \"I code INGOs that include 'human rights' in their names or primary aims as human rights INGOs.\" and \"all organizational entries... were reviewed.\"\n    *   *Rule check for `document_or_content_analysis`:* \"the researchers themselves read and interpret documents... even if they also count what they find... includes... open-ended written survey answers analyzed for their content.\"\n    *   The author reviewed the Yearbook of International Organizations to identify human rights INGOs based on names and aims. This is a form of content analysis/document analysis to create the dataset.\n    *   However, is this a *method to produce results* or just data preparation?\n    *   The rule says: \"Report every method the authors use to produce the key paper's results... A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\"\n    *   The author analyzed the Yearbook to identify the INGOs. This is a manual coding process.\n    *   Let's look at the quote: \"all organizational entries in the 1966/1967... volumes of the Yearbook... were reviewed... I coded organizations that include 'human rights' in their names or primary aims as human rights INGOs.\"\n    *   This fits `document_or_content_analysis`.\n\n    *   Main method: `observational_regression`.\n    *   Secondary method: `document_or_content_analysis`.\n\n    *   `observational_regression`: \"I use the xtnbreg, re command in the Stata software (Release 10; StataCorp., 2007) to obtain the RENB estimates, with standard errors adjusted for clustering within countries.\"\n    *   `document_or_content_analysis`: \"all organizational entries in the 1966/1967, 1970/1971, 1977, 1981, 1986/1987, 1991/1992, 1996/1997, 2001/2002, and 2006/2007 volumes of the Yearbook (Union of International Associations, various years) were reviewed.\"\n\n    *   `only_theory`: 0 (it has data).\n    *   `note`: \"The author uses random effects, not fixed effects, for the panel data, so it is classified as observational_regression.\"\n\n    *   Wait, is the coding of the Yearbook just \"data collection\" or a \"method\"?\n    *   The rules say: \"A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\"\n    *   The author analyzed the Yearbook to create the dependent variable. This is a manual interpretation/coding of text.\n    *   Comparing this to the definition of `document_or_content_analysis`: \"the researchers themselves read and interpret documents... even if they also count what they find.\"\n    *   Yes, this fits.\n\n    *   `observational_regression` (Main)\n    *   `document_or_content_analysis`\n\n    *   Wait, let me double-check the `panel_fixed_effects` definition again. \"regression with fixed effects for units observed repeatedly over time... with time fixed effects only (such as year or month), use observational_regression.\"\n    *   The author uses *random effects* for countries and *fixed effects* for years.\n    *   Since it's not fixed effects for the units (countries), it's not `panel_fixed_effects`.\n    *   Since it has time fixed effects, it's `observational_regression`.\n\n    *   One more check: Did the author do any `network_analysis`?\n    *   \"Data on world system status come from previous network studies (Clark and Beckfield, 2009; Van Rossem, 1996; Smith and White, 1992).\"\n    *   No, they used existing data.\n\n    *   Did the author do any `cluster_or_dimension_analysis`?\n    *   They created a typology (Fig 2) by combining two variables (Democracy and State Capacity).\n    *   \"To create regime types based on the two dimensions, I first dichotomize the democracy score... Then I combine it with the binary measure of state capacity to produce the four regime types.\"\n    *   This is not a statistical cluster analysis (like K-means or Latent Class Analysis); it's a manual categorization based on thresholds. So, no.\n\n    *   Final list: `observational_regression`, `document_or_content_analysis`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Participation in international human rights NGOs: The effect of democracy and state capacity\").\n\n    *   *Abstract:* Mentions \"random effects negative binomial models.\"\n    *   *Introduction:* Mentions using a \"large dataset on national memberships in human rights INGOs, which includes 162 countries from 1966 through 2006.\"\n    *   *Data and Methods (Section 4):*\n        *   Dependent variable: Memberships in human rights INGOs (count data).\n        *   Explanatory variables: Democracy score (Polity IV), State capacity (binary dummy), Human rights practices (Freedom House).\n        *   Control variables: GDP per capita, population, economic openness, IGO ties, INGO ties, world system status, civilization type, lagged memberships, regional average.\n        *   Method: \"Random effects negative binomial (RENB) models.\"\n        *   Software: Stata (`xtnbreg, re`).\n        *   Year fixed effects are included.\n    *   *Results (Section 5):*\n        *   Descriptive statistics (Table 1).\n        *   Correlations (Table 3).\n        *   RENB regression models (Table 4).\n        *   Interaction terms (Democracy $\\times$ State Capacity).\n        *   Change over time analysis (linear year term and year-by-covariate interaction terms).\n    *   *Robustness Checks (Section 5.5):*\n        *   Fixed effects negative binomial.\n        *   Logged dependent variable with fixed/random effects.\n        *   Arellano-Bond GMM estimator.\n        *   Zero-inflated negative binomial (ZINB).\n        *   *Rule check:* \"Do not report methods used only for robustness checks.\" So, I will ignore these unless they are the main method.\n\n    *   The main method is a regression on non-experimental panel data.\n    *   Specifically, it's a \"random effects negative binomial model.\"\n    *   Does it fit `panel_fixed_effects`? No, the author explicitly uses *random effects* (`xtnbreg, re`). The rules say `panel_fixed_effects` is for \"regression with fixed effects for units observed repeatedly over time.\" This is random effects.\n    *   Does it fit `observational_regression`? Yes. \"any regression on non-experimental data that is not one of the designs below... including... matching or weighting models.\"\n    *   Wait, let's check `panel_fixed_effects` again. \"regression with fixed effects for units observed repeatedly over time... with time fixed effects only (such as year or month), use observational_regression.\"\n    *   The author uses random effects for countries and fixed effects for years.\n    *   Therefore, it falls under `observational_regression`.\n\n    *   The author reports means, standard deviations, and coefficients of variation (Fig 4).\n    *   The author reports correlations (Table 3).\n    *   *Rule check:* \"descriptive_quantitative: counts, percentages, trends... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method.\"\n    *   Since the author reports regression results, `descriptive_quantitative` must *not* be listed.\n\n    *   `observational_regression`: Yes.\n    *   `panel_fixed_effects`: No (it's random effects).\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No.\n    *   `network_analysis`: No. (The author uses data *from* network studies for world system status, but doesn't perform network analysis themselves).\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: The author mentions: \"I code INGOs that include 'human rights' in their names or primary aims as human rights INGOs.\" and \"all organizational entries... were reviewed.\"\n    *   *Rule check for `document_or_content_analysis`:* \"the researchers themselves read and interpret documents... even if they also count what they find... includes... open-ended written survey answers analyzed for their content.\"\n    *   The author reviewed the Yearbook of International Organizations to identify human rights INGOs based on names and aims. This is a form of content analysis/document analysis to create the dataset.\n    *   However, is this a *method to produce results* or just data preparation?\n    *   The rule says: \"Report every method the authors use to produce the key paper's results... A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\"\n    *   The author analyzed the Yearbook to identify the INGOs. This is a manual coding process.\n    *   Let's look at the quote: \"all organizational entries in the 1966/1967... volumes of the Yearbook... were reviewed... I coded organizations that include 'human rights' in their names or primary aims as human rights INGOs.\"\n    *   This fits `document_or_content_analysis`.\n\n    *   Main method: `observational_regression`.\n    *   Secondary method: `document_or_content_analysis`.\n\n    *   `observational_regression`: \"I use the xtnbreg, re command in the Stata software (Release 10; StataCorp., 2007) to obtain the RENB estimates, with standard errors adjusted for clustering within countries.\"\n    *   `document_or_content_analysis`: \"all organizational entries in the 1966/1967, 1970/1971, 1977, 1981, 1986/1987, 1991/1992, 1996/1997, 2001/2002, and 2006/2007 volumes of the Yearbook (Union of International Associations, various years) were reviewed.\"\n\n    *   `only_theory`: 0 (it has data).\n    *   `note`: \"The author uses random effects, not fixed effects, for the panel data, so it is classified as observational_regression.\"\n\n    *   Wait, is the coding of the Yearbook just \"data collection\" or a \"method\"?\n    *   The rules say: \"A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\"\n    *   The author analyzed the Yearbook to create the dependent variable. This is a manual interpretation/coding of text.\n    *   Comparing this to the definition of `document_or_content_analysis`: \"the researchers themselves read and interpret documents... even if they also count what they find.\"\n    *   Yes, this fits.\n\n    *   `observational_regression` (Main)\n    *   `document_or_content_analysis`\n\n    *   Wait, let me double-check the `panel_fixed_effects` definition again. \"regression with fixed effects for units observed repeatedly over time... with time fixed effects only (such as year or month), use observational_regression.\"\n    *   The author uses *random effects* for countries and *fixed effects* for years.\n    *   Since it's not fixed effects for the units (countries), it's not `panel_fixed_effects`.\n    *   Since it has time fixed effects, it's `observational_regression`.\n\n    *   One more check: Did the author do any `network_analysis`?\n    *   \"Data on world system status come from previous network studies (Clark and Beckfield, 2009; Van Rossem, 1996; Smith and White, 1992).\"\n    *   No, they used existing data.\n\n    *   Did the author do any `cluster_or_dimension_analysis`?\n    *   They created a typology (Fig 2) by combining two variables (Democracy and State Capacity).\n    *   \"To create regime types based on the two dimensions, I first dichotomize the democracy score... Then I combine it with the binary measure of state capacity to produce the four regime types.\"\n    *   This is not a statistical cluster analysis (like K-means or Latent Class Analysis); it's a manual categorization based on thresholds. So, no.\n\n    *   Final list: `observational_regression`, `document_or_content_analysis`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 28601,
+   "completion_tokens": 2258,
+   "total_tokens": 30859,
+   "cost": 0.00511271,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00511271,
+    "upstream_inference_prompt_cost": 0.00420951,
+    "upstream_inference_completions_cost": 0.0009032
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1964,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

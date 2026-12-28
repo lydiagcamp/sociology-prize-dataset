@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0013916520928429",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "8483339c342bd603c59340ad1848f4425ba691fe1f2559be5e58b394e03d8ca4",
+ "sent_at_utc": "2026-12-27T23:40:15+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414759-yDF54hyKXPVwTMl7lqLg",
+  "object": "chat.completion",
+  "created": 1798414759,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we used an original survey experiment with 1,152 participants to answer this call by comparing how individuals respond to traditional wildlife photography and animal portraiture.\"}, {\"label\": \"cluster_or_dimension_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Factor analysis of the 28 words revealed four dominant emotion scales: empathy, relaxed, positive, and negative.\"}, {\"label\": \"document_or_content_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"To better understand why this might be, we assessed the open-ended comments allowed in this survey.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Using Animal Portraiture to Activate Emotional Affect\").\n\n    *   *Abstract:* Mentions an \"original survey experiment with 1,152 participants\".\n    *   *Data Section:* \"An original experimental survey was launched on October 10, 2018... Mechanical Turk (MTurk) was used to solicit participants.\"\n    *   *Survey Experiment Section:* \"Each participant was randomly assigned to one of 11 groups.\" (This confirms it's an experiment).\n    *   *Dependent Variables Section:* \"Factor analysis of the 28 words revealed four dominant emotion scales... Orthogonal varimax factor loadings... presented in Table 1.\" (This is `cluster_or_dimension_analysis`).\n    *   *Independent Variable Controls Section:* \"We used confirmatory factor analysis to generate scales.\" (Also `cluster_or_dimension_analysis`).\n    *   *Data Analysis Section:* \"Factor analysis with rotation was used... Confirmatory factor analysis was applied... One-way ANOVA was used... Tukey post hoc comparison of means test was used... Finally, regression analysis was used...\"\n    *   *Results Section:* Reports ANOVA results and Tukey post hoc tests.\n    *   *Regression Analysis Section:* \"we evaluated four ordinary least square regressions with robust standard errors... presented in Table 5.\" (This is `observational_regression` because it's a regression on the experimental data, but the prompt says \"any regression on non-experimental data that is not one of the designs below\". Wait, let's re-read the labels).\n\n    *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". -> **Yes**.\n    *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\". -> The regression here is on *experimental* data. Does it fit `observational_regression`? The label says \"non-experimental data\". Since the data comes from an experiment, it's an experimental regression. However, usually, in these classification tasks, if they do a regression on experimental data, it's still part of the `experiment` method or listed as `observational_regression` if the label is the only one for regression. Let's look at the other labels.\n    *   `cluster_or_dimension_analysis`: \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis... if they are used in a regression, list both\". -> **Yes** (Factor analysis was used to create the scales used in the regression).\n    *   `descriptive_quantitative`: \"counts, percentages... are the only quantitative results... never list it together with another quantitative method\". -> Not applicable because they have regression/ANOVA.\n\n    *   Main method: `experiment`.\n    *   Secondary method: `cluster_or_dimension_analysis` (Factor analysis).\n    *   What about the regression? The label `observational_regression` specifically says \"non-experimental data\". The data here is experimental. However, the prompt says \"If a method fits none of them, use other and name it.\" But usually, regression is regression. Let's check if `experiment` covers the analysis. Yes, the experiment is the design. The regression is the analysis of the experiment.\n    *   Wait, let's look at the `observational_regression` definition again: \"any regression on non-experimental data that is not one of the designs below\". This implies that if it *is* experimental data, it falls under `experiment`.\n    *   Let's check `cluster_or_dimension_analysis` again: \"if they are used in a regression, list both\". This suggests that if a regression is used, it should be listed. If the regression is on experimental data, and `observational_regression` is for non-experimental data, where does an experimental regression go?\n    *   Actually, in many of these schemas, `observational_regression` is the catch-all for OLS/Logit/etc. unless it's a specific design like DiD or IV. But the \"non-experimental\" qualifier is strict.\n    *   Let's re-read: \"If a method fits none of them, use other and name it.\"\n    *   However, the authors used Factor Analysis (Dimension Analysis) to create the variables.\n    *   They used ANOVA and OLS Regression to test the experimental effect.\n    *   The core method is the `experiment`.\n    *   The `cluster_or_dimension_analysis` is clearly used (Factor Analysis).\n    *   Is the regression \"observational\"? No, it's experimental.\n    *   Is there a label for \"experimental regression\"? No.\n    *   Does `experiment` cover the whole process of random assignment + analysis? Yes.\n    *   Does `cluster_or_dimension_analysis` need to be listed? Yes, because they reported the factor loadings as results (Table 1) and used them in the regression.\n\n    *   `experiment`: \"we used an original survey experiment with 1,152 participants\"\n    *   `cluster_or_dimension_analysis`: \"Factor analysis of the 28 words revealed four dominant emotion scales: empathy, relaxed, positive, and negative.\"\n\n    *   `only_theory`: 0 (They have data).\n    *   `methods`:\n        1.  `experiment`\n        2.  `cluster_or_dimension_analysis`\n\n    *   Wait, did they do `document_or_content_analysis`? They mentioned \"Analysis of the open-ended text comments indicates that people were concerned...\". This is a result. \"Based on these comments, we believe that this finding reflects respondents’ recognition of the vulnerability of the animal.\" This is the researchers reading and interpreting open-ended survey answers.\n    *   Label `document_or_content_analysis`: \"includes... open-ended written survey answers analyzed for their content\". -> **Yes**.\n\n    *   `experiment` (Main)\n    *   `cluster_or_dimension_analysis` (Factor analysis)\n    *   `document_or_content_analysis` (Open-ended comments)\n\n    *   `experiment`: \"we used an original survey experiment with 1,152 participants to answer this call by comparing how individuals respond to traditional wildlife photography and animal portraiture.\"\n    *   `cluster_or_dimension_analysis`: \"Factor analysis of the 28 words revealed four dominant emotion scales: empathy, relaxed, positive, and negative.\"\n    *   `document_or_content_analysis`: \"To better understand why this might be, we assessed the open-ended comments allowed in this survey.\"\n\n    *   `observational_regression`: The prompt says \"any regression on non-experimental data\". Since this is an experiment, I will not use this label.\n    *   `descriptive_quantitative`: Not used because other quantitative methods are present.\n\n    *   `methods`: [experiment, cluster_or_dimension_analysis, document_or_content_analysis]\n    *   `only_theory`: 0\n    *   `note`: \"\" (Decision seems straightforward based on the rules).\n\n    *   Wait, let me double check the `cluster_or_dimension_analysis` rule: \"if they are used in a regression, list both\". If I don't list `observational_regression` because the data is experimental, do I still list `cluster_or_dimension_analysis`? Yes, because the factor analysis results (loadings) are reported in Table 1.\n\n    *   One more check on `document_or_content_analysis`: \"the researchers themselves read and interpret... open-ended written survey answers analyzed for their content\". The authors say: \"To better understand why this might be, we assessed the open-ended comments allowed in this survey. Based on these comments, we believe that this finding reflects respondents’ recognition of the vulnerability of the animal.\" This fits perfectly.\n\n    *   Final check on `experiment`: \"Each participant was randomly assigned to one of 11 groups.\" - Definitely an experiment.\n\n    *   Order: `experiment` first.\n\n    *   Wait, is there any other method?\n        *   ANOVA? (Part of the experimental analysis).\n        *   Tukey post hoc? (Part of the experimental analysis).\n        *   OLS Regression? (Part of the experimental analysis).\n        *   Confirmatory Factor Analysis? (Part of `cluster_or_dimension_analysis`).\n\n    *   The list looks complete.\n\n    *   `experiment`\n    *   `cluster_or_dimension_analysis`\n    *   `document_or_content_analysis`\n\n    *   Wait, I should check if the regression is considered \"observational\" in the context of these labels. Usually, \"observational\" is contrasted with \"experimental\". If the data is experimental, the regression is an experimental regression. The label `observational_regression` explicitly says \"non-experimental data\". Therefore, it is excluded.\n\n    *   One last look at the `cluster_or_dimension_analysis` quote. \"Factor analysis of the 28 words revealed four dominant emotion scales: empathy, relaxed, positive, and negative.\" - Perfect.\n\n    *   One last look at the `document_or_content_analysis` quote. \"To better understand why this might be, we assessed the open-ended comments allowed in this survey.\" - Perfect.\n\n    *   One last look at the `experiment` quote. \"we used an original survey experiment with 1,152 participants to answer this call by comparing how individuals respond to traditional wildlife photography and animal portraiture.\" - Perfect.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Using Animal Portraiture to Activate Emotional Affect\").\n\n    *   *Abstract:* Mentions an \"original survey experiment with 1,152 participants\".\n    *   *Data Section:* \"An original experimental survey was launched on October 10, 2018... Mechanical Turk (MTurk) was used to solicit participants.\"\n    *   *Survey Experiment Section:* \"Each participant was randomly assigned to one of 11 groups.\" (This confirms it's an experiment).\n    *   *Dependent Variables Section:* \"Factor analysis of the 28 words revealed four dominant emotion scales... Orthogonal varimax factor loadings... presented in Table 1.\" (This is `cluster_or_dimension_analysis`).\n    *   *Independent Variable Controls Section:* \"We used confirmatory factor analysis to generate scales.\" (Also `cluster_or_dimension_analysis`).\n    *   *Data Analysis Section:* \"Factor analysis with rotation was used... Confirmatory factor analysis was applied... One-way ANOVA was used... Tukey post hoc comparison of means test was used... Finally, regression analysis was used...\"\n    *   *Results Section:* Reports ANOVA results and Tukey post hoc tests.\n    *   *Regression Analysis Section:* \"we evaluated four ordinary least square regressions with robust standard errors... presented in Table 5.\" (This is `observational_regression` because it's a regression on the experimental data, but the prompt says \"any regression on non-experimental data that is not one of the designs below\". Wait, let's re-read the labels).\n\n    *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". -> **Yes**.\n    *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\". -> The regression here is on *experimental* data. Does it fit `observational_regression`? The label says \"non-experimental data\". Since the data comes from an experiment, it's an experimental regression. However, usually, in these classification tasks, if they do a regression on experimental data, it's still part of the `experiment` method or listed as `observational_regression` if the label is the only one for regression. Let's look at the other labels.\n    *   `cluster_or_dimension_analysis`: \"finds groups or underlying dimensions in data, such as latent class, cluster, factor or correspondence analysis... if they are used in a regression, list both\". -> **Yes** (Factor analysis was used to create the scales used in the regression).\n    *   `descriptive_quantitative`: \"counts, percentages... are the only quantitative results... never list it together with another quantitative method\". -> Not applicable because they have regression/ANOVA.\n\n    *   Main method: `experiment`.\n    *   Secondary method: `cluster_or_dimension_analysis` (Factor analysis).\n    *   What about the regression? The label `observational_regression` specifically says \"non-experimental data\". The data here is experimental. However, the prompt says \"If a method fits none of them, use other and name it.\" But usually, regression is regression. Let's check if `experiment` covers the analysis. Yes, the experiment is the design. The regression is the analysis of the experiment.\n    *   Wait, let's look at the `observational_regression` definition again: \"any regression on non-experimental data that is not one of the designs below\". This implies that if it *is* experimental data, it falls under `experiment`.\n    *   Let's check `cluster_or_dimension_analysis` again: \"if they are used in a regression, list both\". This suggests that if a regression is used, it should be listed. If the regression is on experimental data, and `observational_regression` is for non-experimental data, where does an experimental regression go?\n    *   Actually, in many of these schemas, `observational_regression` is the catch-all for OLS/Logit/etc. unless it's a specific design like DiD or IV. But the \"non-experimental\" qualifier is strict.\n    *   Let's re-read: \"If a method fits none of them, use other and name it.\"\n    *   However, the authors used Factor Analysis (Dimension Analysis) to create the variables.\n    *   They used ANOVA and OLS Regression to test the experimental effect.\n    *   The core method is the `experiment`.\n    *   The `cluster_or_dimension_analysis` is clearly used (Factor Analysis).\n    *   Is the regression \"observational\"? No, it's experimental.\n    *   Is there a label for \"experimental regression\"? No.\n    *   Does `experiment` cover the whole process of random assignment + analysis? Yes.\n    *   Does `cluster_or_dimension_analysis` need to be listed? Yes, because they reported the factor loadings as results (Table 1) and used them in the regression.\n\n    *   `experiment`: \"we used an original survey experiment with 1,152 participants\"\n    *   `cluster_or_dimension_analysis`: \"Factor analysis of the 28 words revealed four dominant emotion scales: empathy, relaxed, positive, and negative.\"\n\n    *   `only_theory`: 0 (They have data).\n    *   `methods`:\n        1.  `experiment`\n        2.  `cluster_or_dimension_analysis`\n\n    *   Wait, did they do `document_or_content_analysis`? They mentioned \"Analysis of the open-ended text comments indicates that people were concerned...\". This is a result. \"Based on these comments, we believe that this finding reflects respondents’ recognition of the vulnerability of the animal.\" This is the researchers reading and interpreting open-ended survey answers.\n    *   Label `document_or_content_analysis`: \"includes... open-ended written survey answers analyzed for their content\". -> **Yes**.\n\n    *   `experiment` (Main)\n    *   `cluster_or_dimension_analysis` (Factor analysis)\n    *   `document_or_content_analysis` (Open-ended comments)\n\n    *   `experiment`: \"we used an original survey experiment with 1,152 participants to answer this call by comparing how individuals respond to traditional wildlife photography and animal portraiture.\"\n    *   `cluster_or_dimension_analysis`: \"Factor analysis of the 28 words revealed four dominant emotion scales: empathy, relaxed, positive, and negative.\"\n    *   `document_or_content_analysis`: \"To better understand why this might be, we assessed the open-ended comments allowed in this survey.\"\n\n    *   `observational_regression`: The prompt says \"any regression on non-experimental data\". Since this is an experiment, I will not use this label.\n    *   `descriptive_quantitative`: Not used because other quantitative methods are present.\n\n    *   `methods`: [experiment, cluster_or_dimension_analysis, document_or_content_analysis]\n    *   `only_theory`: 0\n    *   `note`: \"\" (Decision seems straightforward based on the rules).\n\n    *   Wait, let me double check the `cluster_or_dimension_analysis` rule: \"if they are used in a regression, list both\". If I don't list `observational_regression` because the data is experimental, do I still list `cluster_or_dimension_analysis`? Yes, because the factor analysis results (loadings) are reported in Table 1.\n\n    *   One more check on `document_or_content_analysis`: \"the researchers themselves read and interpret... open-ended written survey answers analyzed for their content\". The authors say: \"To better understand why this might be, we assessed the open-ended comments allowed in this survey. Based on these comments, we believe that this finding reflects respondents’ recognition of the vulnerability of the animal.\" This fits perfectly.\n\n    *   Final check on `experiment`: \"Each participant was randomly assigned to one of 11 groups.\" - Definitely an experiment.\n\n    *   Order: `experiment` first.\n\n    *   Wait, is there any other method?\n        *   ANOVA? (Part of the experimental analysis).\n        *   Tukey post hoc? (Part of the experimental analysis).\n        *   OLS Regression? (Part of the experimental analysis).\n        *   Confirmatory Factor Analysis? (Part of `cluster_or_dimension_analysis`).\n\n    *   The list looks complete.\n\n    *   `experiment`\n    *   `cluster_or_dimension_analysis`\n    *   `document_or_content_analysis`\n\n    *   Wait, I should check if the regression is considered \"observational\" in the context of these labels. Usually, \"observational\" is contrasted with \"experimental\". If the data is experimental, the regression is an experimental regression. The label `observational_regression` explicitly says \"non-experimental data\". Therefore, it is excluded.\n\n    *   One last look at the `cluster_or_dimension_analysis` quote. \"Factor analysis of the 28 words revealed four dominant emotion scales: empathy, relaxed, positive, and negative.\" - Perfect.\n\n    *   One last look at the `document_or_content_analysis` quote. \"To better understand why this might be, we assessed the open-ended comments allowed in this survey.\" - Perfect.\n\n    *   One last look at the `experiment` quote. \"we used an original survey experiment with 1,152 participants to answer this call by comparing how individuals respond to traditional wildlife photography and animal portraiture.\" - Perfect.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18308,
+   "completion_tokens": 2293,
+   "total_tokens": 20601,
+   "cost": 0.00358276,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00358276,
+    "upstream_inference_prompt_cost": 0.00266556,
+    "upstream_inference_completions_cost": 0.0009172
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2121,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

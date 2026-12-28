@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_sf_sov110",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "86943c7a8e39117eeec8301609bccda9877b00fccc939092285116ad24cb312d",
+ "sent_at_utc": "2026-12-27T23:34:58+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414454-5UOqAK0AGy8jCNRw4jrJ",
+  "object": "chat.completion",
+  "created": 1798414454,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"In a laboratory experiment, groups first completed a baseline measure of cooperation in a public good dilemma without punishment.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Dynamics of Prosocial Leadership\").\n\n    *   *Abstract:* Mentions a \"laboratory experiment\" with different conditions (peer-sanctioning, prosocial leader, proself leader).\n    *   *Methods Section:*\n        *   \"Participants were recruited from introductory classes... 312 participants... completed the study.\"\n        *   \"Each session was conducted in a group of four.\"\n        *   \"All groups completed a standard repeated version of a public good game...\"\n        *   \"In two conditions, only one participant... could punish... In the third condition, all group members were able to punish.\"\n        *   \"We used scores on the SVO measure to select the leader.\"\n    *   *Results Section:*\n        *   \"Analyses were based on 72 groups of four, or 288 participants.\"\n        *   \"Because data were nested (rounds within participants within groups), analyses employed multilevel models.\" (This is a form of regression).\n        *   \"A Wilcoxon signed-rank test revealed that group-level contributions increased significantly...\" (Descriptive/T-test style, but since regression is used, this is part of the quantitative analysis).\n        *   \"To do so, we examined how condition and leader status impacted the difference in contributions... (table 1, model 2).\" (Regression).\n        *   \"To formally test this prediction, we assess whether leaders’ contribution decisions in a previous round predict our dependent variable... (table 1, model 3).\" (Regression).\n        *   \"A mediation analysis revealed that the group-level contribution difference between conditions was fully mediated by the leaders’ influence.\" (Regression-based).\n        *   \"Model 4 (table 1) shows a condition x round interaction.\" (Regression).\n        *   \"Model 5 (table 1) show that those in peer-punishment systems were punished far more...\" (Regression).\n        *   \"Model 6... compares the two leader groups to non-leader groups.\" (Regression).\n    *   *Limitations and Directions for Future Research:*\n        *   \"We thus conducted an ancillary study... on Amazon’s Mechanical Turk... presented respondents with the actual contribution decisions... They then selected which group member they would prefer to be appointed to the role.\" (This is another experiment/survey-based task).\n\n    *   *Experiment:* The core of the paper is a laboratory experiment where conditions were manipulated (peer-sanctioning vs. prosocial leader vs. proself leader).\n    *   *Observational Regression:* The authors used multilevel models (regression) to analyze the experimental data. According to the rules: \"If a method fits none of them, use other... observational_regression: any regression on non-experimental data...\". Wait, the data *is* experimental.\n    *   *Wait, let's re-read the labels:*\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This fits perfectly.\n        *   `observational_regression`: \"any regression on **non-experimental** data\". Since the data comes from an experiment, this label is *not* appropriate.\n        *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time\". The authors used multilevel models for nested data (rounds within participants). While this is similar to panel data, the primary method is the experiment. However, the rules say \"If the paper uses two or more methods, list them all, even when they are related\".\n        *   Is a multilevel model on experimental data `observational_regression`? No, because it's experimental data.\n        *   Is it `panel_fixed_effects`? Multilevel models (HLM) are often used as an alternative to fixed effects. The text says \"Because data were nested (rounds within participants within groups), analyses employed multilevel models.\" This is a regression on longitudinal/nested data.\n        *   Let's check the `observational_regression` definition again: \"any regression on non-experimental data\". This excludes the regression used here.\n        *   Let's check `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time\". Multilevel models are not strictly fixed effects models (they are random effects), but they are the standard way to handle this data. However, usually, in these classification tasks, if the data is from an experiment, the regression used to analyze it is subsumed under `experiment` unless it's a specific design like DiD or IV.\n        *   Wait, the rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        *   But `observational_regression` is explicitly for *non-experimental* data.\n        *   Is there another regression label? No.\n        *   So, the primary method is `experiment`.\n        *   What about the \"ancillary study\" on MTurk? \"presented respondents with the actual contribution decisions... They then selected which group member they would prefer\". This is also an experiment/survey experiment.\n\n    *   Main method: `experiment`.\n    *   Quote for `experiment`: \"In a laboratory experiment, groups first completed a baseline measure of cooperation in a public good dilemma without punishment.\"\n    *   Are there any other methods?\n        *   `descriptive_quantitative`? They report means and percentages, but they also report regressions. The rule says: \"never list it together with another quantitative method\".\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n        *   `simulation`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In a laboratory experiment, groups first completed a baseline measure of cooperation in a public good dilemma without punishment.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\".\n\n    *   The authors used multilevel models. Does this count as a separate method?\n    *   The label `observational_regression` is for *non-experimental* data.\n    *   The label `panel_fixed_effects` is for *fixed effects*. Multilevel models are generally random effects.\n    *   Therefore, the regression analysis of the experimental data is part of the `experiment` method.\n\n    *   \"We thus conducted an ancillary study to preliminarily address whether people facing a collective action problem... would select prosocials as leaders.\"\n    *   This is also an experiment (presenting scenarios and asking for a choice). It falls under `experiment`.\n\n    *   `methods`: `[{\"label\": \"experiment\", ...}]`\n    *   `only_theory`: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Dynamics of Prosocial Leadership\").\n\n    *   *Abstract:* Mentions a \"laboratory experiment\" with different conditions (peer-sanctioning, prosocial leader, proself leader).\n    *   *Methods Section:*\n        *   \"Participants were recruited from introductory classes... 312 participants... completed the study.\"\n        *   \"Each session was conducted in a group of four.\"\n        *   \"All groups completed a standard repeated version of a public good game...\"\n        *   \"In two conditions, only one participant... could punish... In the third condition, all group members were able to punish.\"\n        *   \"We used scores on the SVO measure to select the leader.\"\n    *   *Results Section:*\n        *   \"Analyses were based on 72 groups of four, or 288 participants.\"\n        *   \"Because data were nested (rounds within participants within groups), analyses employed multilevel models.\" (This is a form of regression).\n        *   \"A Wilcoxon signed-rank test revealed that group-level contributions increased significantly...\" (Descriptive/T-test style, but since regression is used, this is part of the quantitative analysis).\n        *   \"To do so, we examined how condition and leader status impacted the difference in contributions... (table 1, model 2).\" (Regression).\n        *   \"To formally test this prediction, we assess whether leaders’ contribution decisions in a previous round predict our dependent variable... (table 1, model 3).\" (Regression).\n        *   \"A mediation analysis revealed that the group-level contribution difference between conditions was fully mediated by the leaders’ influence.\" (Regression-based).\n        *   \"Model 4 (table 1) shows a condition x round interaction.\" (Regression).\n        *   \"Model 5 (table 1) show that those in peer-punishment systems were punished far more...\" (Regression).\n        *   \"Model 6... compares the two leader groups to non-leader groups.\" (Regression).\n    *   *Limitations and Directions for Future Research:*\n        *   \"We thus conducted an ancillary study... on Amazon’s Mechanical Turk... presented respondents with the actual contribution decisions... They then selected which group member they would prefer to be appointed to the role.\" (This is another experiment/survey-based task).\n\n    *   *Experiment:* The core of the paper is a laboratory experiment where conditions were manipulated (peer-sanctioning vs. prosocial leader vs. proself leader).\n    *   *Observational Regression:* The authors used multilevel models (regression) to analyze the experimental data. According to the rules: \"If a method fits none of them, use other... observational_regression: any regression on non-experimental data...\". Wait, the data *is* experimental.\n    *   *Wait, let's re-read the labels:*\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This fits perfectly.\n        *   `observational_regression`: \"any regression on **non-experimental** data\". Since the data comes from an experiment, this label is *not* appropriate.\n        *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time\". The authors used multilevel models for nested data (rounds within participants). While this is similar to panel data, the primary method is the experiment. However, the rules say \"If the paper uses two or more methods, list them all, even when they are related\".\n        *   Is a multilevel model on experimental data `observational_regression`? No, because it's experimental data.\n        *   Is it `panel_fixed_effects`? Multilevel models (HLM) are often used as an alternative to fixed effects. The text says \"Because data were nested (rounds within participants within groups), analyses employed multilevel models.\" This is a regression on longitudinal/nested data.\n        *   Let's check the `observational_regression` definition again: \"any regression on non-experimental data\". This excludes the regression used here.\n        *   Let's check `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time\". Multilevel models are not strictly fixed effects models (they are random effects), but they are the standard way to handle this data. However, usually, in these classification tasks, if the data is from an experiment, the regression used to analyze it is subsumed under `experiment` unless it's a specific design like DiD or IV.\n        *   Wait, the rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        *   But `observational_regression` is explicitly for *non-experimental* data.\n        *   Is there another regression label? No.\n        *   So, the primary method is `experiment`.\n        *   What about the \"ancillary study\" on MTurk? \"presented respondents with the actual contribution decisions... They then selected which group member they would prefer\". This is also an experiment/survey experiment.\n\n    *   Main method: `experiment`.\n    *   Quote for `experiment`: \"In a laboratory experiment, groups first completed a baseline measure of cooperation in a public good dilemma without punishment.\"\n    *   Are there any other methods?\n        *   `descriptive_quantitative`? They report means and percentages, but they also report regressions. The rule says: \"never list it together with another quantitative method\".\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n        *   `simulation`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In a laboratory experiment, groups first completed a baseline measure of cooperation in a public good dilemma without punishment.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\".\n\n    *   The authors used multilevel models. Does this count as a separate method?\n    *   The label `observational_regression` is for *non-experimental* data.\n    *   The label `panel_fixed_effects` is for *fixed effects*. Multilevel models are generally random effects.\n    *   Therefore, the regression analysis of the experimental data is part of the `experiment` method.\n\n    *   \"We thus conducted an ancillary study to preliminarily address whether people facing a collective action problem... would select prosocials as leaders.\"\n    *   This is also an experiment (presenting scenarios and asking for a choice). It falls under `experiment`.\n\n    *   `methods`: `[{\"label\": \"experiment\", ...}]`\n    *   `only_theory`: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18159,
+   "completion_tokens": 1642,
+   "total_tokens": 19801,
+   "cost": 0.00330001,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00330001,
+    "upstream_inference_prompt_cost": 0.00264321,
+    "upstream_inference_completions_cost": 0.0006568
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1554,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

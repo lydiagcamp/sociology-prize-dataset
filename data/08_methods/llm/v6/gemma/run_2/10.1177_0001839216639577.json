@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0001839216639577",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "518aa8b0a0c3e8875841d51bfd4664addc18048a833b5475ddbdcca31ea27ac5",
+ "sent_at_utc": "2026-12-27T23:37:17+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414571-VgFJj3qEfz3ODeP6mrKQ",
+  "object": "chat.completion",
+  "created": 1798414571,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"experiment\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Using interviews, a laboratory experiment, and a re´sume´ audit study, we examine racial minorities\\u2019 attempts to avoid anticipated discrimination in labor markets by concealing or downplaying racial cues in job applications, a practice known as \\u2018re\\u00e9sume\\u00e9 whitening.\\u2019\"\n  },\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"In the first phase of our investigation, we explored re\\u00e9sume\\u00e9 whitening through interviews, focusing on black and Asian university students who were actively searching for jobs or internships.\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Whitened Résumés: Race and Self-Presentation in the Labor Market\").\n\n    *   *Abstract:* Mentions \"interviews, a laboratory experiment, and a résumé audit study.\"\n    *   *Study 1 (Interviews):*\n        *   \"conducted 59 in-depth interviews with 29 black and 30 Asian university students.\"\n        *   \"semi-structured protocol and was tape-recorded and transcribed verbatim.\"\n        *   \"inductively developing a list of first-order codes... organized our first-order codes into second-order conceptual categories.\"\n        *   *Method:* `qualitative_interviews`.\n    *   *Study 2 (Laboratory Experiment):*\n        *   \"conducted this study in the controlled setting of a laboratory.\"\n        *   \"Participants were randomly assigned to one of two conditions.\" (Treatment: pro-diversity statement/image; Control: generic).\n        *   \"measured the resulting effect on job seekers’ whitening behaviors.\"\n        *   *Method:* `experiment`.\n    *   *Study 3 (Résumé Audit Study):*\n        *   \"conducted a randomized résumé audit study... This field experimental method... involves sending applications from fictitious but realistic job seekers in response to actual job postings.\"\n        *   \"2 x 4 (race x degree of whitening) between-subjects factorial design.\"\n        *   \"randomly assigned vacancies within each of these blocks to one of the eight experimental conditions.\"\n        *   *Method:* `experiment`.\n    *   *Analysis of Study 3:*\n        *   \"linear probability models in table 5 examine whether discrimination... was attenuated.\"\n        *   \"linear probability models in table 6 indicate that our main results... were robust to location, job type, and industry fixed effects.\"\n        *   *Method:* `observational_regression`? No, the data comes from an experiment. The prompt says \"any regression on non-experimental data that is not one of the designs below\". Since this is experimental data, it falls under `experiment`. However, the prompt also says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". Wait, `observational_regression` is specifically for *non-experimental* data.\n        *   Let's re-read the `experiment` label: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This covers both Study 2 and Study 3.\n        *   Let's check for other methods.\n        *   `document_or_content_analysis`? They analyzed the job postings to identify pro-diversity language (\"searched the text of job postings... manually checked each search result\"). Is this a method to produce *results* or just a step in the experimental design? The results are the callback rates. The identification of the postings is part of the experimental setup.\n        *   `descriptive_quantitative`? They report percentages and z-tests. But they also use linear probability models (regressions). The rule for `descriptive_quantitative` is \"never list it together with another quantitative method\". Since they use regressions (even if on experimental data), `descriptive_quantitative` is excluded.\n\n    *   `qualitative_interviews`: Yes (Study 1).\n    *   `experiment`: Yes (Study 2 and Study 3).\n    *   `observational_regression`: No, the regressions are on experimental data.\n    *   `panel_fixed_effects`: No.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: They read job postings to categorize them. However, the *results* of the paper are not about the content of the postings themselves, but about the callbacks. The categorization is a variable in the experiment. Usually, if it's just a way to create a variable for a regression/experiment, it's not the primary method. But the prompt says \"Report every method the authors use to produce the key paper's results\". The categorization of employers as \"pro-diversity\" is a result of their analysis of the documents. But is it a *method* in the sense of the labels? `document_or_content_analysis` is for when researchers \"read and interpret documents... even if they also count what they find\". They did this to identify the \"pro-diversity\" group. However, the core results are the experimental outcomes. I will stick to `experiment` and `qualitative_interviews`.\n\n    *   Main method: The paper is a multi-method study. The abstract lists interviews, lab experiment, and audit study. The audit study is the \"climax\" providing the labor market consequences. I'll list `experiment` first as it covers two of the three studies and provides the quantitative evidence.\n\n    *   `experiment`: \"Using interviews, a laboratory experiment, and a résumé audit study, we examine racial minorities’ attempts to avoid anticipated discrimination in labor markets...\" or \"we conduct a lab study to examine how racial minority job seekers change their re´sume´s in response to different job postings.\" or \"we conducted a randomized re´sume´ audit study\".\n    *   `qualitative_interviews`: \"In the first phase of our investigation, we explored re´sume´ whitening through interviews, focusing on black and Asian university students who were actively searching for jobs or internships.\"\n\n    *   `only_theory`: 0.\n    *   `methods`:\n        1.  `experiment` (Lab and Audit).\n        2.  `qualitative_interviews` (Study 1).\n\n    *   Wait, the prompt says \"If a method fits none of them, use other\".\n    *   Is the audit study an `experiment`? Yes, \"This field experimental method, also known as a correspondence study...\".\n    *   Is the lab study an `experiment`? Yes, \"conducted this study in the controlled setting of a laboratory... Participants were randomly assigned to one of two conditions.\"\n\n    *   Check for `document_or_content_analysis` again. \"To identify ads with an explicit pro-diversity statement, we first searched the text of job postings... then... manually checked each search result to avoid false positives.\" This is a content analysis of the job ads to create the treatment/control groups for the audit study. Does this count as a method to produce results? The results are the callback rates. The content analysis is a preprocessing step. I will omit it to avoid over-reporting.\n\n    *   Check for `observational_regression`. The linear probability models (LPM) are regressions. But they are on experimental data. The definition of `observational_regression` is \"any regression on **non-experimental** data\". So it is definitely not `observational_regression`.\n\n    *   Final list: `experiment`, `qualitative_interviews`.\n\n    *   `experiment`: \"Using interviews, a laboratory experiment, and a re´sume´ audit study, we examine racial minorities’ attempts to avoid anticipated discrimination in labor markets by concealing or downplaying racial cues in job applications, a practice known as ‘‘re´sume´ whitening.’’\" (This covers both). Or more specifically: \"we conducted a randomized re´sume´ audit study\".\n    *   `qualitative_interviews`: \"In the first phase of our investigation, we explored re´sume´ whitening through interviews, focusing on black and Asian university students who were actively searching for jobs or internships.\"\n\n    *   Wait, the prompt says \"List the main method first when one is clearly the main one.\" The paper is presented as a sequence: Interviews -> Lab Experiment -> Audit Study. The Audit Study is the most robust part. I'll put `experiment` first.\n\n    *   One more check: Did they do any `computational_text_analysis`? \"we first searched the text of job postings in each metro area for word roots and variants of the words ‘‘diverse’’ and ‘‘inclusive.’’\" This is a simple keyword search, not typically what is meant by \"algorithms to measure or classify text\" (which usually implies NLP, LDA, sentiment analysis, etc.). It's a search followed by manual checking.\n\n    *   Final check on `descriptive_quantitative`. They report percentages and z-tests. But they also report linear probability models (regressions). Rule: \"never list it together with another quantitative method\". `experiment` is a quantitative method. So `descriptive_quantitative` is out.\n\n    *   JSON structure:\n        `methods`: [\n            {\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Using interviews, a laboratory experiment, and a re´sume´ audit study, we examine racial minorities’ attempts to avoid anticipated discrimination in labor markets...\"},\n            {\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In the first phase of our investigation, we explored re´sume´ whitening through interviews, focusing on black and Asian university students who were actively searching for jobs or internships.\"}\n        ]\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   Wait, the quote for `experiment` should be a \"short sentence\". The one I picked is a bit long. Let's use: \"we conducted a randomized re´sume´ audit study\". Or \"we conduct a lab study to examine how racial minority job seekers change their re´sume´s in response to different job postings.\" I'll use the one from the abstract as it's comprehensive.\n\n    *   Actually, the abstract says \"Using interviews, a laboratory experiment, and a re´sume´ audit study...\". This is a perfect summary.\n\n    *   One detail: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Is there any other method?\n    *   They used \"linear probability models\". These are regressions. But again, they are on experimental data.\n    *   They used \"fixed effects\" in Table 6. \"our main results... were robust to location, job type, and industry fixed effects.\"\n    *   Does `panel_fixed_effects` apply? \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members\".\n    *   In this case, the fixed effects are for \"location, job type, and industry\". These are not units observed repeatedly over time (like a panel). They are categorical controls. This is just a standard regression with dummy variables for those categories. It does not fit the definition of `panel_fixed_effects`.\n\n    *   Final check on `document_or_content_analysis`. \"The researchers themselves read and interpret documents... even if they also count what they find\". They did this for the job ads. But the *result* of that analysis was just the classification of the ads into \"pro-diversity\" or \"not\". The *results* of the paper are the callback rates. I will leave it out.\n\n    *   Final check on `qualitative_interviews`. \"conducted 59 in-depth interviews... semi-structured protocol\". Fits perfectly.\n\n    *   Final check on `experiment`. \"laboratory experiment\" and \"re´sume´ audit study\" (field experiment). Fits perfectly.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Whitened Résumés: Race and Self-Presentation in the Labor Market\").\n\n    *   *Abstract:* Mentions \"interviews, a laboratory experiment, and a résumé audit study.\"\n    *   *Study 1 (Interviews):*\n        *   \"conducted 59 in-depth interviews with 29 black and 30 Asian university students.\"\n        *   \"semi-structured protocol and was tape-recorded and transcribed verbatim.\"\n        *   \"inductively developing a list of first-order codes... organized our first-order codes into second-order conceptual categories.\"\n        *   *Method:* `qualitative_interviews`.\n    *   *Study 2 (Laboratory Experiment):*\n        *   \"conducted this study in the controlled setting of a laboratory.\"\n        *   \"Participants were randomly assigned to one of two conditions.\" (Treatment: pro-diversity statement/image; Control: generic).\n        *   \"measured the resulting effect on job seekers’ whitening behaviors.\"\n        *   *Method:* `experiment`.\n    *   *Study 3 (Résumé Audit Study):*\n        *   \"conducted a randomized résumé audit study... This field experimental method... involves sending applications from fictitious but realistic job seekers in response to actual job postings.\"\n        *   \"2 x 4 (race x degree of whitening) between-subjects factorial design.\"\n        *   \"randomly assigned vacancies within each of these blocks to one of the eight experimental conditions.\"\n        *   *Method:* `experiment`.\n    *   *Analysis of Study 3:*\n        *   \"linear probability models in table 5 examine whether discrimination... was attenuated.\"\n        *   \"linear probability models in table 6 indicate that our main results... were robust to location, job type, and industry fixed effects.\"\n        *   *Method:* `observational_regression`? No, the data comes from an experiment. The prompt says \"any regression on non-experimental data that is not one of the designs below\". Since this is experimental data, it falls under `experiment`. However, the prompt also says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". Wait, `observational_regression` is specifically for *non-experimental* data.\n        *   Let's re-read the `experiment` label: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This covers both Study 2 and Study 3.\n        *   Let's check for other methods.\n        *   `document_or_content_analysis`? They analyzed the job postings to identify pro-diversity language (\"searched the text of job postings... manually checked each search result\"). Is this a method to produce *results* or just a step in the experimental design? The results are the callback rates. The identification of the postings is part of the experimental setup.\n        *   `descriptive_quantitative`? They report percentages and z-tests. But they also use linear probability models (regressions). The rule for `descriptive_quantitative` is \"never list it together with another quantitative method\". Since they use regressions (even if on experimental data), `descriptive_quantitative` is excluded.\n\n    *   `qualitative_interviews`: Yes (Study 1).\n    *   `experiment`: Yes (Study 2 and Study 3).\n    *   `observational_regression`: No, the regressions are on experimental data.\n    *   `panel_fixed_effects`: No.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: They read job postings to categorize them. However, the *results* of the paper are not about the content of the postings themselves, but about the callbacks. The categorization is a variable in the experiment. Usually, if it's just a way to create a variable for a regression/experiment, it's not the primary method. But the prompt says \"Report every method the authors use to produce the key paper's results\". The categorization of employers as \"pro-diversity\" is a result of their analysis of the documents. But is it a *method* in the sense of the labels? `document_or_content_analysis` is for when researchers \"read and interpret documents... even if they also count what they find\". They did this to identify the \"pro-diversity\" group. However, the core results are the experimental outcomes. I will stick to `experiment` and `qualitative_interviews`.\n\n    *   Main method: The paper is a multi-method study. The abstract lists interviews, lab experiment, and audit study. The audit study is the \"climax\" providing the labor market consequences. I'll list `experiment` first as it covers two of the three studies and provides the quantitative evidence.\n\n    *   `experiment`: \"Using interviews, a laboratory experiment, and a résumé audit study, we examine racial minorities’ attempts to avoid anticipated discrimination in labor markets...\" or \"we conduct a lab study to examine how racial minority job seekers change their re´sume´s in response to different job postings.\" or \"we conducted a randomized re´sume´ audit study\".\n    *   `qualitative_interviews`: \"In the first phase of our investigation, we explored re´sume´ whitening through interviews, focusing on black and Asian university students who were actively searching for jobs or internships.\"\n\n    *   `only_theory`: 0.\n    *   `methods`:\n        1.  `experiment` (Lab and Audit).\n        2.  `qualitative_interviews` (Study 1).\n\n    *   Wait, the prompt says \"If a method fits none of them, use other\".\n    *   Is the audit study an `experiment`? Yes, \"This field experimental method, also known as a correspondence study...\".\n    *   Is the lab study an `experiment`? Yes, \"conducted this study in the controlled setting of a laboratory... Participants were randomly assigned to one of two conditions.\"\n\n    *   Check for `document_or_content_analysis` again. \"To identify ads with an explicit pro-diversity statement, we first searched the text of job postings... then... manually checked each search result to avoid false positives.\" This is a content analysis of the job ads to create the treatment/control groups for the audit study. Does this count as a method to produce results? The results are the callback rates. The content analysis is a preprocessing step. I will omit it to avoid over-reporting.\n\n    *   Check for `observational_regression`. The linear probability models (LPM) are regressions. But they are on experimental data. The definition of `observational_regression` is \"any regression on **non-experimental** data\". So it is definitely not `observational_regression`.\n\n    *   Final list: `experiment`, `qualitative_interviews`.\n\n    *   `experiment`: \"Using interviews, a laboratory experiment, and a re´sume´ audit study, we examine racial minorities’ attempts to avoid anticipated discrimination in labor markets by concealing or downplaying racial cues in job applications, a practice known as ‘‘re´sume´ whitening.’’\" (This covers both). Or more specifically: \"we conducted a randomized re´sume´ audit study\".\n    *   `qualitative_interviews`: \"In the first phase of our investigation, we explored re´sume´ whitening through interviews, focusing on black and Asian university students who were actively searching for jobs or internships.\"\n\n    *   Wait, the prompt says \"List the main method first when one is clearly the main one.\" The paper is presented as a sequence: Interviews -> Lab Experiment -> Audit Study. The Audit Study is the most robust part. I'll put `experiment` first.\n\n    *   One more check: Did they do any `computational_text_analysis`? \"we first searched the text of job postings in each metro area for word roots and variants of the words ‘‘diverse’’ and ‘‘inclusive.’’\" This is a simple keyword search, not typically what is meant by \"algorithms to measure or classify text\" (which usually implies NLP, LDA, sentiment analysis, etc.). It's a search followed by manual checking.\n\n    *   Final check on `descriptive_quantitative`. They report percentages and z-tests. But they also report linear probability models (regressions). Rule: \"never list it together with another quantitative method\". `experiment` is a quantitative method. So `descriptive_quantitative` is out.\n\n    *   JSON structure:\n        `methods`: [\n            {\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Using interviews, a laboratory experiment, and a re´sume´ audit study, we examine racial minorities’ attempts to avoid anticipated discrimination in labor markets...\"},\n            {\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In the first phase of our investigation, we explored re´sume´ whitening through interviews, focusing on black and Asian university students who were actively searching for jobs or internships.\"}\n        ]\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   Wait, the quote for `experiment` should be a \"short sentence\". The one I picked is a bit long. Let's use: \"we conducted a randomized re´sume´ audit study\". Or \"we conduct a lab study to examine how racial minority job seekers change their re´sume´s in response to different job postings.\" I'll use the one from the abstract as it's comprehensive.\n\n    *   Actually, the abstract says \"Using interviews, a laboratory experiment, and a re´sume´ audit study...\". This is a perfect summary.\n\n    *   One detail: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Is there any other method?\n    *   They used \"linear probability models\". These are regressions. But again, they are on experimental data.\n    *   They used \"fixed effects\" in Table 6. \"our main results... were robust to location, job type, and industry fixed effects.\"\n    *   Does `panel_fixed_effects` apply? \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members\".\n    *   In this case, the fixed effects are for \"location, job type, and industry\". These are not units observed repeatedly over time (like a panel). They are categorical controls. This is just a standard regression with dummy variables for those categories. It does not fit the definition of `panel_fixed_effects`.\n\n    *   Final check on `document_or_content_analysis`. \"The researchers themselves read and interpret documents... even if they also count what they find\". They did this for the job ads. But the *result* of that analysis was just the classification of the ads into \"pro-diversity\" or \"not\". The *results* of the paper are the callback rates. I will leave it out.\n\n    *   Final check on `qualitative_interviews`. \"conducted 59 in-depth interviews... semi-structured protocol\". Fits perfectly.\n\n    *   Final check on `experiment`. \"laboratory experiment\" and \"re´sume´ audit study\" (field experiment). Fits perfectly.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 24496,
+   "completion_tokens": 2806,
+   "total_tokens": 27302,
+   "cost": 0.00471616,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00471616,
+    "upstream_inference_prompt_cost": 0.00359376,
+    "upstream_inference_completions_cost": 0.0011224
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2583,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

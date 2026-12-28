@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_699652",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "ed066909d5a76299afcb5eb169b5f700769dec5ae4fce2818dd8ccd414f8c569",
+ "sent_at_utc": "2026-12-27T23:52:45+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415509-0M0XM6Afm9RWgTDEYfsL",
+  "object": "chat.completion",
+  "created": 1798415509,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we ran a series of ordinal logistic regressions with country-level random and fixed effects on our dependent variables.\"\n    },\n    {\n      \"label\": \"regression_discontinuity\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"World Citizens on the Periphery: Threat and Identification with Global Society\").\n\n    *   *Abstract:* Mentions (1) global identification in weaker/repressive states, (2) repressed minority groups, and (3) survey data before and after a terrorist attack in Lebanon.\n    *   *Introduction:* Confirms three sets of analyses:\n        1.  Cross-national attitude surveys merged with state capacity data.\n        2.  Data on social positions of groups within countries.\n        3.  Survey data before and after a terrorist attack in Lebanon.\n    *   *Section \"ASSESSING GLOBAL IDENTIFICATION WITHIN AND BETWEEN COUNTRIES\":*\n        *   Data: ISSP (International Social Survey Programme) and WVS (World Values Survey).\n        *   Merging: Merged with State Fragility Index and Matrix, Minorities at Risk (MAR), and Ethnic Power Relations (EPR).\n        *   Analysis: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\".\n        *   This fits `observational_regression` (ordinal logistic regression on non-experimental data) and `panel_fixed_effects` (since they explicitly use fixed effects for countries). Wait, let's check the definition of `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins... with time fixed effects only... use observational_regression\".\n        *   Are the units observed repeatedly over time? The ISSP and WVS are cross-sectional surveys (though they have waves). The authors use \"country-level random and fixed effects\". In cross-national survey analysis, using country fixed effects is a standard way to control for country-level heterogeneity. However, the definition of `panel_fixed_effects` says \"units observed repeatedly over time\". These are different individuals in each wave/survey. So, it's not a panel of individuals. It's a multilevel structure.\n        *   Let's re-read `observational_regression`: \"any regression on non-experimental data... including multilevel...\".\n        *   The authors use \"country-level random and fixed effects\". This is a multilevel model.\n        *   Therefore, the first part is `observational_regression`.\n\n    *   *Section \"ACUTE THREAT AND GLOBAL ATTACHMENT ON THE PERIPHERY\":*\n        *   Case: Lebanon.\n        *   Event: Terrorist attack on July 9, 2013.\n        *   Data: Arab Barometer survey (pre- and post-attack samples).\n        *   Method: \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\".\n        *   Analysis: \"we ran a series of ordinal logistic regression models\".\n        *   This fits `regression_discontinuity`.\n\n    *   *Main Method:* The paper has two main parts. The first is the large-scale cross-national analysis (ISSP/WVS), and the second is the Lebanon case. The cross-national analysis is presented first and covers the primary hypotheses (H1, H2). The Lebanon case tests H3 and H4.\n    *   *Method 1:* `observational_regression`. Quote: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects on our dependent variables.\"\n    *   *Method 2:* `regression_discontinuity`. Quote: \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\".\n\n    *   `observational_regression`: Yes.\n    *   `panel_fixed_effects`: No, because the units (individuals) are not observed repeatedly over time. The fixed effects are for countries, but the data is cross-sectional at the individual level.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: Yes.\n    *   `experiment`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `descriptive_quantitative`: No (they use regressions).\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n\n    *   `only_theory`: 0 (they report results from data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `regression_discontinuity`\n\n    *   *Observational Regression:* \"we ran a series of ordinal logistic regressions with country-level random and fixed effects on our dependent variables.\"\n    *   *Regression Discontinuity:* \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\"\n\n    *   Is it `panel_fixed_effects`? The definition says \"regression with fixed effects for units observed repeatedly over time\". The units here are countries, but the *observations* are individuals. The individuals are not observed repeatedly. The countries are \"observed\" via different individuals. This is typically called a multilevel model or a cross-sectional study with fixed effects. The `observational_regression` label explicitly includes \"multilevel\".\n    *   Is it `regression_discontinuity`? The authors explicitly call it a \"regression discontinuity analysis\".\n\n    *   `methods`:\n        *   `label`: \"observational_regression\", `quote`: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects on our dependent variables.\"\n        *   `label`: \"regression_discontinuity\", `quote`: \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\"\n    *   `only_theory`: 0\n    *   `note`: \"\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"World Citizens on the Periphery: Threat and Identification with Global Society\").\n\n    *   *Abstract:* Mentions (1) global identification in weaker/repressive states, (2) repressed minority groups, and (3) survey data before and after a terrorist attack in Lebanon.\n    *   *Introduction:* Confirms three sets of analyses:\n        1.  Cross-national attitude surveys merged with state capacity data.\n        2.  Data on social positions of groups within countries.\n        3.  Survey data before and after a terrorist attack in Lebanon.\n    *   *Section \"ASSESSING GLOBAL IDENTIFICATION WITHIN AND BETWEEN COUNTRIES\":*\n        *   Data: ISSP (International Social Survey Programme) and WVS (World Values Survey).\n        *   Merging: Merged with State Fragility Index and Matrix, Minorities at Risk (MAR), and Ethnic Power Relations (EPR).\n        *   Analysis: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects\".\n        *   This fits `observational_regression` (ordinal logistic regression on non-experimental data) and `panel_fixed_effects` (since they explicitly use fixed effects for countries). Wait, let's check the definition of `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins... with time fixed effects only... use observational_regression\".\n        *   Are the units observed repeatedly over time? The ISSP and WVS are cross-sectional surveys (though they have waves). The authors use \"country-level random and fixed effects\". In cross-national survey analysis, using country fixed effects is a standard way to control for country-level heterogeneity. However, the definition of `panel_fixed_effects` says \"units observed repeatedly over time\". These are different individuals in each wave/survey. So, it's not a panel of individuals. It's a multilevel structure.\n        *   Let's re-read `observational_regression`: \"any regression on non-experimental data... including multilevel...\".\n        *   The authors use \"country-level random and fixed effects\". This is a multilevel model.\n        *   Therefore, the first part is `observational_regression`.\n\n    *   *Section \"ACUTE THREAT AND GLOBAL ATTACHMENT ON THE PERIPHERY\":*\n        *   Case: Lebanon.\n        *   Event: Terrorist attack on July 9, 2013.\n        *   Data: Arab Barometer survey (pre- and post-attack samples).\n        *   Method: \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\".\n        *   Analysis: \"we ran a series of ordinal logistic regression models\".\n        *   This fits `regression_discontinuity`.\n\n    *   *Main Method:* The paper has two main parts. The first is the large-scale cross-national analysis (ISSP/WVS), and the second is the Lebanon case. The cross-national analysis is presented first and covers the primary hypotheses (H1, H2). The Lebanon case tests H3 and H4.\n    *   *Method 1:* `observational_regression`. Quote: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects on our dependent variables.\"\n    *   *Method 2:* `regression_discontinuity`. Quote: \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\".\n\n    *   `observational_regression`: Yes.\n    *   `panel_fixed_effects`: No, because the units (individuals) are not observed repeatedly over time. The fixed effects are for countries, but the data is cross-sectional at the individual level.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: Yes.\n    *   `experiment`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `descriptive_quantitative`: No (they use regressions).\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n\n    *   `only_theory`: 0 (they report results from data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `regression_discontinuity`\n\n    *   *Observational Regression:* \"we ran a series of ordinal logistic regressions with country-level random and fixed effects on our dependent variables.\"\n    *   *Regression Discontinuity:* \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\"\n\n    *   Is it `panel_fixed_effects`? The definition says \"regression with fixed effects for units observed repeatedly over time\". The units here are countries, but the *observations* are individuals. The individuals are not observed repeatedly. The countries are \"observed\" via different individuals. This is typically called a multilevel model or a cross-sectional study with fixed effects. The `observational_regression` label explicitly includes \"multilevel\".\n    *   Is it `regression_discontinuity`? The authors explicitly call it a \"regression discontinuity analysis\".\n\n    *   `methods`:\n        *   `label`: \"observational_regression\", `quote`: \"we ran a series of ordinal logistic regressions with country-level random and fixed effects on our dependent variables.\"\n        *   `label`: \"regression_discontinuity\", `quote`: \"we treat this case as a regression discontinuity analysis that includes these variables as controls rather than a true natural experiment\"\n    *   `only_theory`: 0\n    *   `note`: \"\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 38224,
+   "completion_tokens": 1464,
+   "total_tokens": 39688,
+   "cost": 0.00623856,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00623856,
+    "upstream_inference_prompt_cost": 0.00565296,
+    "upstream_inference_completions_cost": 0.0005856
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1312,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

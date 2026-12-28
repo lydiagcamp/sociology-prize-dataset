@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_esr_jcaa038",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "40712075dc880a70df3d90f8589589558b9119868d7d657272538b28e0ef3fc8",
+ "sent_at_utc": "2026-12-27T23:54:45+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415642-JUSfCajWOhcsrbJY1uOB",
+  "object": "chat.completion",
+  "created": 1798415642,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Our empirical evidence is based on a laboratory experiment with students and a factorial survey experiment with 209 managers from a German business cluster.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Role of Reciprocity in the Creation of Reputation\").\n\n    *   *Abstract:* Mentions a \"laboratory experiment with students\" and a \"factorial survey experiment with 209 managers from a German business cluster.\"\n    *   *Introduction:* Confirms two ways of testing hypotheses:\n        1.  \"controlled laboratory experiment involving a student sample\" using a \"standard investment game.\"\n        2.  \"vignette study with managers of German firms\" using a \"factorial survey.\"\n    *   *Laboratory Experiment Section:*\n        *   Design: Investment game, 36 periods, matching groups of eight.\n        *   Treatments: C0 (no cost, no competition), C1 (cost), C0_COM (no cost, competition).\n        *   Analysis: \"multilevel structure model with multivariate analysis,\" \"three-level variance-components model,\" \"random effects logit regressions.\"\n    *   *Factorial Survey Section:*\n        *   Design: Vignette study, 209 managers, 8 vignettes each.\n        *   Analysis: \"ordinal regression model,\" \"multilevel ordinal regression model,\" \"generalized ordered logistic model,\" \"partial proportional odds model.\"\n\n    *   *Method 1: Laboratory Experiment.*\n        *   Label: `experiment`.\n        *   Quote: \"First, we conducted a controlled laboratory experiment involving a student sample.\"\n\n    *   *Method 2: Factorial Survey (Vignette Study).*\n        *   Label: `experiment`. (The rules state \"experiment: the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\"). A factorial survey is a survey experiment.\n        *   Quote: \"Second, we conduct a vignette study with managers of German firms.\" or \"In an online survey, these managers were asked to participate in a factorial survey, which allowed us to vary the hypothetical situations in an experimental way.\"\n\n    *   *Method 3: Analysis of the data.*\n        *   The lab experiment uses \"multilevel structure model,\" \"variance-components model,\" and \"random effects logit regressions.\" These are regressions on experimental data.\n        *   The survey uses \"multilevel ordinal regression model.\" This is also a regression on experimental data.\n        *   *Crucial Rule Check:* Do I list `observational_regression`? No, because the data is experimental. The labels for regression (`observational_regression`, `panel_fixed_effects`, etc.) are under \"Quantitative\". However, `experiment` covers the design. Usually, if the regression is on experimental data, `experiment` is the primary method. The prompt says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        *   Wait, `observational_regression` is specifically for \"non-experimental data\". Since both the lab and the survey are experimental, `observational_regression` is excluded.\n        *   `panel_fixed_effects`? The lab data has a panel structure (\"the data set has a panel structure since subjects repeatedly interacted over 36 rounds\"). They use a \"three-level variance-components model\" with \"crossed random effects.\" This is a multilevel model. Multilevel models are listed under `observational_regression` *if* the data is non-experimental. But here it's experimental.\n        *   Let's look at the labels again. `experiment` is the most accurate for both.\n\n    *   *Wait, are there other methods?*\n        *   Descriptive stats? They report means and percentages (Figure 1, Table 4). But the rule says \"never list [descriptive_quantitative] together with another quantitative method.\" Since `experiment` is listed, `descriptive_quantitative` is omitted.\n        *   Theory? The paper has a theoretical section, but it reports results, so `only_theory` = 0.\n\n    *   Main method: `experiment`.\n    *   The paper uses two distinct experimental designs: a lab experiment and a factorial survey. Both fall under the `experiment` label.\n\n    *   *Self-Correction on `panel_fixed_effects`:* The lab experiment uses a panel structure. Does it use fixed effects? It says \"three-level variance-components model\" and \"random effects logit regressions.\" Random effects are not fixed effects. So `panel_fixed_effects` is not applicable.\n\n    *   *Self-Correction on `observational_regression`:* The prompt says \"any regression on non-experimental data\". The data here is experimental. So no.\n\n    *   *Final Method List:*\n        1.  `experiment` (Lab)\n        2.  `experiment` (Factorial Survey)\n\n    *   *Wait, can I list the same label twice?* The prompt says \"List the main method first... If the paper uses two or more methods, list them all\". Usually, if they are the same label, one entry suffices, or I can list them separately if they are distinct applications. However, the label is the same. Let's provide one `experiment` entry or two? Usually, one label per distinct method *type*. But these are two different studies. Let's check the rules: \"Use only the labels below.\"\n    *   Actually, looking at the prompt's example \"difference_in_differences and observational_regression\", it wants specific labels. Since both are experiments, `experiment` is the label.\n\n    *   *Let's double-check the \"factorial survey\" part.* A factorial survey is explicitly called an experiment in the text: \"the judgements are the outcomes of an experimental situation.\"\n\n    *   *Is there any other method?*\n        *   `network_analysis`? They mention \"small networks\" and \"social networks\" in the theory, but they don't *measure or model ties* as a network in the results. They use a matching group in a lab, but that's part of the experimental design, not network analysis.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n\n    *   *Final check on `experiment`:*\n        *   Lab: \"controlled laboratory experiment involving a student sample\"\n        *   Survey: \"factorial survey experiment with 209 managers\"\n\n    *   *Wait, is the factorial survey \"observational_regression\"?* No, because the vignettes are randomly assigned.\n\n    *   *One more check:* Does the lab experiment use `panel_fixed_effects`? \"The data set has a panel structure... we estimate a three-level variance-components model... random effects logit regressions.\" Random effects $\\neq$ Fixed effects.\n\n    *   *Conclusion:* Only `experiment`.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Our empirical evidence is based on a laboratory experiment with students and a factorial survey experiment with 209 managers from a German business cluster.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   *Wait, should I list `experiment` twice?* The prompt says \"If the paper uses two or more methods, list them all\". If I use the same label twice, it might be redundant, but they are two different studies. However, the label is the same. I will list it once with a quote that covers both or the most prominent one. Actually, the quote \"Our empirical evidence is based on a laboratory experiment with students and a factorial survey experiment with 209 managers from a German business cluster\" is perfect as it covers both.\n\n    *   *Wait, let me re-read the `observational_regression` definition:* \"any regression on non-experimental data that is not one of the designs below, including multilevel...\". Since the data *is* experimental, this label is strictly forbidden.\n\n    *   *Final check on `experiment`:* \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This fits perfectly.\n\n    *   *Wait, is the factorial survey a \"field experiment\"?* The authors call it a \"field survey\" and \"vignette study,\" but also \"factorial survey experiment.\" It fits the `experiment` label.\n\n    *   *One last look at the results:*\n        *   Lab: Multilevel model, random effects logit.\n        *   Survey: Multilevel ordinal regression, generalized ordered logistic.\n        *   Both are regressions on experimental data.\n\n    *   *Final decision:* `experiment`.\n\n    *   *Wait, I should check if there's any `document_or_content_analysis`.* No, they didn't analyze documents.\n    *   *Any `qualitative_interviews`?* No.\n    *   *Any `ethnography`?* No.\n\n    *   *Wait, the prompt says \"List the main method first when one is clearly the main one.\"* Both are experiments.\n\n    *   *Double check `only_theory`:* 0.\n\n    *   *Double check `note`:* The decision is straightforward.\n\n    *   *Wait, I just noticed the prompt says \"If a method fits none of them, use other and name it.\"* But `experiment` fits.\n\n    *   *One detail:* The lab experiment is a \"standard investment game.\" This is a classic experimental economics/sociology method.\n\n    *   *Final JSON structure:*\n        ```json\n        {\n          \"methods\": [\n            {\n              \"label\": \"experiment\",\n              \"other_name\": \"\",\n              \"other_kind\": \"\",\n              \"quote\": \"Our empirical evidence is based on a laboratory experiment with students and a factorial survey experiment with 209 managers from a German business cluster.\"\n            }\n          ],\n          \"only_theory\": 0,\n          \"note\": \"\"\n        }\n        ```",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Role of Reciprocity in the Creation of Reputation\").\n\n    *   *Abstract:* Mentions a \"laboratory experiment with students\" and a \"factorial survey experiment with 209 managers from a German business cluster.\"\n    *   *Introduction:* Confirms two ways of testing hypotheses:\n        1.  \"controlled laboratory experiment involving a student sample\" using a \"standard investment game.\"\n        2.  \"vignette study with managers of German firms\" using a \"factorial survey.\"\n    *   *Laboratory Experiment Section:*\n        *   Design: Investment game, 36 periods, matching groups of eight.\n        *   Treatments: C0 (no cost, no competition), C1 (cost), C0_COM (no cost, competition).\n        *   Analysis: \"multilevel structure model with multivariate analysis,\" \"three-level variance-components model,\" \"random effects logit regressions.\"\n    *   *Factorial Survey Section:*\n        *   Design: Vignette study, 209 managers, 8 vignettes each.\n        *   Analysis: \"ordinal regression model,\" \"multilevel ordinal regression model,\" \"generalized ordered logistic model,\" \"partial proportional odds model.\"\n\n    *   *Method 1: Laboratory Experiment.*\n        *   Label: `experiment`.\n        *   Quote: \"First, we conducted a controlled laboratory experiment involving a student sample.\"\n\n    *   *Method 2: Factorial Survey (Vignette Study).*\n        *   Label: `experiment`. (The rules state \"experiment: the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\"). A factorial survey is a survey experiment.\n        *   Quote: \"Second, we conduct a vignette study with managers of German firms.\" or \"In an online survey, these managers were asked to participate in a factorial survey, which allowed us to vary the hypothetical situations in an experimental way.\"\n\n    *   *Method 3: Analysis of the data.*\n        *   The lab experiment uses \"multilevel structure model,\" \"variance-components model,\" and \"random effects logit regressions.\" These are regressions on experimental data.\n        *   The survey uses \"multilevel ordinal regression model.\" This is also a regression on experimental data.\n        *   *Crucial Rule Check:* Do I list `observational_regression`? No, because the data is experimental. The labels for regression (`observational_regression`, `panel_fixed_effects`, etc.) are under \"Quantitative\". However, `experiment` covers the design. Usually, if the regression is on experimental data, `experiment` is the primary method. The prompt says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        *   Wait, `observational_regression` is specifically for \"non-experimental data\". Since both the lab and the survey are experimental, `observational_regression` is excluded.\n        *   `panel_fixed_effects`? The lab data has a panel structure (\"the data set has a panel structure since subjects repeatedly interacted over 36 rounds\"). They use a \"three-level variance-components model\" with \"crossed random effects.\" This is a multilevel model. Multilevel models are listed under `observational_regression` *if* the data is non-experimental. But here it's experimental.\n        *   Let's look at the labels again. `experiment` is the most accurate for both.\n\n    *   *Wait, are there other methods?*\n        *   Descriptive stats? They report means and percentages (Figure 1, Table 4). But the rule says \"never list [descriptive_quantitative] together with another quantitative method.\" Since `experiment` is listed, `descriptive_quantitative` is omitted.\n        *   Theory? The paper has a theoretical section, but it reports results, so `only_theory` = 0.\n\n    *   Main method: `experiment`.\n    *   The paper uses two distinct experimental designs: a lab experiment and a factorial survey. Both fall under the `experiment` label.\n\n    *   *Self-Correction on `panel_fixed_effects`:* The lab experiment uses a panel structure. Does it use fixed effects? It says \"three-level variance-components model\" and \"random effects logit regressions.\" Random effects are not fixed effects. So `panel_fixed_effects` is not applicable.\n\n    *   *Self-Correction on `observational_regression`:* The prompt says \"any regression on non-experimental data\". The data here is experimental. So no.\n\n    *   *Final Method List:*\n        1.  `experiment` (Lab)\n        2.  `experiment` (Factorial Survey)\n\n    *   *Wait, can I list the same label twice?* The prompt says \"List the main method first... If the paper uses two or more methods, list them all\". Usually, if they are the same label, one entry suffices, or I can list them separately if they are distinct applications. However, the label is the same. Let's provide one `experiment` entry or two? Usually, one label per distinct method *type*. But these are two different studies. Let's check the rules: \"Use only the labels below.\"\n    *   Actually, looking at the prompt's example \"difference_in_differences and observational_regression\", it wants specific labels. Since both are experiments, `experiment` is the label.\n\n    *   *Let's double-check the \"factorial survey\" part.* A factorial survey is explicitly called an experiment in the text: \"the judgements are the outcomes of an experimental situation.\"\n\n    *   *Is there any other method?*\n        *   `network_analysis`? They mention \"small networks\" and \"social networks\" in the theory, but they don't *measure or model ties* as a network in the results. They use a matching group in a lab, but that's part of the experimental design, not network analysis.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n\n    *   *Final check on `experiment`:*\n        *   Lab: \"controlled laboratory experiment involving a student sample\"\n        *   Survey: \"factorial survey experiment with 209 managers\"\n\n    *   *Wait, is the factorial survey \"observational_regression\"?* No, because the vignettes are randomly assigned.\n\n    *   *One more check:* Does the lab experiment use `panel_fixed_effects`? \"The data set has a panel structure... we estimate a three-level variance-components model... random effects logit regressions.\" Random effects $\\neq$ Fixed effects.\n\n    *   *Conclusion:* Only `experiment`.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Our empirical evidence is based on a laboratory experiment with students and a factorial survey experiment with 209 managers from a German business cluster.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   *Wait, should I list `experiment` twice?* The prompt says \"If the paper uses two or more methods, list them all\". If I use the same label twice, it might be redundant, but they are two different studies. However, the label is the same. I will list it once with a quote that covers both or the most prominent one. Actually, the quote \"Our empirical evidence is based on a laboratory experiment with students and a factorial survey experiment with 209 managers from a German business cluster\" is perfect as it covers both.\n\n    *   *Wait, let me re-read the `observational_regression` definition:* \"any regression on non-experimental data that is not one of the designs below, including multilevel...\". Since the data *is* experimental, this label is strictly forbidden.\n\n    *   *Final check on `experiment`:* \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This fits perfectly.\n\n    *   *Wait, is the factorial survey a \"field experiment\"?* The authors call it a \"field survey\" and \"vignette study,\" but also \"factorial survey experiment.\" It fits the `experiment` label.\n\n    *   *One last look at the results:*\n        *   Lab: Multilevel model, random effects logit.\n        *   Survey: Multilevel ordinal regression, generalized ordered logistic.\n        *   Both are regressions on experimental data.\n\n    *   *Final decision:* `experiment`.\n\n    *   *Wait, I should check if there's any `document_or_content_analysis`.* No, they didn't analyze documents.\n    *   *Any `qualitative_interviews`?* No.\n    *   *Any `ethnography`?* No.\n\n    *   *Wait, the prompt says \"List the main method first when one is clearly the main one.\"* Both are experiments.\n\n    *   *Double check `only_theory`:* 0.\n\n    *   *Double check `note`:* The decision is straightforward.\n\n    *   *Wait, I just noticed the prompt says \"If a method fits none of them, use other and name it.\"* But `experiment` fits.\n\n    *   *One detail:* The lab experiment is a \"standard investment game.\" This is a classic experimental economics/sociology method.\n\n    *   *Final JSON structure:*\n        ```json\n        {\n          \"methods\": [\n            {\n              \"label\": \"experiment\",\n              \"other_name\": \"\",\n              \"other_kind\": \"\",\n              \"quote\": \"Our empirical evidence is based on a laboratory experiment with students and a factorial survey experiment with 209 managers from a German business cluster.\"\n            }\n          ],\n          \"only_theory\": 0,\n          \"note\": \"\"\n        }\n        ```",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17940,
+   "completion_tokens": 2283,
+   "total_tokens": 20223,
+   "cost": 0.00352356,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00352356,
+    "upstream_inference_prompt_cost": 0.00261036,
+    "upstream_inference_completions_cost": 0.0009132
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2191,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00031224241292058",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "edec9412922d457715fc1396710e0015203989c56384d6d4fedddeea2d76b605",
+ "sent_at_utc": "2026-12-27T23:40:03+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414745-200YLNPFwWHdaynCJrTZ",
+  "object": "chat.completion",
+  "created": 1798414745,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We use separate multivariate regression models to assess the relationship between (1) abortion restriction at Wave I and socioeconomic status at Wave IV, and (2) abortion restriction at Wave I and socioeconomic outcomes at Wave V.\"\n  },\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We use matching analyses with a counterfactual framework using propensity score matching, with exact matching on adolescent poverty.\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"The paper uses two distinct quantitative approaches (multivariate regression and propensity score matching), both of which fall under the observational_regression label.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Abortion and Women’s Future Socioeconomic Attainment\").\n\n    *   *Study 1:*\n        *   Goal: Relationship between restrictive abortion environments (state/county level) and individual socioeconomic outcomes.\n        *   Data: National Longitudinal Study of Adolescent to Adult Health (Add Health).\n        *   Analysis: \"We use separate multivariate regression models... We use logistic regression for all dichotomous socioeconomic outcome variables... For income and economic instability, we use ordered logistic regression.\"\n        *   Method Label: `observational_regression`.\n\n    *   *Study 2:*\n        *   Goal: Relationship between having an abortion (vs. live birth) and later socioeconomic outcomes.\n        *   Data: Add Health (restricted sample).\n        *   Analysis: \"We use matching analyses with a counterfactual framework using propensity score matching, with exact matching on adolescent poverty.\"\n        *   Method Label: `observational_regression` (Matching is explicitly listed under `observational_regression` in the rules: \"including... matching or weighting models\").\n\n    *   *Other potential methods:*\n        *   Descriptive statistics are reported (Table 1, Table 4), but since regression is used, `descriptive_quantitative` should not be listed (Rule: \"never list it together with another quantitative method\").\n        *   No experiments, no network analysis, no text analysis, no cluster analysis, no simulations, no qualitative interviews, no ethnography, no document/content analysis.\n        *   The paper is not \"only theory\" because it reports results from data.\n\n    *   *Method 1:* `observational_regression`.\n        *   Quote: \"We use separate multivariate regression models to assess the relationship between (1) abortion restriction at Wave I and socioeconomic status at Wave IV, and (2) abortion restriction at Wave I and socioeconomic outcomes at Wave V.\"\n    *   *Method 2:* `observational_regression` (for the matching part).\n        *   Wait, the rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        *   Matching is a specific type of observational regression. Should I list it twice?\n        *   Actually, the rules say: \"observational_regression: any regression on non-experimental data... including... matching or weighting models\".\n        *   Study 1 uses logistic/ordered logistic regression. Study 2 uses propensity score matching. Both fall under `observational_regression`.\n        *   However, the prompt says \"list them all, even when they are related\".\n        *   Let's look at the labels again. Is there a specific label for matching? No.\n        *   Is there a label for \"counterfactual\"? No.\n        *   Since both Study 1 and Study 2 use techniques that fall under the `observational_regression` label, I will list `observational_regression` twice if they are distinct approaches, or once if it's the same general method.\n        *   Actually, looking at the example \"difference_in_differences and observational_regression\", these are distinct labels in the list.\n        *   Since both logistic regression and propensity score matching are grouped under `observational_regression`, I will list it once or twice?\n        *   Usually, if the authors describe them as \"two complementary approaches\" or \"two studies\", it's better to capture both. But the label is the same.\n        *   Let's re-read: \"If a method fits none of them, use other and name it.\"\n        *   Is \"propensity score matching\" distinct enough to be \"other\"? No, the definition of `observational_regression` explicitly includes \"matching or weighting models\".\n        *   I will list `observational_regression` for the regressions and `observational_regression` for the matching.\n\n    *   *Refining the quotes:*\n        *   Study 1: \"We use separate multivariate regression models to assess the relationship between (1) abortion restriction at Wave I and socioeconomic status at Wave IV, and (2) abortion restriction at Wave I and socioeconomic outcomes at Wave V.\"\n        *   Study 2: \"We use matching analyses with a counterfactual framework using propensity score matching, with exact matching on adolescent poverty.\"\n\n    *   `methods`:\n        1.  `label`: `observational_regression`, `quote`: \"We use separate multivariate regression models to assess the relationship between (1) abortion restriction at Wave I and socioeconomic status at Wave IV, and (2) abortion restriction at Wave I and socioeconomic outcomes at Wave V.\"\n        2.  `label`: `observational_regression`, `quote`: \"We use matching analyses with a counterfactual framework using propensity score matching, with exact matching on adolescent poverty.\"\n    *   `only_theory`: 0.\n    *   `note`: \"Both studies use techniques (logistic regression and propensity score matching) that fall under the observational_regression label.\"\n\n    *   Rule 1: Report every method. (Done)\n    *   Rule 2: Judge what authors did. (Done)\n    *   Rule 3: Main method first. (Both are main)\n    *   Rule 4: List all, even if related. (Done)\n    *   Rule 5: Use only labels. (Done)\n    *   Rule 6: `only_theory` = 0. (Done)\n\n    *Self-Correction on `observational_regression`:* The prompt says \"If the paper uses two or more methods, list them all, even when they are related\". Since the authors explicitly separate the \"multivariate regression models\" (Study 1) and \"matching analyses\" (Study 2), and both are categorized as `observational_regression` by the provided definitions, I will list the label twice to reflect the two distinct analytical strategies.\n\n    *Wait, looking at the labels again:*\n    `observational_regression`: \"any regression on non-experimental data... including... matching or weighting models\".\n    Since both are the same label, I'll provide them as separate entries in the list.\n\n    *Double check for other methods:*\n    - \"descriptive_quantitative\": They report means and percentages (Table 1, Table 4), but they also report regressions. Rule: \"never list it together with another quantitative method\". So, exclude.\n    - \"panel_fixed_effects\": They use longitudinal data (Add Health), but they don't mention fixed effects for units (people/firms). They use \"multivariate regression models\" and \"propensity score matching\". No mention of fixed effects.\n    - \"difference_in_differences\": No.\n    - \"instrumental_variable\": No.\n    - \"regression_discontinuity\": No.\n    - \"experiment\": No.\n    - \"network_analysis\": No.\n    - \"computational_text_analysis\": No.\n    - \"cluster_or_dimension_analysis\": No.\n    - \"simulation\": No.\n    - \"qualitative_interviews\": No.\n    - \"ethnography\": No.\n    - \"document_or_content_analysis\": No.\n\n    Final check on quotes:\n    Study 1: \"We use separate multivariate regression models to assess the relationship between (1) abortion restriction at Wave I and socioeconomic status at Wave IV, and (2) abortion restriction at Wave I and socioeconomic outcomes at Wave V.\"\n    Study 2: \"We use matching analyses with a counterfactual framework using propensity score matching, with exact matching on adolescent poverty.\"\n\n    Wait, is \"propensity score matching\" a regression? Yes, it typically involves a logistic regression to calculate the propensity score, and then an analysis of the matched sample. The label definition explicitly includes \"matching or weighting models\".\n\n    One more check: \"If a method fits none of them, use other and name it.\"\n    Is \"counterfactual matching\" a separate method? The label `observational_regression` explicitly includes \"matching\". So it fits.\n\n    Final JSON structure:\n    ```json\n    {\n      \"methods\": [\n        {\n          \"label\": \"observational_regression\",\n          \"other_name\": \"\",\n          \"other_kind\": \"\",\n          \"quote\": \"We use separate multivariate regression models to assess the relationship between (1) abortion restriction at Wave I and socioeconomic status at Wave IV, and (2) abortion restriction at Wave I and socioeconomic outcomes at Wave V.\"\n        },\n        {\n          \"label\": \"observational_regression\",\n          \"other_name\": \"\",\n          \"other_kind\": \"\",\n          \"quote\": \"We use matching analyses with a counterfactual framework using propensity score matching, with exact matching on adolescent poverty.\"\n        }\n      ],\n      \"only_theory\": 0,\n      \"note\": \"The paper uses two distinct quantitative approaches (multivariate regression and propensity score matching), both of which fall under the observational_regression label.\"\n    }\n    ```",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Abortion and Women’s Future Socioeconomic Attainment\").\n\n    *   *Study 1:*\n        *   Goal: Relationship between restrictive abortion environments (state/county level) and individual socioeconomic outcomes.\n        *   Data: National Longitudinal Study of Adolescent to Adult Health (Add Health).\n        *   Analysis: \"We use separate multivariate regression models... We use logistic regression for all dichotomous socioeconomic outcome variables... For income and economic instability, we use ordered logistic regression.\"\n        *   Method Label: `observational_regression`.\n\n    *   *Study 2:*\n        *   Goal: Relationship between having an abortion (vs. live birth) and later socioeconomic outcomes.\n        *   Data: Add Health (restricted sample).\n        *   Analysis: \"We use matching analyses with a counterfactual framework using propensity score matching, with exact matching on adolescent poverty.\"\n        *   Method Label: `observational_regression` (Matching is explicitly listed under `observational_regression` in the rules: \"including... matching or weighting models\").\n\n    *   *Other potential methods:*\n        *   Descriptive statistics are reported (Table 1, Table 4), but since regression is used, `descriptive_quantitative` should not be listed (Rule: \"never list it together with another quantitative method\").\n        *   No experiments, no network analysis, no text analysis, no cluster analysis, no simulations, no qualitative interviews, no ethnography, no document/content analysis.\n        *   The paper is not \"only theory\" because it reports results from data.\n\n    *   *Method 1:* `observational_regression`.\n        *   Quote: \"We use separate multivariate regression models to assess the relationship between (1) abortion restriction at Wave I and socioeconomic status at Wave IV, and (2) abortion restriction at Wave I and socioeconomic outcomes at Wave V.\"\n    *   *Method 2:* `observational_regression` (for the matching part).\n        *   Wait, the rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n        *   Matching is a specific type of observational regression. Should I list it twice?\n        *   Actually, the rules say: \"observational_regression: any regression on non-experimental data... including... matching or weighting models\".\n        *   Study 1 uses logistic/ordered logistic regression. Study 2 uses propensity score matching. Both fall under `observational_regression`.\n        *   However, the prompt says \"list them all, even when they are related\".\n        *   Let's look at the labels again. Is there a specific label for matching? No.\n        *   Is there a label for \"counterfactual\"? No.\n        *   Since both Study 1 and Study 2 use techniques that fall under the `observational_regression` label, I will list `observational_regression` twice if they are distinct approaches, or once if it's the same general method.\n        *   Actually, looking at the example \"difference_in_differences and observational_regression\", these are distinct labels in the list.\n        *   Since both logistic regression and propensity score matching are grouped under `observational_regression`, I will list it once or twice?\n        *   Usually, if the authors describe them as \"two complementary approaches\" or \"two studies\", it's better to capture both. But the label is the same.\n        *   Let's re-read: \"If a method fits none of them, use other and name it.\"\n        *   Is \"propensity score matching\" distinct enough to be \"other\"? No, the definition of `observational_regression` explicitly includes \"matching or weighting models\".\n        *   I will list `observational_regression` for the regressions and `observational_regression` for the matching.\n\n    *   *Refining the quotes:*\n        *   Study 1: \"We use separate multivariate regression models to assess the relationship between (1) abortion restriction at Wave I and socioeconomic status at Wave IV, and (2) abortion restriction at Wave I and socioeconomic outcomes at Wave V.\"\n        *   Study 2: \"We use matching analyses with a counterfactual framework using propensity score matching, with exact matching on adolescent poverty.\"\n\n    *   `methods`:\n        1.  `label`: `observational_regression`, `quote`: \"We use separate multivariate regression models to assess the relationship between (1) abortion restriction at Wave I and socioeconomic status at Wave IV, and (2) abortion restriction at Wave I and socioeconomic outcomes at Wave V.\"\n        2.  `label`: `observational_regression`, `quote`: \"We use matching analyses with a counterfactual framework using propensity score matching, with exact matching on adolescent poverty.\"\n    *   `only_theory`: 0.\n    *   `note`: \"Both studies use techniques (logistic regression and propensity score matching) that fall under the observational_regression label.\"\n\n    *   Rule 1: Report every method. (Done)\n    *   Rule 2: Judge what authors did. (Done)\n    *   Rule 3: Main method first. (Both are main)\n    *   Rule 4: List all, even if related. (Done)\n    *   Rule 5: Use only labels. (Done)\n    *   Rule 6: `only_theory` = 0. (Done)\n\n    *Self-Correction on `observational_regression`:* The prompt says \"If the paper uses two or more methods, list them all, even when they are related\". Since the authors explicitly separate the \"multivariate regression models\" (Study 1) and \"matching analyses\" (Study 2), and both are categorized as `observational_regression` by the provided definitions, I will list the label twice to reflect the two distinct analytical strategies.\n\n    *Wait, looking at the labels again:*\n    `observational_regression`: \"any regression on non-experimental data... including... matching or weighting models\".\n    Since both are the same label, I'll provide them as separate entries in the list.\n\n    *Double check for other methods:*\n    - \"descriptive_quantitative\": They report means and percentages (Table 1, Table 4), but they also report regressions. Rule: \"never list it together with another quantitative method\". So, exclude.\n    - \"panel_fixed_effects\": They use longitudinal data (Add Health), but they don't mention fixed effects for units (people/firms). They use \"multivariate regression models\" and \"propensity score matching\". No mention of fixed effects.\n    - \"difference_in_differences\": No.\n    - \"instrumental_variable\": No.\n    - \"regression_discontinuity\": No.\n    - \"experiment\": No.\n    - \"network_analysis\": No.\n    - \"computational_text_analysis\": No.\n    - \"cluster_or_dimension_analysis\": No.\n    - \"simulation\": No.\n    - \"qualitative_interviews\": No.\n    - \"ethnography\": No.\n    - \"document_or_content_analysis\": No.\n\n    Final check on quotes:\n    Study 1: \"We use separate multivariate regression models to assess the relationship between (1) abortion restriction at Wave I and socioeconomic status at Wave IV, and (2) abortion restriction at Wave I and socioeconomic outcomes at Wave V.\"\n    Study 2: \"We use matching analyses with a counterfactual framework using propensity score matching, with exact matching on adolescent poverty.\"\n\n    Wait, is \"propensity score matching\" a regression? Yes, it typically involves a logistic regression to calculate the propensity score, and then an analysis of the matched sample. The label definition explicitly includes \"matching or weighting models\".\n\n    One more check: \"If a method fits none of them, use other and name it.\"\n    Is \"counterfactual matching\" a separate method? The label `observational_regression` explicitly includes \"matching\". So it fits.\n\n    Final JSON structure:\n    ```json\n    {\n      \"methods\": [\n        {\n          \"label\": \"observational_regression\",\n          \"other_name\": \"\",\n          \"other_kind\": \"\",\n          \"quote\": \"We use separate multivariate regression models to assess the relationship between (1) abortion restriction at Wave I and socioeconomic status at Wave IV, and (2) abortion restriction at Wave I and socioeconomic outcomes at Wave V.\"\n        },\n        {\n          \"label\": \"observational_regression\",\n          \"other_name\": \"\",\n          \"other_kind\": \"\",\n          \"quote\": \"We use matching analyses with a counterfactual framework using propensity score matching, with exact matching on adolescent poverty.\"\n        }\n      ],\n      \"only_theory\": 0,\n      \"note\": \"The paper uses two distinct quantitative approaches (multivariate regression and propensity score matching), both of which fall under the observational_regression label.\"\n    }\n    ```",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 30558,
+   "completion_tokens": 2162,
+   "total_tokens": 32720,
+   "cost": 0.00536786,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00536786,
+    "upstream_inference_prompt_cost": 0.00450306,
+    "upstream_inference_completions_cost": 0.0008648
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1970,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

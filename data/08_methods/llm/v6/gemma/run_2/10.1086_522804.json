@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_522804",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "519c863302f0ae3b03b543b6ec40b854dc7efc92a5d2661df08c8b6564407274",
+ "sent_at_utc": "2026-12-27T23:29:57+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414155-1SPMLVZdNs5lhRcEtJiu",
+  "object": "chat.completion",
+  "created": 1798414155,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"the first approach is to estimate the overall persistence in neighborhood income across generations by regressing the measure of log neighborhood income of children (as adults) on the log neighborhood income of parents\"\n    },\n    {\n      \"label\": \"instrumental_variable\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I also estimate an additional model in which I use the average neighborhood income for all household heads in the same race/education/occupation/income category as the parents as an instrument for parental neighborhood income.\"\n    },\n    {\n      \"label\": \"simulation\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The simulation then tracks this family for seven generations.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Intergenerational Transmission of Context\" by Patrick Sharkey).\n\n    *   *Data Source:* Panel Study of Income Dynamics (PSID) and Neighborhood Change Database (NCDB).\n    *   *Main Analysis 1 (Intergenerational Elasticity):* The author regresses the log of neighborhood income of children on the log of neighborhood income of parents.\n        *   Equation: $Y_{1i} = \\alpha_0 + \\alpha_1 Y_{0i} + v_i$.\n        *   This is a regression on non-experimental data.\n        *   Label: `observational_regression`.\n    *   *Main Analysis 2 (Instrumental Variable):* The author mentions: \"I also estimate an additional model in which I use the average neighborhood income for all household heads in the same race/education/occupation/income category as the parents as an instrument for parental neighborhood income.\"\n        *   Label: `instrumental_variable`.\n    *   *Main Analysis 3 (Transition Matrices):* The author uses transition matrices to describe the probability of movement between quartiles/deciles.\n        *   \"To create intergenerational transition matrices I split the sample into quartiles (and then deciles)... I then describe the probability that whites and blacks... end up in each destination quartile (or decile) as adults.\"\n        *   This involves counts and percentages (cross-tabulations).\n        *   Label: `descriptive_quantitative`. *Wait*, the rules say: \"never list it together with another quantitative method\". Let's check if there are other quantitative methods. Yes, `observational_regression` and `instrumental_variable`. So, I should not list `descriptive_quantitative` if I list regressions.\n    *   *Main Analysis 4 (Further Regressions):*\n        *   Expanding the model to include covariates (race, income, etc.).\n        *   Predicting upward/downward mobility (dichotomous outcomes) using logistic/probit models (implied by \"odds ratios\" in Table 8).\n        *   Interaction terms (PNI # Same county).\n        *   These are all `observational_regression`.\n    *   *Simulation:* The author mentions: \"Figure 1 displays the expected trajectory of change for a hypothetical family... The simulation then tracks this family for seven generations.\"\n        *   Label: `simulation`.\n\n    *   `observational_regression`: Yes (main method).\n    *   `instrumental_variable`: Yes (used to address measurement error).\n    *   `simulation`: Yes (used to illustrate the persistence over generations).\n    *   `descriptive_quantitative`: Used (transition matrices), but the rules say \"never list it together with another quantitative method\". Since regressions are used, this is excluded.\n    *   `panel_fixed_effects`: No. The author uses PSID (panel data), but the analysis is intergenerational (parent vs. child), not tracking the same unit over time with fixed effects for the unit. He mentions \"family fixed effects\" only in the context of *adjusting* neighborhood income for age (a preprocessing step), not as the main estimation method for the results.\n    *   `difference_in_differences`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n\n    *   Main method: `observational_regression`.\n    *   Secondary methods: `instrumental_variable`, `simulation`.\n\n    *   `observational_regression`: \"the first approach is to estimate the overall persistence in neighborhood income across generations by regressing the measure of log neighborhood income of children (as adults) on the log neighborhood income of parents\"\n    *   `instrumental_variable`: \"I also estimate an additional model in which I use the average neighborhood income for all household heads in the same race/education/occupation/income category as the parents as an instrument for parental neighborhood income.\"\n    *   `simulation`: \"The simulation then tracks this family for seven generations.\"\n\n    *   `only_theory`: 0 (reports results from data).\n    *   `note`: \"The author uses transition matrices (descriptive_quantitative), but this is omitted per the rule against listing it with other quantitative methods.\" (Actually, the rule says \"never list it together with another quantitative method\", so I just leave it out).\n\n    *   Check if `panel_fixed_effects` applies. The author says: \"I adjust neighborhood income for the age of household heads... including family fixed effects.\" This is used to create the *variable* (the outcome), not to estimate the *results* of the paper (the intergenerational transmission). The main results are OLS regressions. So `observational_regression` is correct.\n    *   Check `simulation`. The author explicitly calls it a simulation: \"The simulation then tracks this family for seven generations.\"\n\n    *   `observational_regression`\n    *   `instrumental_variable`\n    *   `simulation`",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Intergenerational Transmission of Context\" by Patrick Sharkey).\n\n    *   *Data Source:* Panel Study of Income Dynamics (PSID) and Neighborhood Change Database (NCDB).\n    *   *Main Analysis 1 (Intergenerational Elasticity):* The author regresses the log of neighborhood income of children on the log of neighborhood income of parents.\n        *   Equation: $Y_{1i} = \\alpha_0 + \\alpha_1 Y_{0i} + v_i$.\n        *   This is a regression on non-experimental data.\n        *   Label: `observational_regression`.\n    *   *Main Analysis 2 (Instrumental Variable):* The author mentions: \"I also estimate an additional model in which I use the average neighborhood income for all household heads in the same race/education/occupation/income category as the parents as an instrument for parental neighborhood income.\"\n        *   Label: `instrumental_variable`.\n    *   *Main Analysis 3 (Transition Matrices):* The author uses transition matrices to describe the probability of movement between quartiles/deciles.\n        *   \"To create intergenerational transition matrices I split the sample into quartiles (and then deciles)... I then describe the probability that whites and blacks... end up in each destination quartile (or decile) as adults.\"\n        *   This involves counts and percentages (cross-tabulations).\n        *   Label: `descriptive_quantitative`. *Wait*, the rules say: \"never list it together with another quantitative method\". Let's check if there are other quantitative methods. Yes, `observational_regression` and `instrumental_variable`. So, I should not list `descriptive_quantitative` if I list regressions.\n    *   *Main Analysis 4 (Further Regressions):*\n        *   Expanding the model to include covariates (race, income, etc.).\n        *   Predicting upward/downward mobility (dichotomous outcomes) using logistic/probit models (implied by \"odds ratios\" in Table 8).\n        *   Interaction terms (PNI # Same county).\n        *   These are all `observational_regression`.\n    *   *Simulation:* The author mentions: \"Figure 1 displays the expected trajectory of change for a hypothetical family... The simulation then tracks this family for seven generations.\"\n        *   Label: `simulation`.\n\n    *   `observational_regression`: Yes (main method).\n    *   `instrumental_variable`: Yes (used to address measurement error).\n    *   `simulation`: Yes (used to illustrate the persistence over generations).\n    *   `descriptive_quantitative`: Used (transition matrices), but the rules say \"never list it together with another quantitative method\". Since regressions are used, this is excluded.\n    *   `panel_fixed_effects`: No. The author uses PSID (panel data), but the analysis is intergenerational (parent vs. child), not tracking the same unit over time with fixed effects for the unit. He mentions \"family fixed effects\" only in the context of *adjusting* neighborhood income for age (a preprocessing step), not as the main estimation method for the results.\n    *   `difference_in_differences`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n\n    *   Main method: `observational_regression`.\n    *   Secondary methods: `instrumental_variable`, `simulation`.\n\n    *   `observational_regression`: \"the first approach is to estimate the overall persistence in neighborhood income across generations by regressing the measure of log neighborhood income of children (as adults) on the log neighborhood income of parents\"\n    *   `instrumental_variable`: \"I also estimate an additional model in which I use the average neighborhood income for all household heads in the same race/education/occupation/income category as the parents as an instrument for parental neighborhood income.\"\n    *   `simulation`: \"The simulation then tracks this family for seven generations.\"\n\n    *   `only_theory`: 0 (reports results from data).\n    *   `note`: \"The author uses transition matrices (descriptive_quantitative), but this is omitted per the rule against listing it with other quantitative methods.\" (Actually, the rule says \"never list it together with another quantitative method\", so I just leave it out).\n\n    *   Check if `panel_fixed_effects` applies. The author says: \"I adjust neighborhood income for the age of household heads... including family fixed effects.\" This is used to create the *variable* (the outcome), not to estimate the *results* of the paper (the intergenerational transmission). The main results are OLS regressions. So `observational_regression` is correct.\n    *   Check `simulation`. The author explicitly calls it a simulation: \"The simulation then tracks this family for seven generations.\"\n\n    *   `observational_regression`\n    *   `instrumental_variable`\n    *   `simulation`",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 24491,
+   "completion_tokens": 1400,
+   "total_tokens": 25891,
+   "cost": 0.00415301,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00415301,
+    "upstream_inference_prompt_cost": 0.00359301,
+    "upstream_inference_completions_cost": 0.00056
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1168,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

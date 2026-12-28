@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_esr_jcw030",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "5f7511b1846eb60275cf3ce63c39b9806e4f5efe5f13f6fd54e564b041cf66d1",
+ "sent_at_utc": "2026-12-27T23:55:01+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415666-PqWNx8P756rbLaKJwzmw",
+  "object": "chat.completion",
+  "created": 1798415666,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Randomized field experiments provide unbiased causal estimates of the treatment effects, and we have conducted an experiment with two treatment variables: ethnicity (majority vs. second-generation immigrants) and unemployment (employed vs. unemployed) to measure the effect of ethnicity and unemployment on employers’ hiring decisions.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The authors use linear probability regressions to analyze the experimental data, but this does not count as observational_regression because the data is experimental.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Additive or Multiplicative Disadvantage? The Scarring Effects of Unemployment for Ethnic Minorities\").\n\n    *   *Abstract:* Mentions \"experimental data from two waves of a randomized field experiment\".\n    *   *Introduction:* \"Randomized field experiments provide unbiased causal estimates... we have conducted an experiment with two treatment variables: ethnicity... and unemployment... We sent 1,188 fictitious job applications to advertised jobs in the Oslo area.\"\n    *   *Randomized Field Experiments section:* Describes the design in detail. Wave 1 (TE) measured ethnic discrimination (majority vs. minority names). Wave 2 (TU) measured the effect of unemployment (both groups unemployed).\n    *   *Findings section:*\n        *   Reports call-back rates (percentages).\n        *   Mentions \"linear probability regression including ethnicity, employment status, and controls (see Table 3)\".\n        *   Table 3 shows a regression model: $Y = b_0 + b_1 \\text{ethnicity} + b_2 \\text{unemployment} + b_3 \\text{ethnicity} \\times \\text{unemployment}$.\n        *   Mentions \"occupational fixed effects\" in Model 5.\n        *   Mentions \"Pearson Chi Square tests of call-backs\" in Table 4.\n        *   Mentions \"T-tests\" in Table 2 and Note 18.\n    *   *Appendix:* Tables A1, A2, A3 show more linear probability models (regressions).\n\n    *   *Experiment:* The authors conducted a randomized field experiment (sending fictitious applications). This is clearly the main method.\n    *   *Observational Regression:* The authors used linear probability regressions to analyze the experimental data. Wait, the rules say: \"observational_regression: any regression on non-experimental data that is not one of the designs below\". Since the data is *experimental*, this is not \"observational_regression\".\n    *   *Panel Fixed Effects:* They mention \"occupational fixed effects\". However, the rule for `panel_fixed_effects` specifies \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Here, the fixed effects are for *occupations* (categories), not units observed over time. This is a standard regression control, not a panel fixed effects model.\n    *   *Difference-in-Differences:* They compare two waves, but they are not comparing a treated group vs. a control group over time in the classic DiD sense (where you have a pre-treatment and post-treatment period for both). They are using a factorial experimental design.\n    *   *Descriptive Quantitative:* They report percentages, t-tests, and chi-square tests. However, the rule says: \"never list it together with another quantitative method\". Since they use regression (which is a quantitative method), `descriptive_quantitative` should not be listed.\n    *   *Other methods:* None of the other labels (network analysis, text analysis, etc.) apply.\n\n    *   The primary method is a randomized field experiment.\n    *   The analysis of the experimental data is done via regression.\n    *   Does \"experiment\" cover the regression analysis of the experimental data? Usually, yes. But the rules say: \"If the paper uses two or more methods, list them all, even when they arere related (for example difference_in_differences and observational_regression)\".\n    *   Wait, let's look at the `observational_regression` definition again: \"any regression on **non-experimental** data\".\n    *   Since the data is experimental, `observational_regression` is explicitly excluded.\n    *   Is there a specific label for \"regression on experimental data\"? No.\n    *   Is \"experiment\" the only label that fits? Yes. The regression is the *analysis* of the experiment.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Randomized field experiments provide unbiased causal estimates of the treatment effects, and we have conducted an experiment with two treatment variables: ethnicity (majority vs. second-generation immigrants) and unemployment (employed vs. unemployed) to measure the effect of ethnicity and unemployment on employers’ hiring decisions.\"}]`\n    *   `only_theory`: 0 (they have data).\n    *   `note`: \"The authors use linear probability regressions to analyze the experimental data, but since the data is experimental, it does not fit the definition of observational_regression.\"\n\n    *   Rule 1: Report every method. (Experiment is the only one).\n    *   Rule 2: Judge what they did. (They did an experiment).\n    *   Rule 3: Main method first. (Experiment is main).\n    *   Rule 4: List all. (Only one fits).\n    *   Rule 5: Use labels. (Experiment is a label).\n    *   Rule 6: `only_theory` = 0.\n\n    *Self-Correction on Regression:*\n    The prompt lists `observational_regression`. If the regression is on experimental data, it's part of the `experiment` method. If I listed `observational_regression`, I would be violating the \"non-experimental data\" part of the definition.\n\n    *Check for other methods:*\n    - Qualitative interviews? No.\n    - Ethnography? No.\n    - Document analysis? No.\n    - Network analysis? No.\n    - Computational text analysis? No.\n    - Cluster/Dimension analysis? No.\n    - Simulation? No.\n    - Descriptive quantitative? (Only if no other quant method). Regression is a quant method.\n\n    *Final check on the quote:*\n    \"Randomized field experiments provide unbiased causal estimates of the treatment effects, and we have conducted an experiment with two treatment variables: ethnicity (majority vs. second-generation immigrants) and unemployment (employed vs. unemployed) to measure the effect of ethnicity and unemployment on employers’ hiring decisions.\" - This is a perfect quote.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Additive or Multiplicative Disadvantage? The Scarring Effects of Unemployment for Ethnic Minorities\").\n\n    *   *Abstract:* Mentions \"experimental data from two waves of a randomized field experiment\".\n    *   *Introduction:* \"Randomized field experiments provide unbiased causal estimates... we have conducted an experiment with two treatment variables: ethnicity... and unemployment... We sent 1,188 fictitious job applications to advertised jobs in the Oslo area.\"\n    *   *Randomized Field Experiments section:* Describes the design in detail. Wave 1 (TE) measured ethnic discrimination (majority vs. minority names). Wave 2 (TU) measured the effect of unemployment (both groups unemployed).\n    *   *Findings section:*\n        *   Reports call-back rates (percentages).\n        *   Mentions \"linear probability regression including ethnicity, employment status, and controls (see Table 3)\".\n        *   Table 3 shows a regression model: $Y = b_0 + b_1 \\text{ethnicity} + b_2 \\text{unemployment} + b_3 \\text{ethnicity} \\times \\text{unemployment}$.\n        *   Mentions \"occupational fixed effects\" in Model 5.\n        *   Mentions \"Pearson Chi Square tests of call-backs\" in Table 4.\n        *   Mentions \"T-tests\" in Table 2 and Note 18.\n    *   *Appendix:* Tables A1, A2, A3 show more linear probability models (regressions).\n\n    *   *Experiment:* The authors conducted a randomized field experiment (sending fictitious applications). This is clearly the main method.\n    *   *Observational Regression:* The authors used linear probability regressions to analyze the experimental data. Wait, the rules say: \"observational_regression: any regression on non-experimental data that is not one of the designs below\". Since the data is *experimental*, this is not \"observational_regression\".\n    *   *Panel Fixed Effects:* They mention \"occupational fixed effects\". However, the rule for `panel_fixed_effects` specifies \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Here, the fixed effects are for *occupations* (categories), not units observed over time. This is a standard regression control, not a panel fixed effects model.\n    *   *Difference-in-Differences:* They compare two waves, but they are not comparing a treated group vs. a control group over time in the classic DiD sense (where you have a pre-treatment and post-treatment period for both). They are using a factorial experimental design.\n    *   *Descriptive Quantitative:* They report percentages, t-tests, and chi-square tests. However, the rule says: \"never list it together with another quantitative method\". Since they use regression (which is a quantitative method), `descriptive_quantitative` should not be listed.\n    *   *Other methods:* None of the other labels (network analysis, text analysis, etc.) apply.\n\n    *   The primary method is a randomized field experiment.\n    *   The analysis of the experimental data is done via regression.\n    *   Does \"experiment\" cover the regression analysis of the experimental data? Usually, yes. But the rules say: \"If the paper uses two or more methods, list them all, even when they arere related (for example difference_in_differences and observational_regression)\".\n    *   Wait, let's look at the `observational_regression` definition again: \"any regression on **non-experimental** data\".\n    *   Since the data is experimental, `observational_regression` is explicitly excluded.\n    *   Is there a specific label for \"regression on experimental data\"? No.\n    *   Is \"experiment\" the only label that fits? Yes. The regression is the *analysis* of the experiment.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Randomized field experiments provide unbiased causal estimates of the treatment effects, and we have conducted an experiment with two treatment variables: ethnicity (majority vs. second-generation immigrants) and unemployment (employed vs. unemployed) to measure the effect of ethnicity and unemployment on employers’ hiring decisions.\"}]`\n    *   `only_theory`: 0 (they have data).\n    *   `note`: \"The authors use linear probability regressions to analyze the experimental data, but since the data is experimental, it does not fit the definition of observational_regression.\"\n\n    *   Rule 1: Report every method. (Experiment is the only one).\n    *   Rule 2: Judge what they did. (They did an experiment).\n    *   Rule 3: Main method first. (Experiment is main).\n    *   Rule 4: List all. (Only one fits).\n    *   Rule 5: Use labels. (Experiment is a label).\n    *   Rule 6: `only_theory` = 0.\n\n    *Self-Correction on Regression:*\n    The prompt lists `observational_regression`. If the regression is on experimental data, it's part of the `experiment` method. If I listed `observational_regression`, I would be violating the \"non-experimental data\" part of the definition.\n\n    *Check for other methods:*\n    - Qualitative interviews? No.\n    - Ethnography? No.\n    - Document analysis? No.\n    - Network analysis? No.\n    - Computational text analysis? No.\n    - Cluster/Dimension analysis? No.\n    - Simulation? No.\n    - Descriptive quantitative? (Only if no other quant method). Regression is a quant method.\n\n    *Final check on the quote:*\n    \"Randomized field experiments provide unbiased causal estimates of the treatment effects, and we have conducted an experiment with two treatment variables: ethnicity (majority vs. second-generation immigrants) and unemployment (employed vs. unemployed) to measure the effect of ethnicity and unemployment on employers’ hiring decisions.\" - This is a perfect quote.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 13900,
+   "completion_tokens": 1469,
+   "total_tokens": 15369,
+   "cost": 0.00259196,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00259196,
+    "upstream_inference_prompt_cost": 0.00200436,
+    "upstream_inference_completions_cost": 0.0005876
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1319,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

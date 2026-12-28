@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_01979183241268129",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "ae80b5e40d962001427092fffbccfe4846a6c4b6a8e222ca734e956d55abe203",
+ "sent_at_utc": "2026-12-27T23:40:51+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414831-8iqAlV97GzCRdZbJsdW2",
+  "object": "chat.completion",
+  "created": 1798414831,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We account for this multi-level structure with a linear probability model with fixed effects for states and cluster-robust standard errors adjusting for within-community correlations.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Bringing Children to the Center of Migration Theory\").\n\n    *   *Abstract:* Mentions using \"Mexican Migration Project data to track the cross-border moves of 109,096 individuals relative to their family members.\"\n    *   *Introduction:* Mentions analyzing retrospective data from MMP from 1965 to 2018. Mentions replicating analysis by disaggregating the sample into six age groups.\n    *   *Methods Data:* Confirms the use of the Mexican Migration Project (MMP) data. Describes the data as a \"person-year data set\" created by back-projecting from survey data.\n    *   *Descriptive Statistics:* Mentions using t-tests for continuous variables and proportion tests for binary indicators to compare adult and child migrants.\n    *   *Models:*\n        *   \"The outcome of interest is whether an individual migrates to the United States for the first time in a year.\"\n        *   \"We account for this multi-level structure with a linear probability model with fixed effects for states and cluster-robust standard errors adjusting for within-community correlations.\"\n        *   \"We estimate the model separately on adults (age 18 or higher) and children (ages 0–17).\"\n        *   \"To compare coefficient estimates across the adult and child samples, we estimate a separate model where a dummy for child (1 if age < 18) is interacted with all indicators in the full sample.\"\n        *   \"In an additional analysis, we estimate the model separately on different age groups (0–5, 6–11, 12–15, 16–17, 18–25, 26+).\"\n        *   \"A linear probability model (estimated with the reghdfe routine in Stata)...\"\n        *   Equation provided: $y_{ijcst} = \\beta' x_{ijcst} + \\alpha_s + \\varepsilon_{ijcst}$ (where $\\alpha_s$ is fixed effects for state $s$).\n\n    *   *Observational Regression:* The authors use a linear probability model (LPM) to analyze the determinants of migration. This is a form of regression on non-experimental data.\n    *   *Panel Fixed Effects:* The authors use \"fixed effects for states.\" However, the rule for `panel_fixed_effects` says: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members... with time fixed effects only (such as year or month), use observational_regression.\"\n        *   Wait, the fixed effects are for *states* (geographic units), not for the *individuals* (units observed repeatedly over time). The individuals are nested in households, which are nested in communities, which are nested in states.\n        *   The fixed effects are $\\alpha_s$ (state fixed effects). This is not a panel fixed effect in the sense of tracking the same unit over time to control for time-invariant characteristics of that unit. It's a control for state-level differences.\n        *   Therefore, this falls under `observational_regression`.\n    *   *Descriptive Quantitative:* The authors report t-tests and proportion tests in Table 2. However, the rules state: \"never list it together with another quantitative method.\" Since they use regression, `descriptive_quantitative` should not be listed.\n    *   *Other methods:* No experiments, no IV, no RD, no network analysis (they use migration prevalence as a proxy for networks, but they don't model ties as a network), no computational text analysis, no cluster analysis, no simulation.\n    *   *Qualitative methods:* The authors cite many qualitative studies, but they do not conduct their own interviews, ethnography, or document analysis for the results of *this* paper.\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"We account for this multi-level structure with a linear probability model with fixed effects for states and cluster-robust standard errors adjusting for within-community correlations.\"\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We account for this multi-level structure with a linear probability model with fixed effects for states and cluster-robust standard errors adjusting for within-community correlations.\"}]`\n    *   `only_theory`: 0 (they report results from MMP data).\n    *   `note`: \"\" (The state fixed effects are not unit fixed effects, so it's not `panel_fixed_effects`).\n\n    *   Did I miss any methods? They mention \"back-projecting\" data, but that's data preparation, not a result-producing method.\n    *   Did I include robustness checks? No.\n    *   Did I include cited papers' methods? No.\n    *   Is it `only_theory`? No.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Bringing Children to the Center of Migration Theory\").\n\n    *   *Abstract:* Mentions using \"Mexican Migration Project data to track the cross-border moves of 109,096 individuals relative to their family members.\"\n    *   *Introduction:* Mentions analyzing retrospective data from MMP from 1965 to 2018. Mentions replicating analysis by disaggregating the sample into six age groups.\n    *   *Methods Data:* Confirms the use of the Mexican Migration Project (MMP) data. Describes the data as a \"person-year data set\" created by back-projecting from survey data.\n    *   *Descriptive Statistics:* Mentions using t-tests for continuous variables and proportion tests for binary indicators to compare adult and child migrants.\n    *   *Models:*\n        *   \"The outcome of interest is whether an individual migrates to the United States for the first time in a year.\"\n        *   \"We account for this multi-level structure with a linear probability model with fixed effects for states and cluster-robust standard errors adjusting for within-community correlations.\"\n        *   \"We estimate the model separately on adults (age 18 or higher) and children (ages 0–17).\"\n        *   \"To compare coefficient estimates across the adult and child samples, we estimate a separate model where a dummy for child (1 if age < 18) is interacted with all indicators in the full sample.\"\n        *   \"In an additional analysis, we estimate the model separately on different age groups (0–5, 6–11, 12–15, 16–17, 18–25, 26+).\"\n        *   \"A linear probability model (estimated with the reghdfe routine in Stata)...\"\n        *   Equation provided: $y_{ijcst} = \\beta' x_{ijcst} + \\alpha_s + \\varepsilon_{ijcst}$ (where $\\alpha_s$ is fixed effects for state $s$).\n\n    *   *Observational Regression:* The authors use a linear probability model (LPM) to analyze the determinants of migration. This is a form of regression on non-experimental data.\n    *   *Panel Fixed Effects:* The authors use \"fixed effects for states.\" However, the rule for `panel_fixed_effects` says: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members... with time fixed effects only (such as year or month), use observational_regression.\"\n        *   Wait, the fixed effects are for *states* (geographic units), not for the *individuals* (units observed repeatedly over time). The individuals are nested in households, which are nested in communities, which are nested in states.\n        *   The fixed effects are $\\alpha_s$ (state fixed effects). This is not a panel fixed effect in the sense of tracking the same unit over time to control for time-invariant characteristics of that unit. It's a control for state-level differences.\n        *   Therefore, this falls under `observational_regression`.\n    *   *Descriptive Quantitative:* The authors report t-tests and proportion tests in Table 2. However, the rules state: \"never list it together with another quantitative method.\" Since they use regression, `descriptive_quantitative` should not be listed.\n    *   *Other methods:* No experiments, no IV, no RD, no network analysis (they use migration prevalence as a proxy for networks, but they don't model ties as a network), no computational text analysis, no cluster analysis, no simulation.\n    *   *Qualitative methods:* The authors cite many qualitative studies, but they do not conduct their own interviews, ethnography, or document analysis for the results of *this* paper.\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"We account for this multi-level structure with a linear probability model with fixed effects for states and cluster-robust standard errors adjusting for within-community correlations.\"\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We account for this multi-level structure with a linear probability model with fixed effects for states and cluster-robust standard errors adjusting for within-community correlations.\"}]`\n    *   `only_theory`: 0 (they report results from MMP data).\n    *   `note`: \"\" (The state fixed effects are not unit fixed effects, so it's not `panel_fixed_effects`).\n\n    *   Did I miss any methods? They mention \"back-projecting\" data, but that's data preparation, not a result-producing method.\n    *   Did I include robustness checks? No.\n    *   Did I include cited papers' methods? No.\n    *   Is it `only_theory`? No.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 24591,
+   "completion_tokens": 1190,
+   "total_tokens": 25781,
+   "cost": 0.00408401,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00408401,
+    "upstream_inference_prompt_cost": 0.00360801,
+    "upstream_inference_completions_cost": 0.000476
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1089,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

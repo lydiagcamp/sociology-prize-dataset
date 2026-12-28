@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0190272520939880",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "bdceaef84c2153e580c30156fa5fd4daefd5f7e565b301d0aed38fe4a1724dfd",
+ "sent_at_utc": "2026-12-27T23:40:51+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414826-SgkH927xJgQLCu1rvedE",
+  "object": "chat.completion",
+  "created": 1798414826,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Therefore, partial proportional odds models (i.e., generalized ordered logit models) were estimated using gologit2 in Stata\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Social Capital, Social Cost, and Relational Culture in Three Societies\" by Lijun Song).\n\n    *   *Abstract:* Mentions analyzing the association between accessed status and life satisfaction using nationally representative retrospective data from three societies (US, urban China, Taiwan).\n    *   *Data section:*\n        *   Data source: \"Social Capital: Its Origins and Consequences\" project.\n        *   Sampling: Random-digit dialing (US), multistage systematic probability sampling (China, Taiwan).\n        *   Sample sizes: US (3,000), China (3,500), Taiwan (3,280).\n        *   Missing data: Multiple imputation (`mi impute chained` in Stata).\n    *   *Dependent Variables:* Six domain-specific satisfactions (ordinal 4-point scale).\n    *   *Explanatory Variables:* Accessed status (absolute and relative) based on a \"position generator\" (occupational dimension).\n    *   *Analytic Strategy:*\n        *   \"The six dependent variables were ordinal.\"\n        *   \"proportional odds assumption was violated in ordinal logistic regression models... Therefore, partial proportional odds models (i.e., generalized ordered logit models) were estimated using gologit2 in Stata.\"\n        *   \"Odds ratios for explanatory variables were calculated...\"\n    *   *Results section:* Reports odds ratios from these generalized ordered logit models.\n    *   *Conclusion/Discussion section:* Mentions a \"supplemental analysis\" using \"propensity score weighting method to correct selection bias.\"\n\n    *   *Observational Regression:* The author uses generalized ordered logit models (a type of regression) on non-experimental survey data. This fits `observational_regression`.\n    *   *Panel Fixed Effects:* No. The data is cross-sectional/retrospective, not panel data with fixed effects for units over time.\n    *   *Difference-in-Differences:* No.\n    *   *Instrumental Variable:* No.\n    *   *Regression Discontinuity:* No.\n    *   *Experiment:* No.\n    *   *Network Analysis:* The author *measures* network properties (accessed status), but does the author *model ties between actors as a network* (e.g., SNA, centrality, etc.)? The \"position generator\" is a way to measure network resources, but the analysis itself is a regression of an outcome on these measures. Usually, if the network is just a variable in a regression, it's `observational_regression`. However, the prompt says \"measures or models ties between actors as a network\". The position generator is a standard network measure. But the *method* used to produce the results is regression. Let's check if `network_analysis` is appropriate. Usually, `network_analysis` refers to analyzing the structure of the network itself. Here, the network is the source of the independent variables. I will stick with `observational_regression`.\n    *   *Computational Text Analysis:* No.\n    *   *Cluster or Dimension Analysis:* No.\n    *   *Simulation:* No.\n    *   *Descriptive Quantitative:* The author reports means and SDs in Table 2, but since they also report regression results, `descriptive_quantitative` should *not* be listed (per rule: \"never list it together with another quantitative method\").\n    *   *Qualitative Methods:* No interviews, ethnography, or document analysis.\n\n    *   *Propensity Score Weighting:* The author mentions using propensity score weighting in a supplemental analysis to correct selection bias. This is a weighting model, which falls under `observational_regression` (\"including... matching or weighting models\").\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"Therefore, partial proportional odds models (i.e., generalized ordered logit models) were estimated using gologit2 in Stata\".\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`: `observational_regression`.\n\n    *   Did I miss anything? The author mentions \"multiple imputation,\" but that's a data cleaning step, not a primary research method.\n    *   The \"position generator\" is a measurement tool, not the analysis method.\n    *   The propensity score weighting is a robustness check? The prompt says: \"Do not report methods used only for robustness checks\". The author calls it \"supplemental analysis\" to \"correct selection bias\". In many contexts, this is a robustness check. However, the primary results are the generalized ordered logit models. Even if I include it, it's still `observational_regression`.\n\n    *   Label: `observational_regression`\n    *   Quote: \"Therefore, partial proportional odds models (i.e., generalized ordered logit models) were estimated using gologit2 in Stata\"\n\n    *   Wait, is it `network_analysis`? The author uses a \"position generator\". This is a network method for *measurement*. But the *analysis* is regression. The rules for `network_analysis` say \"measures or models ties between actors as a network\". The position generator measures the *existence* of ties to certain positions. However, in sociology classification tasks like this, if the primary analysis is a regression on network variables, it's usually `observational_regression`. If they were doing ERGMs or calculating centrality for the whole network, it would be `network_analysis`. I'll stick with `observational_regression`.\n\n    *   Check for other methods:\n        *   `document_or_content_analysis`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n\n    *   Final check on `observational_regression` definition: \"any regression on non-experimental data... including... weighting models\". This covers both the main logit models and the propensity score weighting.\n\n    *   JSON structure:\n        `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Therefore, partial proportional odds models (i.e., generalized ordered logit models) were estimated using gologit2 in Stata\"}]`\n        `only_theory`: 0\n        `note`: \"\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Social Capital, Social Cost, and Relational Culture in Three Societies\" by Lijun Song).\n\n    *   *Abstract:* Mentions analyzing the association between accessed status and life satisfaction using nationally representative retrospective data from three societies (US, urban China, Taiwan).\n    *   *Data section:*\n        *   Data source: \"Social Capital: Its Origins and Consequences\" project.\n        *   Sampling: Random-digit dialing (US), multistage systematic probability sampling (China, Taiwan).\n        *   Sample sizes: US (3,000), China (3,500), Taiwan (3,280).\n        *   Missing data: Multiple imputation (`mi impute chained` in Stata).\n    *   *Dependent Variables:* Six domain-specific satisfactions (ordinal 4-point scale).\n    *   *Explanatory Variables:* Accessed status (absolute and relative) based on a \"position generator\" (occupational dimension).\n    *   *Analytic Strategy:*\n        *   \"The six dependent variables were ordinal.\"\n        *   \"proportional odds assumption was violated in ordinal logistic regression models... Therefore, partial proportional odds models (i.e., generalized ordered logit models) were estimated using gologit2 in Stata.\"\n        *   \"Odds ratios for explanatory variables were calculated...\"\n    *   *Results section:* Reports odds ratios from these generalized ordered logit models.\n    *   *Conclusion/Discussion section:* Mentions a \"supplemental analysis\" using \"propensity score weighting method to correct selection bias.\"\n\n    *   *Observational Regression:* The author uses generalized ordered logit models (a type of regression) on non-experimental survey data. This fits `observational_regression`.\n    *   *Panel Fixed Effects:* No. The data is cross-sectional/retrospective, not panel data with fixed effects for units over time.\n    *   *Difference-in-Differences:* No.\n    *   *Instrumental Variable:* No.\n    *   *Regression Discontinuity:* No.\n    *   *Experiment:* No.\n    *   *Network Analysis:* The author *measures* network properties (accessed status), but does the author *model ties between actors as a network* (e.g., SNA, centrality, etc.)? The \"position generator\" is a way to measure network resources, but the analysis itself is a regression of an outcome on these measures. Usually, if the network is just a variable in a regression, it's `observational_regression`. However, the prompt says \"measures or models ties between actors as a network\". The position generator is a standard network measure. But the *method* used to produce the results is regression. Let's check if `network_analysis` is appropriate. Usually, `network_analysis` refers to analyzing the structure of the network itself. Here, the network is the source of the independent variables. I will stick with `observational_regression`.\n    *   *Computational Text Analysis:* No.\n    *   *Cluster or Dimension Analysis:* No.\n    *   *Simulation:* No.\n    *   *Descriptive Quantitative:* The author reports means and SDs in Table 2, but since they also report regression results, `descriptive_quantitative` should *not* be listed (per rule: \"never list it together with another quantitative method\").\n    *   *Qualitative Methods:* No interviews, ethnography, or document analysis.\n\n    *   *Propensity Score Weighting:* The author mentions using propensity score weighting in a supplemental analysis to correct selection bias. This is a weighting model, which falls under `observational_regression` (\"including... matching or weighting models\").\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"Therefore, partial proportional odds models (i.e., generalized ordered logit models) were estimated using gologit2 in Stata\".\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`: `observational_regression`.\n\n    *   Did I miss anything? The author mentions \"multiple imputation,\" but that's a data cleaning step, not a primary research method.\n    *   The \"position generator\" is a measurement tool, not the analysis method.\n    *   The propensity score weighting is a robustness check? The prompt says: \"Do not report methods used only for robustness checks\". The author calls it \"supplemental analysis\" to \"correct selection bias\". In many contexts, this is a robustness check. However, the primary results are the generalized ordered logit models. Even if I include it, it's still `observational_regression`.\n\n    *   Label: `observational_regression`\n    *   Quote: \"Therefore, partial proportional odds models (i.e., generalized ordered logit models) were estimated using gologit2 in Stata\"\n\n    *   Wait, is it `network_analysis`? The author uses a \"position generator\". This is a network method for *measurement*. But the *analysis* is regression. The rules for `network_analysis` say \"measures or models ties between actors as a network\". The position generator measures the *existence* of ties to certain positions. However, in sociology classification tasks like this, if the primary analysis is a regression on network variables, it's usually `observational_regression`. If they were doing ERGMs or calculating centrality for the whole network, it would be `network_analysis`. I'll stick with `observational_regression`.\n\n    *   Check for other methods:\n        *   `document_or_content_analysis`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n\n    *   Final check on `observational_regression` definition: \"any regression on non-experimental data... including... weighting models\". This covers both the main logit models and the propensity score weighting.\n\n    *   JSON structure:\n        `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Therefore, partial proportional odds models (i.e., generalized ordered logit models) were estimated using gologit2 in Stata\"}]`\n        `only_theory`: 0\n        `note`: \"\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 16905,
+   "completion_tokens": 1471,
+   "total_tokens": 18376,
+   "cost": 0.00304351,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00304351,
+    "upstream_inference_prompt_cost": 0.00245511,
+    "upstream_inference_completions_cost": 0.0005884
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1373,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

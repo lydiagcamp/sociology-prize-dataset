@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_01979183241268129",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "ae80b5e40d962001427092fffbccfe4846a6c4b6a8e222ca734e956d55abe203",
+ "sent_at_utc": "2026-12-28T00:01:35+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798416061-SsQwTUvBDWVuPKY21hLK",
+  "object": "chat.completion",
+  "created": 1798416061,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We account for this multi-level structure with a linear probability model with fixed effects for states and cluster-robust standard errors adjusting for within-community correlations.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Bringing Children to the Center of Migration Theory\").\n\n    *   *Abstract:* Mentions using \"Mexican Migration Project data to track the cross-border moves of 109,096 individuals relative to their family members.\"\n    *   *Introduction:* Mentions analyzing retrospective data from MMP from 1965 to 2018. Mentions replicating analysis by disaggregating the sample into six age groups.\n    *   *Methods Data:* Confirms the use of the Mexican Migration Project (MMP) data. Describes the data as a \"person-year data set\" created by back-projecting from survey data.\n    *   *Descriptive Statistics:* Mentions using t-tests for continuous variables and proportion tests for binary indicators to compare adult and child migrants.\n    *   *Models:*\n        *   \"The outcome of interest is whether an individual migrates to the United States for the first time in a year.\"\n        *   \"We account for this multi-level structure with a linear probability model with fixed effects for states and cluster-robust standard errors adjusting for within-community correlations.\"\n        *   \"We estimate the model separately on adults (age 18 or higher) and children (ages 0–17).\"\n        *   \"To compare coefficient estimates across the adult and child samples, we estimate a separate model where a dummy for child (1 if age < 18) is interacted with all indicators in the full sample.\"\n        *   \"In an additional analysis, we estimate the model separately on different age groups (0–5, 6–11, 12–15, 16–17, 18–25, 26+).\"\n        *   \"A linear probability model (estimated with the reghdfe routine in Stata)...\"\n        *   Equation provided: $y_{ijcst} = \\beta' x_{ijcst} + \\alpha_s + \\varepsilon_{ijcst}$ (where $\\alpha_s$ is fixed effects for state $s$).\n\n    *   *observational_regression:* The authors use a linear probability model (LPM) to analyze the determinants of migration. This is a regression on non-experimental data.\n    *   *panel_fixed_effects:* The authors use \"fixed effects for states.\" However, the rules state: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)... with time fixed effects only (such as year or month), use observational_regression.\"\n        *   Wait, let's look closer. The units are individuals nested in households, communities, and states. The fixed effects are for *states* ($\\alpha_s$). States are geographic entities, not units observed repeatedly over time in the sense of a panel (like a person's change over time). The data is \"person-year format,\" but the fixed effects are for the state, not the individual or the community.\n        *   Actually, the rule says: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". States are like countries. But are they the units of analysis? The unit of analysis is the person-year.\n        *   Let's re-read: \"with time fixed effects only (such as year or month), use observational_regression\".\n        *   State fixed effects are not time fixed effects. They are unit fixed effects (where the unit is the state).\n        *   However, usually, \"panel fixed effects\" refers to the *entity* being tracked. Here, the entity is the person, but the fixed effect is at the state level.\n        *   Let's check if they use fixed effects for the *individuals* or *communities*. No, they use \"fixed effects for states.\"\n        *   Is a state a \"unit observed repeatedly over time\"? Yes.\n        *   But is this a \"panel fixed effects\" model in the sociological sense (controlling for time-invariant characteristics of the unit)? Yes, state fixed effects control for time-invariant state characteristics.\n        *   Let's compare with `observational_regression`. \"any regression on non-experimental data that is not one of the designs below\".\n        *   Usually, if the fixed effect is at a higher level (state) than the unit of analysis (person), it's still a form of fixed effects regression. But the label `panel_fixed_effects` specifically mentions \"units observed repeatedly over time\".\n        *   Let's look at the equation: $y_{ijcst} = \\beta' x_{ijcst} + \\alpha_s + \\varepsilon_{ijcst}$. The $\\alpha_s$ is the state fixed effect.\n        *   Is this a panel? The data is person-year.\n        *   Let's re-read the `panel_fixed_effects` definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". States fit \"countries\".\n        *   However, the primary method is a linear probability model (regression).\n        *   Let's check if `observational_regression` is more appropriate. \"any regression on non-experimental data that is not one of the designs below\".\n        *   If I have to choose between `observational_regression` and `panel_fixed_effects`, and the fixed effects are for the state (a geographic unit), it's a common practice in observational regression.\n        *   Let's look at the `panel_fixed_effects` examples: \"people, firms or countries\". States are very similar to countries.\n        *   But wait, the rule says \"with time fixed effects only... use observational_regression\". This implies that if there are *unit* fixed effects, it's `panel_fixed_effects`.\n        *   Let's double-check the data structure. \"Our data are in person-year format\". This is panel data. They use fixed effects for states.\n        *   Actually, most sociologists would call a model with state fixed effects an observational regression unless the fixed effects are at the level of the primary unit of analysis (the person).\n        *   Let's look at the `observational_regression` description again: \"including multilevel...\". A model with state fixed effects is essentially a specific case of a multilevel model (where the state is the highest level and is treated as a fixed effect).\n        *   I will stick with `observational_regression` because the fixed effects are not for the individuals (the units of analysis) but for the states (the clusters).\n\n    *   *descriptive_quantitative:* They report means, minimums, maximums, t-tests, and proportion tests in Table 2. However, the rules say: \"never list it together with another quantitative method\". Since they use regression, `descriptive_quantitative` is excluded.\n\n    *   *Other methods:*\n        *   Experiment? No.\n        *   Difference-in-differences? No.\n        *   Instrumental variable? No.\n        *   Regression discontinuity? No.\n        *   Network analysis? No (they use a proxy for networks—migration prevalence—but they don't model the network ties themselves).\n        *   Computational text analysis? No.\n        *   Cluster/Dimension analysis? No.\n        *   Simulation? No.\n        *   Qualitative methods? No. They cite qualitative work, but they don't conduct any themselves for this paper.\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"We account for this multi-level structure with a linear probability model with fixed effects for states and cluster-robust standard errors adjusting for within-community correlations.\"\n\n    *   `only_theory`: 0 (they report results from MMP data).\n    *   `methods`: `observational_regression`.\n\n    *   Wait, did they use any other method?\n    *   They mention \"replicating our analysis but disaggregating our sample into six developmentally appropriate age groups.\" This is still the same regression method.\n    *   They mention \"t-test for continuous variables and a proportion test for binary indicators.\" This is descriptive, and as per rule 5, `descriptive_quantitative` is not listed if another quantitative method is present.\n\n    *   Is it `panel_fixed_effects`?\n    *   \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   The units are people. The fixed effects are for states.\n    *   If the fixed effects were for the *people* (the units observed repeatedly), it would definitely be `panel_fixed_effects`.\n    *   Since the fixed effects are for the *states*, and the unit of analysis is the *person-year*, this is a standard observational regression (specifically a linear probability model).\n    *   I'll use `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We account for this multi-level structure with a linear probability model with fixed effects for states and cluster-robust standard errors adjusting for within-community correlations.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Rule 1: Report every method. (Only one found).\n    *   Rule 2: Judge what authors did. (They did a regression).\n    *   Rule 3: Main method first. (Only one).\n    *   Rule 4: List all. (Only one).\n    *   Rule 5: Use labels. (Used `observational_regression`).\n    *   Rule 6: `only_theory` = 0. (Correct).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Bringing Children to the Center of Migration Theory\").\n\n    *   *Abstract:* Mentions using \"Mexican Migration Project data to track the cross-border moves of 109,096 individuals relative to their family members.\"\n    *   *Introduction:* Mentions analyzing retrospective data from MMP from 1965 to 2018. Mentions replicating analysis by disaggregating the sample into six age groups.\n    *   *Methods Data:* Confirms the use of the Mexican Migration Project (MMP) data. Describes the data as a \"person-year data set\" created by back-projecting from survey data.\n    *   *Descriptive Statistics:* Mentions using t-tests for continuous variables and proportion tests for binary indicators to compare adult and child migrants.\n    *   *Models:*\n        *   \"The outcome of interest is whether an individual migrates to the United States for the first time in a year.\"\n        *   \"We account for this multi-level structure with a linear probability model with fixed effects for states and cluster-robust standard errors adjusting for within-community correlations.\"\n        *   \"We estimate the model separately on adults (age 18 or higher) and children (ages 0–17).\"\n        *   \"To compare coefficient estimates across the adult and child samples, we estimate a separate model where a dummy for child (1 if age < 18) is interacted with all indicators in the full sample.\"\n        *   \"In an additional analysis, we estimate the model separately on different age groups (0–5, 6–11, 12–15, 16–17, 18–25, 26+).\"\n        *   \"A linear probability model (estimated with the reghdfe routine in Stata)...\"\n        *   Equation provided: $y_{ijcst} = \\beta' x_{ijcst} + \\alpha_s + \\varepsilon_{ijcst}$ (where $\\alpha_s$ is fixed effects for state $s$).\n\n    *   *observational_regression:* The authors use a linear probability model (LPM) to analyze the determinants of migration. This is a regression on non-experimental data.\n    *   *panel_fixed_effects:* The authors use \"fixed effects for states.\" However, the rules state: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)... with time fixed effects only (such as year or month), use observational_regression.\"\n        *   Wait, let's look closer. The units are individuals nested in households, communities, and states. The fixed effects are for *states* ($\\alpha_s$). States are geographic entities, not units observed repeatedly over time in the sense of a panel (like a person's change over time). The data is \"person-year format,\" but the fixed effects are for the state, not the individual or the community.\n        *   Actually, the rule says: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". States are like countries. But are they the units of analysis? The unit of analysis is the person-year.\n        *   Let's re-read: \"with time fixed effects only (such as year or month), use observational_regression\".\n        *   State fixed effects are not time fixed effects. They are unit fixed effects (where the unit is the state).\n        *   However, usually, \"panel fixed effects\" refers to the *entity* being tracked. Here, the entity is the person, but the fixed effect is at the state level.\n        *   Let's check if they use fixed effects for the *individuals* or *communities*. No, they use \"fixed effects for states.\"\n        *   Is a state a \"unit observed repeatedly over time\"? Yes.\n        *   But is this a \"panel fixed effects\" model in the sociological sense (controlling for time-invariant characteristics of the unit)? Yes, state fixed effects control for time-invariant state characteristics.\n        *   Let's compare with `observational_regression`. \"any regression on non-experimental data that is not one of the designs below\".\n        *   Usually, if the fixed effect is at a higher level (state) than the unit of analysis (person), it's still a form of fixed effects regression. But the label `panel_fixed_effects` specifically mentions \"units observed repeatedly over time\".\n        *   Let's look at the equation: $y_{ijcst} = \\beta' x_{ijcst} + \\alpha_s + \\varepsilon_{ijcst}$. The $\\alpha_s$ is the state fixed effect.\n        *   Is this a panel? The data is person-year.\n        *   Let's re-read the `panel_fixed_effects` definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". States fit \"countries\".\n        *   However, the primary method is a linear probability model (regression).\n        *   Let's check if `observational_regression` is more appropriate. \"any regression on non-experimental data that is not one of the designs below\".\n        *   If I have to choose between `observational_regression` and `panel_fixed_effects`, and the fixed effects are for the state (a geographic unit), it's a common practice in observational regression.\n        *   Let's look at the `panel_fixed_effects` examples: \"people, firms or countries\". States are very similar to countries.\n        *   But wait, the rule says \"with time fixed effects only... use observational_regression\". This implies that if there are *unit* fixed effects, it's `panel_fixed_effects`.\n        *   Let's double-check the data structure. \"Our data are in person-year format\". This is panel data. They use fixed effects for states.\n        *   Actually, most sociologists would call a model with state fixed effects an observational regression unless the fixed effects are at the level of the primary unit of analysis (the person).\n        *   Let's look at the `observational_regression` description again: \"including multilevel...\". A model with state fixed effects is essentially a specific case of a multilevel model (where the state is the highest level and is treated as a fixed effect).\n        *   I will stick with `observational_regression` because the fixed effects are not for the individuals (the units of analysis) but for the states (the clusters).\n\n    *   *descriptive_quantitative:* They report means, minimums, maximums, t-tests, and proportion tests in Table 2. However, the rules say: \"never list it together with another quantitative method\". Since they use regression, `descriptive_quantitative` is excluded.\n\n    *   *Other methods:*\n        *   Experiment? No.\n        *   Difference-in-differences? No.\n        *   Instrumental variable? No.\n        *   Regression discontinuity? No.\n        *   Network analysis? No (they use a proxy for networks—migration prevalence—but they don't model the network ties themselves).\n        *   Computational text analysis? No.\n        *   Cluster/Dimension analysis? No.\n        *   Simulation? No.\n        *   Qualitative methods? No. They cite qualitative work, but they don't conduct any themselves for this paper.\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"We account for this multi-level structure with a linear probability model with fixed effects for states and cluster-robust standard errors adjusting for within-community correlations.\"\n\n    *   `only_theory`: 0 (they report results from MMP data).\n    *   `methods`: `observational_regression`.\n\n    *   Wait, did they use any other method?\n    *   They mention \"replicating our analysis but disaggregating our sample into six developmentally appropriate age groups.\" This is still the same regression method.\n    *   They mention \"t-test for continuous variables and a proportion test for binary indicators.\" This is descriptive, and as per rule 5, `descriptive_quantitative` is not listed if another quantitative method is present.\n\n    *   Is it `panel_fixed_effects`?\n    *   \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   The units are people. The fixed effects are for states.\n    *   If the fixed effects were for the *people* (the units observed repeatedly), it would definitely be `panel_fixed_effects`.\n    *   Since the fixed effects are for the *states*, and the unit of analysis is the *person-year*, this is a standard observational regression (specifically a linear probability model).\n    *   I'll use `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We account for this multi-level structure with a linear probability model with fixed effects for states and cluster-robust standard errors adjusting for within-community correlations.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Rule 1: Report every method. (Only one found).\n    *   Rule 2: Judge what authors did. (They did a regression).\n    *   Rule 3: Main method first. (Only one).\n    *   Rule 4: List all. (Only one).\n    *   Rule 5: Use labels. (Used `observational_regression`).\n    *   Rule 6: `only_theory` = 0. (Correct).",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 24591,
+   "completion_tokens": 2210,
+   "total_tokens": 26801,
+   "cost": 0.00449201,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00449201,
+    "upstream_inference_prompt_cost": 0.00360801,
+    "upstream_inference_completions_cost": 0.000884
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2135,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

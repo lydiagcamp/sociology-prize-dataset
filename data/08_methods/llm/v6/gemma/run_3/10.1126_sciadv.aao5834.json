@@ -1,0 +1,156 @@
+{
+ "key": "10.1126_sciadv.aao5834",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "6127528cbda129124f8855895056683de52dd9b62fd957ac54559f0dc444075c",
+ "sent_at_utc": "2026-12-27T23:57:34+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415808-AlfRT7sU7KPPegyXZljD",
+  "object": "chat.completion",
+  "created": 1798415808,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"experiment\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"In a national survey experiment, Americans (n = 2035) responded to an experimental vignette describing a gay or interracial couple refused service.\"\n  },\n  {\n    \"label\": \"document_or_content_analysis\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"To analyze our open-ended question, we first read all responses for emergent themes in the data.\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Denial of service to same-sex and interracial couples: Evidence from a national survey experiment\").\n\n    *   *Abstract:* Mentions a \"national survey experiment\" with $n=2035$. Respondents responded to an \"experimental vignette\".\n    *   *Introduction:* Confirms \"original data from a population-based survey experiment\". Mentions \"2 x 2 x 2 full factorial experiment\".\n    *   *Results and Discussion:*\n        *   Reports percentages and means (e.g., \"more than half (53%) of the respondents support denial of services\").\n        *   Mentions \"multivariate regression models predicting support for service refusal to same-sex couples\" (Table 1).\n        *   Table 1 caption: \"This table uses multivariate logistic regression models...\".\n    *   *Materials and Methods:*\n        *   \"Data collection\": Describes the GfK/TESS online survey experiment.\n        *   \"Experimental manipulations\": Details the 2x2x2 design (couple type, business type, reason for refusal).\n        *   \"Qualitative analysis\": \"To analyze our open-ended question, we first read all responses for emergent themes in the data... created a code sheet... coded each open-ended response\".\n        *   \"Statistical analysis\": Mentions \"multivariate logistic regression analyses\".\n\n    *   *Experiment:* The authors explicitly state they conducted a \"national survey experiment\" with random assignment to conditions (vignettes). $\\rightarrow$ `experiment`.\n    *   *Observational Regression:* They used \"multivariate logistic regression models\" to analyze the effects of experimental manipulations and other factors. While the primary design is an experiment, the analysis of the results using regression on the experimental data (and covariates) falls under `observational_regression` (as per the rules: \"any regression on non-experimental data that is not one of the designs below\" - wait, the data *is* experimental. However, the rules for `experiment` usually cover the design. Let's look at the labels again. `observational_regression` is for \"non-experimental data\". Since this is an experiment, does the regression count as `observational_regression`? Usually, in these classification tasks, if they use regression to analyze experimental data, it's still part of the `experiment` method, but the prompt says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". However, `observational_regression` specifically says \"non-experimental data\". Let's re-read. If the regression is on experimental data, it's not \"observational\". But wait, they also include \"sociodemographic and attitudinal factors\" (covariates) which are observational.\n    *   *Wait, let's look at the labels again:*\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This is definitely present.\n        *   `observational_regression`: \"any regression on non-experimental data...\". The regression in Table 1 uses the experimental manipulations *and* sociodemographic factors. The sociodemographic factors are non-experimental. But the core of the regression is the experimental effect.\n        *   Actually, looking at the provided examples in similar tasks, if a paper does an experiment and then runs a regression on the results, `experiment` is the primary method. If they run a regression on the *experimental* data, it's usually just `experiment`. But if they use a regression to control for other things or analyze non-experimental variables, it might be `observational_regression`. However, the prompt says \"non-experimental data\". The data here is from a survey experiment.\n        *   Let's check `descriptive_quantitative`: \"counts, percentages... are the only quantitative results, and the authors report no regression results\". They *do* report regression results, so `descriptive_quantitative` is excluded.\n    *   *Qualitative Analysis:* The authors analyzed open-ended responses. \"To analyze our open-ended question, we first read all responses for emergent themes in the data... created a code sheet... coded each open-ended response\". This fits `document_or_content_analysis` (\"the researchers themselves read and interpret documents... includes... open-ended written survey answers analyzed for their content\"). $\\rightarrow$ `document_or_content_analysis`.\n\n    *   Main method: `experiment`.\n    *   Secondary method: `document_or_content_analysis`.\n    *   What about the regression? The regression is used to analyze the experimental data. The label `observational_regression` specifically says \"non-experimental data\". Since the primary data source is an experiment, I will stick with `experiment`. (If the regression were on a separate dataset or purely observational, it would be `observational_regression`).\n\n    *   `experiment`: \"In a national survey experiment, Americans (n = 2035) responded to an experimental vignette describing a gay or interracial couple refused service.\"\n    *   `document_or_content_analysis`: \"To analyze our open-ended question, we first read all responses for emergent themes in the data.\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1.  `experiment`\n        2.  `document_or_content_analysis`\n\n    *   Did I miss anything?\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No, they read and coded manually.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `panel_fixed_effects`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n\n    *   Wait, let's double-check the `observational_regression` vs `experiment` distinction. In many sociology papers, a \"survey experiment\" is the method, and the \"logistic regression\" is the statistical tool used to analyze that experiment. The label `observational_regression` is specifically for *non-experimental* data. Since the data was generated by random assignment, it is experimental data. Therefore, `experiment` is the correct label, and `observational_regression` is technically incorrect because the data is experimental.\n\n    *   Check `document_or_content_analysis` again: \"includes... open-ended written survey answers analyzed for their content\". This is a perfect fit.\n\n    *   `methods`:\n        *   `label`: \"experiment\", `quote`: \"In a national survey experiment, Americans (n = 2035) responded to an experimental vignette describing a gay or interracial couple refused service.\"\n        *   `label`: \"document_or_content_analysis\", `quote`: \"To analyze our open-ended question, we first read all responses for emergent themes in the data.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\".\n\n    *   Wait, one more look at the regression. Table 1: \"This table uses multivariate logistic regression models to examine the effects of experimental vignette manipulations and other factors on support for business service refusal\". The \"other factors\" (demographics) are observational. Does this make the regression \"observational\"? Usually, if the primary identification comes from the experiment, it's an experimental analysis. If the authors were using the survey to find correlations between demographics and views *without* the experiment, that would be observational. Here, the regression is used to analyze the experiment. I'll stick with `experiment`.\n\n    *   Wait, let's re-read the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below\". The data *is* experimental. So it doesn't fit.\n\n    *   Final check on `document_or_content_analysis`: \"the researchers themselves read and interpret documents... includes... open-ended written survey answers analyzed for their content\". Yes.\n\n    *   One more check: Did they do any other qualitative work? No. Any other quantitative work? Just the experiment and the regression on that experiment.\n\n    *   Wait, the prompt says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". This suggests that if they use a specific design (like DiD) and a general regression, both should be listed. But `experiment` is a design. Is there a \"regression\" label for experimental data? No. The only regression labels are `observational_regression`, `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, and `regression_discontinuity`. None of these apply to a standard randomized experiment analysis.\n\n    *   Conclusion: `experiment` and `document_or_content_analysis`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Denial of service to same-sex and interracial couples: Evidence from a national survey experiment\").\n\n    *   *Abstract:* Mentions a \"national survey experiment\" with $n=2035$. Respondents responded to an \"experimental vignette\".\n    *   *Introduction:* Confirms \"original data from a population-based survey experiment\". Mentions \"2 x 2 x 2 full factorial experiment\".\n    *   *Results and Discussion:*\n        *   Reports percentages and means (e.g., \"more than half (53%) of the respondents support denial of services\").\n        *   Mentions \"multivariate regression models predicting support for service refusal to same-sex couples\" (Table 1).\n        *   Table 1 caption: \"This table uses multivariate logistic regression models...\".\n    *   *Materials and Methods:*\n        *   \"Data collection\": Describes the GfK/TESS online survey experiment.\n        *   \"Experimental manipulations\": Details the 2x2x2 design (couple type, business type, reason for refusal).\n        *   \"Qualitative analysis\": \"To analyze our open-ended question, we first read all responses for emergent themes in the data... created a code sheet... coded each open-ended response\".\n        *   \"Statistical analysis\": Mentions \"multivariate logistic regression analyses\".\n\n    *   *Experiment:* The authors explicitly state they conducted a \"national survey experiment\" with random assignment to conditions (vignettes). $\\rightarrow$ `experiment`.\n    *   *Observational Regression:* They used \"multivariate logistic regression models\" to analyze the effects of experimental manipulations and other factors. While the primary design is an experiment, the analysis of the results using regression on the experimental data (and covariates) falls under `observational_regression` (as per the rules: \"any regression on non-experimental data that is not one of the designs below\" - wait, the data *is* experimental. However, the rules for `experiment` usually cover the design. Let's look at the labels again. `observational_regression` is for \"non-experimental data\". Since this is an experiment, does the regression count as `observational_regression`? Usually, in these classification tasks, if they use regression to analyze experimental data, it's still part of the `experiment` method, but the prompt says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". However, `observational_regression` specifically says \"non-experimental data\". Let's re-read. If the regression is on experimental data, it's not \"observational\". But wait, they also include \"sociodemographic and attitudinal factors\" (covariates) which are observational.\n    *   *Wait, let's look at the labels again:*\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This is definitely present.\n        *   `observational_regression`: \"any regression on non-experimental data...\". The regression in Table 1 uses the experimental manipulations *and* sociodemographic factors. The sociodemographic factors are non-experimental. But the core of the regression is the experimental effect.\n        *   Actually, looking at the provided examples in similar tasks, if a paper does an experiment and then runs a regression on the results, `experiment` is the primary method. If they run a regression on the *experimental* data, it's usually just `experiment`. But if they use a regression to control for other things or analyze non-experimental variables, it might be `observational_regression`. However, the prompt says \"non-experimental data\". The data here is from a survey experiment.\n        *   Let's check `descriptive_quantitative`: \"counts, percentages... are the only quantitative results, and the authors report no regression results\". They *do* report regression results, so `descriptive_quantitative` is excluded.\n    *   *Qualitative Analysis:* The authors analyzed open-ended responses. \"To analyze our open-ended question, we first read all responses for emergent themes in the data... created a code sheet... coded each open-ended response\". This fits `document_or_content_analysis` (\"the researchers themselves read and interpret documents... includes... open-ended written survey answers analyzed for their content\"). $\\rightarrow$ `document_or_content_analysis`.\n\n    *   Main method: `experiment`.\n    *   Secondary method: `document_or_content_analysis`.\n    *   What about the regression? The regression is used to analyze the experimental data. The label `observational_regression` specifically says \"non-experimental data\". Since the primary data source is an experiment, I will stick with `experiment`. (If the regression were on a separate dataset or purely observational, it would be `observational_regression`).\n\n    *   `experiment`: \"In a national survey experiment, Americans (n = 2035) responded to an experimental vignette describing a gay or interracial couple refused service.\"\n    *   `document_or_content_analysis`: \"To analyze our open-ended question, we first read all responses for emergent themes in the data.\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1.  `experiment`\n        2.  `document_or_content_analysis`\n\n    *   Did I miss anything?\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No, they read and coded manually.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `panel_fixed_effects`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n\n    *   Wait, let's double-check the `observational_regression` vs `experiment` distinction. In many sociology papers, a \"survey experiment\" is the method, and the \"logistic regression\" is the statistical tool used to analyze that experiment. The label `observational_regression` is specifically for *non-experimental* data. Since the data was generated by random assignment, it is experimental data. Therefore, `experiment` is the correct label, and `observational_regression` is technically incorrect because the data is experimental.\n\n    *   Check `document_or_content_analysis` again: \"includes... open-ended written survey answers analyzed for their content\". This is a perfect fit.\n\n    *   `methods`:\n        *   `label`: \"experiment\", `quote`: \"In a national survey experiment, Americans (n = 2035) responded to an experimental vignette describing a gay or interracial couple refused service.\"\n        *   `label`: \"document_or_content_analysis\", `quote`: \"To analyze our open-ended question, we first read all responses for emergent themes in the data.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\".\n\n    *   Wait, one more look at the regression. Table 1: \"This table uses multivariate logistic regression models to examine the effects of experimental vignette manipulations and other factors on support for business service refusal\". The \"other factors\" (demographics) are observational. Does this make the regression \"observational\"? Usually, if the primary identification comes from the experiment, it's an experimental analysis. If the authors were using the survey to find correlations between demographics and views *without* the experiment, that would be observational. Here, the regression is used to analyze the experiment. I'll stick with `experiment`.\n\n    *   Wait, let's re-read the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below\". The data *is* experimental. So it doesn't fit.\n\n    *   Final check on `document_or_content_analysis`: \"the researchers themselves read and interpret documents... includes... open-ended written survey answers analyzed for their content\". Yes.\n\n    *   One more check: Did they do any other qualitative work? No. Any other quantitative work? Just the experiment and the regression on that experiment.\n\n    *   Wait, the prompt says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". This suggests that if they use a specific design (like DiD) and a general regression, both should be listed. But `experiment` is a design. Is there a \"regression\" label for experimental data? No. The only regression labels are `observational_regression`, `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, and `regression_discontinuity`. None of these apply to a standard randomized experiment analysis.\n\n    *   Conclusion: `experiment` and `document_or_content_analysis`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 8744,
+   "completion_tokens": 2148,
+   "total_tokens": 10892,
+   "cost": 0.00209016,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00209016,
+    "upstream_inference_prompt_cost": 0.00123096,
+    "upstream_inference_completions_cost": 0.0008592
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1997,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

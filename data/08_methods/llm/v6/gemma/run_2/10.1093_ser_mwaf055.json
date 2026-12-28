@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_ser_mwaf055",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "0dc766dd888cab71ce3b787e1e0d8e314a7ff4169564a29fc2099b277fd033f0",
+ "sent_at_utc": "2026-12-27T23:34:37+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414431-SfbwfCux8DzZ2LXZm2T0",
+  "object": "chat.completion",
+  "created": 1798414431,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We run descriptive regressions of the association between (1) the per cent of municipal revenue and (2) the logged revenue per capita from each of several sources and the (logged) local tax base per capita.\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"The paper relies heavily on descriptive quantitative metrics (TFQ, FCR), but these are not listed because the rules forbid listing descriptive_quantitative together with another quantitative method.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Tax base fragmentation as a dimension of metropolitan inequality\").\n\n    *   *Data Sources:*\n        *   CoreLogic: 138 million geocoded property tax records (appraised real property wealth).\n        *   2020 Census population data (NHGIS).\n        *   2017 local and state government revenue data (Census of Governments).\n\n    *   *Analysis 1: Measuring Tax Base Fragmentation (Descriptive/Metric creation)*\n        *   Calculated \"fiscal capacity ratio\" (FCR) = per capita property wealth of jurisdiction / metro average.\n        *   Calculated \"tax base fragmentation quotient\" (TFQ) = a variation of the dissimilarity index.\n        *   Calculated standard measures of economic segregation (rank-order information theory index) and jurisdictional fragmentation (governments per 100k residents).\n        *   These are essentially descriptive quantitative results (counts, percentages, indices, correlations).\n\n    *   *Analysis 2: Identifying Outliers (Descriptive)*\n        *   Identified \"municipal tax havens\" (FCR > 300%) and \"fiscally impoverished jurisdictions\" (FCR < 33%).\n        *   This is descriptive quantitative analysis.\n\n    *   *Analysis 3: Relationship between Tax Base and Revenue (Regression)*\n        *   \"We run descriptive regressions of the association between (1) the per cent of municipal revenue and (2) the logged revenue per capita from each of several sources and the (logged) local tax base per capita.\"\n        *   \"We include state fixed effects... and CBSA fixed effects.\"\n        *   This is a regression on non-experimental data. It uses fixed effects for state and CBSA.\n        *   *Wait, is it `panel_fixed_effects`?* The rule says: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members... with time fixed effects only (such as year or month), use observational_regression.\"\n        *   Here, the units are municipalities. Are they observed repeatedly over time? No, the data is from 2017/2019/2020 (cross-sectional). The fixed effects are for *groups* (State and CBSA), not for the *individual units* (municipalities) over time.\n        *   Therefore, this is `observational_regression`.\n\n    *   *Main Method:* The paper's primary contribution is the creation and application of the TFQ and FCR metrics to describe tax base fragmentation across the US. However, it also performs regressions to show the consequences. The descriptive part is the bulk of the \"results\" (the maps, the lists of havens/impoverished areas). But the regression is the \"conclusion\" of the analysis.\n    *   *Method 1: `observational_regression`* (The regressions in Table 4).\n    *   *Method 2: `descriptive_quantitative`* (The TFQ, FCR, and the identification of havens/impoverished jurisdictions).\n    *   *Wait, the rules say:* \"never list [descriptive_quantitative] together with another quantitative method\".\n    *   If `observational_regression` is present, I cannot list `descriptive_quantitative`.\n\n    *   *Check for other methods:*\n        *   `experiment`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No. (They mention a Chicago Tribune profile and a book by Mike Davis, but these are used as examples/background, not as a method to produce the paper's results).\n\n    *   The paper uses regressions (Table 4).\n    *   The regressions use state and CBSA fixed effects.\n    *   The units are municipalities.\n    *   Since it's not a panel (not the same municipality over multiple years), it's `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We run descriptive regressions of the association between (1) the per cent of municipal revenue and (2) the logged revenue per capita from each of several sources and the (logged) local tax base per capita.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"The paper also uses extensive descriptive quantitative analysis, but the rules forbid listing it alongside other quantitative methods.\"\n\n    *   Rule 1: Report every method.\n    *   Rule 4: List all methods.\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.\n    *   `descriptive_quantitative` rule: \"never list it together with another quantitative method\". Since `observational_regression` is used, `descriptive_quantitative` must be omitted.\n\n    *   Is there any other method?\n    *   They use a \"variation of the dissimilarity index\". This is a formula/metric. It's descriptive.\n    *   They use \"rank-order information theory index\". Descriptive.\n    *   They use \"governments per 100,000 residents\". Descriptive.\n    *   The regressions are the only \"advanced\" quantitative method.\n\n    *   Wait, let me double-check the `panel_fixed_effects` definition: \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins... with time fixed effects only... use observational_regression\".\n    *   The authors use \"state fixed effects\" and \"CBSA fixed effects\". These are *group* fixed effects, not *unit* fixed effects (where the unit is the municipality). So it is definitely `observational_regression`.\n\n    *   One more check: Did they do any qualitative work?\n    *   They mention \"A 2025 Chicago Tribune profile highlights...\" and \"described by urban historian Mike Davis...\". These are citations of other people's work used as examples. Not their own method.\n\n    *   Final Method List: `observational_regression`.\n\n    *   Wait, is the \"TFQ\" calculation a \"method\"? It's a metric. Usually, calculating a metric and reporting it is `descriptive_quantitative`. But since they do regressions, the `descriptive_quantitative` label is excluded.\n\n    *   Let's re-read the regression part: \"We run descriptive regressions... We include state fixed effects... and CBSA fixed effects.\"\n    *   This is the core quantitative analysis beyond simple description.\n\n    *   JSON structure:\n        `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We run descriptive regressions of the association between (1) the per cent of municipal revenue and (2) the logged revenue per capita from each of several sources and the (logged) local tax base per capita.\"}]`\n        `only_theory`: 0\n        `note`: \"The paper relies heavily on descriptive quantitative metrics (TFQ, FCR), but these are not listed because observational_regression is present.\"\n\n    *   Wait, is there any `document_or_content_analysis`?\n    *   \"We analyze data on appraised real property values... compiled from publicly available assessor records\".\n    *   Is reading assessor records \"document analysis\"?\n    *   Usually, using a structured dataset (like CoreLogic) is quantitative. Document analysis is \"researchers themselves read and interpret documents... even if they also count what they find\".\n    *   Here, they are using a database of values. This is quantitative data analysis, not qualitative document analysis.\n\n    *   Is there any `cluster_or_dimension_analysis`?\n    *   They identify \"municipal tax havens\" and \"fiscally impoverished jurisdictions\" based on a cutoff (300% and 33%). This is not clustering (which is an algorithmic discovery of groups) or dimension analysis (like PCA). It's just filtering/thresholding.\n\n    *   Final check on `observational_regression` quote: \"We run descriptive regressions of the association between (1) the per cent of municipal revenue and (2) the logged revenue per capita from each of several sources and the (logged) local tax base per capita.\" - This is perfect.\n\n    *   One last look at the \"Main method\" rule. The descriptive part (TFQ/FCR) is the main *contribution*, but the regression is the main *statistical method*. Since I can't list `descriptive_quantitative` with `observational_regression`, the regression is the only one that fits the labels.\n\n    *   Wait, let me check if the TFQ/FCR calculation could be `other`.\n    *   \"If a method fits none of them, use other and name it.\"\n    *   Is \"creating a new index/metric\" a method? Usually, it's part of descriptive quantitative analysis. If I call it \"index construction\", is that a method?\n    *   The rules for `descriptive_quantitative` say: \"counts, percentages, trends, cross-tabulations, t-tests, decompositions of rates or percentages, or curves fitted to a distribution are the only quantitative results...\".\n    *   The TFQ is a \"variation of the dissimilarity index\". This is essentially a percentage/ratio calculation.\n    *   I will stick with `observational_regression`.\n\n    *   Wait, I should check if the \"fixed effects\" make it `panel_fixed_effects`.\n    *   \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   The units are municipalities. They are NOT observed repeatedly over time. They are observed once (2017/2019).\n    *   The fixed effects are for *States* and *CBSAs*. These are categories the units belong to.\n    *   This is a standard cross-sectional regression with group fixed effects.\n    *   Therefore, `observational_regression` is correct.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Tax base fragmentation as a dimension of metropolitan inequality\").\n\n    *   *Data Sources:*\n        *   CoreLogic: 138 million geocoded property tax records (appraised real property wealth).\n        *   2020 Census population data (NHGIS).\n        *   2017 local and state government revenue data (Census of Governments).\n\n    *   *Analysis 1: Measuring Tax Base Fragmentation (Descriptive/Metric creation)*\n        *   Calculated \"fiscal capacity ratio\" (FCR) = per capita property wealth of jurisdiction / metro average.\n        *   Calculated \"tax base fragmentation quotient\" (TFQ) = a variation of the dissimilarity index.\n        *   Calculated standard measures of economic segregation (rank-order information theory index) and jurisdictional fragmentation (governments per 100k residents).\n        *   These are essentially descriptive quantitative results (counts, percentages, indices, correlations).\n\n    *   *Analysis 2: Identifying Outliers (Descriptive)*\n        *   Identified \"municipal tax havens\" (FCR > 300%) and \"fiscally impoverished jurisdictions\" (FCR < 33%).\n        *   This is descriptive quantitative analysis.\n\n    *   *Analysis 3: Relationship between Tax Base and Revenue (Regression)*\n        *   \"We run descriptive regressions of the association between (1) the per cent of municipal revenue and (2) the logged revenue per capita from each of several sources and the (logged) local tax base per capita.\"\n        *   \"We include state fixed effects... and CBSA fixed effects.\"\n        *   This is a regression on non-experimental data. It uses fixed effects for state and CBSA.\n        *   *Wait, is it `panel_fixed_effects`?* The rule says: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members... with time fixed effects only (such as year or month), use observational_regression.\"\n        *   Here, the units are municipalities. Are they observed repeatedly over time? No, the data is from 2017/2019/2020 (cross-sectional). The fixed effects are for *groups* (State and CBSA), not for the *individual units* (municipalities) over time.\n        *   Therefore, this is `observational_regression`.\n\n    *   *Main Method:* The paper's primary contribution is the creation and application of the TFQ and FCR metrics to describe tax base fragmentation across the US. However, it also performs regressions to show the consequences. The descriptive part is the bulk of the \"results\" (the maps, the lists of havens/impoverished areas). But the regression is the \"conclusion\" of the analysis.\n    *   *Method 1: `observational_regression`* (The regressions in Table 4).\n    *   *Method 2: `descriptive_quantitative`* (The TFQ, FCR, and the identification of havens/impoverished jurisdictions).\n    *   *Wait, the rules say:* \"never list [descriptive_quantitative] together with another quantitative method\".\n    *   If `observational_regression` is present, I cannot list `descriptive_quantitative`.\n\n    *   *Check for other methods:*\n        *   `experiment`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No. (They mention a Chicago Tribune profile and a book by Mike Davis, but these are used as examples/background, not as a method to produce the paper's results).\n\n    *   The paper uses regressions (Table 4).\n    *   The regressions use state and CBSA fixed effects.\n    *   The units are municipalities.\n    *   Since it's not a panel (not the same municipality over multiple years), it's `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We run descriptive regressions of the association between (1) the per cent of municipal revenue and (2) the logged revenue per capita from each of several sources and the (logged) local tax base per capita.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"The paper also uses extensive descriptive quantitative analysis, but the rules forbid listing it alongside other quantitative methods.\"\n\n    *   Rule 1: Report every method.\n    *   Rule 4: List all methods.\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.\n    *   `descriptive_quantitative` rule: \"never list it together with another quantitative method\". Since `observational_regression` is used, `descriptive_quantitative` must be omitted.\n\n    *   Is there any other method?\n    *   They use a \"variation of the dissimilarity index\". This is a formula/metric. It's descriptive.\n    *   They use \"rank-order information theory index\". Descriptive.\n    *   They use \"governments per 100,000 residents\". Descriptive.\n    *   The regressions are the only \"advanced\" quantitative method.\n\n    *   Wait, let me double-check the `panel_fixed_effects` definition: \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins... with time fixed effects only... use observational_regression\".\n    *   The authors use \"state fixed effects\" and \"CBSA fixed effects\". These are *group* fixed effects, not *unit* fixed effects (where the unit is the municipality). So it is definitely `observational_regression`.\n\n    *   One more check: Did they do any qualitative work?\n    *   They mention \"A 2025 Chicago Tribune profile highlights...\" and \"described by urban historian Mike Davis...\". These are citations of other people's work used as examples. Not their own method.\n\n    *   Final Method List: `observational_regression`.\n\n    *   Wait, is the \"TFQ\" calculation a \"method\"? It's a metric. Usually, calculating a metric and reporting it is `descriptive_quantitative`. But since they do regressions, the `descriptive_quantitative` label is excluded.\n\n    *   Let's re-read the regression part: \"We run descriptive regressions... We include state fixed effects... and CBSA fixed effects.\"\n    *   This is the core quantitative analysis beyond simple description.\n\n    *   JSON structure:\n        `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We run descriptive regressions of the association between (1) the per cent of municipal revenue and (2) the logged revenue per capita from each of several sources and the (logged) local tax base per capita.\"}]`\n        `only_theory`: 0\n        `note`: \"The paper relies heavily on descriptive quantitative metrics (TFQ, FCR), but these are not listed because observational_regression is present.\"\n\n    *   Wait, is there any `document_or_content_analysis`?\n    *   \"We analyze data on appraised real property values... compiled from publicly available assessor records\".\n    *   Is reading assessor records \"document analysis\"?\n    *   Usually, using a structured dataset (like CoreLogic) is quantitative. Document analysis is \"researchers themselves read and interpret documents... even if they also count what they find\".\n    *   Here, they are using a database of values. This is quantitative data analysis, not qualitative document analysis.\n\n    *   Is there any `cluster_or_dimension_analysis`?\n    *   They identify \"municipal tax havens\" and \"fiscally impoverished jurisdictions\" based on a cutoff (300% and 33%). This is not clustering (which is an algorithmic discovery of groups) or dimension analysis (like PCA). It's just filtering/thresholding.\n\n    *   Final check on `observational_regression` quote: \"We run descriptive regressions of the association between (1) the per cent of municipal revenue and (2) the logged revenue per capita from each of several sources and the (logged) local tax base per capita.\" - This is perfect.\n\n    *   One last look at the \"Main method\" rule. The descriptive part (TFQ/FCR) is the main *contribution*, but the regression is the main *statistical method*. Since I can't list `descriptive_quantitative` with `observational_regression`, the regression is the only one that fits the labels.\n\n    *   Wait, let me check if the TFQ/FCR calculation could be `other`.\n    *   \"If a method fits none of them, use other and name it.\"\n    *   Is \"creating a new index/metric\" a method? Usually, it's part of descriptive quantitative analysis. If I call it \"index construction\", is that a method?\n    *   The rules for `descriptive_quantitative` say: \"counts, percentages, trends, cross-tabulations, t-tests, decompositions of rates or percentages, or curves fitted to a distribution are the only quantitative results...\".\n    *   The TFQ is a \"variation of the dissimilarity index\". This is essentially a percentage/ratio calculation.\n    *   I will stick with `observational_regression`.\n\n    *   Wait, I should check if the \"fixed effects\" make it `panel_fixed_effects`.\n    *   \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   The units are municipalities. They are NOT observed repeatedly over time. They are observed once (2017/2019).\n    *   The fixed effects are for *States* and *CBSAs*. These are categories the units belong to.\n    *   This is a standard cross-sectional regression with group fixed effects.\n    *   Therefore, `observational_regression` is correct.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 25598,
+   "completion_tokens": 2472,
+   "total_tokens": 28070,
+   "cost": 0.00474786,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00474786,
+    "upstream_inference_prompt_cost": 0.00375906,
+    "upstream_inference_completions_cost": 0.0009888
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2333,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

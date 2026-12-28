@@ -1,0 +1,156 @@
+{
+ "key": "10.4054_demres.2015.32.27",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "9165ade3fcf12a6bd64fa1efbd6e6bc722becdc78e11ba5b39d8eb6d190c1f28",
+ "sent_at_utc": "2026-12-28T00:17:29+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798417012-zVvmxUajs0H9mVoaCUr4",
+  "object": "chat.completion",
+  "created": 1798417012,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We use multistate cohort-component methods to project the size of religiously affiliated and unaffiliated populations.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "*   Goal: Classify research methods of a sociology article (the KEY PAPER).\n    *   Rules:\n        1.  Report every method used to produce results.\n        2.  Judge by action, not just words.\n        3.  Main method first.\n        4.  List all methods, even related ones.\n        5.  Use specific labels provided.\n        6.  `only_theory` = 1 if no data/simulation results; otherwise 0.\n\n    *   Title: \"The future size of religiously affiliated and unaffiliated populations\"\n    *   Abstract: \"We use multistate cohort-component methods to project the size of religiously affiliated and unaffiliated populations.\" \"This research is based on an analysis of more than 2,500 data sources.\"\n    *   Section 3 (Data and methods):\n        *   \"We estimate the size... using the best available sources for each country.\"\n        *   \"We rely on religious self-identity as measured in nationally representative censuses, surveys, and population registers.\"\n        *   \"We model sex-specific patterns of switching...\"\n        *   \"Using multistate demographic models, we project future populations based on differences in the age structure, fertility patterns, and religious switching...\"\n        *   \"Within countries, we model fertility variation... using direct and indirect fertility rate estimation methods.\"\n    *   Section 4 (Demographic characteristics):\n        *   \"Using data aggregated from each country, we estimate that the global 2010−15 Total Fertility Rate (TFR) for unaffiliated women is 1.65 children per woman...\"\n        *   Reports median ages (descriptive stats).\n    *   Section 5 (Findings):\n        *   Reports projections (13.2% in 2050).\n        *   Reports absolute numbers and percentages.\n\n    *   *Multistate cohort-component methods / Multistate demographic models*: These are used to project future populations. This is a form of simulation (a computer model that generates its own data/projections based on inputs).\n    *   *Analysis of 2,500 data sources (censuses, surveys, population registers)*: The authors aggregated this data to get baseline estimates (TFR, median age, current population shares).\n    *   *Descriptive statistics*: They report TFRs, median ages, and current percentages.\n\n    *   `simulation`: The \"multistate cohort-component methods\" and \"multistate demographic models\" used for projections fit this. The authors are generating future population sizes based on a model.\n    *   `descriptive_quantitative`: They report counts, percentages, and TFRs. However, the rules say: \"never list it together with another quantitative method\". Since `simulation` is a quantitative method, I should check if `descriptive_quantitative` is the *only* quantitative result. It is not; the projections are the main result.\n    *   `observational_regression`: Did they use regression? They mention \"direct and indirect fertility rate estimation methods\" and \"model sex-specific patterns of switching\". However, they don't explicitly describe a regression analysis (like OLS, Logit, etc.) on the data to test a hypothesis; they are using these estimates as *inputs* for the projection model.\n    *   `document_or_content_analysis`: They used censuses and surveys, but they didn't \"read and interpret\" them qualitatively; they used the quantitative data within them.\n\n    *   The core of the paper is the projection. A demographic projection using a cohort-component model is essentially a simulation of population change over time.\n    *   Is it `simulation`? \"a computer model that generates its own data... or any analysis the authors themselves call a simulation\". While they don't use the word \"simulation\", a projection model is a mathematical/computational model that generates future data.\n    *   Wait, is there a better label?\n        *   `observational_regression`? No.\n        *   `panel_fixed_effects`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `experiment`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `descriptive_quantitative`? They have descriptive results, but they also have projections.\n    *   Let's re-evaluate `simulation`. A cohort-component projection is a deterministic model that calculates future states. In sociology/demography classification tasks, these are often treated as simulations or \"other\".\n    *   Let's check \"other\". If it doesn't fit, use `other`.\n    *   Is a demographic projection a \"simulation\"? Usually, yes, in the sense that it's a model generating synthetic future data.\n    *   Let's look at the \"descriptive_quantitative\" rule again: \"counts, percentages, trends... are the only quantitative results, and the authors report no regression results\". They report projections, which are more than just simple counts of existing data; they are modeled outcomes.\n    *   Actually, looking at the provided labels, `simulation` is the closest fit for a projection model. However, some might argue it's just \"other\". Let's see if there's any regression. \"We model sex-specific patterns of switching...\". Modeling can be regression. But they don't report regression coefficients or p-values. They report the *results* of the projection.\n    *   Let's consider `other`. \"multistate cohort-component methods\" is a very specific demographic technique.\n    *   Let's re-read the `simulation` definition: \"a computer model that generates its own data... or any analysis the authors themselves call a simulation\". A projection model generates future population counts. This fits.\n\n    *   Main method: `simulation` (for the projections).\n    *   Secondary method: They used a massive amount of data to create the baseline. Is that a method? \"This research is based on an analysis of more than 2,500 data sources.\" This is data collection/aggregation.\n    *   Wait, they also report TFRs and median ages. These are `descriptive_quantitative`. But the rule says \"never list it together with another quantitative method\". Since `simulation` is quantitative, I can't list `descriptive_quantitative`.\n\n    *   `methods`: `[{\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We use multistate cohort-component methods to project the size of religiously affiliated and unaffiliated populations.\"}]`\n    *   `only_theory`: 0.\n\n    *   Is \"multistate cohort-component methods\" really a simulation? In the context of these labels, it's the only one that fits a model that generates future data.\n    *   Could it be `observational_regression`? No, they aren't regressing Y on X to find an effect.\n    *   Could it be `other`? I could put `other` and name it \"demographic projection\". But `simulation` is a provided label that covers models generating data.\n    *   Let's double-check the \"descriptive_quantitative\" rule. \"counts, percentages, trends... are the only quantitative results\". The projections are essentially trends/percentages of the future. But they are *derived* from a model.\n    *   Actually, looking at the paper, the \"results\" are the projections. The TFRs and median ages are \"demographic characteristics\" used as inputs or presented as context.\n    *   The most accurate label for a projection model in this list is `simulation`.\n\n    *   `methods`: `simulation`\n    *   `quote`: \"We use multistate cohort-component methods to project the size of religiously affiliated and unaffiliated populations.\"\n    *   `only_theory`: 0.\n\n    *   Wait, did they do any `document_or_content_analysis`? \"We rely on religious self-identity as measured in nationally representative censuses, surveys, and population registers.\" No, they used the *data* from these, not the documents themselves for qualitative interpretation.\n\n    *   One more check on `simulation` vs `other`. A cohort-component model is a set of accounting equations. It's not a stochastic simulation (usually), but it is a model that generates data. If I use `other`, I'd call it \"demographic projection\". Let's see if `simulation` is too strong. \"a computer model that generates its own data\". Yes, a projection does exactly that.\n\n    *   Wait, I should check if they used any other methods.\n    *   \"We model sex-specific patterns of switching...\"\n    *   \"direct and indirect fertility rate estimation methods\"\n    *   These are standard demographic estimation techniques. They are part of the \"simulation\" (the projection model).\n\n    *   Final check on `descriptive_quantitative`. If I only had the TFRs and median ages, it would be `descriptive_quantitative`. But the projections are the \"Findings\" (Section 5).\n\n    *   Let's refine the quote. \"We use multistate cohort-component methods to project the size of religiously affiliated and unaffiliated populations.\" is perfect.\n\n    *   Is there any other method?\n    *   \"analysis of more than 2,500 data sources\" -> This is data aggregation.\n    *   \"model fertility variation... using direct and indirect fertility rate estimation methods\" -> This is part of the projection process.\n\n    *   One detail: \"For 70 countries, data were available to measure recent patterns of religious switching... We model sex-specific patterns of switching\". This is part of the input for the projection.\n\n    *   Conclusion: `simulation` is the best fit.\n\n    *   Wait, I just noticed the \"Other\" section: \"qualitative comparative analysis (QCA) is other, with other_kind qualitative\".\n    *   If I feel `simulation` is not quite right (because it's a deterministic projection), I could use `other`. But usually, in these schemas, projections = simulation. Let's stick with `simulation`.\n\n    *   Actually, let's look at the `descriptive_quantitative` definition again: \"counts, percentages, trends... are the only quantitative results\". The results in Table 1 and Figure 3 are percentages and trends. But they are *projected* trends. The \"results\" are the projections.\n\n    *   Let's consider if it's `observational_regression`. They \"model\" switching and fertility. But they don't report a regression.\n\n    *   Final decision: `simulation`.\n\n    *   Wait, one more look. Is it possible this is just `descriptive_quantitative`?\n    *   \"The 2010−15 Total Fertility Rate... is 2.59... nearly a full child higher than the rate for the unaffiliated (1.65...)\" -> Descriptive.\n    *   \"the unaffiliated will make up 13.2% of the world’s population in 2050\" -> Projection.\n    *   A projection is not a simple count or percentage of *observed* data. It's a result of a model. Therefore, it's not *only* descriptive.\n\n    *   JSON structure:\n        `methods`: `[{\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We use multistate cohort-component methods to project the size of religiously affiliated and unaffiliated populations.\"}]`\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   Wait, I should check if \"multistate cohort-component methods\" is considered a \"simulation\" in the strict sense. It's a mathematical projection. If the user considers \"simulation\" to be agent-based or Monte Carlo, this might be \"other\". But the prompt says \"a computer model that generates its own data... or any analysis the authors themselves call a simulation\". A projection model generates its own data (the future population).\n\n    *   Let's double check if there's any `document_or_content_analysis`. They mention \"analysis of more than 2,500 data sources\". But they are using the *numbers* in those sources.\n\n    *   One last check: \"We model sex-specific patterns of switching...\". If this \"modeling\" was a regression, I should list `observational_regression`. But they don't provide any regression output. They provide the *projection* based on those models.\n\n    *   Final check on `only_theory`. They report results (projections), so `only_theory` is 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "*   Goal: Classify research methods of a sociology article (the KEY PAPER).\n    *   Rules:\n        1.  Report every method used to produce results.\n        2.  Judge by action, not just words.\n        3.  Main method first.\n        4.  List all methods, even related ones.\n        5.  Use specific labels provided.\n        6.  `only_theory` = 1 if no data/simulation results; otherwise 0.\n\n    *   Title: \"The future size of religiously affiliated and unaffiliated populations\"\n    *   Abstract: \"We use multistate cohort-component methods to project the size of religiously affiliated and unaffiliated populations.\" \"This research is based on an analysis of more than 2,500 data sources.\"\n    *   Section 3 (Data and methods):\n        *   \"We estimate the size... using the best available sources for each country.\"\n        *   \"We rely on religious self-identity as measured in nationally representative censuses, surveys, and population registers.\"\n        *   \"We model sex-specific patterns of switching...\"\n        *   \"Using multistate demographic models, we project future populations based on differences in the age structure, fertility patterns, and religious switching...\"\n        *   \"Within countries, we model fertility variation... using direct and indirect fertility rate estimation methods.\"\n    *   Section 4 (Demographic characteristics):\n        *   \"Using data aggregated from each country, we estimate that the global 2010−15 Total Fertility Rate (TFR) for unaffiliated women is 1.65 children per woman...\"\n        *   Reports median ages (descriptive stats).\n    *   Section 5 (Findings):\n        *   Reports projections (13.2% in 2050).\n        *   Reports absolute numbers and percentages.\n\n    *   *Multistate cohort-component methods / Multistate demographic models*: These are used to project future populations. This is a form of simulation (a computer model that generates its own data/projections based on inputs).\n    *   *Analysis of 2,500 data sources (censuses, surveys, population registers)*: The authors aggregated this data to get baseline estimates (TFR, median age, current population shares).\n    *   *Descriptive statistics*: They report TFRs, median ages, and current percentages.\n\n    *   `simulation`: The \"multistate cohort-component methods\" and \"multistate demographic models\" used for projections fit this. The authors are generating future population sizes based on a model.\n    *   `descriptive_quantitative`: They report counts, percentages, and TFRs. However, the rules say: \"never list it together with another quantitative method\". Since `simulation` is a quantitative method, I should check if `descriptive_quantitative` is the *only* quantitative result. It is not; the projections are the main result.\n    *   `observational_regression`: Did they use regression? They mention \"direct and indirect fertility rate estimation methods\" and \"model sex-specific patterns of switching\". However, they don't explicitly describe a regression analysis (like OLS, Logit, etc.) on the data to test a hypothesis; they are using these estimates as *inputs* for the projection model.\n    *   `document_or_content_analysis`: They used censuses and surveys, but they didn't \"read and interpret\" them qualitatively; they used the quantitative data within them.\n\n    *   The core of the paper is the projection. A demographic projection using a cohort-component model is essentially a simulation of population change over time.\n    *   Is it `simulation`? \"a computer model that generates its own data... or any analysis the authors themselves call a simulation\". While they don't use the word \"simulation\", a projection model is a mathematical/computational model that generates future data.\n    *   Wait, is there a better label?\n        *   `observational_regression`? No.\n        *   `panel_fixed_effects`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `experiment`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `descriptive_quantitative`? They have descriptive results, but they also have projections.\n    *   Let's re-evaluate `simulation`. A cohort-component projection is a deterministic model that calculates future states. In sociology/demography classification tasks, these are often treated as simulations or \"other\".\n    *   Let's check \"other\". If it doesn't fit, use `other`.\n    *   Is a demographic projection a \"simulation\"? Usually, yes, in the sense that it's a model generating synthetic future data.\n    *   Let's look at the \"descriptive_quantitative\" rule again: \"counts, percentages, trends... are the only quantitative results, and the authors report no regression results\". They report projections, which are more than just simple counts of existing data; they are modeled outcomes.\n    *   Actually, looking at the provided labels, `simulation` is the closest fit for a projection model. However, some might argue it's just \"other\". Let's see if there's any regression. \"We model sex-specific patterns of switching...\". Modeling can be regression. But they don't report regression coefficients or p-values. They report the *results* of the projection.\n    *   Let's consider `other`. \"multistate cohort-component methods\" is a very specific demographic technique.\n    *   Let's re-read the `simulation` definition: \"a computer model that generates its own data... or any analysis the authors themselves call a simulation\". A projection model generates future population counts. This fits.\n\n    *   Main method: `simulation` (for the projections).\n    *   Secondary method: They used a massive amount of data to create the baseline. Is that a method? \"This research is based on an analysis of more than 2,500 data sources.\" This is data collection/aggregation.\n    *   Wait, they also report TFRs and median ages. These are `descriptive_quantitative`. But the rule says \"never list it together with another quantitative method\". Since `simulation` is quantitative, I can't list `descriptive_quantitative`.\n\n    *   `methods`: `[{\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We use multistate cohort-component methods to project the size of religiously affiliated and unaffiliated populations.\"}]`\n    *   `only_theory`: 0.\n\n    *   Is \"multistate cohort-component methods\" really a simulation? In the context of these labels, it's the only one that fits a model that generates future data.\n    *   Could it be `observational_regression`? No, they aren't regressing Y on X to find an effect.\n    *   Could it be `other`? I could put `other` and name it \"demographic projection\". But `simulation` is a provided label that covers models generating data.\n    *   Let's double-check the \"descriptive_quantitative\" rule. \"counts, percentages, trends... are the only quantitative results\". The projections are essentially trends/percentages of the future. But they are *derived* from a model.\n    *   Actually, looking at the paper, the \"results\" are the projections. The TFRs and median ages are \"demographic characteristics\" used as inputs or presented as context.\n    *   The most accurate label for a projection model in this list is `simulation`.\n\n    *   `methods`: `simulation`\n    *   `quote`: \"We use multistate cohort-component methods to project the size of religiously affiliated and unaffiliated populations.\"\n    *   `only_theory`: 0.\n\n    *   Wait, did they do any `document_or_content_analysis`? \"We rely on religious self-identity as measured in nationally representative censuses, surveys, and population registers.\" No, they used the *data* from these, not the documents themselves for qualitative interpretation.\n\n    *   One more check on `simulation` vs `other`. A cohort-component model is a set of accounting equations. It's not a stochastic simulation (usually), but it is a model that generates data. If I use `other`, I'd call it \"demographic projection\". Let's see if `simulation` is too strong. \"a computer model that generates its own data\". Yes, a projection does exactly that.\n\n    *   Wait, I should check if they used any other methods.\n    *   \"We model sex-specific patterns of switching...\"\n    *   \"direct and indirect fertility rate estimation methods\"\n    *   These are standard demographic estimation techniques. They are part of the \"simulation\" (the projection model).\n\n    *   Final check on `descriptive_quantitative`. If I only had the TFRs and median ages, it would be `descriptive_quantitative`. But the projections are the \"Findings\" (Section 5).\n\n    *   Let's refine the quote. \"We use multistate cohort-component methods to project the size of religiously affiliated and unaffiliated populations.\" is perfect.\n\n    *   Is there any other method?\n    *   \"analysis of more than 2,500 data sources\" -> This is data aggregation.\n    *   \"model fertility variation... using direct and indirect fertility rate estimation methods\" -> This is part of the projection process.\n\n    *   One detail: \"For 70 countries, data were available to measure recent patterns of religious switching... We model sex-specific patterns of switching\". This is part of the input for the projection.\n\n    *   Conclusion: `simulation` is the best fit.\n\n    *   Wait, I just noticed the \"Other\" section: \"qualitative comparative analysis (QCA) is other, with other_kind qualitative\".\n    *   If I feel `simulation` is not quite right (because it's a deterministic projection), I could use `other`. But usually, in these schemas, projections = simulation. Let's stick with `simulation`.\n\n    *   Actually, let's look at the `descriptive_quantitative` definition again: \"counts, percentages, trends... are the only quantitative results\". The results in Table 1 and Figure 3 are percentages and trends. But they are *projected* trends. The \"results\" are the projections.\n\n    *   Let's consider if it's `observational_regression`. They \"model\" switching and fertility. But they don't report a regression.\n\n    *   Final decision: `simulation`.\n\n    *   Wait, one more look. Is it possible this is just `descriptive_quantitative`?\n    *   \"The 2010−15 Total Fertility Rate... is 2.59... nearly a full child higher than the rate for the unaffiliated (1.65...)\" -> Descriptive.\n    *   \"the unaffiliated will make up 13.2% of the world’s population in 2050\" -> Projection.\n    *   A projection is not a simple count or percentage of *observed* data. It's a result of a model. Therefore, it's not *only* descriptive.\n\n    *   JSON structure:\n        `methods`: `[{\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We use multistate cohort-component methods to project the size of religiously affiliated and unaffiliated populations.\"}]`\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   Wait, I should check if \"multistate cohort-component methods\" is considered a \"simulation\" in the strict sense. It's a mathematical projection. If the user considers \"simulation\" to be agent-based or Monte Carlo, this might be \"other\". But the prompt says \"a computer model that generates its own data... or any analysis the authors themselves call a simulation\". A projection model generates its own data (the future population).\n\n    *   Let's double check if there's any `document_or_content_analysis`. They mention \"analysis of more than 2,500 data sources\". But they are using the *numbers* in those sources.\n\n    *   One last check: \"We model sex-specific patterns of switching...\". If this \"modeling\" was a regression, I should list `observational_regression`. But they don't provide any regression output. They provide the *projection* based on those models.\n\n    *   Final check on `only_theory`. They report results (projections), so `only_theory` is 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 6913,
+   "completion_tokens": 2898,
+   "total_tokens": 9811,
+   "cost": 0.00211551,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00211551,
+    "upstream_inference_prompt_cost": 0.00095631,
+    "upstream_inference_completions_cost": 0.0011592
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2837,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

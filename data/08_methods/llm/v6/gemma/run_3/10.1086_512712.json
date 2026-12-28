@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_512712",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "c8a99de4e162a0aeabf573608af004471e400f747cf40fb67939c99ce53d03cb",
+ "sent_at_utc": "2026-12-27T23:50:54+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415409-uRJG3jYGhKP5WEByARZV",
+  "object": "chat.completion",
+  "created": 1798415409,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time (Raudenbush and Bryk 2002).\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The authors use hierarchical linear modeling (HLM) and logistic regression for propensity scores, both of which fall under the observational_regression label.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Cumulative Advantage Processes as Mechanisms of Inequality in Life Course Health\").\n\n    *   *Data Source:* Panel Study of Income Dynamics (PSID), longitudinal data (1984-2001).\n    *   *Main Analysis:* \"In multivariate analyses, we estimate change in self-rated health... using growth curve models and the SAS Proc Mixed procedure.\"\n    *   *Growth Curve Models:* The text explicitly states, \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time.\"\n    *   *Hierarchical Linear Modeling (HLM):* This is a form of regression on non-experimental data.\n    *   *Panel Data:* The data is longitudinal (repeated measures of the same individuals over time).\n    *   *Fixed Effects vs. Random Effects:* The authors mention \"random effects coefficients\" and \"hierarchical linear models.\" HLM/Growth curve models are generally categorized under `observational_regression` unless they specifically use fixed effects for units to control for time-invariant characteristics (panel fixed effects). However, the prompt defines `panel_fixed_effects` as \"regression with fixed effects for units observed repeatedly over time... with or without time fixed effects.\" HLM is a multilevel model. The prompt's `observational_regression` label includes \"multilevel\".\n    *   *Selection Bias Analysis:*\n        *   \"we used data from the 1968 wave of the PSID to predict inclusion in our analytic sample.\"\n        *   \"From logistic regression models predicting inclusion into our sample, we derived predicted probabilities... or propensity scores.\"\n        *   \"we estimated SES-health trajectory models... including these probabilities, or propensity scores, as a control function.\"\n    *   *Descriptive Statistics:* Table 1 shows means, medians, and SDs. However, the rules say \"never list [descriptive_quantitative] together with another quantitative method.\" Since they use regressions, `descriptive_quantitative` is excluded.\n\n    *   *Main Method:* Hierarchical Linear Modeling (HLM) / Growth Curve Modeling. This is a multilevel regression on non-experimental data.\n        *   Label: `observational_regression`.\n        *   Quote: \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time (Raudenbush and Bryk 2002).\"\n\n    *   *Secondary Method:* Propensity Score / Logistic Regression for selection bias.\n        *   Logistic regression is a form of `observational_regression`.\n        *   Propensity score analysis is often used for matching or as a control variable in a regression. Here, it's used as a control function in the HLM.\n        *   Since it's still a regression on non-experimental data, it falls under `observational_regression`.\n\n    *   *Wait, is it `panel_fixed_effects`?*\n        The paper uses HLM (Hierarchical Linear Modeling). HLM is a random-effects approach (it estimates variance components for the intercept and slope). It is *not* a fixed-effects model in the sense of the \"within-estimator\" used in panel fixed effects. The prompt says `observational_regression` includes \"multilevel\". HLM is the quintessential multilevel model.\n\n    *   *Is there any other method?*\n        *   `experiment`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   `observational_regression`: Yes. (HLM/Growth Curve and Logistic Regression).\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time (Raudenbush and Bryk 2002).\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"The authors use hierarchical linear modeling (HLM) and logistic regression for propensity scores, both of which fall under observational_regression.\"\n\n    *   Rule 1: Report every method. (HLM and Logistic Regression are both observational regressions).\n    *   Rule 3: Main method first. (HLM is the main one).\n    *   Rule 4: List all. (Both are the same label).\n    *   Rule 5: Use labels. (`observational_regression`).\n    *   Rule 6: `only_theory` = 0.\n\n    *Self-Correction on `panel_fixed_effects`:*\n    The prompt defines `panel_fixed_effects` as \"regression with fixed effects for units observed repeatedly over time\". HLM (Growth Curve) is a random-effects model. Therefore, `observational_regression` (which explicitly includes \"multilevel\") is the correct label.\n\n    *Self-Correction on `descriptive_quantitative`:*\n    The authors report descriptive stats in Table 1, but since they also report regressions, I must not list `descriptive_quantitative`.\n\n    *Check for other methods:*\n    Did they do any content analysis? No.\n    Did they do any interviews? No.\n    Did they do any simulation? No.\n\n    Final check on the quote: \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time (Raudenbush and Bryk 2002).\" - This is a perfect quote.\n\n    Wait, they also used logistic regression for propensity scores.\n    \"From logistic regression models predicting inclusion into our sample, we derived predicted probabilities and reestimated SES-health trajectory models...\"\n    Both are `observational_regression`. I only need to list the label once if it's the same, or list it twice if they are distinct methods? The rules say \"If the paper uses two or more methods, list them all, even when they are related\".\n    However, usually, if they fall under the same label, one entry with a representative quote or multiple entries with the same label is acceptable. Let's see if I should list `observational_regression` twice.\n    Actually, the prompt says \"Use only the labels below.\" If I have two different types of observational regression, I still use the label `observational_regression`.\n    Let's provide the main one (HLM) as the primary entry.\n\n    One more check: \"propensity scores, as a control function\". This is a technique within observational regression.\n\n    Final decision: `observational_regression`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Cumulative Advantage Processes as Mechanisms of Inequality in Life Course Health\").\n\n    *   *Data Source:* Panel Study of Income Dynamics (PSID), longitudinal data (1984-2001).\n    *   *Main Analysis:* \"In multivariate analyses, we estimate change in self-rated health... using growth curve models and the SAS Proc Mixed procedure.\"\n    *   *Growth Curve Models:* The text explicitly states, \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time.\"\n    *   *Hierarchical Linear Modeling (HLM):* This is a form of regression on non-experimental data.\n    *   *Panel Data:* The data is longitudinal (repeated measures of the same individuals over time).\n    *   *Fixed Effects vs. Random Effects:* The authors mention \"random effects coefficients\" and \"hierarchical linear models.\" HLM/Growth curve models are generally categorized under `observational_regression` unless they specifically use fixed effects for units to control for time-invariant characteristics (panel fixed effects). However, the prompt defines `panel_fixed_effects` as \"regression with fixed effects for units observed repeatedly over time... with or without time fixed effects.\" HLM is a multilevel model. The prompt's `observational_regression` label includes \"multilevel\".\n    *   *Selection Bias Analysis:*\n        *   \"we used data from the 1968 wave of the PSID to predict inclusion in our analytic sample.\"\n        *   \"From logistic regression models predicting inclusion into our sample, we derived predicted probabilities... or propensity scores.\"\n        *   \"we estimated SES-health trajectory models... including these probabilities, or propensity scores, as a control function.\"\n    *   *Descriptive Statistics:* Table 1 shows means, medians, and SDs. However, the rules say \"never list [descriptive_quantitative] together with another quantitative method.\" Since they use regressions, `descriptive_quantitative` is excluded.\n\n    *   *Main Method:* Hierarchical Linear Modeling (HLM) / Growth Curve Modeling. This is a multilevel regression on non-experimental data.\n        *   Label: `observational_regression`.\n        *   Quote: \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time (Raudenbush and Bryk 2002).\"\n\n    *   *Secondary Method:* Propensity Score / Logistic Regression for selection bias.\n        *   Logistic regression is a form of `observational_regression`.\n        *   Propensity score analysis is often used for matching or as a control variable in a regression. Here, it's used as a control function in the HLM.\n        *   Since it's still a regression on non-experimental data, it falls under `observational_regression`.\n\n    *   *Wait, is it `panel_fixed_effects`?*\n        The paper uses HLM (Hierarchical Linear Modeling). HLM is a random-effects approach (it estimates variance components for the intercept and slope). It is *not* a fixed-effects model in the sense of the \"within-estimator\" used in panel fixed effects. The prompt says `observational_regression` includes \"multilevel\". HLM is the quintessential multilevel model.\n\n    *   *Is there any other method?*\n        *   `experiment`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   `observational_regression`: Yes. (HLM/Growth Curve and Logistic Regression).\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time (Raudenbush and Bryk 2002).\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"The authors use hierarchical linear modeling (HLM) and logistic regression for propensity scores, both of which fall under observational_regression.\"\n\n    *   Rule 1: Report every method. (HLM and Logistic Regression are both observational regressions).\n    *   Rule 3: Main method first. (HLM is the main one).\n    *   Rule 4: List all. (Both are the same label).\n    *   Rule 5: Use labels. (`observational_regression`).\n    *   Rule 6: `only_theory` = 0.\n\n    *Self-Correction on `panel_fixed_effects`:*\n    The prompt defines `panel_fixed_effects` as \"regression with fixed effects for units observed repeatedly over time\". HLM (Growth Curve) is a random-effects model. Therefore, `observational_regression` (which explicitly includes \"multilevel\") is the correct label.\n\n    *Self-Correction on `descriptive_quantitative`:*\n    The authors report descriptive stats in Table 1, but since they also report regressions, I must not list `descriptive_quantitative`.\n\n    *Check for other methods:*\n    Did they do any content analysis? No.\n    Did they do any interviews? No.\n    Did they do any simulation? No.\n\n    Final check on the quote: \"Growth curve models are hierarchical linear models applied to longitudinal data to model change in individual outcomes over time (Raudenbush and Bryk 2002).\" - This is a perfect quote.\n\n    Wait, they also used logistic regression for propensity scores.\n    \"From logistic regression models predicting inclusion into our sample, we derived predicted probabilities and reestimated SES-health trajectory models...\"\n    Both are `observational_regression`. I only need to list the label once if it's the same, or list it twice if they are distinct methods? The rules say \"If the paper uses two or more methods, list them all, even when they are related\".\n    However, usually, if they fall under the same label, one entry with a representative quote or multiple entries with the same label is acceptable. Let's see if I should list `observational_regression` twice.\n    Actually, the prompt says \"Use only the labels below.\" If I have two different types of observational regression, I still use the label `observational_regression`.\n    Let's provide the main one (HLM) as the primary entry.\n\n    One more check: \"propensity scores, as a control function\". This is a technique within observational regression.\n\n    Final decision: `observational_regression`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 24430,
+   "completion_tokens": 1671,
+   "total_tokens": 26101,
+   "cost": 0.00425226,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00425226,
+    "upstream_inference_prompt_cost": 0.00358386,
+    "upstream_inference_completions_cost": 0.0006684
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1540,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

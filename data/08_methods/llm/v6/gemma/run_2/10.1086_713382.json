@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_713382",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "40be1ecb39903f9165a7485b6323f7a794487f86334b08a8bc888d8cd3990192",
+ "sent_at_utc": "2026-12-27T23:33:02+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414295-wm9CgIUzWjknb4joq2x7",
+  "object": "chat.completion",
+  "created": 1798414295,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"The first analytic step evaluates the marriage premium, defined as the difference in infant health between marital and nonmarital births between 1990 and 2016, through year-specific linear probability models predicting each outcome of interest.\"\n  },\n  {\n    \"label\": \"panel_fixed_effects\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"We apply fixed effects models to examine the association between marital status and birth outcomes over time.\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"The paper uses linear probability models and multilevel models, both of which fall under observational_regression, and sibling fixed effects models, which fall under panel_fixed_effects.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Normativity of Marriage and the Marriage Premium for Children’s Outcomes\").\n\n    *   *Abstract:* Mentions \"Multivariate analysis of temporal variation\", \"multilevel models of variation across place\", \"sibling fixed effects models\", and a \"falsification test\".\n    *   *Introduction/Theory:* Discusses the \"marriage premium\" and the \"normativity hypothesis\".\n    *   *Data:* Uses administrative data from the Chilean birth registry (1990-2016) and the Socioeconomic Characterization Survey (CASEN) for partnership status trends.\n    *   *Analytic Strategy (Section 6):*\n        *   Step 1: \"year-specific linear probability models predicting each outcome of interest\" (Model 1: marital status only; Model 2: marital status + sociodemographic characteristics). This is a regression on non-experimental data.\n        *   Step 2: \"multilevel models (births nested within municipalities) allowing for random intercepts and random slopes\". This is a specific type of regression.\n        *   Step 3: \"sibling fixed effects models\" using a matched sample of children born to the same mother. \"The fixed effect estimator is known as a 'within estimator'\".\n        *   Step 4: \"falsification strategy\" using births to unknown/absent fathers. This uses \"year-specific results of regression models\".\n    *   *Results (Section 7):*\n        *   7.1: Reports results from the linear probability models (Figure 5, 6).\n        *   7.2: Reports results from the multilevel models (Figure 7) and the sibling fixed effects models (Figure 8).\n        *   7.3: Reports results from the falsification regression models (Figure 10).\n\n    *   *observational_regression:* The year-specific linear probability models (Step 1 and Step 4) fit here.\n    *   *panel_fixed_effects:* The sibling fixed effects models (Step 3) fit here. The text explicitly says \"sibling fixed effects models\" and \"mother fixed effect\".\n    *   *multilevel models:* The prompt's labels don't have a specific \"multilevel\" label, but the definition of `observational_regression` explicitly includes \"multilevel\". However, the prompt also says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". Wait, let's re-read the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\".\n    *   *Wait, let's check the labels again:*\n        *   `observational_regression`: includes multilevel.\n        *   `panel_fixed_effects`: regression with fixed effects for units observed repeatedly over time (such as people... or for pairs of twins, siblings...).\n    *   *Analysis of the specific methods in the paper:*\n        1.  Linear probability models (observational regression).\n        2.  Multilevel models (observational regression).\n        3.  Sibling fixed effects models (panel fixed effects).\n\n    *   *Main Method:* The paper uses a combination, but the core is the regression analysis of the birth registry data. The sibling fixed effects are a key part of the causal strategy. The multilevel models are also central.\n    *   *Order:* The authors present the linear probability models first, then multilevel, then fixed effects. The fixed effects are often considered the \"strongest\" in these types of papers. However, the linear probability models are the starting point. Let's list `observational_regression` first as it covers the bulk of the initial and falsification analysis, then `panel_fixed_effects`.\n\n    *   *Method 1: observational_regression*\n        *   Quote: \"The first analytic step evaluates the marriage premium... through year-specific linear probability models predicting each outcome of interest.\" (Or the part about multilevel models).\n    *   *Method 2: panel_fixed_effects*\n        *   Quote: \"We apply fixed effects models to examine the association between marital status and birth outcomes over time.\" (Referring to the sibling sample).\n\n    *   *Wait, should I list multilevel separately?* The instructions say \"Use only the labels below.\" Multilevel is explicitly listed *inside* the definition of `observational_regression`. So I should use `observational_regression`.\n\n    *   *Check for other methods:*\n        *   `descriptive_quantitative`? They have counts and percentages (Figure 1, 2, 3, 4), but they *do* report regression results. The rule says: \"never list it together with another quantitative method\". So, no.\n        *   `experiment`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   *only_theory:* 0 (they have data).\n\n    *   `observational_regression`: \"The first analytic step evaluates the marriage premium, defined as the difference in infant health between marital and nonmarital births between 1990 and 2016, through year-specific linear probability models predicting each outcome of interest.\"\n    *   `panel_fixed_effects`: \"We apply fixed effects models to examine the association between marital status and birth outcomes over time.\" (Specifically the sibling fixed effects).\n\n    *   *Self-Correction on \"Main Method\":* The paper's goal is to test the normativity hypothesis. It uses a \"dual strategy exploiting cross-sectional and temporal variation\". The linear probability models and multilevel models are observational regressions. The sibling fixed effects are panel fixed effects. I will list `observational_regression` first as it's the primary way they establish the trend and the cross-sectional variation.\n\n    *   *Wait, let's double check the multilevel part.* \"We estimate multilevel models (births nested within municipalities) allowing for random intercepts and random slopes\". This is definitely `observational_regression` per the provided definitions.\n\n    *   *Wait, let's double check the sibling fixed effects.* \"We apply fixed effects models to examine the association between marital status and birth outcomes over time... Ai is a mother fixed effect\". This is definitely `panel_fixed_effects`.\n\n    *   *Final check on labels:*\n        *   `observational_regression`\n        *   `panel_fixed_effects`\n\n    *   *Note:* The paper uses multiple types of regression. I'll group the linear probability and multilevel models under `observational_regression`.\n\n    *   *Refining the quote for observational_regression:* \"The first analytic step evaluates the marriage premium... through year-specific linear probability models predicting each outcome of interest.\"\n    *   *Refining the quote for panel_fixed_effects:* \"We apply fixed effects models to examine the association between marital status and birth outcomes over time.\"\n\n    *   *Wait, is there any other method?* They used the \"own children\" method for the CASEN survey to check partnership status. Is that a method? \"Fertility calculated using a modified version of the 'own children' method\". This is a way of calculating a variable (descriptive), not a primary analysis method for the results of the paper (the results are the regressions). The CASEN part is used to argue that the \"cohabitation boom\" doesn't explain the results. It's descriptive. Since they have regressions, `descriptive_quantitative` is excluded.\n\n    *   *Final check on `only_theory`:* 0.\n\n    *   *Final check on `other`:* None.\n\n    *   *Final check on `panel_fixed_effects` definition:* \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members\". Sibling fixed effects fit perfectly.\n\n    *   *Final check on `observational_regression` definition:* \"any regression on non-experimental data that is not one of the designs below, including multilevel...\". Linear probability models and multilevel models fit perfectly.\n\n    *   *Order:* Linear probability models (observational) -> Multilevel (observational) -> Sibling FE (panel FE). I'll list `observational_regression` first.\n\n    *   *Wait, one more look at the \"falsification test\".* \"Figure 10 shows year-specific results of regression models predicting the penalty associated with having an unknown/absent father\". This is also `observational_regression`.\n\n    *   *JSON structure:*\n        `methods`: [\n          {\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"...\"},\n          {\"label\": \"panel_fixed_effects\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"...\"}\n        ]\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   *Double check the quote for observational_regression:* \"The first analytic step evaluates the marriage premium, defined as the difference in infant health between marital and nonmarital births between 1990 and 2016, through year-specific linear probability models predicting each outcome of interest.\" (This is a clear, exact sentence).\n\n    *   *Double check the quote for panel_fixed_effects:* \"We apply fixed effects models to examine the association between marital status and birth outcomes over time.\" (This is a clear, exact sentence).\n\n    *   *Wait, is the \"own children\" method a separate method?* It's a demographic technique to estimate fertility. It's used to produce Figure 4. Figure 4 is descriptive. The main results are the regressions. I'll stick with the two regression types.\n\n    *   *One last check:* Does the paper use `difference_in_differences`? No, it uses fixed effects and temporal variation, but not a formal DiD design (no specific treatment group and control group defined by a policy change at a specific time, though it looks at changes over time). It's a within-mother comparison.\n\n    *   *One last check:* Does it use `instrumental_variable`? No. `regression_discontinuity`? No. `experiment`? No.\n\n    *   *Final decision:* `observational_regression` and `panel_fixed_effects`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Normativity of Marriage and the Marriage Premium for Children’s Outcomes\").\n\n    *   *Abstract:* Mentions \"Multivariate analysis of temporal variation\", \"multilevel models of variation across place\", \"sibling fixed effects models\", and a \"falsification test\".\n    *   *Introduction/Theory:* Discusses the \"marriage premium\" and the \"normativity hypothesis\".\n    *   *Data:* Uses administrative data from the Chilean birth registry (1990-2016) and the Socioeconomic Characterization Survey (CASEN) for partnership status trends.\n    *   *Analytic Strategy (Section 6):*\n        *   Step 1: \"year-specific linear probability models predicting each outcome of interest\" (Model 1: marital status only; Model 2: marital status + sociodemographic characteristics). This is a regression on non-experimental data.\n        *   Step 2: \"multilevel models (births nested within municipalities) allowing for random intercepts and random slopes\". This is a specific type of regression.\n        *   Step 3: \"sibling fixed effects models\" using a matched sample of children born to the same mother. \"The fixed effect estimator is known as a 'within estimator'\".\n        *   Step 4: \"falsification strategy\" using births to unknown/absent fathers. This uses \"year-specific results of regression models\".\n    *   *Results (Section 7):*\n        *   7.1: Reports results from the linear probability models (Figure 5, 6).\n        *   7.2: Reports results from the multilevel models (Figure 7) and the sibling fixed effects models (Figure 8).\n        *   7.3: Reports results from the falsification regression models (Figure 10).\n\n    *   *observational_regression:* The year-specific linear probability models (Step 1 and Step 4) fit here.\n    *   *panel_fixed_effects:* The sibling fixed effects models (Step 3) fit here. The text explicitly says \"sibling fixed effects models\" and \"mother fixed effect\".\n    *   *multilevel models:* The prompt's labels don't have a specific \"multilevel\" label, but the definition of `observational_regression` explicitly includes \"multilevel\". However, the prompt also says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". Wait, let's re-read the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below, including multilevel...\".\n    *   *Wait, let's check the labels again:*\n        *   `observational_regression`: includes multilevel.\n        *   `panel_fixed_effects`: regression with fixed effects for units observed repeatedly over time (such as people... or for pairs of twins, siblings...).\n    *   *Analysis of the specific methods in the paper:*\n        1.  Linear probability models (observational regression).\n        2.  Multilevel models (observational regression).\n        3.  Sibling fixed effects models (panel fixed effects).\n\n    *   *Main Method:* The paper uses a combination, but the core is the regression analysis of the birth registry data. The sibling fixed effects are a key part of the causal strategy. The multilevel models are also central.\n    *   *Order:* The authors present the linear probability models first, then multilevel, then fixed effects. The fixed effects are often considered the \"strongest\" in these types of papers. However, the linear probability models are the starting point. Let's list `observational_regression` first as it covers the bulk of the initial and falsification analysis, then `panel_fixed_effects`.\n\n    *   *Method 1: observational_regression*\n        *   Quote: \"The first analytic step evaluates the marriage premium... through year-specific linear probability models predicting each outcome of interest.\" (Or the part about multilevel models).\n    *   *Method 2: panel_fixed_effects*\n        *   Quote: \"We apply fixed effects models to examine the association between marital status and birth outcomes over time.\" (Referring to the sibling sample).\n\n    *   *Wait, should I list multilevel separately?* The instructions say \"Use only the labels below.\" Multilevel is explicitly listed *inside* the definition of `observational_regression`. So I should use `observational_regression`.\n\n    *   *Check for other methods:*\n        *   `descriptive_quantitative`? They have counts and percentages (Figure 1, 2, 3, 4), but they *do* report regression results. The rule says: \"never list it together with another quantitative method\". So, no.\n        *   `experiment`? No.\n        *   `difference_in_differences`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `network_analysis`? No.\n        *   `computational_text_analysis`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   *only_theory:* 0 (they have data).\n\n    *   `observational_regression`: \"The first analytic step evaluates the marriage premium, defined as the difference in infant health between marital and nonmarital births between 1990 and 2016, through year-specific linear probability models predicting each outcome of interest.\"\n    *   `panel_fixed_effects`: \"We apply fixed effects models to examine the association between marital status and birth outcomes over time.\" (Specifically the sibling fixed effects).\n\n    *   *Self-Correction on \"Main Method\":* The paper's goal is to test the normativity hypothesis. It uses a \"dual strategy exploiting cross-sectional and temporal variation\". The linear probability models and multilevel models are observational regressions. The sibling fixed effects are panel fixed effects. I will list `observational_regression` first as it's the primary way they establish the trend and the cross-sectional variation.\n\n    *   *Wait, let's double check the multilevel part.* \"We estimate multilevel models (births nested within municipalities) allowing for random intercepts and random slopes\". This is definitely `observational_regression` per the provided definitions.\n\n    *   *Wait, let's double check the sibling fixed effects.* \"We apply fixed effects models to examine the association between marital status and birth outcomes over time... Ai is a mother fixed effect\". This is definitely `panel_fixed_effects`.\n\n    *   *Final check on labels:*\n        *   `observational_regression`\n        *   `panel_fixed_effects`\n\n    *   *Note:* The paper uses multiple types of regression. I'll group the linear probability and multilevel models under `observational_regression`.\n\n    *   *Refining the quote for observational_regression:* \"The first analytic step evaluates the marriage premium... through year-specific linear probability models predicting each outcome of interest.\"\n    *   *Refining the quote for panel_fixed_effects:* \"We apply fixed effects models to examine the association between marital status and birth outcomes over time.\"\n\n    *   *Wait, is there any other method?* They used the \"own children\" method for the CASEN survey to check partnership status. Is that a method? \"Fertility calculated using a modified version of the 'own children' method\". This is a way of calculating a variable (descriptive), not a primary analysis method for the results of the paper (the results are the regressions). The CASEN part is used to argue that the \"cohabitation boom\" doesn't explain the results. It's descriptive. Since they have regressions, `descriptive_quantitative` is excluded.\n\n    *   *Final check on `only_theory`:* 0.\n\n    *   *Final check on `other`:* None.\n\n    *   *Final check on `panel_fixed_effects` definition:* \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members\". Sibling fixed effects fit perfectly.\n\n    *   *Final check on `observational_regression` definition:* \"any regression on non-experimental data that is not one of the designs below, including multilevel...\". Linear probability models and multilevel models fit perfectly.\n\n    *   *Order:* Linear probability models (observational) -> Multilevel (observational) -> Sibling FE (panel FE). I'll list `observational_regression` first.\n\n    *   *Wait, one more look at the \"falsification test\".* \"Figure 10 shows year-specific results of regression models predicting the penalty associated with having an unknown/absent father\". This is also `observational_regression`.\n\n    *   *JSON structure:*\n        `methods`: [\n          {\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"...\"},\n          {\"label\": \"panel_fixed_effects\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"...\"}\n        ]\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   *Double check the quote for observational_regression:* \"The first analytic step evaluates the marriage premium, defined as the difference in infant health between marital and nonmarital births between 1990 and 2016, through year-specific linear probability models predicting each outcome of interest.\" (This is a clear, exact sentence).\n\n    *   *Double check the quote for panel_fixed_effects:* \"We apply fixed effects models to examine the association between marital status and birth outcomes over time.\" (This is a clear, exact sentence).\n\n    *   *Wait, is the \"own children\" method a separate method?* It's a demographic technique to estimate fertility. It's used to produce Figure 4. Figure 4 is descriptive. The main results are the regressions. I'll stick with the two regression types.\n\n    *   *One last check:* Does the paper use `difference_in_differences`? No, it uses fixed effects and temporal variation, but not a formal DiD design (no specific treatment group and control group defined by a policy change at a specific time, though it looks at changes over time). It's a within-mother comparison.\n\n    *   *One last check:* Does it use `instrumental_variable`? No. `regression_discontinuity`? No. `experiment`? No.\n\n    *   *Final decision:* `observational_regression` and `panel_fixed_effects`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 25806,
+   "completion_tokens": 2585,
+   "total_tokens": 28391,
+   "cost": 0.00482426,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00482426,
+    "upstream_inference_prompt_cost": 0.00379026,
+    "upstream_inference_completions_cost": 0.001034
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2382,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

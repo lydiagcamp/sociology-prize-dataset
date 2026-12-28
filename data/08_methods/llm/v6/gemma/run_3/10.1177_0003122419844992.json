@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122419844992",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "4a694d9371191b6727d058cf8507486ec0030d667993a992ae4f71a077afc749",
+ "sent_at_utc": "2026-12-27T23:59:05+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415918-3fsuHPgWUsyOwvlRxfKq",
+  "object": "chat.completion",
+  "created": 1798415918,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To assess conditional mobility (Equation 3), we can simply estimate the intergenerational rank-rank slope from a linear regression of adult income rank (Y) on parental income rank (X) among college graduates.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Equalization or Selection? Reassessing the 'Meritocratic Power' of a College Degree in Intergenerational Income Mobility\" by Xiang Zhou).\n\n    *   *Abstract:* Mentions a \"novel reweighting technique\" to estimate intergenerational income mobility among college graduates, purging selection processes. Uses data from the National Longitudinal Survey of Youth 1979 (NLSY79).\n    *   *Introduction/Theory:* Discusses intergenerational mobility, the \"college premium,\" and the \"selection problem.\" Mentions DAGs (Directed Acyclic Graphs) to illustrate the problem.\n    *   *Method Section:*\n        *   \"To assess conditional mobility... we can simply estimate the intergenerational rank-rank slope from a linear regression of adult income rank (Y) on parental income rank (X) among college graduates.\" -> This is a regression on non-experimental data.\n        *   \"To obtain comparable estimates of controlled mobility... I use a reweighting method called 'residual balancing'...\" -> This is a specific weighting technique to handle selection bias.\n        *   \"I fit a linear model of adult income rank on parental income rank, college graduation, and their interaction for the original sample and for the reweighted sample.\" -> This is a regression analysis.\n        *   Mentions IPW (Inverse Probability Weighting) and PSM (Propensity Score Matching) as alternatives used in the online supplement (but the rules say \"Do not report methods used only for robustness checks\"). Wait, the rules say \"Do not report methods used only for robustness checks\". Let's check if IPW/PSM are robustness checks. The text says: \"This finding is robust when IPW or propensity score matching is used... (see Tables B1 and B2 in the online supplement)\". These are robustness checks.\n    *   *Data and Measures:* Uses NLSY79. Transforms income to percentile ranks.\n    *   *Results Section:*\n        *   \"I fit a linear/logit regression of each of the covariates Zj... as a natural cubic spline function of parental income rank... for both college graduates and the full sample.\" -> This is observational regression.\n        *   \"I fit a linear model of adult income rank on parental income rank, college graduation, and their interaction...\" -> Observational regression.\n        *   \"I next use the dichotomous measure of institutional selectivity... I fit a rank-rank regression with interactions between parental income rank and college selectivity...\" -> Observational regression.\n        *   \"I now exclude respondents who had received a graduate degree... and rerun the previous analyses...\" -> This is a sample restriction/robustness check.\n        *   \"I thus conduct a sensitivity analysis... I estimate its $\\theta_3$ by fitting Model 5... and estimate its $\\gamma$ by fitting Model 6...\" -> This is part of the analysis to test the selection bias.\n\n    *   The primary method is estimating the intergenerational rank-rank slope using linear regressions on observational data (NLSY79).\n    *   The \"residual balancing\" is a weighting technique applied *before* the regression to adjust for selection bias. Weighting models are explicitly listed under `observational_regression`.\n    *   The author uses linear regressions, logit regressions (for covariates), and interaction terms.\n    *   None of the other specific quantitative labels fit better:\n        *   `panel_fixed_effects`: No. The data is longitudinal, but the analysis is on rank-rank slopes (cross-sectional snapshots of origin vs destination), not fixed effects for units over time.\n        *   `difference_in_differences`: No.\n        *   `instrumental_variable`: No.\n        *   `regression_discontinuity`: No.\n        *   `experiment`: No.\n        *   `network_analysis`: No.\n        *   `computational_text_analysis`: No.\n        *   `cluster_or_dimension_analysis`: No.\n        *   `simulation`: No (the author mentions simulations in the supplement as a way to demonstrate a point, but the main results are from data).\n        *   `descriptive_quantitative`: The author reports means (Table 1), but since they report regressions, `descriptive_quantitative` should not be listed.\n\n    *   `observational_regression`: The author uses linear regressions to estimate the rank-rank slope and logit regressions for covariates.\n    *   Quote: \"To assess conditional mobility (Equation 3), we can simply estimate the intergenerational rank-rank slope from a linear regression of adult income rank (Y) on parental income rank (X) among college graduates.\"\n\n    *   `only_theory`: 0 (The paper reports results from NLSY79 data).\n    *   `methods`: `observational_regression`.\n\n    *   Is \"residual balancing\" a separate method? The rules say \"any regression on non-experimental data... including... weighting models\". Residual balancing is a weighting model used to prepare the data for the regression. It falls under `observational_regression`.\n    *   Are the logit regressions for covariates separate? No, they are part of the same observational regression framework.\n    *   Is the sensitivity analysis a separate method? It uses regressions (Model 5 and 6), so it's still `observational_regression`.\n\n    *   Label: `observational_regression`\n    *   Quote: \"To assess conditional mobility (Equation 3), we can simply estimate the intergenerational rank-rank slope from a linear regression of adult income rank (Y) on parental income rank (X) among college graduates.\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Equalization or Selection? Reassessing the 'Meritocratic Power' of a College Degree in Intergenerational Income Mobility\" by Xiang Zhou).\n\n    *   *Abstract:* Mentions a \"novel reweighting technique\" to estimate intergenerational income mobility among college graduates, purging selection processes. Uses data from the National Longitudinal Survey of Youth 1979 (NLSY79).\n    *   *Introduction/Theory:* Discusses intergenerational mobility, the \"college premium,\" and the \"selection problem.\" Mentions DAGs (Directed Acyclic Graphs) to illustrate the problem.\n    *   *Method Section:*\n        *   \"To assess conditional mobility... we can simply estimate the intergenerational rank-rank slope from a linear regression of adult income rank (Y) on parental income rank (X) among college graduates.\" -> This is a regression on non-experimental data.\n        *   \"To obtain comparable estimates of controlled mobility... I use a reweighting method called 'residual balancing'...\" -> This is a specific weighting technique to handle selection bias.\n        *   \"I fit a linear model of adult income rank on parental income rank, college graduation, and their interaction for the original sample and for the reweighted sample.\" -> This is a regression analysis.\n        *   Mentions IPW (Inverse Probability Weighting) and PSM (Propensity Score Matching) as alternatives used in the online supplement (but the rules say \"Do not report methods used only for robustness checks\"). Wait, the rules say \"Do not report methods used only for robustness checks\". Let's check if IPW/PSM are robustness checks. The text says: \"This finding is robust when IPW or propensity score matching is used... (see Tables B1 and B2 in the online supplement)\". These are robustness checks.\n    *   *Data and Measures:* Uses NLSY79. Transforms income to percentile ranks.\n    *   *Results Section:*\n        *   \"I fit a linear/logit regression of each of the covariates Zj... as a natural cubic spline function of parental income rank... for both college graduates and the full sample.\" -> This is observational regression.\n        *   \"I fit a linear model of adult income rank on parental income rank, college graduation, and their interaction...\" -> Observational regression.\n        *   \"I next use the dichotomous measure of institutional selectivity... I fit a rank-rank regression with interactions between parental income rank and college selectivity...\" -> Observational regression.\n        *   \"I now exclude respondents who had received a graduate degree... and rerun the previous analyses...\" -> This is a sample restriction/robustness check.\n        *   \"I thus conduct a sensitivity analysis... I estimate its $\\theta_3$ by fitting Model 5... and estimate its $\\gamma$ by fitting Model 6...\" -> This is part of the analysis to test the selection bias.\n\n    *   The primary method is estimating the intergenerational rank-rank slope using linear regressions on observational data (NLSY79).\n    *   The \"residual balancing\" is a weighting technique applied *before* the regression to adjust for selection bias. Weighting models are explicitly listed under `observational_regression`.\n    *   The author uses linear regressions, logit regressions (for covariates), and interaction terms.\n    *   None of the other specific quantitative labels fit better:\n        *   `panel_fixed_effects`: No. The data is longitudinal, but the analysis is on rank-rank slopes (cross-sectional snapshots of origin vs destination), not fixed effects for units over time.\n        *   `difference_in_differences`: No.\n        *   `instrumental_variable`: No.\n        *   `regression_discontinuity`: No.\n        *   `experiment`: No.\n        *   `network_analysis`: No.\n        *   `computational_text_analysis`: No.\n        *   `cluster_or_dimension_analysis`: No.\n        *   `simulation`: No (the author mentions simulations in the supplement as a way to demonstrate a point, but the main results are from data).\n        *   `descriptive_quantitative`: The author reports means (Table 1), but since they report regressions, `descriptive_quantitative` should not be listed.\n\n    *   `observational_regression`: The author uses linear regressions to estimate the rank-rank slope and logit regressions for covariates.\n    *   Quote: \"To assess conditional mobility (Equation 3), we can simply estimate the intergenerational rank-rank slope from a linear regression of adult income rank (Y) on parental income rank (X) among college graduates.\"\n\n    *   `only_theory`: 0 (The paper reports results from NLSY79 data).\n    *   `methods`: `observational_regression`.\n\n    *   Is \"residual balancing\" a separate method? The rules say \"any regression on non-experimental data... including... weighting models\". Residual balancing is a weighting model used to prepare the data for the regression. It falls under `observational_regression`.\n    *   Are the logit regressions for covariates separate? No, they are part of the same observational regression framework.\n    *   Is the sensitivity analysis a separate method? It uses regressions (Model 5 and 6), so it's still `observational_regression`.\n\n    *   Label: `observational_regression`\n    *   Quote: \"To assess conditional mobility (Equation 3), we can simply estimate the intergenerational rank-rank slope from a linear regression of adult income rank (Y) on parental income rank (X) among college graduates.\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 22966,
+   "completion_tokens": 1325,
+   "total_tokens": 24291,
+   "cost": 0.00389426,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00389426,
+    "upstream_inference_prompt_cost": 0.00336426,
+    "upstream_inference_completions_cost": 0.00053
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1213,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

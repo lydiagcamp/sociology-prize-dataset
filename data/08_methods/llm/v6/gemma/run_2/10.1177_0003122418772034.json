@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122418772034",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "290724522e54a80e271ee285dd1e663b24e41704fc9226c5840f680af0647f0e",
+ "sent_at_utc": "2026-12-27T23:38:46+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414664-8hJZULD3H9CIJU08ZW5Z",
+  "object": "chat.completion",
+  "created": 1798414664,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We estimate linear regression models that examine the association between state-level income inequality and class divides in parents\\u2019 investments while accounting for other individual-and state-level covariates that may confound this relationship.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Income Inequality and Class Divides in Parental Investments\").\n\n    *   *Abstract:* Mentions using micro-data from the Consumer Expenditure Survey (CEX) and the American Heritage Time Use Survey (AHTUS) linked to state-year measures of income inequality. Mentions \"regression models with state and year fixed effects.\"\n    *   *Data and Analysis section:*\n        *   CEX data (1980-2014) used for financial investments.\n        *   AHTUS data (1975-2014) used for time investments.\n        *   State-level Gini coefficient (income inequality) from IRS and Census.\n        *   \"We then use state and year fixed-effects models to estimate if class gaps in parental investments are larger in state-years with higher aggregate income inequality.\"\n        *   \"We estimate linear regression models... accounting for other individual-and state-level covariates.\"\n        *   Equation 1: $Y_{ist} = \\beta_0 + \\beta_1 Inequality_{s,t-1} + \\beta_2 Class_{ist} + \\beta_3 (Inequality_{s,t-1} \\times Class_{ist}) + \\dots + \\gamma_s + \\theta_t + \\dots$\n        *   $\\gamma_s$ and $\\theta_t$ are state and year indicators (two-way fixed effects).\n        *   The authors mention \"state and year fixed effects\" repeatedly.\n    *   *Results section:*\n        *   Table 2: \"Relationship between State-Level Income Inequality and Gaps by Household Income Percentile Rank in Financial Investments in Children (CEX 1980 to 2014)\". It shows coefficients for interaction terms, controls for income, etc.\n        *   Table 3: \"Relationship between State-Level Income Inequality and Gaps by Parental Education in Financial Investments in Children (CEX 1980 to 2014)\".\n        *   Table 4: \"Relationship between State-Level Income Inequality and Class Gaps in Parents’ Time Investments in Children (AHTUS 1975 to 2014)\".\n    *   *Other mentions:*\n        *   \"matching to construct synthetic parental dyads\" (mentioned in the AHTUS section and online supplement). This is used to estimate total parental time investments.\n\n    *   *observational_regression:* The paper uses linear regressions on non-experimental data.\n    *   *panel_fixed_effects:* The paper uses \"state and year fixed effects\" (two-way fixed effects). The units are households/parents observed in state-years. Wait, are the *units* observed repeatedly over time? The CEX and AHTUS are cross-sectional surveys (though they have multiple waves, the authors treat them as a pooled sample of household-quarters or single-day diaries).\n        *   *Re-evaluating panel_fixed_effects:* The rule says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins... with or without time fixed effects; with time fixed effects only (such as year or month), use observational_regression.\"\n        *   In this paper, the fixed effects are for *states* ($\\gamma_s$) and *years* ($\\theta_t$). The units of observation are individuals/households. The individuals are *not* observed repeatedly over time (it's a pooled cross-section of different people in different years).\n        *   Therefore, state fixed effects (geographic units) and year fixed effects (time) in a pooled cross-section do *not* make it `panel_fixed_effects` according to the strict definition provided (\"units observed repeatedly over time\").\n        *   Wait, let's look at the definition again: \"regression with fixed effects for units observed repeatedly over time... with time fixed effects only (such as year or month), use observational_regression.\"\n        *   The \"units\" here are the states. Are states observed repeatedly over time? Yes. The state-level Gini is observed for each state across years. However, the dependent variable is at the individual level. This is a standard two-way fixed effects (TWFE) model on pooled cross-sectional data.\n        *   Usually, in these classification tasks, if the fixed effects are for the *grouping* variable (state) and *time* (year) but the individuals are different, it's `observational_regression`. If the *same* individuals were tracked, it would be `panel_fixed_effects`.\n        *   Let's check if the authors track the same people. \"We organize the data into a household-quarter structure (a household could be present between one and four times in the final dataset).\" This is a very short window (1 year). The main analysis is across 35 years. The fixed effects are $\\gamma_s$ (state) and $\\theta_t$ (year).\n        *   Conclusion: This is `observational_regression`.\n\n    *   *matching:* The authors mention \"using matching to construct synthetic parental dyads\" to estimate total parental time. Is matching a separate method or part of the regression? The matching is used to *create* the variable (total time) which is then used in the regression.\n        *   The list of methods includes `observational_regression` which covers \"matching or weighting models\".\n        *   So, the matching is part of the `observational_regression` process.\n\n    *   *descriptive_quantitative:* The authors provide counts, percentages, and trends (Figure 1, Figure 2, Figure 3). However, the rule says \"never list it together with another quantitative method\". Since they use regression, `descriptive_quantitative` is excluded.\n\n    *   *only_theory:* 0 (they report results from data).\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"We estimate linear regression models that examine the association between state-level income inequality and class divides in parents’ investments while accounting for other individual-and state-level covariates that may confound this relationship.\" or \"Using a set of regression models with state and year fixed effects, we show that the gaps by family income in financial investment in children are wider when state-level income inequality is higher.\"\n\n    *   Is there any other method?\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No (they cite Cooper 2014, but didn't do them).\n        *   `ethnography`? No (they cite Lareau 2002, but didn't do it).\n        *   `document_or_content_analysis`? No.\n\n    *   Wait, let's double-check the \"matching\" part. \"we estimate total parental time investments received by household children by using matching to construct synthetic parental dyads.\"\n    *   The rule for `observational_regression` says: \"any regression on non-experimental data that is not one of the designs below, including... matching or weighting models\".\n    *   Since the matching is used to prepare the data for the regression, it falls under `observational_regression`.\n\n    *   One more check on `panel_fixed_effects`. The definition says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". States are like countries. They are observed repeatedly. But the *unit of analysis* (the observation) is the person-state-year.\n    *   In sociology, \"state fixed effects\" in a pooled cross-section is generally considered `observational_regression` unless the focus is on the panel nature of the state. However, the rule says \"units observed repeatedly over time\". States are units. They are observed repeatedly.\n    *   Let's compare:\n        *   Case A: Person $i$ in year $t$. Fixed effect for Person $i$. $\\rightarrow$ `panel_fixed_effects`.\n        *   Case B: Person $i$ in state $s$ in year $t$. Fixed effect for State $s$ and Year $t$. $\\rightarrow$ This is a common way to control for time-invariant state characteristics.\n    *   Usually, `panel_fixed_effects` refers to the *individual* unit being tracked. If the unit is the state, then yes. But the dependent variable $Y$ is individual.\n    *   Let's look at the provided examples in the prompt: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   If the authors used state fixed effects to control for state-level constants, and the data is a pooled cross-section of individuals, it's typically `observational_regression`. If they were analyzing state-level outcomes (e.g., state Gini $\\rightarrow$ state mobility), it would be `panel_fixed_effects`.\n    *   Here, the unit of observation is the household/parent. The households are not observed repeatedly (except for the 4 quarters of one year).\n    *   Therefore, `observational_regression` is the correct label.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We estimate linear regression models that examine the association between state-level income inequality and class divides in parents’ investments while accounting for other individual-and state-level covariates that may confound this relationship.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, I should check if they used any other method.\n    *   \"We develop and conduct a set of tests to adjudicate between these mechanisms...\" $\\rightarrow$ These are just different regression specifications (controlling for income, using share of income as DV).\n    *   \"matching to construct synthetic parental dyads\" $\\rightarrow$ As discussed, this is a data preparation step for the regression.\n\n    *   Final check on the quote. \"Using a set of regression models with state and year fixed effects, we show that the gaps by family income in financial investment in children are wider when state-level income inequality is higher.\" is also a good quote. I'll use the one from the \"Analytic Methods\" section as it's more explicit.\n\n    *   One last look at the labels. Is there anything else?\n    *   `cluster_or_dimension_analysis`? No.\n    *   `descriptive_quantitative`? They have it, but it's listed with regression, so it's excluded.\n\n    *   Wait, the prompt says: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Is \"matching\" a separate method here?\n    *   \"we estimate total parental time investments received by household children by using matching to construct synthetic parental dyads.\"\n    *   Matching is often used as a standalone method to estimate treatment effects. Here, it's used to create a variable.\n    *   The definition of `observational_regression` includes \"matching or weighting models\". This usually refers to things like Propensity Score Matching (PSM) used to estimate an effect.\n    *   The matching here is \"matching to construct synthetic parental dyads\" (likely matching a mother to a father in the same household or similar characteristics to get a total). This is more of a data construction technique than a statistical \"matching model\" for causal inference.\n    *   I will stick with `observational_regression`.\n\n    *   Wait, let me re-read the `panel_fixed_effects` definition one more time. \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   The authors use \"state and year fixed effects\".\n    *   State = unit.\n    *   Observed repeatedly over time = Yes (1975-2014).\n    *   Is this a \"panel\" in the sense of the method?\n    *   In many sociology contexts, a \"state-year\" dataset is a panel.\n    *   However, the dependent variable is at the individual level.\n    *   Let's look at the equation: $Y_{ist} = \\dots + \\gamma_s + \\theta_t$.\n    *   This is a \"Fixed Effects\" model.\n    *   If I have to choose between `observational_regression` and `panel_fixed_effects`, and the fixed effects are for the *group* (state) and not the *individual*, and the individuals are not tracked, it's usually `observational_regression`.\n    *   Let's check the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below\".\n    *   `panel_fixed_effects` is \"below\".\n    *   If the state is the \"unit\", then it fits. But the \"unit\" of the regression is the person.\n    *   I'll stick with `observational_regression`.\n\n    *   Wait, I just noticed the prompt says \"If a method fits none of them, use other and name it.\"\n    *   Is there any other method? No.\n\n    *   Final check on the quote: \"We estimate linear regression models that examine the association between state-level income inequality and class divides in parents’ investments while accounting for other individual-and state-level covariates that may confound this relationship.\" - This is perfect.\n\n    *   One more check: \"We merge 35 years of detailed micro-data... Using a set of regression models with state and year fixed effects...\"\n    *   This is definitely `observational_regression`.\n\n    *   Wait, I should check if they did any `document_or_content_analysis`.\n    *   They mention \"In interviews with Silicon Valley parents, Cooper (2014) finds...\" and \"Ethnographic research shows... (Lareau 2002)\". These are citations, not their own methods.\n\n    *   Final decision: `observational_regression`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Income Inequality and Class Divides in Parental Investments\").\n\n    *   *Abstract:* Mentions using micro-data from the Consumer Expenditure Survey (CEX) and the American Heritage Time Use Survey (AHTUS) linked to state-year measures of income inequality. Mentions \"regression models with state and year fixed effects.\"\n    *   *Data and Analysis section:*\n        *   CEX data (1980-2014) used for financial investments.\n        *   AHTUS data (1975-2014) used for time investments.\n        *   State-level Gini coefficient (income inequality) from IRS and Census.\n        *   \"We then use state and year fixed-effects models to estimate if class gaps in parental investments are larger in state-years with higher aggregate income inequality.\"\n        *   \"We estimate linear regression models... accounting for other individual-and state-level covariates.\"\n        *   Equation 1: $Y_{ist} = \\beta_0 + \\beta_1 Inequality_{s,t-1} + \\beta_2 Class_{ist} + \\beta_3 (Inequality_{s,t-1} \\times Class_{ist}) + \\dots + \\gamma_s + \\theta_t + \\dots$\n        *   $\\gamma_s$ and $\\theta_t$ are state and year indicators (two-way fixed effects).\n        *   The authors mention \"state and year fixed effects\" repeatedly.\n    *   *Results section:*\n        *   Table 2: \"Relationship between State-Level Income Inequality and Gaps by Household Income Percentile Rank in Financial Investments in Children (CEX 1980 to 2014)\". It shows coefficients for interaction terms, controls for income, etc.\n        *   Table 3: \"Relationship between State-Level Income Inequality and Gaps by Parental Education in Financial Investments in Children (CEX 1980 to 2014)\".\n        *   Table 4: \"Relationship between State-Level Income Inequality and Class Gaps in Parents’ Time Investments in Children (AHTUS 1975 to 2014)\".\n    *   *Other mentions:*\n        *   \"matching to construct synthetic parental dyads\" (mentioned in the AHTUS section and online supplement). This is used to estimate total parental time investments.\n\n    *   *observational_regression:* The paper uses linear regressions on non-experimental data.\n    *   *panel_fixed_effects:* The paper uses \"state and year fixed effects\" (two-way fixed effects). The units are households/parents observed in state-years. Wait, are the *units* observed repeatedly over time? The CEX and AHTUS are cross-sectional surveys (though they have multiple waves, the authors treat them as a pooled sample of household-quarters or single-day diaries).\n        *   *Re-evaluating panel_fixed_effects:* The rule says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins... with or without time fixed effects; with time fixed effects only (such as year or month), use observational_regression.\"\n        *   In this paper, the fixed effects are for *states* ($\\gamma_s$) and *years* ($\\theta_t$). The units of observation are individuals/households. The individuals are *not* observed repeatedly over time (it's a pooled cross-section of different people in different years).\n        *   Therefore, state fixed effects (geographic units) and year fixed effects (time) in a pooled cross-section do *not* make it `panel_fixed_effects` according to the strict definition provided (\"units observed repeatedly over time\").\n        *   Wait, let's look at the definition again: \"regression with fixed effects for units observed repeatedly over time... with time fixed effects only (such as year or month), use observational_regression.\"\n        *   The \"units\" here are the states. Are states observed repeatedly over time? Yes. The state-level Gini is observed for each state across years. However, the dependent variable is at the individual level. This is a standard two-way fixed effects (TWFE) model on pooled cross-sectional data.\n        *   Usually, in these classification tasks, if the fixed effects are for the *grouping* variable (state) and *time* (year) but the individuals are different, it's `observational_regression`. If the *same* individuals were tracked, it would be `panel_fixed_effects`.\n        *   Let's check if the authors track the same people. \"We organize the data into a household-quarter structure (a household could be present between one and four times in the final dataset).\" This is a very short window (1 year). The main analysis is across 35 years. The fixed effects are $\\gamma_s$ (state) and $\\theta_t$ (year).\n        *   Conclusion: This is `observational_regression`.\n\n    *   *matching:* The authors mention \"using matching to construct synthetic parental dyads\" to estimate total parental time. Is matching a separate method or part of the regression? The matching is used to *create* the variable (total time) which is then used in the regression.\n        *   The list of methods includes `observational_regression` which covers \"matching or weighting models\".\n        *   So, the matching is part of the `observational_regression` process.\n\n    *   *descriptive_quantitative:* The authors provide counts, percentages, and trends (Figure 1, Figure 2, Figure 3). However, the rule says \"never list it together with another quantitative method\". Since they use regression, `descriptive_quantitative` is excluded.\n\n    *   *only_theory:* 0 (they report results from data).\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"We estimate linear regression models that examine the association between state-level income inequality and class divides in parents’ investments while accounting for other individual-and state-level covariates that may confound this relationship.\" or \"Using a set of regression models with state and year fixed effects, we show that the gaps by family income in financial investment in children are wider when state-level income inequality is higher.\"\n\n    *   Is there any other method?\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No (they cite Cooper 2014, but didn't do them).\n        *   `ethnography`? No (they cite Lareau 2002, but didn't do it).\n        *   `document_or_content_analysis`? No.\n\n    *   Wait, let's double-check the \"matching\" part. \"we estimate total parental time investments received by household children by using matching to construct synthetic parental dyads.\"\n    *   The rule for `observational_regression` says: \"any regression on non-experimental data that is not one of the designs below, including... matching or weighting models\".\n    *   Since the matching is used to prepare the data for the regression, it falls under `observational_regression`.\n\n    *   One more check on `panel_fixed_effects`. The definition says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". States are like countries. They are observed repeatedly. But the *unit of analysis* (the observation) is the person-state-year.\n    *   In sociology, \"state fixed effects\" in a pooled cross-section is generally considered `observational_regression` unless the focus is on the panel nature of the state. However, the rule says \"units observed repeatedly over time\". States are units. They are observed repeatedly.\n    *   Let's compare:\n        *   Case A: Person $i$ in year $t$. Fixed effect for Person $i$. $\\rightarrow$ `panel_fixed_effects`.\n        *   Case B: Person $i$ in state $s$ in year $t$. Fixed effect for State $s$ and Year $t$. $\\rightarrow$ This is a common way to control for time-invariant state characteristics.\n    *   Usually, `panel_fixed_effects` refers to the *individual* unit being tracked. If the unit is the state, then yes. But the dependent variable $Y$ is individual.\n    *   Let's look at the provided examples in the prompt: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   If the authors used state fixed effects to control for state-level constants, and the data is a pooled cross-section of individuals, it's typically `observational_regression`. If they were analyzing state-level outcomes (e.g., state Gini $\\rightarrow$ state mobility), it would be `panel_fixed_effects`.\n    *   Here, the unit of observation is the household/parent. The households are not observed repeatedly (except for the 4 quarters of one year).\n    *   Therefore, `observational_regression` is the correct label.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We estimate linear regression models that examine the association between state-level income inequality and class divides in parents’ investments while accounting for other individual-and state-level covariates that may confound this relationship.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, I should check if they used any other method.\n    *   \"We develop and conduct a set of tests to adjudicate between these mechanisms...\" $\\rightarrow$ These are just different regression specifications (controlling for income, using share of income as DV).\n    *   \"matching to construct synthetic parental dyads\" $\\rightarrow$ As discussed, this is a data preparation step for the regression.\n\n    *   Final check on the quote. \"Using a set of regression models with state and year fixed effects, we show that the gaps by family income in financial investment in children are wider when state-level income inequality is higher.\" is also a good quote. I'll use the one from the \"Analytic Methods\" section as it's more explicit.\n\n    *   One last look at the labels. Is there anything else?\n    *   `cluster_or_dimension_analysis`? No.\n    *   `descriptive_quantitative`? They have it, but it's listed with regression, so it's excluded.\n\n    *   Wait, the prompt says: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Is \"matching\" a separate method here?\n    *   \"we estimate total parental time investments received by household children by using matching to construct synthetic parental dyads.\"\n    *   Matching is often used as a standalone method to estimate treatment effects. Here, it's used to create a variable.\n    *   The definition of `observational_regression` includes \"matching or weighting models\". This usually refers to things like Propensity Score Matching (PSM) used to estimate an effect.\n    *   The matching here is \"matching to construct synthetic parental dyads\" (likely matching a mother to a father in the same household or similar characteristics to get a total). This is more of a data construction technique than a statistical \"matching model\" for causal inference.\n    *   I will stick with `observational_regression`.\n\n    *   Wait, let me re-read the `panel_fixed_effects` definition one more time. \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\".\n    *   The authors use \"state and year fixed effects\".\n    *   State = unit.\n    *   Observed repeatedly over time = Yes (1975-2014).\n    *   Is this a \"panel\" in the sense of the method?\n    *   In many sociology contexts, a \"state-year\" dataset is a panel.\n    *   However, the dependent variable is at the individual level.\n    *   Let's look at the equation: $Y_{ist} = \\dots + \\gamma_s + \\theta_t$.\n    *   This is a \"Fixed Effects\" model.\n    *   If I have to choose between `observational_regression` and `panel_fixed_effects`, and the fixed effects are for the *group* (state) and not the *individual*, and the individuals are not tracked, it's usually `observational_regression`.\n    *   Let's check the `observational_regression` definition: \"any regression on non-experimental data that is not one of the designs below\".\n    *   `panel_fixed_effects` is \"below\".\n    *   If the state is the \"unit\", then it fits. But the \"unit\" of the regression is the person.\n    *   I'll stick with `observational_regression`.\n\n    *   Wait, I just noticed the prompt says \"If a method fits none of them, use other and name it.\"\n    *   Is there any other method? No.\n\n    *   Final check on the quote: \"We estimate linear regression models that examine the association between state-level income inequality and class divides in parents’ investments while accounting for other individual-and state-level covariates that may confound this relationship.\" - This is perfect.\n\n    *   One more check: \"We merge 35 years of detailed micro-data... Using a set of regression models with state and year fixed effects...\"\n    *   This is definitely `observational_regression`.\n\n    *   Wait, I should check if they did any `document_or_content_analysis`.\n    *   They mention \"In interviews with Silicon Valley parents, Cooper (2014) finds...\" and \"Ethnographic research shows... (Lareau 2002)\". These are citations, not their own methods.\n\n    *   Final decision: `observational_regression`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 28425,
+   "completion_tokens": 3260,
+   "total_tokens": 31685,
+   "cost": 0.00548711,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00548711,
+    "upstream_inference_prompt_cost": 0.00418311,
+    "upstream_inference_completions_cost": 0.001304
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3172,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

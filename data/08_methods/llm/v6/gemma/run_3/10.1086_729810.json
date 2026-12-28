@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_729810",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "92bcfcd6311de942bf72e627bef6146f63e767c04a40c919b2e7d53237995821",
+ "sent_at_utc": "2026-12-27T23:54:00+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415613-oseHyHgJzyl3aQaJeYZ5",
+  "object": "chat.completion",
+  "created": 1798415613,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"I employ counterfactual simulation exercises to determine which countries\\u2019 growth trajectories have been most important for the decline in between-country inequality in the 21st century.\"}, {\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"I use annual observations between 2000 and 2019 from the sample of nonrich countries and regress annual growth of nonmanufacturing output on annual growth of manufacturing output along with a set of country dummy variables.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Decline of Global Inequality in the 21st Century: Reconsidering the Industrial Transformation Thesis\").\n\n    *   *Abstract:* Mentions \"counterfactual simulation exercises\" and \"sectoral macroeconomic data\".\n    *   *Introduction:* Mentions \"counterfactual simulation exercises\" to identify countries contributing to inequality decline and \"sectoral macroeconomic data and country-specific growth literatures\" to examine growth experiences.\n    *   *Methods Section - Data:* Uses PWT 10.0 (real GDP adjusted for PPP).\n    *   *Methods Section - Research Design:*\n        *   Part 1: \"counterfactual simulation exercise to quantify each country’s contribution to the decline in population-weighted between-country inequality\".\n        *   Part 2: \"examining the characteristics of income growth in the countries that were most influential\".\n    *   *Counterfactual Simulation:* Describes the process of setting growth rates to counterfactuals (1990s average or world average) and computing inequality indexes (Gini, MLD, Theil, CV2).\n    *   *Characteristics of Growth in High-Influence Countries:*\n        *   Uses \"descriptive economic data\" (sectoral macroeconomic data on value added and employment, export profiles).\n        *   Reports \"macroeconomic data aggregated across all nonrich countries and weighted by the absolute value of each country’s contribution\".\n        *   Mentions \"drawing on the country-specific growth literatures\" (this is a literature review/secondary analysis, but the author is using it to interpret their own data results).\n        *   *Specific Analysis:* \"I estimate an upper bound of manufacturing’s indirect contribution... I use annual observations... and regress annual growth of nonmanufacturing output on annual growth of manufacturing output along with a set of country dummy variables.\" -> This is a regression on non-experimental data.\n\n    *   *Simulation:* The author explicitly calls the counterfactual exercises \"counterfactual simulation exercises\". This fits the `simulation` label.\n    *   *Observational Regression:* The author performs a regression to estimate the spillover effect of manufacturing on nonmanufacturing output (\"regress annual growth of nonmanufacturing output on annual growth of manufacturing output along with a set of country dummy variables\"). This fits `observational_regression`.\n    *   *Descriptive Quantitative:* The author uses counts, percentages, and trends (e.g., sectoral value-added shares, export profiles, Gini coefficients over time). However, the rules state: \"never list it together with another quantitative method\". Since `simulation` and `observational_regression` are present, `descriptive_quantitative` should not be listed.\n    *   *Document/Content Analysis:* The author mentions drawing on \"country-specific growth literatures\". Is this a method to produce results or just background? The author says \"I combine the results from the counterfactual analyses with sectoral macroeconomic data and draw on country-specific growth literatures to provide a more detailed examination...\". This sounds like using existing literature to interpret the data, not a systematic content analysis of documents to generate new data. I will exclude this.\n\n    *   Main method: The counterfactual simulation is the primary tool used to identify the influential countries and quantify contributions.\n    *   Secondary method: The regression used for the spillover effect.\n\n    *   `simulation`: \"I employ counterfactual simulation exercises to determine which countries’ growth trajectories have been most important for the decline in between-country inequality in the 21st century.\"\n    *   `observational_regression`: \"I use annual observations between 2000 and 2019 from the sample of nonrich countries and regress annual growth of nonmanufacturing output on annual growth of manufacturing output along with a set of country dummy variables.\"\n\n    *   `only_theory`: 0 (The paper reports results from data/simulations).\n    *   `methods`:\n        1.  `simulation`\n        2.  `observational_regression`\n\n    *   Rule 1: Report every method. (Simulation and Regression found).\n    *   Rule 2: Judge what authors did. (They simulated counterfactuals and ran a regression).\n    *   Rule 3: Main method first. (Simulation is the core of the paper).\n    *   Rule 4: List all. (Simulation and Regression).\n    *   Rule 5: Use labels. (simulation, observational_regression).\n    *   Rule 6: `only_theory` = 0.\n\n    *   Wait, is the \"counterfactual simulation\" actually a simulation in the sense of an agent-based model or a computer model that generates its own data?\n    *   The definition of `simulation` says: \"a computer model that generates its own data, such as an agent-based model, or any analysis the authors themselves call a simulation\".\n    *   The author explicitly calls them \"counterfactual simulation exercises\".\n    *   Is the regression `observational_regression`? Yes, it's a regression on non-experimental macroeconomic data.\n\n    *   `methods`:\n        *   `label`: \"simulation\", `quote`: \"I employ counterfactual simulation exercises to determine which countries’ growth trajectories have been most important for the decline in between-country inequality in the 21st century.\"\n        *   `label`: \"observational_regression\", `quote`: \"I use annual observations between 2000 and 2019 from the sample of nonrich countries and regress annual growth of nonmanufacturing output on annual growth of manufacturing output along with a set of country dummy variables.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\".",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Decline of Global Inequality in the 21st Century: Reconsidering the Industrial Transformation Thesis\").\n\n    *   *Abstract:* Mentions \"counterfactual simulation exercises\" and \"sectoral macroeconomic data\".\n    *   *Introduction:* Mentions \"counterfactual simulation exercises\" to identify countries contributing to inequality decline and \"sectoral macroeconomic data and country-specific growth literatures\" to examine growth experiences.\n    *   *Methods Section - Data:* Uses PWT 10.0 (real GDP adjusted for PPP).\n    *   *Methods Section - Research Design:*\n        *   Part 1: \"counterfactual simulation exercise to quantify each country’s contribution to the decline in population-weighted between-country inequality\".\n        *   Part 2: \"examining the characteristics of income growth in the countries that were most influential\".\n    *   *Counterfactual Simulation:* Describes the process of setting growth rates to counterfactuals (1990s average or world average) and computing inequality indexes (Gini, MLD, Theil, CV2).\n    *   *Characteristics of Growth in High-Influence Countries:*\n        *   Uses \"descriptive economic data\" (sectoral macroeconomic data on value added and employment, export profiles).\n        *   Reports \"macroeconomic data aggregated across all nonrich countries and weighted by the absolute value of each country’s contribution\".\n        *   Mentions \"drawing on the country-specific growth literatures\" (this is a literature review/secondary analysis, but the author is using it to interpret their own data results).\n        *   *Specific Analysis:* \"I estimate an upper bound of manufacturing’s indirect contribution... I use annual observations... and regress annual growth of nonmanufacturing output on annual growth of manufacturing output along with a set of country dummy variables.\" -> This is a regression on non-experimental data.\n\n    *   *Simulation:* The author explicitly calls the counterfactual exercises \"counterfactual simulation exercises\". This fits the `simulation` label.\n    *   *Observational Regression:* The author performs a regression to estimate the spillover effect of manufacturing on nonmanufacturing output (\"regress annual growth of nonmanufacturing output on annual growth of manufacturing output along with a set of country dummy variables\"). This fits `observational_regression`.\n    *   *Descriptive Quantitative:* The author uses counts, percentages, and trends (e.g., sectoral value-added shares, export profiles, Gini coefficients over time). However, the rules state: \"never list it together with another quantitative method\". Since `simulation` and `observational_regression` are present, `descriptive_quantitative` should not be listed.\n    *   *Document/Content Analysis:* The author mentions drawing on \"country-specific growth literatures\". Is this a method to produce results or just background? The author says \"I combine the results from the counterfactual analyses with sectoral macroeconomic data and draw on country-specific growth literatures to provide a more detailed examination...\". This sounds like using existing literature to interpret the data, not a systematic content analysis of documents to generate new data. I will exclude this.\n\n    *   Main method: The counterfactual simulation is the primary tool used to identify the influential countries and quantify contributions.\n    *   Secondary method: The regression used for the spillover effect.\n\n    *   `simulation`: \"I employ counterfactual simulation exercises to determine which countries’ growth trajectories have been most important for the decline in between-country inequality in the 21st century.\"\n    *   `observational_regression`: \"I use annual observations between 2000 and 2019 from the sample of nonrich countries and regress annual growth of nonmanufacturing output on annual growth of manufacturing output along with a set of country dummy variables.\"\n\n    *   `only_theory`: 0 (The paper reports results from data/simulations).\n    *   `methods`:\n        1.  `simulation`\n        2.  `observational_regression`\n\n    *   Rule 1: Report every method. (Simulation and Regression found).\n    *   Rule 2: Judge what authors did. (They simulated counterfactuals and ran a regression).\n    *   Rule 3: Main method first. (Simulation is the core of the paper).\n    *   Rule 4: List all. (Simulation and Regression).\n    *   Rule 5: Use labels. (simulation, observational_regression).\n    *   Rule 6: `only_theory` = 0.\n\n    *   Wait, is the \"counterfactual simulation\" actually a simulation in the sense of an agent-based model or a computer model that generates its own data?\n    *   The definition of `simulation` says: \"a computer model that generates its own data, such as an agent-based model, or any analysis the authors themselves call a simulation\".\n    *   The author explicitly calls them \"counterfactual simulation exercises\".\n    *   Is the regression `observational_regression`? Yes, it's a regression on non-experimental macroeconomic data.\n\n    *   `methods`:\n        *   `label`: \"simulation\", `quote`: \"I employ counterfactual simulation exercises to determine which countries’ growth trajectories have been most important for the decline in between-country inequality in the 21st century.\"\n        *   `label`: \"observational_regression\", `quote`: \"I use annual observations between 2000 and 2019 from the sample of nonrich countries and regress annual growth of nonmanufacturing output on annual growth of manufacturing output along with a set of country dummy variables.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\".",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 29257,
+   "completion_tokens": 1375,
+   "total_tokens": 30632,
+   "cost": 0.00485791,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00485791,
+    "upstream_inference_prompt_cost": 0.00430791,
+    "upstream_inference_completions_cost": 0.00055
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1225,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

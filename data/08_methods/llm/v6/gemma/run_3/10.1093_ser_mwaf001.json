@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_ser_mwaf001",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "a96a8e18202a6073aa6ffe463a2db65ed5c0f550d76761f16dec15a33a467514",
+ "sent_at_utc": "2026-12-27T23:55:27+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415689-Ynk7QXlkZVgow0d613Pq",
+  "object": "chat.completion",
+  "created": 1798415689,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"School-level panel models use longitudinal fixed effects to test within school change in board composition over time while controlling for unobserved, time invariant factors\"\n    },\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Table 3 presents estimates for logit models that provide a person-level test of this hypothesis.\"\n    },\n    {\n      \"label\": \"network_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"For each year between 2003 and 2017, we construct a weighted unipartite network projection.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Elite embeddedness: the rise of financiers on university boards as parallel social organizations\").\n\n    *   *Abstract:* Mentions analyzing the representation of private equity and hedge fund managers on university boards, evidence that they secured positions due to elite degrees and attraction to selective schools, and that private equity firms attained higher investment returns when partners held trustee positions.\n    *   *Introduction:* Mentions using \"new data to analyze the position of private equity and hedge fund managers on university boards and the relationship between university board ties and the financial returns of private equity funds.\" Mentions harmonizing data from Forbes 400, an original panel database of board members, and panel data on investment returns.\n    *   *Section 4 (Research Design and Measures):*\n        *   Data sources: Forbes 400, original database of university trustees (4,347 members), Preqin investment return data (412 firms).\n        *   Network Analysis: \"we construct a weighted unipartite network projection... The nodes in this network are each a business or other organization... we then calculate the tie strength between any two given organizations (edge weight) as the count of direct university board ties that connect two businesses.\" (This is clearly `network_analysis`).\n        *   Statistical Models:\n            *   \"We use a mix of person-level logit models and organization-level time series models...\"\n            *   \"School-level panel models use longitudinal fixed effects to test within school change in board composition over time...\" (This is `panel_fixed_effects`).\n            *   \"We use similar panel fixed effects models to test the relationship between investment returns and firms’ elite university trustee ties over time... firms are the unit of analysis... use firm fixed effects to control for unobserved, time invariant factors.\" (This is `panel_fixed_effects`).\n            *   \"Table 3 presents estimates for logit models... Model 1 is a base model... Model 2 adds a dummy covariate... Model 3 adds covariates...\" (Logit models on non-experimental data are `observational_regression`).\n    *   *Section 5 (Analytic Results):*\n        *   Table 3: Logit models (Marginal effects).\n        *   Table 4: Panel fixed effects estimates for school-level change.\n        *   Table 5: Panel fixed effects estimates for firm-level excess IRR.\n\n    *   `observational_regression`: Yes. The person-level logit models in Table 3 fit here.\n    *   `panel_fixed_effects`: Yes. The school-level and firm-level models in Tables 4 and 5 use fixed effects for units observed over time.\n    *   `network_analysis`: Yes. The authors constructed a weighted unipartite network projection to measure centrality and ties.\n    *   `descriptive_quantitative`: The paper has descriptive stats (Table 1, Figures 1, 3, 4), but since it also uses regressions, `descriptive_quantitative` should *not* be listed (per rule: \"never list it together with another quantitative method\").\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No. (They collected data from websites/profiles, but this is data collection for quantitative analysis, not qualitative interpretation of documents).\n    *   `experiment`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`, `computational_text_analysis`, `cluster_or_dimension_analysis`, `simulation`: No.\n\n    *   Main method: The paper is primarily a quantitative study using regressions and network analysis. The regressions (panel and logit) are the core of the hypothesis testing.\n    *   Order: `panel_fixed_effects` (used for H2 and H3), `observational_regression` (used for H1), `network_analysis` (used for descriptive and as variables in H3).\n\n    *   `panel_fixed_effects`: \"School-level panel models use longitudinal fixed effects to test within school change in board composition over time while controlling for unobserved, time invariant factors\"\n    *   `observational_regression`: \"Table 3 presents estimates for logit models that provide a person-level test of this hypothesis.\"\n    *   `network_analysis`: \"For each year between 2003 and 2017, we construct a weighted unipartite network projection.\"\n\n    *   `only_theory`: 0 (it reports results from data).\n    *   `note`: None needed, the methods are quite explicit.\n\n    *   Check rules:\n        *   Report every method? Yes.\n        *   Main method first? Yes.\n        *   Use only labels? Yes.\n        *   `only_theory` correct? Yes.\n        *   JSON format? Yes.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Elite embeddedness: the rise of financiers on university boards as parallel social organizations\").\n\n    *   *Abstract:* Mentions analyzing the representation of private equity and hedge fund managers on university boards, evidence that they secured positions due to elite degrees and attraction to selective schools, and that private equity firms attained higher investment returns when partners held trustee positions.\n    *   *Introduction:* Mentions using \"new data to analyze the position of private equity and hedge fund managers on university boards and the relationship between university board ties and the financial returns of private equity funds.\" Mentions harmonizing data from Forbes 400, an original panel database of board members, and panel data on investment returns.\n    *   *Section 4 (Research Design and Measures):*\n        *   Data sources: Forbes 400, original database of university trustees (4,347 members), Preqin investment return data (412 firms).\n        *   Network Analysis: \"we construct a weighted unipartite network projection... The nodes in this network are each a business or other organization... we then calculate the tie strength between any two given organizations (edge weight) as the count of direct university board ties that connect two businesses.\" (This is clearly `network_analysis`).\n        *   Statistical Models:\n            *   \"We use a mix of person-level logit models and organization-level time series models...\"\n            *   \"School-level panel models use longitudinal fixed effects to test within school change in board composition over time...\" (This is `panel_fixed_effects`).\n            *   \"We use similar panel fixed effects models to test the relationship between investment returns and firms’ elite university trustee ties over time... firms are the unit of analysis... use firm fixed effects to control for unobserved, time invariant factors.\" (This is `panel_fixed_effects`).\n            *   \"Table 3 presents estimates for logit models... Model 1 is a base model... Model 2 adds a dummy covariate... Model 3 adds covariates...\" (Logit models on non-experimental data are `observational_regression`).\n    *   *Section 5 (Analytic Results):*\n        *   Table 3: Logit models (Marginal effects).\n        *   Table 4: Panel fixed effects estimates for school-level change.\n        *   Table 5: Panel fixed effects estimates for firm-level excess IRR.\n\n    *   `observational_regression`: Yes. The person-level logit models in Table 3 fit here.\n    *   `panel_fixed_effects`: Yes. The school-level and firm-level models in Tables 4 and 5 use fixed effects for units observed over time.\n    *   `network_analysis`: Yes. The authors constructed a weighted unipartite network projection to measure centrality and ties.\n    *   `descriptive_quantitative`: The paper has descriptive stats (Table 1, Figures 1, 3, 4), but since it also uses regressions, `descriptive_quantitative` should *not* be listed (per rule: \"never list it together with another quantitative method\").\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No. (They collected data from websites/profiles, but this is data collection for quantitative analysis, not qualitative interpretation of documents).\n    *   `experiment`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`, `computational_text_analysis`, `cluster_or_dimension_analysis`, `simulation`: No.\n\n    *   Main method: The paper is primarily a quantitative study using regressions and network analysis. The regressions (panel and logit) are the core of the hypothesis testing.\n    *   Order: `panel_fixed_effects` (used for H2 and H3), `observational_regression` (used for H1), `network_analysis` (used for descriptive and as variables in H3).\n\n    *   `panel_fixed_effects`: \"School-level panel models use longitudinal fixed effects to test within school change in board composition over time while controlling for unobserved, time invariant factors\"\n    *   `observational_regression`: \"Table 3 presents estimates for logit models that provide a person-level test of this hypothesis.\"\n    *   `network_analysis`: \"For each year between 2003 and 2017, we construct a weighted unipartite network projection.\"\n\n    *   `only_theory`: 0 (it reports results from data).\n    *   `note`: None needed, the methods are quite explicit.\n\n    *   Check rules:\n        *   Report every method? Yes.\n        *   Main method first? Yes.\n        *   Use only labels? Yes.\n        *   `only_theory` correct? Yes.\n        *   JSON format? Yes.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 25381,
+   "completion_tokens": 1297,
+   "total_tokens": 26678,
+   "cost": 0.00424531,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00424531,
+    "upstream_inference_prompt_cost": 0.00372651,
+    "upstream_inference_completions_cost": 0.0005188
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1074,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

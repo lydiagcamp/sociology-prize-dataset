@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0081175016665425",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "ce09b28212d5b7088690be75eabf11650a3587288f19705423a6a357aca4aed5",
+ "sent_at_utc": "2026-12-28T00:01:23+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798416041-QKYAhgcWhIgcA6CuT9wr",
+  "object": "chat.completion",
+  "created": 1798416041,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"simulation\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"In order to illustrate our comparison between the basic and generalized scale-up approaches, we conducted a series of simulation studies.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The authors also perform descriptive quantitative analysis on existing datasets in Appendix F to test confidence intervals, but this is omitted because the rules forbid listing descriptive_quantitative alongside another quantitative method (simulation).\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Generalizing the Network Scale-Up Method: A New Estimator for the Size of Hidden Populations\").\n\n    *   *Abstract:* Mentions a \"new generalized scale-up estimator,\" \"non-random social mixing,\" \"imperfect awareness,\" \"complex sample designs,\" \"incomplete sampling frames.\" It mentions the estimator requires data from two samples: one from the frame population and one from the hidden population. It also mentions \"interpretable adjustment factors\" and \"simulations.\"\n    *   *Introduction:* Discusses the \"network scale-up method\" (estimating hidden population size using social network data). Mentions \"aggregate relational data.\"\n    *   *Section 2 (The generalized scale-up estimator):* Derives a new estimator based on an identity (total out-reports = total in-reports). Describes data collection: probability sample from the frame population ($s_F$) and a relative probability sample from the hidden population ($s_H$). Mentions \"enriched aggregate relational data\" and the \"game of contacts\" interviewing procedure.\n    *   *Section 3 (Comparison):* Compares the generalized and basic scale-up approaches analytically and with simulations.\n    *   *Section 3.1 (Illustrative simulation):* \"we conducted a series of simulation studies.\" Describes creating populations of 5,000 people, using a stochastic blockmodel to generate networks, simulating surveys, and calculating estimates.\n    *   *Section 4 (Recommendations):* Discusses practical application.\n    *   *Appendix F (Variance estimation):* Mentions using the \"rescaled bootstrap procedure\" and testing it on \"three real scale-up datasets\" (McCarty et al., 2001; Rwanda Biomedical Center, 2012; Salganik et al., 2011a). *Wait*, the rules say: \"Do not report... methods of other papers it cites.\" The authors are applying a bootstrap method to existing datasets to compare confidence interval procedures. Is this a \"result of its own from data\"? Yes, they report coverage rates for these datasets in Figure F.1.\n    *   *Appendix G (Simulation study):* Detailed description of the simulation.\n\n    *   *Simulation:* The authors explicitly state they conducted simulation studies to illustrate their analytic results (Section 3.1, Appendix G). This is a clear match for `simulation`.\n    *   *Observational Regression?* No regressions are performed on data.\n    *   *Experiment?* No random assignment of conditions to subjects.\n    *   *Network Analysis?* The paper is *about* network methods, but does it *use* network analysis (measuring/modeling ties) to produce results? The simulation uses a stochastic blockmodel to *generate* data, but the primary results are the performance of the estimator. The \"network analysis\" label usually refers to analyzing an existing network. However, the simulation *is* a computational model of a network. But `simulation` is a more specific and accurate label here.\n    *   *Descriptive Quantitative?* They use existing datasets to check confidence intervals (Appendix F). They report coverage rates (percentages). This is descriptive quantitative analysis.\n    *   *Qualitative methods?* No interviews, ethnography, or content analysis conducted by the authors for this paper.\n\n    *   The main contribution is the derivation of a new estimator and the *simulation* used to prove its validity/superiority.\n    *   The application of the bootstrap to existing datasets in Appendix F is a secondary result to validate a variance estimation method.\n\n    *   *Simulation:* \"In order to illustrate our comparison between the basic and generalized scale-up approaches, we conducted a series of simulation studies.\"\n    *   *Descriptive Quantitative:* \"we produced confidence intervals in three real scale-up datasets... the rescaled bootstrap confidence intervals include the true group size for 3.4%, 9.1%, and 15.0% of the groups in the US, Rwanda, and Curitiba, respectively.\" (This is a result produced by the authors using data).\n\n    *   `simulation`: Yes.\n    *   `descriptive_quantitative`: Yes.\n    *   `only_theory`: 0 (they have simulations and data analysis).\n\n    *   Main method: Simulation.\n    *   Secondary method: Descriptive quantitative (for the bootstrap check).\n\n    *Self-Correction on `descriptive_quantitative`:* The rules say \"never list it together with another quantitative method.\" `simulation` is a quantitative method. If I list `simulation`, I cannot list `descriptive_quantitative`.\n    *Wait, let me re-read:* \"never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n    *Is `simulation` a quantitative method?* Yes.\n    *Is `descriptive_quantitative` a quantitative method?* Yes.\n    *Therefore, if `simulation` is present, `descriptive_quantitative` must be omitted.*\n\n    *Is there any other method?*\n    The paper is largely mathematical/theoretical derivation, but the simulations provide the \"results\" that validate the theory.\n\n    *Check for `observational_regression`:* No.\n    *Check for `network_analysis`:* They use a stochastic blockmodel in the simulation. Does that count as `network_analysis`? \"measures or models ties between actors as a network\". The simulation *models* ties. However, the label `simulation` is explicitly for \"a computer model that generates its own data... or any analysis the authors themselves call a simulation.\" This is a perfect fit.\n\n    *Final Method List:* `simulation`.\n\n    *Wait, let me double-check the \"three real scale-up datasets\" part.*\n    \"we produced confidence intervals in three real scale-up datasets... we found that the rescaled bootstrap produced wider intervals... the rescaled bootstrap confidence intervals include the true group size for 3.4%, 9.1%, and 15.0% of the groups...\"\n    This is a result. But since I have `simulation`, I can't have `descriptive_quantitative`.\n\n    *Is there any other method?*\n    The authors describe the \"game of contacts\" and \"relative probability sampling,\" but these are parts of the *proposed* method (the estimator), not methods used to generate the results of *this* paper (except in the simulation).\n\n    *Conclusion:* The primary method used to produce the results (the comparison of estimators) is simulation.\n\n    *   `methods`: `[{\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In order to illustrate our comparison between the basic and generalized scale-up approaches, we conducted a series of simulation studies.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *Wait, one more check.* Does the paper use `network_analysis`?\n    The simulation *is* a network model. But the results are about the *estimator's* performance.\n    Does it use `observational_regression`? No.\n    Does it use `descriptive_quantitative`? Yes, in Appendix F. But the rule says \"never list it together with another quantitative method.\" Simulation is quantitative.\n\n    *Is the paper \"only theory\"?*\n    \"Set only_theory to 1 if the paper reports no results of its own from data or a simulation\".\n    It reports results from a simulation. So `only_theory` = 0.\n\n    *Final check on the quote:* \"In order to illustrate our comparison between the basic and generalized scale-up approaches, we conducted a series of simulation studies.\" (Section 3.1). This is perfect.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Generalizing the Network Scale-Up Method: A New Estimator for the Size of Hidden Populations\").\n\n    *   *Abstract:* Mentions a \"new generalized scale-up estimator,\" \"non-random social mixing,\" \"imperfect awareness,\" \"complex sample designs,\" \"incomplete sampling frames.\" It mentions the estimator requires data from two samples: one from the frame population and one from the hidden population. It also mentions \"interpretable adjustment factors\" and \"simulations.\"\n    *   *Introduction:* Discusses the \"network scale-up method\" (estimating hidden population size using social network data). Mentions \"aggregate relational data.\"\n    *   *Section 2 (The generalized scale-up estimator):* Derives a new estimator based on an identity (total out-reports = total in-reports). Describes data collection: probability sample from the frame population ($s_F$) and a relative probability sample from the hidden population ($s_H$). Mentions \"enriched aggregate relational data\" and the \"game of contacts\" interviewing procedure.\n    *   *Section 3 (Comparison):* Compares the generalized and basic scale-up approaches analytically and with simulations.\n    *   *Section 3.1 (Illustrative simulation):* \"we conducted a series of simulation studies.\" Describes creating populations of 5,000 people, using a stochastic blockmodel to generate networks, simulating surveys, and calculating estimates.\n    *   *Section 4 (Recommendations):* Discusses practical application.\n    *   *Appendix F (Variance estimation):* Mentions using the \"rescaled bootstrap procedure\" and testing it on \"three real scale-up datasets\" (McCarty et al., 2001; Rwanda Biomedical Center, 2012; Salganik et al., 2011a). *Wait*, the rules say: \"Do not report... methods of other papers it cites.\" The authors are applying a bootstrap method to existing datasets to compare confidence interval procedures. Is this a \"result of its own from data\"? Yes, they report coverage rates for these datasets in Figure F.1.\n    *   *Appendix G (Simulation study):* Detailed description of the simulation.\n\n    *   *Simulation:* The authors explicitly state they conducted simulation studies to illustrate their analytic results (Section 3.1, Appendix G). This is a clear match for `simulation`.\n    *   *Observational Regression?* No regressions are performed on data.\n    *   *Experiment?* No random assignment of conditions to subjects.\n    *   *Network Analysis?* The paper is *about* network methods, but does it *use* network analysis (measuring/modeling ties) to produce results? The simulation uses a stochastic blockmodel to *generate* data, but the primary results are the performance of the estimator. The \"network analysis\" label usually refers to analyzing an existing network. However, the simulation *is* a computational model of a network. But `simulation` is a more specific and accurate label here.\n    *   *Descriptive Quantitative?* They use existing datasets to check confidence intervals (Appendix F). They report coverage rates (percentages). This is descriptive quantitative analysis.\n    *   *Qualitative methods?* No interviews, ethnography, or content analysis conducted by the authors for this paper.\n\n    *   The main contribution is the derivation of a new estimator and the *simulation* used to prove its validity/superiority.\n    *   The application of the bootstrap to existing datasets in Appendix F is a secondary result to validate a variance estimation method.\n\n    *   *Simulation:* \"In order to illustrate our comparison between the basic and generalized scale-up approaches, we conducted a series of simulation studies.\"\n    *   *Descriptive Quantitative:* \"we produced confidence intervals in three real scale-up datasets... the rescaled bootstrap confidence intervals include the true group size for 3.4%, 9.1%, and 15.0% of the groups in the US, Rwanda, and Curitiba, respectively.\" (This is a result produced by the authors using data).\n\n    *   `simulation`: Yes.\n    *   `descriptive_quantitative`: Yes.\n    *   `only_theory`: 0 (they have simulations and data analysis).\n\n    *   Main method: Simulation.\n    *   Secondary method: Descriptive quantitative (for the bootstrap check).\n\n    *Self-Correction on `descriptive_quantitative`:* The rules say \"never list it together with another quantitative method.\" `simulation` is a quantitative method. If I list `simulation`, I cannot list `descriptive_quantitative`.\n    *Wait, let me re-read:* \"never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n    *Is `simulation` a quantitative method?* Yes.\n    *Is `descriptive_quantitative` a quantitative method?* Yes.\n    *Therefore, if `simulation` is present, `descriptive_quantitative` must be omitted.*\n\n    *Is there any other method?*\n    The paper is largely mathematical/theoretical derivation, but the simulations provide the \"results\" that validate the theory.\n\n    *Check for `observational_regression`:* No.\n    *Check for `network_analysis`:* They use a stochastic blockmodel in the simulation. Does that count as `network_analysis`? \"measures or models ties between actors as a network\". The simulation *models* ties. However, the label `simulation` is explicitly for \"a computer model that generates its own data... or any analysis the authors themselves call a simulation.\" This is a perfect fit.\n\n    *Final Method List:* `simulation`.\n\n    *Wait, let me double-check the \"three real scale-up datasets\" part.*\n    \"we produced confidence intervals in three real scale-up datasets... we found that the rescaled bootstrap produced wider intervals... the rescaled bootstrap confidence intervals include the true group size for 3.4%, 9.1%, and 15.0% of the groups...\"\n    This is a result. But since I have `simulation`, I can't have `descriptive_quantitative`.\n\n    *Is there any other method?*\n    The authors describe the \"game of contacts\" and \"relative probability sampling,\" but these are parts of the *proposed* method (the estimator), not methods used to generate the results of *this* paper (except in the simulation).\n\n    *Conclusion:* The primary method used to produce the results (the comparison of estimators) is simulation.\n\n    *   `methods`: `[{\"label\": \"simulation\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In order to illustrate our comparison between the basic and generalized scale-up approaches, we conducted a series of simulation studies.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *Wait, one more check.* Does the paper use `network_analysis`?\n    The simulation *is* a network model. But the results are about the *estimator's* performance.\n    Does it use `observational_regression`? No.\n    Does it use `descriptive_quantitative`? Yes, in Appendix F. But the rule says \"never list it together with another quantitative method.\" Simulation is quantitative.\n\n    *Is the paper \"only theory\"?*\n    \"Set only_theory to 1 if the paper reports no results of its own from data or a simulation\".\n    It reports results from a simulation. So `only_theory` = 0.\n\n    *Final check on the quote:* \"In order to illustrate our comparison between the basic and generalized scale-up approaches, we conducted a series of simulation studies.\" (Section 3.1). This is perfect.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 55034,
+   "completion_tokens": 1804,
+   "total_tokens": 56838,
+   "cost": 0.00889606,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00889606,
+    "upstream_inference_prompt_cost": 0.00817446,
+    "upstream_inference_completions_cost": 0.0007216
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1676,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

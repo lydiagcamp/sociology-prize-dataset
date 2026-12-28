@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_esr_jcab053",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "41cf5e862f814a7205faadce4ea9067dbf1ece1f59d91b258a42f4548d50e363",
+ "sent_at_utc": "2026-12-27T23:54:53+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415646-BUYriUN3YFQHJlJDh4DD",
+  "object": "chat.completion",
+  "created": 1798415646,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"difference_in_differences\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"the changes between these two years in the association between various socioeconomic background variables and student GPA has a causal interpretation as an effect of the change in grading practice.\"\n    },\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The model captures unobservable, time-invariant effects on the school level by uj, and employs school fixed effects to control for these\"\n    },\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We estimate different versions of the following generic regression using OLS\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Grading Practices and the Social Gradient in GPA: Quasi-Experimental Evidence from Sweden\").\n\n    *   *Abstract:* Mentions analyzing the causal effect of grading practices on socioeconomic differences in GPA. Exploits a Swedish educational reform (relative to absolute scale).\n    *   *Introduction:* Mentions using Swedish register data. Describes the reform as a \"quasi-experiment\".\n    *   *Methods and Design:*\n        *   Part 1: \"The first part of the analysis is purely descriptive and examines changes between 1990 and 2000... using yearly ICCs in GPA and parents’ educational levels.\" Also mentions plotting grade distributions using \"kernel density functions\".\n        *   Part 2: \"we estimate the causal effect of grading practices on the social gradient in GPA by exploiting the natural quasi-experiment... We estimate different versions of the following generic regression using OLS: $ZGPA_{ij} = b_0 + b_1lowedu_{cij} + b_2highedu_{cij} + b_3GR_{ij} + b_4lowedu_{cij} \\cdot GR_{ij} + b_5highedu_{cij} \\cdot GR_{ij} + u_j + e_{ij}$\".\n        *   The model includes \"school fixed effects to control for these [unobservable, time-invariant effects on the school level]\".\n        *   Mentions \"placebo regressions\" for robustness (Rule 1 says do not report methods used *only* for robustness checks, but the main analysis is the regression).\n    *   *Results:*\n        *   Descriptive findings: ICCs (Intraclass Correlation Coefficients) and kernel density plots.\n        *   Regression results: Table 2 shows OLS regressions with school fixed effects.\n        *   Heterogeneity analysis: Dividing schools into 10 achievement groups (deciles) and estimating effects.\n\n    *   *Observational Regression:* The authors use OLS regression on register data.\n    *   *Panel Fixed Effects:* The model specifically uses \"school fixed effects\" ($u_j$). The data is not necessarily a panel of the same students over time (they are cohorts from 1997 and 1998), but the school fixed effects are used to control for time-invariant school characteristics. Wait, let's look closer. The students in 1997 are different from the students in 1998 (they are different cohorts). School fixed effects in this context (comparing two different cohorts in the same schools) is a standard way to control for school-level constants. Is this \"panel fixed effects\"? The definition says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Here, the *schools* are observed repeatedly (in 1997 and 1998). So, `panel_fixed_effects` fits.\n    *   *Difference-in-Differences (DiD):* The model is $Y = \\beta_0 + \\beta_1 SES + \\beta_2 Reform + \\beta_3 (SES \\times Reform) + \\text{Fixed Effects}$. This is the classic DiD specification (comparing the change in the gap between SES groups before and after the reform). The authors explicitly say they are analyzing the \"causal effect\" and \"changes between these two years in the association\". This is a DiD design.\n    *   *Descriptive Quantitative:* The authors report ICCs and kernel density plots. However, Rule 4 says \"If the paper uses two or more methods, list them all\". But the definition of `descriptive_quantitative` says \"never list it together with another quantitative method\". Since they use regressions, `descriptive_quantitative` must be excluded.\n    *   *Other methods:* No experiments (it's a quasi-experiment/natural experiment), no network analysis, no text analysis, no interviews, no ethnography.\n\n    *   Main method: The regression analysis (DiD with school fixed effects).\n    *   Labels: `difference_in_differences`, `panel_fixed_effects`, `observational_regression`.\n    *   Wait, is it `observational_regression` *and* `difference_in_differences`? Rule 4 says \"list them all, even when they are related (for example difference_in_differences and observational_regression)\".\n    *   Is it `panel_fixed_effects`? Yes, they use school fixed effects for units (schools) observed over time.\n\n    *   `difference_in_differences`: \"the changes between these two years in the association between various socioeconomic background variables and student GPA has a causal interpretation as an effect of the change in grading practice.\"\n    *   `panel_fixed_effects`: \"The model captures unobservable, time-invariant effects on the school level by uj, and employs school fixed effects to control for these\"\n    *   `observational_regression`: \"We estimate different versions of the following generic regression using OLS\"\n\n    *   `only_theory`: 0 (they use data).\n    *   `methods`:\n        1.  `difference_in_differences` (Main method)\n        2.  `panel_fixed_effects`\n        3.  `observational_regression`\n\n    *   *Self-Correction on `panel_fixed_effects`:* The definition says \"regression with fixed effects for units observed repeatedly over time\". The schools are the units, and they are observed in 1997 and 1998. This fits.\n    *   *Self-Correction on `difference_in_differences`:* The interaction term $SES \\times Reform$ is the hallmark of DiD.\n    *   *Self-Correction on `observational_regression`:* The authors use OLS on non-experimental (register) data.\n\n    *   `difference_in_differences`: \"the changes between these two years in the association between various socioeconomic background variables and student GPA has a causal interpretation as an effect of the change in grading practice.\"\n    *   `panel_fixed_effects`: \"The model captures unobservable, time-invariant effects on the school level by uj, and employs school fixed effects to control for these\"\n    *   `observational_regression`: \"We estimate different versions of the following generic regression using OLS\"\n\n    *   Main method first? Yes, DiD is the core causal strategy.\n    *   All methods listed? Yes.\n    *   Only labels from list? Yes.\n    *   `only_theory` correct? Yes.\n    *   JSON format? Yes.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Grading Practices and the Social Gradient in GPA: Quasi-Experimental Evidence from Sweden\").\n\n    *   *Abstract:* Mentions analyzing the causal effect of grading practices on socioeconomic differences in GPA. Exploits a Swedish educational reform (relative to absolute scale).\n    *   *Introduction:* Mentions using Swedish register data. Describes the reform as a \"quasi-experiment\".\n    *   *Methods and Design:*\n        *   Part 1: \"The first part of the analysis is purely descriptive and examines changes between 1990 and 2000... using yearly ICCs in GPA and parents’ educational levels.\" Also mentions plotting grade distributions using \"kernel density functions\".\n        *   Part 2: \"we estimate the causal effect of grading practices on the social gradient in GPA by exploiting the natural quasi-experiment... We estimate different versions of the following generic regression using OLS: $ZGPA_{ij} = b_0 + b_1lowedu_{cij} + b_2highedu_{cij} + b_3GR_{ij} + b_4lowedu_{cij} \\cdot GR_{ij} + b_5highedu_{cij} \\cdot GR_{ij} + u_j + e_{ij}$\".\n        *   The model includes \"school fixed effects to control for these [unobservable, time-invariant effects on the school level]\".\n        *   Mentions \"placebo regressions\" for robustness (Rule 1 says do not report methods used *only* for robustness checks, but the main analysis is the regression).\n    *   *Results:*\n        *   Descriptive findings: ICCs (Intraclass Correlation Coefficients) and kernel density plots.\n        *   Regression results: Table 2 shows OLS regressions with school fixed effects.\n        *   Heterogeneity analysis: Dividing schools into 10 achievement groups (deciles) and estimating effects.\n\n    *   *Observational Regression:* The authors use OLS regression on register data.\n    *   *Panel Fixed Effects:* The model specifically uses \"school fixed effects\" ($u_j$). The data is not necessarily a panel of the same students over time (they are cohorts from 1997 and 1998), but the school fixed effects are used to control for time-invariant school characteristics. Wait, let's look closer. The students in 1997 are different from the students in 1998 (they are different cohorts). School fixed effects in this context (comparing two different cohorts in the same schools) is a standard way to control for school-level constants. Is this \"panel fixed effects\"? The definition says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Here, the *schools* are observed repeatedly (in 1997 and 1998). So, `panel_fixed_effects` fits.\n    *   *Difference-in-Differences (DiD):* The model is $Y = \\beta_0 + \\beta_1 SES + \\beta_2 Reform + \\beta_3 (SES \\times Reform) + \\text{Fixed Effects}$. This is the classic DiD specification (comparing the change in the gap between SES groups before and after the reform). The authors explicitly say they are analyzing the \"causal effect\" and \"changes between these two years in the association\". This is a DiD design.\n    *   *Descriptive Quantitative:* The authors report ICCs and kernel density plots. However, Rule 4 says \"If the paper uses two or more methods, list them all\". But the definition of `descriptive_quantitative` says \"never list it together with another quantitative method\". Since they use regressions, `descriptive_quantitative` must be excluded.\n    *   *Other methods:* No experiments (it's a quasi-experiment/natural experiment), no network analysis, no text analysis, no interviews, no ethnography.\n\n    *   Main method: The regression analysis (DiD with school fixed effects).\n    *   Labels: `difference_in_differences`, `panel_fixed_effects`, `observational_regression`.\n    *   Wait, is it `observational_regression` *and* `difference_in_differences`? Rule 4 says \"list them all, even when they are related (for example difference_in_differences and observational_regression)\".\n    *   Is it `panel_fixed_effects`? Yes, they use school fixed effects for units (schools) observed over time.\n\n    *   `difference_in_differences`: \"the changes between these two years in the association between various socioeconomic background variables and student GPA has a causal interpretation as an effect of the change in grading practice.\"\n    *   `panel_fixed_effects`: \"The model captures unobservable, time-invariant effects on the school level by uj, and employs school fixed effects to control for these\"\n    *   `observational_regression`: \"We estimate different versions of the following generic regression using OLS\"\n\n    *   `only_theory`: 0 (they use data).\n    *   `methods`:\n        1.  `difference_in_differences` (Main method)\n        2.  `panel_fixed_effects`\n        3.  `observational_regression`\n\n    *   *Self-Correction on `panel_fixed_effects`:* The definition says \"regression with fixed effects for units observed repeatedly over time\". The schools are the units, and they are observed in 1997 and 1998. This fits.\n    *   *Self-Correction on `difference_in_differences`:* The interaction term $SES \\times Reform$ is the hallmark of DiD.\n    *   *Self-Correction on `observational_regression`:* The authors use OLS on non-experimental (register) data.\n\n    *   `difference_in_differences`: \"the changes between these two years in the association between various socioeconomic background variables and student GPA has a causal interpretation as an effect of the change in grading practice.\"\n    *   `panel_fixed_effects`: \"The model captures unobservable, time-invariant effects on the school level by uj, and employs school fixed effects to control for these\"\n    *   `observational_regression`: \"We estimate different versions of the following generic regression using OLS\"\n\n    *   Main method first? Yes, DiD is the core causal strategy.\n    *   All methods listed? Yes.\n    *   Only labels from list? Yes.\n    *   `only_theory` correct? Yes.\n    *   JSON format? Yes.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17542,
+   "completion_tokens": 1663,
+   "total_tokens": 19205,
+   "cost": 0.00321586,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00321586,
+    "upstream_inference_prompt_cost": 0.00255066,
+    "upstream_inference_completions_cost": 0.0006652
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1441,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

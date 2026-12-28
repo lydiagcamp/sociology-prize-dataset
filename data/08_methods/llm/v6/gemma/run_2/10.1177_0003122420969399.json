@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122420969399",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "7b1fba82330dade70e293fe20da645f8c689098aa10af16dc781d14b572ca0de",
+ "sent_at_utc": "2026-12-27T23:39:18+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414699-1YojUFwVqVEKLlfZK2Y0",
+  "object": "chat.completion",
+  "created": 1798414699,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To test these predictions, I conducted a vignette experiment using a sample of individuals with managerial experience.\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks\\u2014used in many college and Advanced Placement high school courses\\u2014 and found little critical discussion of the theory.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Statistical Discrimination and the Rationalization of Stereotypes\" by András Tilcsik).\n\n    *   *Abstract:* Mentions a \"preregistered survey experiment with more than 2,000 participants who had managerial experience.\"\n    *   *Introduction/Theory:* Discusses existing theories (statistical discrimination vs. taste-based).\n    *   *Methods Section:*\n        *   \"I conducted a survey experiment, randomly assigning exposure to the theory...\"\n        *   \"Participants in this experiment were randomly assigned to one of four conditions...\"\n        *   \"I conducted a pretest (N = 1,047)...\"\n        *   \"I recruited participants from Prolific Academic...\"\n        *   \"Part 1... experimental manipulations.\"\n        *   \"Part 2... measured views about stereotypes...\"\n        *   \"Part 3... captured participants’ decisions in a hiring simulation.\"\n    *   *Results Section:*\n        *   \"Table 2 displays means, standard deviations, and differences in means across conditions...\" (Descriptive/ANOVA).\n        *   \"Table 3 presents regression models... The first two models are OLS regressions; the third model is a Poisson regression...\" (Observational regression? No, this is an experiment, but the analysis uses regression).\n        *   \"I used structural equation modeling to decompose the direct and indirect effects...\" (SEM).\n        *   \"I performed ANOVA tests...\"\n    *   *Other mentions:*\n        *   \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks...\" (Mentioned in the text and Note 1).\n\n    *   *Experiment:* The core of the paper is a survey experiment with random assignment. Label: `experiment`.\n    *   *Observational Regression:* The author uses OLS and Poisson regressions to analyze the experimental data. According to the rules: \"any regression on non-experimental data that is not one of the designs below\". Since this is *experimental* data, it doesn't fit `observational_regression`. However, the rules for `experiment` cover the design. Does the analysis method need a separate label? The rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". But `observational_regression` is specifically for *non-experimental* data.\n    *   *Structural Equation Modeling (SEM):* The author uses SEM to decompose effects. SEM is listed under `observational_regression` (\"including... structural equation\"). But again, the data is experimental. However, SEM is a distinct analytical method. Let's check the labels. `observational_regression` is the only regression label provided other than specific designs. Wait, the rule says \"any regression on non-experimental data\". This is experimental data.\n    *   *Document or Content Analysis:* The author mentions: \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks\". This produced results (found little critical discussion). Label: `document_or_content_analysis`.\n    *   *Descriptive Quantitative:* The author reports means, SDs, and percentages. But the rule says \"never list it together with another quantitative method\". Since `experiment` is a quantitative method, `descriptive_quantitative` should not be listed.\n\n    *   *Main Method:* `experiment`.\n    *   *Secondary Method:* `document_or_content_analysis`.\n    *   *Analysis methods (SEM, OLS, Poisson):* These are the statistical tools used to analyze the experiment. The label `observational_regression` is explicitly for *non-experimental* data. Therefore, I should not use it for the analysis of the experiment.\n\n    *   *Experiment:* \"To test these predictions, I conducted a vignette experiment using a sample of individuals with managerial experience.\"\n    *   *Document/Content Analysis:* \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks... and found little critical discussion of the theory.\"\n\n    *   `methods`:\n        1.  `label`: `experiment`, `quote`: \"To test these predictions, I conducted a vignette experiment using a sample of individuals with managerial experience.\"\n        2.  `label`: `document_or_content_analysis`, `quote`: \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks... and found little critical discussion of the theory.\"\n    *   `only_theory`: 0 (it has data).\n    *   `note`: \"\" (The decision is straightforward).\n\n    *   Did I miss anything?\n        *   Pretest? Part of the experiment process.\n        *   SEM? Analysis of the experiment.\n        *   Poisson/OLS? Analysis of the experiment.\n        *   ANOVA? Analysis of the experiment.\n        *   Content analysis? Yes, it's a separate analysis of textbooks to justify the hypothesis/setup and reported as a result.\n\n    *   Wait, let's double-check the `observational_regression` definition: \"any regression on non-experimental data\". The data here is experimental. So `observational_regression` is definitely out.\n    *   Is SEM a separate method? The prompt lists it under `observational_regression`. If the data is experimental, and the label `observational_regression` is forbidden for experimental data, then SEM (as a regression technique) is covered by the `experiment` label's results.\n\n    *   Check `document_or_content_analysis` again: \"the researchers themselves read and interpret documents... even if they also count what they find\". This fits perfectly.\n\n    *   Final check on `only_theory`: 0.\n\n    *   One more look at the content analysis: \"as reported in the online supplement (pages 2–3), I conducted a qualitative content analysis... and found little critical discussion of the theory.\" This is a result produced for the paper.\n\n    *   Wait, the prompt says \"Report every method the authors use to produce the key paper's results... A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\" The content analysis fits.\n\n    *   Final Method List:\n        1. `experiment`\n        2. `document_or_content_analysis`",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Statistical Discrimination and the Rationalization of Stereotypes\" by András Tilcsik).\n\n    *   *Abstract:* Mentions a \"preregistered survey experiment with more than 2,000 participants who had managerial experience.\"\n    *   *Introduction/Theory:* Discusses existing theories (statistical discrimination vs. taste-based).\n    *   *Methods Section:*\n        *   \"I conducted a survey experiment, randomly assigning exposure to the theory...\"\n        *   \"Participants in this experiment were randomly assigned to one of four conditions...\"\n        *   \"I conducted a pretest (N = 1,047)...\"\n        *   \"I recruited participants from Prolific Academic...\"\n        *   \"Part 1... experimental manipulations.\"\n        *   \"Part 2... measured views about stereotypes...\"\n        *   \"Part 3... captured participants’ decisions in a hiring simulation.\"\n    *   *Results Section:*\n        *   \"Table 2 displays means, standard deviations, and differences in means across conditions...\" (Descriptive/ANOVA).\n        *   \"Table 3 presents regression models... The first two models are OLS regressions; the third model is a Poisson regression...\" (Observational regression? No, this is an experiment, but the analysis uses regression).\n        *   \"I used structural equation modeling to decompose the direct and indirect effects...\" (SEM).\n        *   \"I performed ANOVA tests...\"\n    *   *Other mentions:*\n        *   \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks...\" (Mentioned in the text and Note 1).\n\n    *   *Experiment:* The core of the paper is a survey experiment with random assignment. Label: `experiment`.\n    *   *Observational Regression:* The author uses OLS and Poisson regressions to analyze the experimental data. According to the rules: \"any regression on non-experimental data that is not one of the designs below\". Since this is *experimental* data, it doesn't fit `observational_regression`. However, the rules for `experiment` cover the design. Does the analysis method need a separate label? The rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". But `observational_regression` is specifically for *non-experimental* data.\n    *   *Structural Equation Modeling (SEM):* The author uses SEM to decompose effects. SEM is listed under `observational_regression` (\"including... structural equation\"). But again, the data is experimental. However, SEM is a distinct analytical method. Let's check the labels. `observational_regression` is the only regression label provided other than specific designs. Wait, the rule says \"any regression on non-experimental data\". This is experimental data.\n    *   *Document or Content Analysis:* The author mentions: \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks\". This produced results (found little critical discussion). Label: `document_or_content_analysis`.\n    *   *Descriptive Quantitative:* The author reports means, SDs, and percentages. But the rule says \"never list it together with another quantitative method\". Since `experiment` is a quantitative method, `descriptive_quantitative` should not be listed.\n\n    *   *Main Method:* `experiment`.\n    *   *Secondary Method:* `document_or_content_analysis`.\n    *   *Analysis methods (SEM, OLS, Poisson):* These are the statistical tools used to analyze the experiment. The label `observational_regression` is explicitly for *non-experimental* data. Therefore, I should not use it for the analysis of the experiment.\n\n    *   *Experiment:* \"To test these predictions, I conducted a vignette experiment using a sample of individuals with managerial experience.\"\n    *   *Document/Content Analysis:* \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks... and found little critical discussion of the theory.\"\n\n    *   `methods`:\n        1.  `label`: `experiment`, `quote`: \"To test these predictions, I conducted a vignette experiment using a sample of individuals with managerial experience.\"\n        2.  `label`: `document_or_content_analysis`, `quote`: \"I conducted a qualitative content analysis (Krippendorff 2004) of a randomly selected sample of 10 standard introductory economics textbooks... and found little critical discussion of the theory.\"\n    *   `only_theory`: 0 (it has data).\n    *   `note`: \"\" (The decision is straightforward).\n\n    *   Did I miss anything?\n        *   Pretest? Part of the experiment process.\n        *   SEM? Analysis of the experiment.\n        *   Poisson/OLS? Analysis of the experiment.\n        *   ANOVA? Analysis of the experiment.\n        *   Content analysis? Yes, it's a separate analysis of textbooks to justify the hypothesis/setup and reported as a result.\n\n    *   Wait, let's double-check the `observational_regression` definition: \"any regression on non-experimental data\". The data here is experimental. So `observational_regression` is definitely out.\n    *   Is SEM a separate method? The prompt lists it under `observational_regression`. If the data is experimental, and the label `observational_regression` is forbidden for experimental data, then SEM (as a regression technique) is covered by the `experiment` label's results.\n\n    *   Check `document_or_content_analysis` again: \"the researchers themselves read and interpret documents... even if they also count what they find\". This fits perfectly.\n\n    *   Final check on `only_theory`: 0.\n\n    *   One more look at the content analysis: \"as reported in the online supplement (pages 2–3), I conducted a qualitative content analysis... and found little critical discussion of the theory.\" This is a result produced for the paper.\n\n    *   Wait, the prompt says \"Report every method the authors use to produce the key paper's results... A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\" The content analysis fits.\n\n    *   Final Method List:\n        1. `experiment`\n        2. `document_or_content_analysis`",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 27910,
+   "completion_tokens": 1630,
+   "total_tokens": 29540,
+   "cost": 0.00475786,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00475786,
+    "upstream_inference_prompt_cost": 0.00410586,
+    "upstream_inference_completions_cost": 0.000652
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1440,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

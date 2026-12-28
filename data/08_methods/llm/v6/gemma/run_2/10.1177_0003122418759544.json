@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122418759544",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "877e7173013f4735742a3f3a30a4aa45ba71ee95605d886b9989db7726d72c7b",
+ "sent_at_utc": "2026-12-27T23:37:59+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414661-rwgKEFQ1xL9DGXlEDsHO",
+  "object": "chat.completion",
+  "created": 1798414661,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We test our hypotheses in a series of survey experiments describing a person who has a sexual experience conflicting with their sexual history.\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We had two research assistants content code all responses for common themes.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Precarious Sexuality: How Men and Women Are Differentially Categorized for Similar Sexual Behavior\").\n\n    *   *Abstract:* Mentions \"a series of survey experiments\".\n    *   *Introduction/Theoretical Background:* Mentions \"vignette-based survey experiments\".\n    *   *Study 1:*\n        *   Design: \"online survey experiment on a nationally representative panel\".\n        *   Method: \"vignette study\".\n        *   Analysis: \"fractional response logistic regression\".\n    *   *Studies 2A and 2B:*\n        *   Design: \"conceptual replications\" using \"Amazon Mechanical Turk (mTurk)\".\n        *   Method: \"vignette\" (varying intimacy: kissing vs. oral sex).\n        *   Analysis: \"fractional logistic regression\".\n        *   Additional Method: \"open-response item and content coding\".\n            *   \"We had two research assistants content code all responses for common themes.\"\n            *   \"We test for significant differences in the prevalence of a certain theme using a Pearson’s chi-square test of association.\"\n\n    *   *Experiment:* The authors randomly assign participants to different vignette conditions (gender of character, dating history). This is a survey experiment.\n    *   *Observational Regression:* The authors use \"fractional response logistic regression\". While the data comes from an experiment, the analysis is a regression. However, the rules say \"experiment: the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". Usually, if it's an experiment, `experiment` is the primary label. The regression is the *analysis* of the experimental data.\n    *   *Document or Content Analysis:* The authors content-coded open-ended responses from the survey. The rules state: \"document_or_content_analysis: the researchers themselves read and interpret documents... includes... open-ended written survey answers analyzed for their content\".\n    *   *Descriptive Quantitative:* The authors report percentages and chi-square tests for the content analysis results (Table 4). The rules say: \"if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed\". Wait, \"unless another quantitative method is listed\". They used `experiment` (which is quantitative) and `observational_regression` (though it's on experimental data). Let's re-read the `descriptive_quantitative` rule: \"never list it together with another quantitative method\". Since `experiment` is a quantitative method, I should not list `descriptive_quantitative`.\n\n    *   *Main Method:* The core of the paper is the survey experiments.\n    *   *Secondary Method:* The content analysis of the open-ended responses.\n\n    *   *Method 1:* `experiment`. Quote: \"We test our hypotheses in a series of survey experiments describing a person who has a sexual experience conflicting with their sexual history.\"\n    *   *Method 2:* `document_or_content_analysis`. Quote: \"We had two research assistants content code all responses for common themes.\"\n\n    *   *Wait, what about the regression?* The rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Is \"fractional response logistic regression\" an `observational_regression`? The rule for `observational_regression` says \"any regression on non-experimental data\". This data *is* experimental. Therefore, it does *not* fit `observational_regression`.\n    *   Does it fit any other quantitative label? No.\n    *   Is it just part of the `experiment` method? Yes, usually the statistical analysis of an experiment is bundled under `experiment`.\n\n    *   *Re-evaluating `document_or_content_analysis`:* The authors read open-ended survey answers and coded them. This fits the definition perfectly.\n\n    *   *Re-evaluating `descriptive_quantitative`:* They used chi-square tests for the content analysis. But they also used regressions for the main results. Since `experiment` is listed, `descriptive_quantitative` is excluded.\n\n    *   `methods`:\n        1.  `experiment`: \"We test our hypotheses in a series of survey experiments describing a person who has a sexual experience conflicting with their sexual history.\"\n        2.  `document_or_content_analysis`: \"We had two research assistants content code all responses for common themes.\"\n    *   `only_theory`: 0 (they have data).\n    *   `note`: \"\" (straightforward).\n\n    *   Rule 1: Report every method. (Experiment and Content Analysis found).\n    *   Rule 2: Judge what they did. (Random assignment = experiment; coding text = content analysis).\n    *   Rule 3: Main method first. (Experiment is main).\n    *   Rule 4: List all. (Done).\n    *   Rule 5: Use labels. (Done).\n    *   Rule 6: `only_theory` = 0. (Done).\n\n    *Self-Correction on Regression:* The prompt defines `observational_regression` as \"any regression on **non-experimental** data\". Since the regression here is on experimental data, it is not `observational_regression`. It is simply the analysis of the `experiment`.\n\n    *Self-Correction on Content Analysis:* The rule for `document_or_content_analysis` explicitly includes \"open-ended written survey answers analyzed for their content\". This is exactly what they did in the \"Open-response item and content coding\" section.\n\n    *Final check on quotes:*\n    - Experiment: \"We test our hypotheses in a series of survey experiments describing a person who has a sexual experience conflicting with their sexual history.\"\n    - Content Analysis: \"We had two research assistants content code all responses for common themes.\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Precarious Sexuality: How Men and Women Are Differentially Categorized for Similar Sexual Behavior\").\n\n    *   *Abstract:* Mentions \"a series of survey experiments\".\n    *   *Introduction/Theoretical Background:* Mentions \"vignette-based survey experiments\".\n    *   *Study 1:*\n        *   Design: \"online survey experiment on a nationally representative panel\".\n        *   Method: \"vignette study\".\n        *   Analysis: \"fractional response logistic regression\".\n    *   *Studies 2A and 2B:*\n        *   Design: \"conceptual replications\" using \"Amazon Mechanical Turk (mTurk)\".\n        *   Method: \"vignette\" (varying intimacy: kissing vs. oral sex).\n        *   Analysis: \"fractional logistic regression\".\n        *   Additional Method: \"open-response item and content coding\".\n            *   \"We had two research assistants content code all responses for common themes.\"\n            *   \"We test for significant differences in the prevalence of a certain theme using a Pearson’s chi-square test of association.\"\n\n    *   *Experiment:* The authors randomly assign participants to different vignette conditions (gender of character, dating history). This is a survey experiment.\n    *   *Observational Regression:* The authors use \"fractional response logistic regression\". While the data comes from an experiment, the analysis is a regression. However, the rules say \"experiment: the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". Usually, if it's an experiment, `experiment` is the primary label. The regression is the *analysis* of the experimental data.\n    *   *Document or Content Analysis:* The authors content-coded open-ended responses from the survey. The rules state: \"document_or_content_analysis: the researchers themselves read and interpret documents... includes... open-ended written survey answers analyzed for their content\".\n    *   *Descriptive Quantitative:* The authors report percentages and chi-square tests for the content analysis results (Table 4). The rules say: \"if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed\". Wait, \"unless another quantitative method is listed\". They used `experiment` (which is quantitative) and `observational_regression` (though it's on experimental data). Let's re-read the `descriptive_quantitative` rule: \"never list it together with another quantitative method\". Since `experiment` is a quantitative method, I should not list `descriptive_quantitative`.\n\n    *   *Main Method:* The core of the paper is the survey experiments.\n    *   *Secondary Method:* The content analysis of the open-ended responses.\n\n    *   *Method 1:* `experiment`. Quote: \"We test our hypotheses in a series of survey experiments describing a person who has a sexual experience conflicting with their sexual history.\"\n    *   *Method 2:* `document_or_content_analysis`. Quote: \"We had two research assistants content code all responses for common themes.\"\n\n    *   *Wait, what about the regression?* The rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   Is \"fractional response logistic regression\" an `observational_regression`? The rule for `observational_regression` says \"any regression on non-experimental data\". This data *is* experimental. Therefore, it does *not* fit `observational_regression`.\n    *   Does it fit any other quantitative label? No.\n    *   Is it just part of the `experiment` method? Yes, usually the statistical analysis of an experiment is bundled under `experiment`.\n\n    *   *Re-evaluating `document_or_content_analysis`:* The authors read open-ended survey answers and coded them. This fits the definition perfectly.\n\n    *   *Re-evaluating `descriptive_quantitative`:* They used chi-square tests for the content analysis. But they also used regressions for the main results. Since `experiment` is listed, `descriptive_quantitative` is excluded.\n\n    *   `methods`:\n        1.  `experiment`: \"We test our hypotheses in a series of survey experiments describing a person who has a sexual experience conflicting with their sexual history.\"\n        2.  `document_or_content_analysis`: \"We had two research assistants content code all responses for common themes.\"\n    *   `only_theory`: 0 (they have data).\n    *   `note`: \"\" (straightforward).\n\n    *   Rule 1: Report every method. (Experiment and Content Analysis found).\n    *   Rule 2: Judge what they did. (Random assignment = experiment; coding text = content analysis).\n    *   Rule 3: Main method first. (Experiment is main).\n    *   Rule 4: List all. (Done).\n    *   Rule 5: Use labels. (Done).\n    *   Rule 6: `only_theory` = 0. (Done).\n\n    *Self-Correction on Regression:* The prompt defines `observational_regression` as \"any regression on **non-experimental** data\". Since the regression here is on experimental data, it is not `observational_regression`. It is simply the analysis of the `experiment`.\n\n    *Self-Correction on Content Analysis:* The rule for `document_or_content_analysis` explicitly includes \"open-ended written survey answers analyzed for their content\". This is exactly what they did in the \"Open-response item and content coding\" section.\n\n    *Final check on quotes:*\n    - Experiment: \"We test our hypotheses in a series of survey experiments describing a person who has a sexual experience conflicting with their sexual history.\"\n    - Content Analysis: \"We had two research assistants content code all responses for common themes.\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 22270,
+   "completion_tokens": 1435,
+   "total_tokens": 23705,
+   "cost": 0.00383386,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00383386,
+    "upstream_inference_prompt_cost": 0.00325986,
+    "upstream_inference_completions_cost": 0.000574
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1289,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

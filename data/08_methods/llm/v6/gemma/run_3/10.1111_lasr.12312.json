@@ -1,0 +1,156 @@
+{
+ "key": "10.1111_lasr.12312",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "e046652c8c360b0ad819695511942d765c17b79e8da4b472d9e995371099652a",
+ "sent_at_utc": "2026-12-27T23:57:33+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415801-EfsBhteZAFyBp7ASob8I",
+  "object": "chat.completion",
+  "created": 1798415801,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"qualitative_interviews\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Our primary data consist of confidential, face-to-face interviews conducted with a random sample of 120 men incarcerated in three California prisons.\"\n  },\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"In the next section, we present findings from our qualitative and quantitative data, including thematic findings from our interviews as well as standard descriptive statistics, chi-square tests, and logistic regression analysis.\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"It Depends on the Outcome\": Prisoners, Grievances, and Perceptions of Justice).\n\n    *   *Abstract/Introduction:* Mentions \"unique quantitative and qualitative data, including face-to-face interviews with a random sample of men incarcerated in three California prisons and official data provided by the California Department of Corrections and Rehabilitation (CDCR).\"\n    *   *Data and Methods Section:*\n        *   \"Our primary data consist of confidential, face-to-face interviews conducted with a random sample of 120 men incarcerated in three California prisons.\" -> `qualitative_interviews`.\n        *   \"We also were allowed inside the administrative archives where tens of thousands of prisoner grievances and hundreds of prison records are kept... providing us with a rich source of archival data.\" (Wait, does the paper *use* this for results in *this* specific paper? The text says \"In this article, we focus on the prisoner interviews.\" However, it also mentions \"official data provided by the California Department of Corrections and Rehabilitation (CDCR)\" in the abstract. Let's check the results section).\n        *   \"We coded their interviews along a variety of dimensions...\" -> This is part of the interview analysis.\n        *   \"An incident form was used to collect systematic information on the 217 grievances these prisoners reported filing.\" -> This is data derived from the interviews.\n        *   \"In the next section, we present findings from our qualitative and quantitative data, including thematic findings from our interviews as well as standard descriptive statistics, chi-square tests, and logistic regression analysis.\" -> `observational_regression` (logistic regression) and `descriptive_quantitative` (but rule 4 says if another quant method is used, don't list descriptive).\n    *   *Findings Section:*\n        *   \"Over one third (38.7 percent) said they had been treated fairly overall...\" -> Descriptive.\n        *   \"Pearson chi-square 5 6.0, p 5 0.109\" (Table 2) -> Descriptive/Bivariate.\n        *   \"v2 (1) 5 56.2, p \u0002 0.001\" (Chi-square) -> Descriptive/Bivariate.\n        *   \"logistic regression analysis\" (Table 3) -> `observational_regression`.\n        *   \"We coded the medical and disciplinary grievances... as 'highest stakes'... the statistically signiﬁcant correlation between outcome and satisfaction with outcome was stronger than for other cases (0.746, compared to 0.524).\" -> Correlation/Descriptive.\n        *   \"a series of logistic regression models... (Table 3)\" -> `observational_regression`.\n\n    *   *Qualitative Interviews:* Yes. \"Our primary data consist of confidential, face-to-face interviews conducted with a random sample of 120 men incarcerated in three California prisons.\"\n    *   *Observational Regression:* Yes. \"In the next section, we present findings from our qualitative and quantitative data, including... logistic regression analysis.\" (Table 3 shows logistic regression).\n    *   *Document/Content Analysis:* The authors mention having access to archives and using official CDCR data. In the abstract, they say they draw on \"official data provided by the California Department of Corrections and Rehabilitation (CDCR).\" In the \"Data and Methods\" section, they say \"We then concatenated the interview data to official data from the CDCR’s database on prisoners, including demographics, length of sentence, etc.\" This is using existing records to supplement the sample. Does this count as `document_or_content_analysis`?\n        *   Rule: \"the researchers themselves read and interpret documents, historical records, texts, images, media or existing recordings... not the coding of their own interviews or field notes.\"\n        *   The authors used the CDCR database for demographics and sentence length. This is more like using a dataset than \"reading and interpreting documents.\"\n        *   They mention a \"content analysis of a random sample of all the prison grievances\" in a *previous* work (Calavita and Jenness 2015). Rule 1: \"Do not report... methods of other papers it cites.\"\n        *   In this paper, they use the CDCR data for the sample table (Table 1) and for the regression controls (though they say demographic variables weren't significant and aren't in the final models).\n        *   Conclusion: The use of the CDCR database for demographics is a data source, but the *method* of analysis for the results in *this* paper is regression and interviews. They aren't performing a content analysis of the documents *for the results of this paper*.\n\n    *   *Descriptive Quantitative:* They use chi-squares and percentages. However, they also use logistic regression. Rule: \"never list it together with another quantitative method.\" So, `observational_regression` takes precedence.\n\n    *   *Main Method:* The paper is a \"mixed-methods analysis.\" It uses both interviews and regression. Usually, the regression is the \"harder\" quantitative part, but the interviews provide the primary data. I'll list `qualitative_interviews` and `observational_regression`.\n\n    *   `qualitative_interviews`: \"Our primary data consist of confidential, face-to-face interviews conducted with a random sample of 120 men incarcerated in three California prisons.\"\n    *   `observational_regression`: \"In the next section, we present findings from our qualitative and quantitative data, including thematic findings from our interviews as well as standard descriptive statistics, chi-square tests, and logistic regression analysis.\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1.  `qualitative_interviews`\n        2.  `observational_regression`\n\n    *   Did I miss anything?\n        *   Network analysis? No.\n        *   Experiment? No.\n        *   Panel fixed effects? No.\n        *   Diff-in-diff? No.\n        *   IV? No.\n        *   RD? No.\n        *   Computational text analysis? No.\n        *   Cluster/Dimension analysis? No.\n        *   Simulation? No.\n        *   Ethnography? No.\n        *   Document analysis? They used a database for demographics, but didn't \"read and interpret\" documents to produce the results of *this* paper (the content analysis was in the 2015 book).\n\n    *   Wait, let's double-check the \"official data\" part.\n        Abstract: \"drawing on unique quantitative and qualitative data, including face-to-face interviews... and official data provided by the California Department of Corrections and Rehabilitation (CDCR).\"\n        Data and Methods: \"We then concatenated the interview data to official data from the CDCR’s database on prisoners, including demographics, length of sentence, etc.\"\n        This is just merging datasets. The analysis performed on the merged dataset is the logistic regression.\n\n    *   Is there any other method?\n        \"We coded their interviews along a variety of dimensions...\" -> This is part of the qualitative interview analysis.\n\n    *   Final check on labels:\n        `qualitative_interviews` - Correct.\n        `observational_regression` - Correct (logistic regression is explicitly mentioned and shown in Table 3).\n\n    *   Order: The authors call it a \"mixed-methods analysis.\" The interviews are the \"primary data.\" I'll put interviews first.\n\n    *   Quote for `qualitative_interviews`: \"Our primary data consist of confidential, face-to-face interviews conducted with a random sample of 120 men incarcerated in three California prisons.\"\n    *   Quote for `observational_regression`: \"In the next section, we present findings from our qualitative and quantitative data, including thematic findings from our interviews as well as standard descriptive statistics, chi-square tests, and logistic regression analysis.\"\n\n    *   Wait, is there any `document_or_content_analysis`?\n        They mention: \"The larger study from which we draw this article included a content analysis of a random sample of all the prison grievances that made it to the third level of review (Calavita and Jenness 2015).\"\n        This is clearly referring to the 2015 book.\n        They also say: \"We were also allowed inside the administrative archives... providing us with a rich source of archival data... topics covered in our larger project on the prisoner grievance system in California (Calavita and Jenness 2015).\"\n        Again, referring to the larger project/book.\n        In *this* paper, they use the *interviews* to get the grievance data (\"An incident form was used to collect systematic information on the 217 grievances these prisoners reported filing\").\n        So, no document analysis in *this* paper.\n\n    *   Final check on `descriptive_quantitative`:\n        They have Table 2 (Chi-squares) and percentages. But they have Table 3 (Logistic Regression). Rule: \"never list it together with another quantitative method.\"\n\n    *   Final check on `only_theory`: 0.\n\n    *   JSON structure:\n        `methods`: [\n          {\"label\": \"qualitative_interviews\", ...},\n          {\"label\": \"observational_regression\", ...}\n        ]\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   Wait, one more look at the \"official data\" in the abstract.\n        \"drawing on unique quantitative and qualitative data, including face-to-face interviews... and official data provided by the California Department of Corrections and Rehabilitation (CDCR).\"\n        If they just used the official data for demographics (Table 1), that's descriptive. If they used it in the regression, it's `observational_regression`. Since they used it for both, and `observational_regression` is present, `descriptive_quantitative` is excluded.\n\n    *   Is there any other method?\n        \"analytic abduction\" is mentioned as a \"methodological strategy,\" but it's a way of reasoning/analyzing, not a data collection/analysis method like the ones listed in the labels. It falls under the general approach to the interviews/regression.\n\n    *   One last check: \"We coded their interviews along a variety of dimensions... Our team of four trained research assistants achieved over 90 percent intercoder reliability.\"\n        This is the process of preparing the data for the regression and the qualitative analysis.\n\n    *   Final Method List:\n        1. `qualitative_interviews`\n        2. `observational_regression`",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"It Depends on the Outcome\": Prisoners, Grievances, and Perceptions of Justice).\n\n    *   *Abstract/Introduction:* Mentions \"unique quantitative and qualitative data, including face-to-face interviews with a random sample of men incarcerated in three California prisons and official data provided by the California Department of Corrections and Rehabilitation (CDCR).\"\n    *   *Data and Methods Section:*\n        *   \"Our primary data consist of confidential, face-to-face interviews conducted with a random sample of 120 men incarcerated in three California prisons.\" -> `qualitative_interviews`.\n        *   \"We also were allowed inside the administrative archives where tens of thousands of prisoner grievances and hundreds of prison records are kept... providing us with a rich source of archival data.\" (Wait, does the paper *use* this for results in *this* specific paper? The text says \"In this article, we focus on the prisoner interviews.\" However, it also mentions \"official data provided by the California Department of Corrections and Rehabilitation (CDCR)\" in the abstract. Let's check the results section).\n        *   \"We coded their interviews along a variety of dimensions...\" -> This is part of the interview analysis.\n        *   \"An incident form was used to collect systematic information on the 217 grievances these prisoners reported filing.\" -> This is data derived from the interviews.\n        *   \"In the next section, we present findings from our qualitative and quantitative data, including thematic findings from our interviews as well as standard descriptive statistics, chi-square tests, and logistic regression analysis.\" -> `observational_regression` (logistic regression) and `descriptive_quantitative` (but rule 4 says if another quant method is used, don't list descriptive).\n    *   *Findings Section:*\n        *   \"Over one third (38.7 percent) said they had been treated fairly overall...\" -> Descriptive.\n        *   \"Pearson chi-square 5 6.0, p 5 0.109\" (Table 2) -> Descriptive/Bivariate.\n        *   \"v2 (1) 5 56.2, p \u0002 0.001\" (Chi-square) -> Descriptive/Bivariate.\n        *   \"logistic regression analysis\" (Table 3) -> `observational_regression`.\n        *   \"We coded the medical and disciplinary grievances... as 'highest stakes'... the statistically signiﬁcant correlation between outcome and satisfaction with outcome was stronger than for other cases (0.746, compared to 0.524).\" -> Correlation/Descriptive.\n        *   \"a series of logistic regression models... (Table 3)\" -> `observational_regression`.\n\n    *   *Qualitative Interviews:* Yes. \"Our primary data consist of confidential, face-to-face interviews conducted with a random sample of 120 men incarcerated in three California prisons.\"\n    *   *Observational Regression:* Yes. \"In the next section, we present findings from our qualitative and quantitative data, including... logistic regression analysis.\" (Table 3 shows logistic regression).\n    *   *Document/Content Analysis:* The authors mention having access to archives and using official CDCR data. In the abstract, they say they draw on \"official data provided by the California Department of Corrections and Rehabilitation (CDCR).\" In the \"Data and Methods\" section, they say \"We then concatenated the interview data to official data from the CDCR’s database on prisoners, including demographics, length of sentence, etc.\" This is using existing records to supplement the sample. Does this count as `document_or_content_analysis`?\n        *   Rule: \"the researchers themselves read and interpret documents, historical records, texts, images, media or existing recordings... not the coding of their own interviews or field notes.\"\n        *   The authors used the CDCR database for demographics and sentence length. This is more like using a dataset than \"reading and interpreting documents.\"\n        *   They mention a \"content analysis of a random sample of all the prison grievances\" in a *previous* work (Calavita and Jenness 2015). Rule 1: \"Do not report... methods of other papers it cites.\"\n        *   In this paper, they use the CDCR data for the sample table (Table 1) and for the regression controls (though they say demographic variables weren't significant and aren't in the final models).\n        *   Conclusion: The use of the CDCR database for demographics is a data source, but the *method* of analysis for the results in *this* paper is regression and interviews. They aren't performing a content analysis of the documents *for the results of this paper*.\n\n    *   *Descriptive Quantitative:* They use chi-squares and percentages. However, they also use logistic regression. Rule: \"never list it together with another quantitative method.\" So, `observational_regression` takes precedence.\n\n    *   *Main Method:* The paper is a \"mixed-methods analysis.\" It uses both interviews and regression. Usually, the regression is the \"harder\" quantitative part, but the interviews provide the primary data. I'll list `qualitative_interviews` and `observational_regression`.\n\n    *   `qualitative_interviews`: \"Our primary data consist of confidential, face-to-face interviews conducted with a random sample of 120 men incarcerated in three California prisons.\"\n    *   `observational_regression`: \"In the next section, we present findings from our qualitative and quantitative data, including thematic findings from our interviews as well as standard descriptive statistics, chi-square tests, and logistic regression analysis.\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1.  `qualitative_interviews`\n        2.  `observational_regression`\n\n    *   Did I miss anything?\n        *   Network analysis? No.\n        *   Experiment? No.\n        *   Panel fixed effects? No.\n        *   Diff-in-diff? No.\n        *   IV? No.\n        *   RD? No.\n        *   Computational text analysis? No.\n        *   Cluster/Dimension analysis? No.\n        *   Simulation? No.\n        *   Ethnography? No.\n        *   Document analysis? They used a database for demographics, but didn't \"read and interpret\" documents to produce the results of *this* paper (the content analysis was in the 2015 book).\n\n    *   Wait, let's double-check the \"official data\" part.\n        Abstract: \"drawing on unique quantitative and qualitative data, including face-to-face interviews... and official data provided by the California Department of Corrections and Rehabilitation (CDCR).\"\n        Data and Methods: \"We then concatenated the interview data to official data from the CDCR’s database on prisoners, including demographics, length of sentence, etc.\"\n        This is just merging datasets. The analysis performed on the merged dataset is the logistic regression.\n\n    *   Is there any other method?\n        \"We coded their interviews along a variety of dimensions...\" -> This is part of the qualitative interview analysis.\n\n    *   Final check on labels:\n        `qualitative_interviews` - Correct.\n        `observational_regression` - Correct (logistic regression is explicitly mentioned and shown in Table 3).\n\n    *   Order: The authors call it a \"mixed-methods analysis.\" The interviews are the \"primary data.\" I'll put interviews first.\n\n    *   Quote for `qualitative_interviews`: \"Our primary data consist of confidential, face-to-face interviews conducted with a random sample of 120 men incarcerated in three California prisons.\"\n    *   Quote for `observational_regression`: \"In the next section, we present findings from our qualitative and quantitative data, including thematic findings from our interviews as well as standard descriptive statistics, chi-square tests, and logistic regression analysis.\"\n\n    *   Wait, is there any `document_or_content_analysis`?\n        They mention: \"The larger study from which we draw this article included a content analysis of a random sample of all the prison grievances that made it to the third level of review (Calavita and Jenness 2015).\"\n        This is clearly referring to the 2015 book.\n        They also say: \"We were also allowed inside the administrative archives... providing us with a rich source of archival data... topics covered in our larger project on the prisoner grievance system in California (Calavita and Jenness 2015).\"\n        Again, referring to the larger project/book.\n        In *this* paper, they use the *interviews* to get the grievance data (\"An incident form was used to collect systematic information on the 217 grievances these prisoners reported filing\").\n        So, no document analysis in *this* paper.\n\n    *   Final check on `descriptive_quantitative`:\n        They have Table 2 (Chi-squares) and percentages. But they have Table 3 (Logistic Regression). Rule: \"never list it together with another quantitative method.\"\n\n    *   Final check on `only_theory`: 0.\n\n    *   JSON structure:\n        `methods`: [\n          {\"label\": \"qualitative_interviews\", ...},\n          {\"label\": \"observational_regression\", ...}\n        ]\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   Wait, one more look at the \"official data\" in the abstract.\n        \"drawing on unique quantitative and qualitative data, including face-to-face interviews... and official data provided by the California Department of Corrections and Rehabilitation (CDCR).\"\n        If they just used the official data for demographics (Table 1), that's descriptive. If they used it in the regression, it's `observational_regression`. Since they used it for both, and `observational_regression` is present, `descriptive_quantitative` is excluded.\n\n    *   Is there any other method?\n        \"analytic abduction\" is mentioned as a \"methodological strategy,\" but it's a way of reasoning/analyzing, not a data collection/analysis method like the ones listed in the labels. It falls under the general approach to the interviews/regression.\n\n    *   One last check: \"We coded their interviews along a variety of dimensions... Our team of four trained research assistants achieved over 90 percent intercoder reliability.\"\n        This is the process of preparing the data for the regression and the qualitative analysis.\n\n    *   Final Method List:\n        1. `qualitative_interviews`\n        2. `observational_regression`",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 21307,
+   "completion_tokens": 2499,
+   "total_tokens": 23806,
+   "cost": 0.00411501,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00411501,
+    "upstream_inference_prompt_cost": 0.00311541,
+    "upstream_inference_completions_cost": 0.0009996
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2329,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

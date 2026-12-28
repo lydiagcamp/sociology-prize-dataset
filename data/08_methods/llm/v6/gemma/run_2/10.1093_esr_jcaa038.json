@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_esr_jcaa038",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "40712075dc880a70df3d90f8589589558b9119868d7d657272538b28e0ef3fc8",
+ "sent_at_utc": "2026-12-27T23:33:48+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414385-g3VLziCrKmZ3kGlJKdoH",
+  "object": "chat.completion",
+  "created": 1798414385,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Our empirical evidence is based on a laboratory experiment with students and a factorial survey experiment with 209 managers from a German business cluster.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Role of Reciprocity in the Creation of Reputation\").\n\n    *   *Abstract:* Mentions a \"laboratory experiment with students\" and a \"factorial survey experiment with 209 managers\".\n    *   *Introduction:* Confirms two ways of testing hypotheses:\n        1.  \"controlled laboratory experiment involving a student sample\" using a \"standard investment game\".\n        2.  \"vignette study with managers of German firms\" using a \"factorial survey\".\n    *   *Laboratory Experiment Section:*\n        *   Design: Investment game, 36 periods, matching groups of eight.\n        *   Treatments: C0 (no cost, no competition), C1 (cost), C0_COM (no cost, competition).\n        *   Analysis: \"multilevel structure model with multivariate analysis\", \"three-level variance-components model\", \"random effects logit regressions\".\n    *   *Factorial Survey Section:*\n        *   Design: Vignette study, 209 managers, 8 vignettes each.\n        *   Analysis: \"multilevel ordinal regression model\", \"generalized ordered logistic model\", \"partial proportional odds model\".\n\n    *   *Laboratory Experiment:* This is clearly an `experiment`. The researchers randomly assign conditions (treatments C0, C1, C0_COM).\n    *   *Factorial Survey:* The text explicitly calls it a \"factorial survey experiment\" and says \"the judgements are the outcomes of an experimental situation\" because vignettes are randomly assigned and characteristics are systematically varied. This is also an `experiment`.\n    *   *Analysis of Lab Data:* They use \"multilevel structure model\", \"variance-components model\", and \"random effects logit regressions\". These are forms of regression. Since the data comes from an experiment, the primary method is `experiment`. However, the rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". Wait, `observational_regression` is for *non-experimental* data. The regressions here are on experimental data.\n    *   *Analysis of Survey Data:* They use \"multilevel ordinal regression model\". Again, this is on experimental (factorial survey) data.\n\n    *   `experiment`: Yes (Lab experiment and Factorial survey).\n    *   `observational_regression`: No, the regressions are on experimental data.\n    *   `panel_fixed_effects`: The lab data has a panel structure (\"subjects repeatedly interacted over 36 rounds\"), and they use a \"three-level variance-components model\" with random effects for individuals and groups. Is this `panel_fixed_effects`? The label says \"regression with fixed effects for units observed repeatedly over time\". The authors use *random effects* (\"random effects logit regressions\", \"variance-components model\"). Random effects are generally not the same as fixed effects in the strict sense of the label `panel_fixed_effects`.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `network_analysis`: No. (They mention networks in the theory, but they don't perform network analysis on the data).\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `descriptive_quantitative`: They report counts and percentages (e.g., Table 4), but they also report regressions. The rule says \"never list it together with another quantitative method\".\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n\n    *   The paper uses two experimental designs: a lab experiment and a factorial survey. Both fall under `experiment`.\n    *   The analysis involves multilevel regressions. Since the data is experimental, these are part of the `experiment` method.\n    *   Is there any other method? No.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Our empirical evidence is based on a laboratory experiment with students and a factorial survey experiment with 209 managers from a German business cluster.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\" (The decision is straightforward).\n\n    *   Rule 1: Report every method. (Experiment is the only one).\n    *   Rule 2: Judge what they did. (They did experiments).\n    *   Rule 3: Main method first. (Experiment is the only one).\n    *   Rule 4: List all. (Only one label fits).\n    *   Rule 5: Use labels. (`experiment` is a label).\n    *   Rule 6: `only_theory` = 0.\n\n    *Self-Correction on `panel_fixed_effects`:* The authors mention \"multilevel panel models\" in the abstract. However, the detailed description says \"three-level variance-components model\" and \"random effects logit regressions\". In sociology/econometrics, random effects models are distinct from fixed effects models. The label `panel_fixed_effects` specifically asks for fixed effects. Therefore, I will stick with `experiment`.\n\n    *Self-Correction on `observational_regression`:* The label says \"any regression on non-experimental data\". Since the data is from a lab experiment and a factorial survey (which the authors explicitly call an experimental design), it is experimental data. Thus, `observational_regression` is incorrect.\n\n    *Final check on `experiment`:* \"Our empirical evidence is based on a laboratory experiment with students and a factorial survey experiment with 209 managers from a German business cluster.\" - This is a perfect quote.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Role of Reciprocity in the Creation of Reputation\").\n\n    *   *Abstract:* Mentions a \"laboratory experiment with students\" and a \"factorial survey experiment with 209 managers\".\n    *   *Introduction:* Confirms two ways of testing hypotheses:\n        1.  \"controlled laboratory experiment involving a student sample\" using a \"standard investment game\".\n        2.  \"vignette study with managers of German firms\" using a \"factorial survey\".\n    *   *Laboratory Experiment Section:*\n        *   Design: Investment game, 36 periods, matching groups of eight.\n        *   Treatments: C0 (no cost, no competition), C1 (cost), C0_COM (no cost, competition).\n        *   Analysis: \"multilevel structure model with multivariate analysis\", \"three-level variance-components model\", \"random effects logit regressions\".\n    *   *Factorial Survey Section:*\n        *   Design: Vignette study, 209 managers, 8 vignettes each.\n        *   Analysis: \"multilevel ordinal regression model\", \"generalized ordered logistic model\", \"partial proportional odds model\".\n\n    *   *Laboratory Experiment:* This is clearly an `experiment`. The researchers randomly assign conditions (treatments C0, C1, C0_COM).\n    *   *Factorial Survey:* The text explicitly calls it a \"factorial survey experiment\" and says \"the judgements are the outcomes of an experimental situation\" because vignettes are randomly assigned and characteristics are systematically varied. This is also an `experiment`.\n    *   *Analysis of Lab Data:* They use \"multilevel structure model\", \"variance-components model\", and \"random effects logit regressions\". These are forms of regression. Since the data comes from an experiment, the primary method is `experiment`. However, the rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". Wait, `observational_regression` is for *non-experimental* data. The regressions here are on experimental data.\n    *   *Analysis of Survey Data:* They use \"multilevel ordinal regression model\". Again, this is on experimental (factorial survey) data.\n\n    *   `experiment`: Yes (Lab experiment and Factorial survey).\n    *   `observational_regression`: No, the regressions are on experimental data.\n    *   `panel_fixed_effects`: The lab data has a panel structure (\"subjects repeatedly interacted over 36 rounds\"), and they use a \"three-level variance-components model\" with random effects for individuals and groups. Is this `panel_fixed_effects`? The label says \"regression with fixed effects for units observed repeatedly over time\". The authors use *random effects* (\"random effects logit regressions\", \"variance-components model\"). Random effects are generally not the same as fixed effects in the strict sense of the label `panel_fixed_effects`.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `network_analysis`: No. (They mention networks in the theory, but they don't perform network analysis on the data).\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `descriptive_quantitative`: They report counts and percentages (e.g., Table 4), but they also report regressions. The rule says \"never list it together with another quantitative method\".\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n\n    *   The paper uses two experimental designs: a lab experiment and a factorial survey. Both fall under `experiment`.\n    *   The analysis involves multilevel regressions. Since the data is experimental, these are part of the `experiment` method.\n    *   Is there any other method? No.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Our empirical evidence is based on a laboratory experiment with students and a factorial survey experiment with 209 managers from a German business cluster.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: \"\" (The decision is straightforward).\n\n    *   Rule 1: Report every method. (Experiment is the only one).\n    *   Rule 2: Judge what they did. (They did experiments).\n    *   Rule 3: Main method first. (Experiment is the only one).\n    *   Rule 4: List all. (Only one label fits).\n    *   Rule 5: Use labels. (`experiment` is a label).\n    *   Rule 6: `only_theory` = 0.\n\n    *Self-Correction on `panel_fixed_effects`:* The authors mention \"multilevel panel models\" in the abstract. However, the detailed description says \"three-level variance-components model\" and \"random effects logit regressions\". In sociology/econometrics, random effects models are distinct from fixed effects models. The label `panel_fixed_effects` specifically asks for fixed effects. Therefore, I will stick with `experiment`.\n\n    *Self-Correction on `observational_regression`:* The label says \"any regression on non-experimental data\". Since the data is from a lab experiment and a factorial survey (which the authors explicitly call an experimental design), it is experimental data. Thus, `observational_regression` is incorrect.\n\n    *Final check on `experiment`:* \"Our empirical evidence is based on a laboratory experiment with students and a factorial survey experiment with 209 managers from a German business cluster.\" - This is a perfect quote.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17940,
+   "completion_tokens": 1389,
+   "total_tokens": 19329,
+   "cost": 0.00316596,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00316596,
+    "upstream_inference_prompt_cost": 0.00261036,
+    "upstream_inference_completions_cost": 0.0005556
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1294,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

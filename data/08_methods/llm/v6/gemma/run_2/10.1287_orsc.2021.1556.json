@@ -1,0 +1,156 @@
+{
+ "key": "10.1287_orsc.2021.1556",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "a6718ee7a3d1605716f1a1ebd83e5819b4a052b2682eecdf5ed4700b027441ec",
+ "sent_at_utc": "2026-12-27T23:42:43+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414945-fBPrp0MDhBr2bsCfiEIg",
+  "object": "chat.completion",
+  "created": 1798414945,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we estimate a series of multilevel linear mixed-effects models (Gelman and Hill 2007) in which each individual review is cross-nested simultaneously within the beer to which it refers and the user who submitted the review.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Fickle Crowd: Reinforcement and Contradiction of Quality Evaluations in Cultural Markets\").\n\n    *   *Data Source:* 1.66 million reviews from BeerAdvocate.com.\n    *   *Main Analysis:* The authors use \"multilevel linear mixed-effects models\" to predict the rating of a beer based on its previous BA score (valence) and the number of previous reviews (recognition).\n    *   *Specific Models:*\n        *   Multilevel mixed-effects models (cross-nested by beer and user).\n        *   Fixed effects for year of entry, year of review, and beer style.\n        *   Interaction terms (BA score $\\times$ review number).\n        *   Three-way interaction terms (BA score $\\times$ review number $\\times$ lowbrow status indicators like macro beer, ABV, critic rating).\n    *   *Other Techniques:*\n        *   \"Reverse engineering\" the BA score using an OLS regression.\n        *   \"Collaborative filtering\" matching technique to control for audience shift (predicting a reviewer's rating based on similar tastes).\n        *   Panel fixed-effects model (mentioned as a robustness check in the text: \"We tested an alternative panel fixed-effects model and found similar results...\"). *Wait, the rules say: \"Do not report methods used only for robustness checks\".*\n        *   Descriptive analysis (counts, percentages, boxplots, histograms).\n\n    *   *observational_regression:* The main analysis uses multilevel linear mixed-effects models on non-experimental data. This fits `observational_regression`.\n    *   *panel_fixed_effects:* The authors mention testing a panel fixed-effects model, but they explicitly state it was a robustness check (\"As a robustness check... we tested an alternative panel fixed-effects model\"). According to Rule 1, I should not report methods used only for robustness checks.\n    *   *difference_in_differences:* Not used.\n    *   *instrumental_variable:* Not used.\n    *   *regression_discontinuity:* Not used.\n    *   *experiment:* Not used.\n    *   *network_analysis:* Not used.\n    *   *computational_text_analysis:* Not used. (They mention text analysis in other papers, but not their own).\n    *   *cluster_or_dimension_analysis:* Not used.\n    *   *simulation:* Not used.\n    *   *descriptive_quantitative:* They provide descriptive stats (Figure 1, 2, 3, Table 1), but they *do* report regression results. Rule: \"never list it together with another quantitative method\". So, I omit this.\n    *   *qualitative_interviews:* Not used.\n    *   *ethnography:* Not used.\n    *   *document_or_content_analysis:* Not used. (They mention illustrative examples in the appendix, but the core results are quantitative).\n\n    *   The primary method is the multilevel linear mixed-effects model. This is a type of `observational_regression`.\n    *   The \"collaborative filtering\" matching technique is used to produce a \"matched score\" which is then used as a variable in the regression (Model 5). This is a form of matching/weighting, which falls under `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we estimate a series of multilevel linear mixed-effects models (Gelman and Hill 2007) in which each individual review is cross-nested simultaneously within the beer to which it refers and the user who submitted the review.\"}]`\n    *   `only_theory`: 0 (they have data).\n    *   `note`: \"\"\n\n    *   Did I miss anything?\n    *   They used OLS to reverse engineer the BA score. OLS is `observational_regression`.\n    *   They used a matching technique (collaborative filtering). Matching is `observational_regression`.\n    *   They used multilevel models. Multilevel is `observational_regression`.\n    *   All these are quantitative regressions on non-experimental data.\n    *   The panel fixed-effects was a robustness check $\\rightarrow$ exclude.\n    *   Descriptive stats $\\rightarrow$ exclude because regression is present.\n\n    *   Label: `observational_regression`\n    *   Quote: \"we estimate a series of multilevel linear mixed-effects models (Gelman and Hill 2007) in which each individual review is cross-nested simultaneously within the beer to which it refers and the user who submitted the review.\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Fickle Crowd: Reinforcement and Contradiction of Quality Evaluations in Cultural Markets\").\n\n    *   *Data Source:* 1.66 million reviews from BeerAdvocate.com.\n    *   *Main Analysis:* The authors use \"multilevel linear mixed-effects models\" to predict the rating of a beer based on its previous BA score (valence) and the number of previous reviews (recognition).\n    *   *Specific Models:*\n        *   Multilevel mixed-effects models (cross-nested by beer and user).\n        *   Fixed effects for year of entry, year of review, and beer style.\n        *   Interaction terms (BA score $\\times$ review number).\n        *   Three-way interaction terms (BA score $\\times$ review number $\\times$ lowbrow status indicators like macro beer, ABV, critic rating).\n    *   *Other Techniques:*\n        *   \"Reverse engineering\" the BA score using an OLS regression.\n        *   \"Collaborative filtering\" matching technique to control for audience shift (predicting a reviewer's rating based on similar tastes).\n        *   Panel fixed-effects model (mentioned as a robustness check in the text: \"We tested an alternative panel fixed-effects model and found similar results...\"). *Wait, the rules say: \"Do not report methods used only for robustness checks\".*\n        *   Descriptive analysis (counts, percentages, boxplots, histograms).\n\n    *   *observational_regression:* The main analysis uses multilevel linear mixed-effects models on non-experimental data. This fits `observational_regression`.\n    *   *panel_fixed_effects:* The authors mention testing a panel fixed-effects model, but they explicitly state it was a robustness check (\"As a robustness check... we tested an alternative panel fixed-effects model\"). According to Rule 1, I should not report methods used only for robustness checks.\n    *   *difference_in_differences:* Not used.\n    *   *instrumental_variable:* Not used.\n    *   *regression_discontinuity:* Not used.\n    *   *experiment:* Not used.\n    *   *network_analysis:* Not used.\n    *   *computational_text_analysis:* Not used. (They mention text analysis in other papers, but not their own).\n    *   *cluster_or_dimension_analysis:* Not used.\n    *   *simulation:* Not used.\n    *   *descriptive_quantitative:* They provide descriptive stats (Figure 1, 2, 3, Table 1), but they *do* report regression results. Rule: \"never list it together with another quantitative method\". So, I omit this.\n    *   *qualitative_interviews:* Not used.\n    *   *ethnography:* Not used.\n    *   *document_or_content_analysis:* Not used. (They mention illustrative examples in the appendix, but the core results are quantitative).\n\n    *   The primary method is the multilevel linear mixed-effects model. This is a type of `observational_regression`.\n    *   The \"collaborative filtering\" matching technique is used to produce a \"matched score\" which is then used as a variable in the regression (Model 5). This is a form of matching/weighting, which falls under `observational_regression`.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we estimate a series of multilevel linear mixed-effects models (Gelman and Hill 2007) in which each individual review is cross-nested simultaneously within the beer to which it refers and the user who submitted the review.\"}]`\n    *   `only_theory`: 0 (they have data).\n    *   `note`: \"\"\n\n    *   Did I miss anything?\n    *   They used OLS to reverse engineer the BA score. OLS is `observational_regression`.\n    *   They used a matching technique (collaborative filtering). Matching is `observational_regression`.\n    *   They used multilevel models. Multilevel is `observational_regression`.\n    *   All these are quantitative regressions on non-experimental data.\n    *   The panel fixed-effects was a robustness check $\\rightarrow$ exclude.\n    *   Descriptive stats $\\rightarrow$ exclude because regression is present.\n\n    *   Label: `observational_regression`\n    *   Quote: \"we estimate a series of multilevel linear mixed-effects models (Gelman and Hill 2007) in which each individual review is cross-nested simultaneously within the beer to which it refers and the user who submitted the review.\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 28539,
+   "completion_tokens": 1145,
+   "total_tokens": 29684,
+   "cost": 0.00465821,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00465821,
+    "upstream_inference_prompt_cost": 0.00420021,
+    "upstream_inference_completions_cost": 0.000458
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1028,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00031224241278905",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "2d686fa674a450e08f8302721e59218c787a6cb0e4ac64ece7ea55f83265b25e",
+ "sent_at_utc": "2026-12-27T23:39:46+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414737-W5fro9ct2e2FUVeWt1Qe",
+  "object": "chat.completion",
+  "created": 1798414737,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Table 1 presents logistic regression results modeling the relationship between Radio RTLM coverage and immediate onset.\"\n    },\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"All models are estimated via OLS with commune fixed effects and clustered robust standard errors at the district level following Yanagizawa-Drott (2014).\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"How Radio Affects Violent Conflict: New Evidence from Rwanda\").\n\n    *   *Abstract:* Mentions examining whether Radio RTLM coverage was associated with (1) subnational onset of genocidal violence and (2) participation in genocidal violence. Mentions \"new data on Radio RTLM coverage\" and \"analysis of participation.\"\n    *   *Data and Methods - Radio RTLM Coverage:* The authors constructed a new measure of coverage using an \"Irregular Terrain Model (ITM)\" and \"CloudRF\" software based on transmitter locations, characteristics, and topography. This is a technical data construction step, but the *analysis* of this data is what matters.\n    *   *Onset Analysis:*\n        *   Dependent variable: \"immediate onset\" (binary: 1 if April 6-8, 0 otherwise).\n        *   Method: \"Table 1 presents logistic regression results modeling the relationship between Radio RTLM coverage and immediate onset.\"\n        *   Controls: Topography, military/political presence, demographics.\n        *   This is a regression on non-experimental data.\n    *   *Analyses of Participation:*\n        *   Dependent variable: Count of individuals found guilty in gacaca courts (Category 1, Category 2, and combined).\n        *   Method: \"All models are estimated via OLS with commune fixed effects and clustered robust standard errors at the district level.\"\n        *   This is a regression with fixed effects for units (communes) observed (though the participation data is a snapshot, the fixed effects are used to control for commune-level characteristics). Wait, let's look closer. \"we introduce commune-level fixed effects such that we exploit only variation in RTLM coverage across sectors within the same commune.\" This fits the definition of `panel_fixed_effects` (regression with fixed effects for units... such as people, firms or countries... or for pairs of twins, siblings or family members). In this case, the \"unit\" is the commune, and they are looking at sectors within them.\n    *   *Other mentions:*\n        *   The authors mention \"probabilistic and deterministic matching\" to clean the gacaca court data. This is a data cleaning step, not the primary analysis method for the results.\n        *   They mention \"log(x + 1) transformation\" and \"inverse logistic transformation\" for robustness checks. The rules say: \"Do not report methods used only for robustness checks.\"\n        *   They mention the first author's interviews in a different project (Nyseth Nzitatira and Gasana Gasasira 2024). The rules say: \"Do not report... methods of other papers it cites.\"\n\n    *   *Method 1: Logistic Regression (Onset Analysis).*\n        *   Label: `observational_regression`.\n        *   Quote: \"Table 1 presents logistic regression results modeling the relationship between Radio RTLM coverage and immediate onset.\"\n\n    *   *Method 2: OLS with Commune Fixed Effects (Participation Analysis).*\n        *   Label: `panel_fixed_effects`.\n        *   Quote: \"All models are estimated via OLS with commune fixed effects and clustered robust standard errors at the district level following Yanagizawa-Drott (2014).\"\n\n    *   *Main Method:* The paper has two main analyses (onset and participation). The onset analysis is presented first and seems central to their theoretical contribution (\"information mechanism that aids in the creation of a critical mass\"). However, both are quantitative regressions. I'll list `observational_regression` first as it's the first major result presented.\n\n    *   *Check `only_theory`:* The paper reports results from data. `only_theory = 0`.\n\n    *   *Check `descriptive_quantitative`:* They report means and percentages (Figure 2, Figure 3), but they *do* report regression results. The rules say: \"never list it together with another quantitative method.\" So, omit `descriptive_quantitative`.\n\n    *   *Check `document_or_content_analysis`:* They mention that *other* researchers did content analysis of RTLM broadcasts. They themselves used ICTR documents to find transmitter locations and purchase orders. Is this \"document analysis\" to produce *results*? No, it's to construct the independent variable (the radio coverage map). The results are the regressions.\n\n    *   *Check `panel_fixed_effects` vs `observational_regression`:*\n        *   Onset analysis: Logistic regression (no fixed effects mentioned for the onset model, just controls). -> `observational_regression`.\n        *   Participation analysis: OLS with commune fixed effects. -> `panel_fixed_effects`.\n\n    *   `observational_regression`: \"Table 1 presents logistic regression results modeling the relationship between Radio RTLM coverage and immediate onset.\"\n    *   `panel_fixed_effects`: \"All models are estimated via OLS with commune fixed effects and clustered robust standard errors at the district level following Yanagizawa-Drott (2014).\"\n\n    *   Report every method? Yes.\n    *   Main method first? Yes.\n    *   Use only labels? Yes.\n    *   `only_theory` correct? Yes.\n    *   No robustness checks? Yes (ignored the log/inverse logit transformations).\n    *   No other papers' methods? Yes (ignored the cited interviews).\n\n    *Self-Correction on `panel_fixed_effects`:* The definition says \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins, siblings or family members\". Here, they have sectors nested within communes. They use commune fixed effects to compare sectors within the same commune. This is a standard application of fixed effects to control for group-level characteristics, similar to the \"pairs\" or \"units\" logic.\n\n    *Wait, is the onset analysis also fixed effects?*\n    \"Table 1 presents logistic regression results... we cluster by prefecture\". Clustering is not fixed effects. So the onset analysis is `observational_regression`.\n\n    *Wait, is the participation analysis `panel_fixed_effects`?*\n    \"All models are estimated via OLS with commune fixed effects\". Yes.\n\n    *Wait, is the radio propagation model a method?*\n    They used \"CloudRF\" and \"Irregular Terrain Model\". This is a way to generate the data. Is it a \"simulation\"? The definition of simulation is \"a computer model that generates its own data... or any analysis the authors themselves call a simulation\". This is more of a physical model/estimation of signal strength. Usually, in these sociology classification tasks, data construction (like using a GIS tool or a signal model) is part of the variable construction, not the \"method\" of analysis unless the paper is *about* the model. The results are the regressions. I will stick to the regressions.\n\n    *Final check on labels:*\n    - `observational_regression`\n    - `panel_fixed_effects`\n\n    *Wait, one more check:* Did they do any qualitative work *for this paper*?\n    \"In the first author’s interviews (for a different project)...\" -> No.\n    \"we traveled to Mount Muhe... used a cell phone to pinpoint the GPS coordinates\" -> This is data collection for the variable, not a qualitative method like ethnography or interviews.\n\n    *Final Method List:*\n    1. `observational_regression`\n    2. `panel_fixed_effects`",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"How Radio Affects Violent Conflict: New Evidence from Rwanda\").\n\n    *   *Abstract:* Mentions examining whether Radio RTLM coverage was associated with (1) subnational onset of genocidal violence and (2) participation in genocidal violence. Mentions \"new data on Radio RTLM coverage\" and \"analysis of participation.\"\n    *   *Data and Methods - Radio RTLM Coverage:* The authors constructed a new measure of coverage using an \"Irregular Terrain Model (ITM)\" and \"CloudRF\" software based on transmitter locations, characteristics, and topography. This is a technical data construction step, but the *analysis* of this data is what matters.\n    *   *Onset Analysis:*\n        *   Dependent variable: \"immediate onset\" (binary: 1 if April 6-8, 0 otherwise).\n        *   Method: \"Table 1 presents logistic regression results modeling the relationship between Radio RTLM coverage and immediate onset.\"\n        *   Controls: Topography, military/political presence, demographics.\n        *   This is a regression on non-experimental data.\n    *   *Analyses of Participation:*\n        *   Dependent variable: Count of individuals found guilty in gacaca courts (Category 1, Category 2, and combined).\n        *   Method: \"All models are estimated via OLS with commune fixed effects and clustered robust standard errors at the district level.\"\n        *   This is a regression with fixed effects for units (communes) observed (though the participation data is a snapshot, the fixed effects are used to control for commune-level characteristics). Wait, let's look closer. \"we introduce commune-level fixed effects such that we exploit only variation in RTLM coverage across sectors within the same commune.\" This fits the definition of `panel_fixed_effects` (regression with fixed effects for units... such as people, firms or countries... or for pairs of twins, siblings or family members). In this case, the \"unit\" is the commune, and they are looking at sectors within them.\n    *   *Other mentions:*\n        *   The authors mention \"probabilistic and deterministic matching\" to clean the gacaca court data. This is a data cleaning step, not the primary analysis method for the results.\n        *   They mention \"log(x + 1) transformation\" and \"inverse logistic transformation\" for robustness checks. The rules say: \"Do not report methods used only for robustness checks.\"\n        *   They mention the first author's interviews in a different project (Nyseth Nzitatira and Gasana Gasasira 2024). The rules say: \"Do not report... methods of other papers it cites.\"\n\n    *   *Method 1: Logistic Regression (Onset Analysis).*\n        *   Label: `observational_regression`.\n        *   Quote: \"Table 1 presents logistic regression results modeling the relationship between Radio RTLM coverage and immediate onset.\"\n\n    *   *Method 2: OLS with Commune Fixed Effects (Participation Analysis).*\n        *   Label: `panel_fixed_effects`.\n        *   Quote: \"All models are estimated via OLS with commune fixed effects and clustered robust standard errors at the district level following Yanagizawa-Drott (2014).\"\n\n    *   *Main Method:* The paper has two main analyses (onset and participation). The onset analysis is presented first and seems central to their theoretical contribution (\"information mechanism that aids in the creation of a critical mass\"). However, both are quantitative regressions. I'll list `observational_regression` first as it's the first major result presented.\n\n    *   *Check `only_theory`:* The paper reports results from data. `only_theory = 0`.\n\n    *   *Check `descriptive_quantitative`:* They report means and percentages (Figure 2, Figure 3), but they *do* report regression results. The rules say: \"never list it together with another quantitative method.\" So, omit `descriptive_quantitative`.\n\n    *   *Check `document_or_content_analysis`:* They mention that *other* researchers did content analysis of RTLM broadcasts. They themselves used ICTR documents to find transmitter locations and purchase orders. Is this \"document analysis\" to produce *results*? No, it's to construct the independent variable (the radio coverage map). The results are the regressions.\n\n    *   *Check `panel_fixed_effects` vs `observational_regression`:*\n        *   Onset analysis: Logistic regression (no fixed effects mentioned for the onset model, just controls). -> `observational_regression`.\n        *   Participation analysis: OLS with commune fixed effects. -> `panel_fixed_effects`.\n\n    *   `observational_regression`: \"Table 1 presents logistic regression results modeling the relationship between Radio RTLM coverage and immediate onset.\"\n    *   `panel_fixed_effects`: \"All models are estimated via OLS with commune fixed effects and clustered robust standard errors at the district level following Yanagizawa-Drott (2014).\"\n\n    *   Report every method? Yes.\n    *   Main method first? Yes.\n    *   Use only labels? Yes.\n    *   `only_theory` correct? Yes.\n    *   No robustness checks? Yes (ignored the log/inverse logit transformations).\n    *   No other papers' methods? Yes (ignored the cited interviews).\n\n    *Self-Correction on `panel_fixed_effects`:* The definition says \"regression with fixed effects for units observed repeatedly over time... or for pairs of twins, siblings or family members\". Here, they have sectors nested within communes. They use commune fixed effects to compare sectors within the same commune. This is a standard application of fixed effects to control for group-level characteristics, similar to the \"pairs\" or \"units\" logic.\n\n    *Wait, is the onset analysis also fixed effects?*\n    \"Table 1 presents logistic regression results... we cluster by prefecture\". Clustering is not fixed effects. So the onset analysis is `observational_regression`.\n\n    *Wait, is the participation analysis `panel_fixed_effects`?*\n    \"All models are estimated via OLS with commune fixed effects\". Yes.\n\n    *Wait, is the radio propagation model a method?*\n    They used \"CloudRF\" and \"Irregular Terrain Model\". This is a way to generate the data. Is it a \"simulation\"? The definition of simulation is \"a computer model that generates its own data... or any analysis the authors themselves call a simulation\". This is more of a physical model/estimation of signal strength. Usually, in these sociology classification tasks, data construction (like using a GIS tool or a signal model) is part of the variable construction, not the \"method\" of analysis unless the paper is *about* the model. The results are the regressions. I will stick to the regressions.\n\n    *Final check on labels:*\n    - `observational_regression`\n    - `panel_fixed_effects`\n\n    *Wait, one more check:* Did they do any qualitative work *for this paper*?\n    \"In the first author’s interviews (for a different project)...\" -> No.\n    \"we traveled to Mount Muhe... used a cell phone to pinpoint the GPS coordinates\" -> This is data collection for the variable, not a qualitative method like ethnography or interviews.\n\n    *Final Method List:*\n    1. `observational_regression`\n    2. `panel_fixed_effects`",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 28772,
+   "completion_tokens": 1782,
+   "total_tokens": 30554,
+   "cost": 0.00494796,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00494796,
+    "upstream_inference_prompt_cost": 0.00423516,
+    "upstream_inference_completions_cost": 0.0007128
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1620,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

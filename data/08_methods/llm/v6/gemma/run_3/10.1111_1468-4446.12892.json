@@ -1,0 +1,156 @@
+{
+ "key": "10.1111_1468-4446.12892",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "3d7eea545ecb1ddd74ac1326ce63e54694b04beae2a2f0d9746b99f7c0c67794",
+ "sent_at_utc": "2026-12-27T23:56:25+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415764-Dblm0qqpCLQ5wuZ8Sgtc",
+  "object": "chat.completion",
+  "created": 1798415764,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"For assessing our first set of hypotheses, we have visualized the key findings of regression analyses ran for: (1) political distrust (linear regression...); (2) populist attitudes (linear regression...); (3) intention to vote for a left- and right-wing populist party (logistic regression...); and (4) likelihood of non-voting (linear regression...).\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "Classify research methods of a sociology article (the KEY PAPER).\n\n        1.  Report every method used to produce results.\n        2.  Include methods from abstract, footnotes, appendices.\n        3.  Exclude robustness checks, \"not shown\" results, methods of cited papers, background examples.\n        4.  Judge by action, not just words.\n        5.  Main method first.\n        6.  Use specific labels provided.\n        7.  `only_theory = 1` if no results from data/simulation.\n        8.  Return JSON.\n\n    *   *Abstract:* Mentions \"Informed by our earlier in-depth qualitative research, we developed novel indicators... included them in a survey fielded among a high-quality panel representative of the Dutch population.\" Results: positive associations between perceived cultural distance and political distrust, etc.\n    *   *Introduction:* Mentions \"earlier in-depth qualitative exploration\" (Noordzij et al., 2021a). This is a *previous* paper, not a method used *for this paper's results*, although it informed the indicators.\n    *   *Perceived Cultural Distance... section:* \"Our earlier in-depth qualitative research explored... (Noordzij et al., 2021a). In particular... we conducted in-depth (group) interviews... Our open-ended interviews uncovered...\" -> This refers to a previous study (2021a). The current paper uses the *insights* from that study to build survey items.\n    *   *Data and Measures section:* \"We tested our hypotheses using recent survey data... obtained from members of the high-quality Longitudinal Internet Studies for the Social sciences (LISS) panel... survey was conducted from March 2–31, 2020.\"\n    *   *Results section:*\n        *   \"regression analyses ran for: (1) political distrust (linear regression...); (2) populist attitudes (linear regression...); (3) intention to vote for a left- and right-wing populist party (logistic regression...); and (4) likelihood of non-voting (linear regression...).\"\n        *   \"decomposition analyses using the KHB method (Breen et al., 2013)...\"\n        *   \"negative correlation between education and perceived cultural distance... (r = -.27; p < .001; n = 1,531).\"\n        *   \"negative correlation between perceived cultural distance to politicians and highbrow cultural participation (r = -.26; p < .001; n = 1,562).\"\n        *   \"positive correlation between this measure and perceived cultural distance (r = .39; p < .001; n = 1,570).\"\n\n    *   *Observational Regression:* The authors used linear and logistic regressions on survey data. This fits `observational_regression`.\n    *   *KHB Decomposition:* This is a specific type of regression-based decomposition used for mediation in non-linear models. It falls under `observational_regression` (as per the rule: \"decompositions based on a regression\").\n    *   *Correlations:* The authors report correlations (r values). These are quantitative results. However, the rule for `descriptive_quantitative` says \"never list it together with another quantitative method\". Since they used regressions, `descriptive_quantitative` is excluded.\n    *   *Qualitative Interviews:* The authors mention \"earlier in-depth qualitative research\" and \"in-depth (group) interviews\". However, they explicitly cite this as \"Noordzij et al., 2021a\". Rule 1 says: \"Do not report... methods of other papers it cites.\" The qualitative work was used to *develop* the survey items, but the results of *this* paper come from the survey. Therefore, `qualitative_interviews` is not a method of *this* paper.\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"For assessing our first set of hypotheses, we have visualized the key findings of regression analyses ran for: (1) political distrust (linear regression...); (2) populist attitudes (linear regression...); (3) intention to vote for a left- and right-wing populist party (logistic regression...); and (4) likelihood of non-voting (linear regression...).\"\n    *   `only_theory`: 0 (they have data results).\n\n    *   Did they use panel fixed effects? No, they used a panel for sampling, but the analysis is cross-sectional (March 2020).\n    *   Did they use Diff-in-Diff? No.\n    *   Did they use IV? No.\n    *   Did they use RD? No.\n    *   Did they use an experiment? No.\n    *   Did they use network analysis? No.\n    *   Did they use computational text analysis? No.\n    *   Did they use cluster/dimension analysis? They mention \"factor analyses\" in the appendices (Tables A2, A3) and \"Confirmatory factor analyses\" to validate the scale. Rule: \"not when it only checks that the items of a scale belong together\". These were used for scale validation, not as a result or variable in the main analysis. So, no.\n    *   Did they use simulation? No.\n    *   Did they use qualitative methods? No, the interviews were from a previous paper.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"For assessing our first set of hypotheses, we have visualized the key findings of regression analyses ran for: (1) political distrust (linear regression...); (2) populist attitudes (linear regression...); (3) intention to vote for a left- and right-wing populist party (logistic regression...); and (4) likelihood of non-voting (linear regression...).\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *Wait*, let me double-check the KHB method. \"we performed decomposition analyses using the KHB method\". This is a regression-based decomposition. It's part of `observational_regression`.\n\n    *Wait*, let me double-check the qualitative part again. \"Informed by our earlier in-depth qualitative research, we developed novel indicators...\". \"Our earlier in-depth qualitative research explored... (Noordzij et al., 2021a)\". This is clearly a separate paper.\n\n    *Wait*, let me check for any other methods. They used a \"high-quality panel representative of the Dutch population\". This is the data source, not the method.\n\n    *Final check on labels:* `observational_regression` is correct.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "Classify research methods of a sociology article (the KEY PAPER).\n\n        1.  Report every method used to produce results.\n        2.  Include methods from abstract, footnotes, appendices.\n        3.  Exclude robustness checks, \"not shown\" results, methods of cited papers, background examples.\n        4.  Judge by action, not just words.\n        5.  Main method first.\n        6.  Use specific labels provided.\n        7.  `only_theory = 1` if no results from data/simulation.\n        8.  Return JSON.\n\n    *   *Abstract:* Mentions \"Informed by our earlier in-depth qualitative research, we developed novel indicators... included them in a survey fielded among a high-quality panel representative of the Dutch population.\" Results: positive associations between perceived cultural distance and political distrust, etc.\n    *   *Introduction:* Mentions \"earlier in-depth qualitative exploration\" (Noordzij et al., 2021a). This is a *previous* paper, not a method used *for this paper's results*, although it informed the indicators.\n    *   *Perceived Cultural Distance... section:* \"Our earlier in-depth qualitative research explored... (Noordzij et al., 2021a). In particular... we conducted in-depth (group) interviews... Our open-ended interviews uncovered...\" -> This refers to a previous study (2021a). The current paper uses the *insights* from that study to build survey items.\n    *   *Data and Measures section:* \"We tested our hypotheses using recent survey data... obtained from members of the high-quality Longitudinal Internet Studies for the Social sciences (LISS) panel... survey was conducted from March 2–31, 2020.\"\n    *   *Results section:*\n        *   \"regression analyses ran for: (1) political distrust (linear regression...); (2) populist attitudes (linear regression...); (3) intention to vote for a left- and right-wing populist party (logistic regression...); and (4) likelihood of non-voting (linear regression...).\"\n        *   \"decomposition analyses using the KHB method (Breen et al., 2013)...\"\n        *   \"negative correlation between education and perceived cultural distance... (r = -.27; p < .001; n = 1,531).\"\n        *   \"negative correlation between perceived cultural distance to politicians and highbrow cultural participation (r = -.26; p < .001; n = 1,562).\"\n        *   \"positive correlation between this measure and perceived cultural distance (r = .39; p < .001; n = 1,570).\"\n\n    *   *Observational Regression:* The authors used linear and logistic regressions on survey data. This fits `observational_regression`.\n    *   *KHB Decomposition:* This is a specific type of regression-based decomposition used for mediation in non-linear models. It falls under `observational_regression` (as per the rule: \"decompositions based on a regression\").\n    *   *Correlations:* The authors report correlations (r values). These are quantitative results. However, the rule for `descriptive_quantitative` says \"never list it together with another quantitative method\". Since they used regressions, `descriptive_quantitative` is excluded.\n    *   *Qualitative Interviews:* The authors mention \"earlier in-depth qualitative research\" and \"in-depth (group) interviews\". However, they explicitly cite this as \"Noordzij et al., 2021a\". Rule 1 says: \"Do not report... methods of other papers it cites.\" The qualitative work was used to *develop* the survey items, but the results of *this* paper come from the survey. Therefore, `qualitative_interviews` is not a method of *this* paper.\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"For assessing our first set of hypotheses, we have visualized the key findings of regression analyses ran for: (1) political distrust (linear regression...); (2) populist attitudes (linear regression...); (3) intention to vote for a left- and right-wing populist party (logistic regression...); and (4) likelihood of non-voting (linear regression...).\"\n    *   `only_theory`: 0 (they have data results).\n\n    *   Did they use panel fixed effects? No, they used a panel for sampling, but the analysis is cross-sectional (March 2020).\n    *   Did they use Diff-in-Diff? No.\n    *   Did they use IV? No.\n    *   Did they use RD? No.\n    *   Did they use an experiment? No.\n    *   Did they use network analysis? No.\n    *   Did they use computational text analysis? No.\n    *   Did they use cluster/dimension analysis? They mention \"factor analyses\" in the appendices (Tables A2, A3) and \"Confirmatory factor analyses\" to validate the scale. Rule: \"not when it only checks that the items of a scale belong together\". These were used for scale validation, not as a result or variable in the main analysis. So, no.\n    *   Did they use simulation? No.\n    *   Did they use qualitative methods? No, the interviews were from a previous paper.\n\n    *   `methods`: `[{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"For assessing our first set of hypotheses, we have visualized the key findings of regression analyses ran for: (1) political distrust (linear regression...); (2) populist attitudes (linear regression...); (3) intention to vote for a left- and right-wing populist party (logistic regression...); and (4) likelihood of non-voting (linear regression...).\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *Wait*, let me double-check the KHB method. \"we performed decomposition analyses using the KHB method\". This is a regression-based decomposition. It's part of `observational_regression`.\n\n    *Wait*, let me double-check the qualitative part again. \"Informed by our earlier in-depth qualitative research, we developed novel indicators...\". \"Our earlier in-depth qualitative research explored... (Noordzij et al., 2021a)\". This is clearly a separate paper.\n\n    *Wait*, let me check for any other methods. They used a \"high-quality panel representative of the Dutch population\". This is the data source, not the method.\n\n    *Final check on labels:* `observational_regression` is correct.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 16050,
+   "completion_tokens": 1621,
+   "total_tokens": 17671,
+   "cost": 0.00297526,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00297526,
+    "upstream_inference_prompt_cost": 0.00232686,
+    "upstream_inference_completions_cost": 0.0006484
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1476,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

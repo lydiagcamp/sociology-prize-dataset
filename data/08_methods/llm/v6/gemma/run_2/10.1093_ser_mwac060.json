@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_ser_mwac060",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "80fcd70c20d19d8d4f6e7efa7a9107f52f2bc3debb79403f277e3a1a6ef30546",
+ "sent_at_utc": "2026-12-27T23:34:16+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414426-QpWyZbhdX70Z0tMMFwJb",
+  "object": "chat.completion",
+  "created": 1798414426,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Finally, regarding unit heterogeneity (i.e. vis a vis our 16 countries), we include country dummies (fixed effects) to exclude the possibility that unobserved, stable, country speciﬁc circumstances drive the regression results.\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Data are derived from an analysis of legislative developments from 1980 to 2015, conducted by research assistants under the supervision of senior researchers (who provided guidance, veriﬁed coding choices and ensured consistency across the cases).\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The paternalist politics of punitive and enabling workfare...\").\n\n    *   *Abstract:* Mentions a \"new comparative dataset on workfare reforms\" across 16 countries (1980-2015). Describes trends (descriptive) and assesses drivers (explanatory).\n    *   *Section 1.2 (The workfare reforms dataset):*\n        *   \"Data are derived from an analysis of legislative developments from 1980 to 2015...\"\n        *   \"We collected and coded data on punitive and enabling measures from 16 OECD countries...\"\n        *   \"Data on these reforms were compiled using repositories on social security legislation... complemented by existing academic publications... national online legislative archives and scholarly case studies.\"\n        *   \"The result is a descriptive, coded and annotated overview of punitive and enabling measures...\"\n        *   This is clearly *document_or_content_analysis* (researchers reading and interpreting legislative texts/documents).\n    *   *Section 1.3 (Changes and trends):*\n        *   Reports means, trends, and coefficients of variation.\n        *   \"We use a trend variable, where ‘years’ are taken as the independent variable to explain policy changes...\"\n        *   This part is descriptive/quantitative, but the paper later uses regressions.\n    *   *Section 2 (The political determinants of workfare reforms):*\n        *   \"All models embed the workfare reforms data in the Comparative Political Dataset (Armingeon et al., 2017) meaning that the unit of analysis is the country year period.\"\n        *   \"For the t0 models we use Prais Winsten regressions with a first order autoregressive process (‘AR1’)...\"\n        *   \"Finally, regarding unit heterogeneity (i.e. vis a vis our 16 countries), we include country dummies (fixed effects)...\"\n        *   This is a regression on non-experimental data. Specifically, it uses fixed effects for countries observed over time.\n        *   Label: *panel_fixed_effects*.\n\n    *   *document_or_content_analysis*: Yes. They analyzed legislation, archives, and publications to create their dataset.\n    *   *panel_fixed_effects*: Yes. They used Prais-Winsten regressions with country fixed effects on country-year data.\n    *   *descriptive_quantitative*: They report counts and trends, but they *also* report regression results. According to the rules: \"never list it together with another quantitative method\". Since they use `panel_fixed_effects`, I cannot list `descriptive_quantitative`.\n    *   *observational_regression*: `panel_fixed_effects` is a specific type of observational regression. The rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". However, usually, if it's a panel FE, it's a subset. Let's check the definition of `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\". `panel_fixed_effects` *is* one of the designs below. So, if it's panel FE, it's not `observational_regression` unless they also did a standard OLS without FE. They mention \"general Ordinary Least Square regression\" as something they are avoiding/addressing, but the actual results reported in Tables 1, 2, and 3 are Prais-Winsten with country fixed effects.\n    *   *only_theory*: 0 (they have data and results).\n\n    *   Main method: The regression analysis is the core explanatory part, but the creation of the dataset via document analysis is the foundation. Usually, the econometric analysis is considered the \"main\" method for the results.\n    *   Method 1: `panel_fixed_effects`. Quote: \"Finally, regarding unit heterogeneity (i.e. vis a vis our 16 countries), we include country dummies (fixed effects) to exclude the possibility that unobserved, stable, country speciﬁc circumstances drive the regression results.\"\n    *   Method 2: `document_or_content_analysis`. Quote: \"Data are derived from an analysis of legislative developments from 1980 to 2015, conducted by research assistants under the supervision of senior researchers...\" or \"Data on these reforms were compiled using repositories on social security legislation... complemented by existing academic publications.\"\n\n    *   Rule 1: Report every method. (Panel FE and Document Analysis).\n    *   Rule 3: Main method first. (Panel FE).\n    *   Rule 4: List all.\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.\n\n    *   `panel_fixed_effects`: \"Finally, regarding unit heterogeneity (i.e. vis a vis our 16 countries), we include country dummies (fixed effects) to exclude the possibility that unobserved, stable, country speciﬁc circumstances drive the regression results.\"\n    *   `document_or_content_analysis`: \"Data are derived from an analysis of legislative developments from 1980 to 2015, conducted by research assistants under the supervision of senior researchers (who provided guidance, veriﬁed coding choices and ensured consistency across the cases).\"\n\n    *   Wait, did they use `observational_regression` too? They mention \"Prais Winsten regressions\". Prais-Winsten is a method for handling serial correlation in TSCS data. The prompt defines `panel_fixed_effects` as \"regression with fixed effects for units observed repeatedly over time... with or without time fixed effects\". This fits perfectly.\n    *   Did they use `descriptive_quantitative`? They did, but the rule says \"never list it together with another quantitative method\". Since `panel_fixed_effects` is quantitative, I omit `descriptive_quantitative`.\n\n    *   `methods`:\n        1. `panel_fixed_effects`\n        2. `document_or_content_analysis`\n    *   `only_theory`: 0\n    *   `note`: \"\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The paternalist politics of punitive and enabling workfare...\").\n\n    *   *Abstract:* Mentions a \"new comparative dataset on workfare reforms\" across 16 countries (1980-2015). Describes trends (descriptive) and assesses drivers (explanatory).\n    *   *Section 1.2 (The workfare reforms dataset):*\n        *   \"Data are derived from an analysis of legislative developments from 1980 to 2015...\"\n        *   \"We collected and coded data on punitive and enabling measures from 16 OECD countries...\"\n        *   \"Data on these reforms were compiled using repositories on social security legislation... complemented by existing academic publications... national online legislative archives and scholarly case studies.\"\n        *   \"The result is a descriptive, coded and annotated overview of punitive and enabling measures...\"\n        *   This is clearly *document_or_content_analysis* (researchers reading and interpreting legislative texts/documents).\n    *   *Section 1.3 (Changes and trends):*\n        *   Reports means, trends, and coefficients of variation.\n        *   \"We use a trend variable, where ‘years’ are taken as the independent variable to explain policy changes...\"\n        *   This part is descriptive/quantitative, but the paper later uses regressions.\n    *   *Section 2 (The political determinants of workfare reforms):*\n        *   \"All models embed the workfare reforms data in the Comparative Political Dataset (Armingeon et al., 2017) meaning that the unit of analysis is the country year period.\"\n        *   \"For the t0 models we use Prais Winsten regressions with a first order autoregressive process (‘AR1’)...\"\n        *   \"Finally, regarding unit heterogeneity (i.e. vis a vis our 16 countries), we include country dummies (fixed effects)...\"\n        *   This is a regression on non-experimental data. Specifically, it uses fixed effects for countries observed over time.\n        *   Label: *panel_fixed_effects*.\n\n    *   *document_or_content_analysis*: Yes. They analyzed legislation, archives, and publications to create their dataset.\n    *   *panel_fixed_effects*: Yes. They used Prais-Winsten regressions with country fixed effects on country-year data.\n    *   *descriptive_quantitative*: They report counts and trends, but they *also* report regression results. According to the rules: \"never list it together with another quantitative method\". Since they use `panel_fixed_effects`, I cannot list `descriptive_quantitative`.\n    *   *observational_regression*: `panel_fixed_effects` is a specific type of observational regression. The rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". However, usually, if it's a panel FE, it's a subset. Let's check the definition of `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\". `panel_fixed_effects` *is* one of the designs below. So, if it's panel FE, it's not `observational_regression` unless they also did a standard OLS without FE. They mention \"general Ordinary Least Square regression\" as something they are avoiding/addressing, but the actual results reported in Tables 1, 2, and 3 are Prais-Winsten with country fixed effects.\n    *   *only_theory*: 0 (they have data and results).\n\n    *   Main method: The regression analysis is the core explanatory part, but the creation of the dataset via document analysis is the foundation. Usually, the econometric analysis is considered the \"main\" method for the results.\n    *   Method 1: `panel_fixed_effects`. Quote: \"Finally, regarding unit heterogeneity (i.e. vis a vis our 16 countries), we include country dummies (fixed effects) to exclude the possibility that unobserved, stable, country speciﬁc circumstances drive the regression results.\"\n    *   Method 2: `document_or_content_analysis`. Quote: \"Data are derived from an analysis of legislative developments from 1980 to 2015, conducted by research assistants under the supervision of senior researchers...\" or \"Data on these reforms were compiled using repositories on social security legislation... complemented by existing academic publications.\"\n\n    *   Rule 1: Report every method. (Panel FE and Document Analysis).\n    *   Rule 3: Main method first. (Panel FE).\n    *   Rule 4: List all.\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.\n\n    *   `panel_fixed_effects`: \"Finally, regarding unit heterogeneity (i.e. vis a vis our 16 countries), we include country dummies (fixed effects) to exclude the possibility that unobserved, stable, country speciﬁc circumstances drive the regression results.\"\n    *   `document_or_content_analysis`: \"Data are derived from an analysis of legislative developments from 1980 to 2015, conducted by research assistants under the supervision of senior researchers (who provided guidance, veriﬁed coding choices and ensured consistency across the cases).\"\n\n    *   Wait, did they use `observational_regression` too? They mention \"Prais Winsten regressions\". Prais-Winsten is a method for handling serial correlation in TSCS data. The prompt defines `panel_fixed_effects` as \"regression with fixed effects for units observed repeatedly over time... with or without time fixed effects\". This fits perfectly.\n    *   Did they use `descriptive_quantitative`? They did, but the rule says \"never list it together with another quantitative method\". Since `panel_fixed_effects` is quantitative, I omit `descriptive_quantitative`.\n\n    *   `methods`:\n        1. `panel_fixed_effects`\n        2. `document_or_content_analysis`\n    *   `only_theory`: 0\n    *   `note`: \"\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 22206,
+   "completion_tokens": 1568,
+   "total_tokens": 23774,
+   "cost": 0.00387746,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00387746,
+    "upstream_inference_prompt_cost": 0.00325026,
+    "upstream_inference_completions_cost": 0.0006272
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1359,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

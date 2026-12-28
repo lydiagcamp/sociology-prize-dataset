@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122418762291",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "df05cf1dc29ab5acd8cc9b62f2ebfaee2e9a927bcdb7c03cdf6ac94244a80885",
+ "sent_at_utc": "2026-12-27T23:38:14+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414662-fhlVRxDH78nKxXBv2AgK",
+  "object": "chat.completion",
+  "created": 1798414662,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I conducted an audit study by submitting 2,106 job applications that experimentally manipulated applicants’ GPA, gender, and college major.\"\n    },\n    {\n      \"label\": \"document_or_content_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I coded these responses and compared them across experimental conditions to understand how respondents explained their hiring recommendations.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Mark of a Woman’s Record: Gender and Academic Performance in Hiring\" by Natasha Quadlin).\n\n    *   *Abstract:* Mentions an \"audit study\" (2,106 job applications) and a \"survey experiment\" (261 hiring decision-makers).\n    *   *Study 1 (Résumé Audit Study):*\n        *   Submitted 2,106 fictional applications to 1,053 job openings.\n        *   Experimentally manipulated gender, achievement (GPA), and college major.\n        *   Outcome: Callbacks.\n        *   Analysis: Proportions, t-tests (p-values mentioned), and logistic regressions (Table 5).\n    *   *Study 2 (Survey Experiment):*\n        *   Sample of 261 hiring decision-makers.\n        *   Experimental manipulation of gender, achievement, and major.\n        *   Outcome: Interview recommendations (binary variable) and ratings of personal traits (competence, likeability, etc.).\n        *   Analysis: Logistic regressions (Table 4).\n    *   *Open-Ended Narratives (part of Study 2):*\n        *   Respondents provided open-ended feedback.\n        *   The author coded these narratives (competence, likeability, etc.) and analyzed them.\n        *   Quote: \"I coded these responses and compared them across experimental conditions to understand how respondents explained their hiring recommendations.\"\n\n    *   *Audit Study:* This is a field experiment. Label: `experiment`.\n    *   *Survey Experiment:* This is a survey experiment. Label: `experiment`.\n    *   *Logistic Regressions:* The author uses logistic regressions to analyze the data from both the audit study (Table 5) and the survey experiment (Table 4). Label: `observational_regression`? Wait, the rules say \"any regression on non-experimental data that is not one of the designs below\". Since the data *is* experimental, does it fit `observational_regression`? No. Does it fit `experiment`? Yes. Usually, if the data is from an experiment, the method is `experiment`. However, the rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". But `observational_regression` is specifically for *non-experimental* data.\n    *   *Open-Ended Narratives:* The author read and interpreted the text of the survey responses. Label: `document_or_content_analysis`.\n\n    *   *Main Method:* The audit study is the primary focus.\n    *   *Method 1: `experiment`* (Audit study and Survey experiment).\n    *   *Method 2: `document_or_content_analysis`* (Coding open-ended narratives).\n\n    *   *Wait, let's double-check the regression part.* Table 4 and Table 5 are logistic regressions. The data comes from experiments. The label `observational_regression` is for \"non-experimental data\". Therefore, I should not use `observational_regression` for the analysis of experimental data.\n    *   *Wait, let's double-check `document_or_content_analysis`.* \"the researchers themselves read and interpret documents... includes... open-ended written survey answers analyzed for their content\". This fits perfectly.\n\n    *   `experiment`: \"I conducted an audit study by submitting 2,106 job applications that experimentally manipulated applicants’ GPA, gender, and college major.\" (or \"I conducted a survey experiment with a sample of more than 250 respondents who work as hiring decision-makers in their companies.\")\n    *   `document_or_content_analysis`: \"I coded these responses and compared them across experimental conditions to understand how respondents explained their hiring recommendations.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `experiment`\n        2.  `document_or_content_analysis`\n\n    *   Rule 1: Report every method. (Audit study, survey experiment, content analysis of narratives).\n    *   Rule 3: Main method first. (Audit study is the main one).\n    *   Rule 4: List all.\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.\n\n    *   `experiment`: \"I conducted an audit study by submitting 2,106 job applications that experimentally manipulated applicants’ GPA, gender, and college major.\"\n    *   `document_or_content_analysis`: \"I coded these responses and compared them across experimental conditions to understand how respondents explained their hiring recommendations.\"\n\n    *Self-Correction on `observational_regression`:* The prompt says \"any regression on non-experimental data\". Since the data is experimental, it doesn't fit.\n\n    *Self-Correction on `descriptive_quantitative`:* The author reports percentages and t-tests, but also regressions. The rule says \"never list it together with another quantitative method\". Since `experiment` is a quantitative method (and the analysis involves regressions), `descriptive_quantitative` should be omitted.\n\n    *Self-Correction on `document_or_content_analysis`:* The author says \"I coded these responses...\". This is content analysis of open-ended survey answers.\n\n    *   `methods`:\n        *   `label`: \"experiment\", `quote`: \"I conducted an audit study by submitting 2,106 job applications that experimentally manipulated applicants’ GPA, gender, and college major.\"\n        *   `label`: \"document_or_content_analysis\", `quote`: \"I coded these responses and compared them across experimental conditions to understand how respondents explained their hiring recommendations.\"\n    *   `only_theory`: 0\n    *   `note`: \"\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Mark of a Woman’s Record: Gender and Academic Performance in Hiring\" by Natasha Quadlin).\n\n    *   *Abstract:* Mentions an \"audit study\" (2,106 job applications) and a \"survey experiment\" (261 hiring decision-makers).\n    *   *Study 1 (Résumé Audit Study):*\n        *   Submitted 2,106 fictional applications to 1,053 job openings.\n        *   Experimentally manipulated gender, achievement (GPA), and college major.\n        *   Outcome: Callbacks.\n        *   Analysis: Proportions, t-tests (p-values mentioned), and logistic regressions (Table 5).\n    *   *Study 2 (Survey Experiment):*\n        *   Sample of 261 hiring decision-makers.\n        *   Experimental manipulation of gender, achievement, and major.\n        *   Outcome: Interview recommendations (binary variable) and ratings of personal traits (competence, likeability, etc.).\n        *   Analysis: Logistic regressions (Table 4).\n    *   *Open-Ended Narratives (part of Study 2):*\n        *   Respondents provided open-ended feedback.\n        *   The author coded these narratives (competence, likeability, etc.) and analyzed them.\n        *   Quote: \"I coded these responses and compared them across experimental conditions to understand how respondents explained their hiring recommendations.\"\n\n    *   *Audit Study:* This is a field experiment. Label: `experiment`.\n    *   *Survey Experiment:* This is a survey experiment. Label: `experiment`.\n    *   *Logistic Regressions:* The author uses logistic regressions to analyze the data from both the audit study (Table 5) and the survey experiment (Table 4). Label: `observational_regression`? Wait, the rules say \"any regression on non-experimental data that is not one of the designs below\". Since the data *is* experimental, does it fit `observational_regression`? No. Does it fit `experiment`? Yes. Usually, if the data is from an experiment, the method is `experiment`. However, the rules say \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". But `observational_regression` is specifically for *non-experimental* data.\n    *   *Open-Ended Narratives:* The author read and interpreted the text of the survey responses. Label: `document_or_content_analysis`.\n\n    *   *Main Method:* The audit study is the primary focus.\n    *   *Method 1: `experiment`* (Audit study and Survey experiment).\n    *   *Method 2: `document_or_content_analysis`* (Coding open-ended narratives).\n\n    *   *Wait, let's double-check the regression part.* Table 4 and Table 5 are logistic regressions. The data comes from experiments. The label `observational_regression` is for \"non-experimental data\". Therefore, I should not use `observational_regression` for the analysis of experimental data.\n    *   *Wait, let's double-check `document_or_content_analysis`.* \"the researchers themselves read and interpret documents... includes... open-ended written survey answers analyzed for their content\". This fits perfectly.\n\n    *   `experiment`: \"I conducted an audit study by submitting 2,106 job applications that experimentally manipulated applicants’ GPA, gender, and college major.\" (or \"I conducted a survey experiment with a sample of more than 250 respondents who work as hiring decision-makers in their companies.\")\n    *   `document_or_content_analysis`: \"I coded these responses and compared them across experimental conditions to understand how respondents explained their hiring recommendations.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `experiment`\n        2.  `document_or_content_analysis`\n\n    *   Rule 1: Report every method. (Audit study, survey experiment, content analysis of narratives).\n    *   Rule 3: Main method first. (Audit study is the main one).\n    *   Rule 4: List all.\n    *   Rule 5: Use labels.\n    *   Rule 6: `only_theory` = 0.\n\n    *   `experiment`: \"I conducted an audit study by submitting 2,106 job applications that experimentally manipulated applicants’ GPA, gender, and college major.\"\n    *   `document_or_content_analysis`: \"I coded these responses and compared them across experimental conditions to understand how respondents explained their hiring recommendations.\"\n\n    *Self-Correction on `observational_regression`:* The prompt says \"any regression on non-experimental data\". Since the data is experimental, it doesn't fit.\n\n    *Self-Correction on `descriptive_quantitative`:* The author reports percentages and t-tests, but also regressions. The rule says \"never list it together with another quantitative method\". Since `experiment` is a quantitative method (and the analysis involves regressions), `descriptive_quantitative` should be omitted.\n\n    *Self-Correction on `document_or_content_analysis`:* The author says \"I coded these responses...\". This is content analysis of open-ended survey answers.\n\n    *   `methods`:\n        *   `label`: \"experiment\", `quote`: \"I conducted an audit study by submitting 2,106 job applications that experimentally manipulated applicants’ GPA, gender, and college major.\"\n        *   `label`: \"document_or_content_analysis\", `quote`: \"I coded these responses and compared them across experimental conditions to understand how respondents explained their hiring recommendations.\"\n    *   `only_theory`: 0\n    *   `note`: \"\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 26385,
+   "completion_tokens": 1447,
+   "total_tokens": 27832,
+   "cost": 0.00445591,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00445591,
+    "upstream_inference_prompt_cost": 0.00387711,
+    "upstream_inference_completions_cost": 0.0005788
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1291,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

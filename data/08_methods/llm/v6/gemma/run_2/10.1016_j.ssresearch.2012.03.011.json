@@ -1,0 +1,156 @@
+{
+ "key": "10.1016_j.ssresearch.2012.03.011",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "7538f6d886895267bd064356e6ae7857bc0d150b832cf9061fa21e57e495524f",
+ "sent_at_utc": "2026-12-27T23:27:23+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414009-CuTRjeEBQq6VVqpUOLSs",
+  "object": "chat.completion",
+  "created": 1798414009,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I use the xtnbreg, re command in the Stata software (Release 10; StataCorp., 2007) to obtain the RENB estimates, with standard errors adjusted for clustering within countries.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The author uses random effects for units and fixed effects for time; since unit fixed effects are not the main method, it is classified as observational_regression.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Participation in international human rights NGOs: The effect of democracy and state capacity\").\n\n    *   *Abstract:* Mentions \"random effects negative binomial models.\"\n    *   *Introduction:* Mentions using a \"large dataset on national memberships in human rights INGOs, which includes 162 countries from 1966 through 2006.\"\n    *   *Data and Methods (Section 4):*\n        *   Dependent variable: Memberships in human rights INGOs (count data).\n        *   Explanatory variables: Democracy score (Polity IV), State capacity (binary measure from Polity IV), Human rights practices (Freedom House).\n        *   Control variables: GDP per capita, population, economic openness, IGO ties, INGO ties, world system status, civilization type, lagged memberships, regional average.\n        *   Methodology: \"Random effects negative binomial (RENB) models have been developed to account for the non-independence of events in longitudinal data... I use the xtnbreg, re command in the Stata software.\"\n        *   Mention of \"year fixed effects\" (year dummy variables).\n    *   *Results (Section 5):*\n        *   Descriptive statistics (Table 1).\n        *   Correlations (Table 3).\n        *   RENB regression models (Table 4).\n        *   Models of differential participation over time (Table 5) using interaction terms with a linear year term.\n    *   *Robustness Checks (Section 5.5):*\n        *   Fixed effects negative binomial regression.\n        *   Logged number of memberships with fixed and random effects panel estimators.\n        *   Arellano-Bond GMM estimator.\n        *   Zero-inflated negative binomial regression (ZINB).\n        *   *Crucial Rule:* \"Do not report methods used only for robustness checks.\"\n\n    *   The primary method is a regression analysis on non-experimental, longitudinal (panel) data.\n    *   Specifically, it uses \"random effects negative binomial models.\"\n    *   Is it `panel_fixed_effects`? No, the main models are *random effects*. The author mentions using fixed effects only for robustness checks.\n    *   Is it `difference_in_differences`? No.\n    *   Is it `instrumental_variable`? No.\n    *   Is it `regression_discontinuity`? No.\n    *   Is it `experiment`? No.\n    *   Is it `observational_regression`? Yes. The definition includes \"any regression on non-experimental data that is not one of the designs below... including... matching or weighting models.\" Random effects models on panel data fit here if they aren't specifically fixed effects (which have their own label).\n    *   Wait, let's re-read `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time... with or without time fixed effects\". The author uses *random effects* for the units (countries) and *fixed effects* for time (years). The label `panel_fixed_effects` specifically requires fixed effects for *units* (people, firms, countries). Since the main analysis uses random effects for countries, it doesn't fit `panel_fixed_effects`.\n    *   Therefore, it falls under `observational_regression`.\n\n    *   The author reports counts, percentages, and correlations (Table 1, Table 2, Table 3, Fig 3, Fig 4).\n    *   Rule: \"never list it [descriptive_quantitative] together with another quantitative method\". Since `observational_regression` is used, `descriptive_quantitative` must be omitted.\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`: `observational_regression`.\n    *   `quote`: \"I use the xtnbreg, re command in the Stata software (Release 10; StataCorp., 2007) to obtain the RENB estimates, with standard errors adjusted for clustering within countries.\" (or \"using random effects negative binomial models\" from the abstract).\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"I use the xtnbreg, re command in the Stata software (Release 10; StataCorp., 2007) to obtain the RENB estimates, with standard errors adjusted for clustering within countries.\"\n    *   `only_theory`: 0.\n    *   `note`: The author uses random effects for units and fixed effects for time; since unit fixed effects are not the main method, it's classified as observational regression.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Participation in international human rights NGOs: The effect of democracy and state capacity\").\n\n    *   *Abstract:* Mentions \"random effects negative binomial models.\"\n    *   *Introduction:* Mentions using a \"large dataset on national memberships in human rights INGOs, which includes 162 countries from 1966 through 2006.\"\n    *   *Data and Methods (Section 4):*\n        *   Dependent variable: Memberships in human rights INGOs (count data).\n        *   Explanatory variables: Democracy score (Polity IV), State capacity (binary measure from Polity IV), Human rights practices (Freedom House).\n        *   Control variables: GDP per capita, population, economic openness, IGO ties, INGO ties, world system status, civilization type, lagged memberships, regional average.\n        *   Methodology: \"Random effects negative binomial (RENB) models have been developed to account for the non-independence of events in longitudinal data... I use the xtnbreg, re command in the Stata software.\"\n        *   Mention of \"year fixed effects\" (year dummy variables).\n    *   *Results (Section 5):*\n        *   Descriptive statistics (Table 1).\n        *   Correlations (Table 3).\n        *   RENB regression models (Table 4).\n        *   Models of differential participation over time (Table 5) using interaction terms with a linear year term.\n    *   *Robustness Checks (Section 5.5):*\n        *   Fixed effects negative binomial regression.\n        *   Logged number of memberships with fixed and random effects panel estimators.\n        *   Arellano-Bond GMM estimator.\n        *   Zero-inflated negative binomial regression (ZINB).\n        *   *Crucial Rule:* \"Do not report methods used only for robustness checks.\"\n\n    *   The primary method is a regression analysis on non-experimental, longitudinal (panel) data.\n    *   Specifically, it uses \"random effects negative binomial models.\"\n    *   Is it `panel_fixed_effects`? No, the main models are *random effects*. The author mentions using fixed effects only for robustness checks.\n    *   Is it `difference_in_differences`? No.\n    *   Is it `instrumental_variable`? No.\n    *   Is it `regression_discontinuity`? No.\n    *   Is it `experiment`? No.\n    *   Is it `observational_regression`? Yes. The definition includes \"any regression on non-experimental data that is not one of the designs below... including... matching or weighting models.\" Random effects models on panel data fit here if they aren't specifically fixed effects (which have their own label).\n    *   Wait, let's re-read `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time... with or without time fixed effects\". The author uses *random effects* for the units (countries) and *fixed effects* for time (years). The label `panel_fixed_effects` specifically requires fixed effects for *units* (people, firms, countries). Since the main analysis uses random effects for countries, it doesn't fit `panel_fixed_effects`.\n    *   Therefore, it falls under `observational_regression`.\n\n    *   The author reports counts, percentages, and correlations (Table 1, Table 2, Table 3, Fig 3, Fig 4).\n    *   Rule: \"never list it [descriptive_quantitative] together with another quantitative method\". Since `observational_regression` is used, `descriptive_quantitative` must be omitted.\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`: `observational_regression`.\n    *   `quote`: \"I use the xtnbreg, re command in the Stata software (Release 10; StataCorp., 2007) to obtain the RENB estimates, with standard errors adjusted for clustering within countries.\" (or \"using random effects negative binomial models\" from the abstract).\n\n    *   Main method: `observational_regression`.\n    *   Quote: \"I use the xtnbreg, re command in the Stata software (Release 10; StataCorp., 2007) to obtain the RENB estimates, with standard errors adjusted for clustering within countries.\"\n    *   `only_theory`: 0.\n    *   `note`: The author uses random effects for units and fixed effects for time; since unit fixed effects are not the main method, it's classified as observational regression.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 28601,
+   "completion_tokens": 1181,
+   "total_tokens": 29782,
+   "cost": 0.00468191,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00468191,
+    "upstream_inference_prompt_cost": 0.00420951,
+    "upstream_inference_completions_cost": 0.0004724
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1033,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -6,14 +6,15 @@ which is built from the DOI (see 08c), and the DOI is checked too. articles.csv 
     Method_1 ...     the methods, main one first when one is clearly the main one; a method listed twice is kept once
     Only_Theory      1 when the article reports no results of its own
     Method_Type      quantitative, qualitative, mixed, theory, or uncertain
-    Method_Flags     things to look at, see 08f
+    Method_Flags     things to look at, see 08f and 08i ("runs disagree": these codes are less certain)
+    Method_Votes     with --run majority: how many of the runs list each method
     Method_Status    "model", or "held out" for the articles whose codes stay hidden until they are coded by hand
 
 Reads   data/articles.csv, data/08_methods/coding_samples.csv
-        data/08_methods/llm/<promptbook>/<model>/run_<n>.csv    made by 08f
+        data/08_methods/llm/<promptbook>/<model>/run_<n>.csv    made by 08f, or by 08i for --run majority
 Writes  data/08_methods/articles_with_methods.csv
 
-Usage: python3 code/build/08j_merge_methods.py --prompt v6 --model gemma --run 1
+Usage: python3 code/build/08j_merge_methods.py --prompt v6 --model gemma --run majority
 """
 
 import argparse
@@ -50,7 +51,8 @@ def main():
         out.append({"Key": key, **r, **{f"Method_{i + 1}": m[i] if i < len(m) else "" for i in range(width)},
                     "Method_Other_Name": x["Other_Name"] if x else "", "Method_Other_Kind": x["Other_Kind"] if x else "",
                     "Only_Theory": x["Only_Theory"] if x else "", "Method_Type": x["Type"] if x else "",
-                    "Method_Flags": x["Flags"] if x else "", "Method_Status": "model" if x else "held out"})
+                    "Method_Flags": x["Flags"] if x else "",
+                    "Method_Votes": x.get("Votes", "") if x else "", "Method_Status": "model" if x else "held out"})
     path = compare.DATA / "articles_with_methods.csv"
     draw.write(path, out)
     print(f"{len(out)} rows, {len(keys)} articles, {len(held_out - set(found))} of them held out: {path.relative_to(compare.ROOT)}")

@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122410396196",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "369175d489f9abdea3c543248f40109321a3e5a0638aee1cbe8a038985754ebe",
+ "sent_at_utc": "2026-12-27T23:37:31+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414611-S9nUpaBUZbvisn5wapnf",
+  "object": "chat.completion",
+  "created": 1798414611,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"we estimate negative binomial models that include a parameter that captures the overdispersion of the dependent variable\"\n    },\n    {\n      \"label\": \"network_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We examine betweenness centrality, which is calculated by first determining the shortest paths, or geodesics, between all pairs of actors\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Status Struggles: Network Centrality and Gender Segregation in Same- and Cross-Gender Aggression\").\n\n    *   *Abstract:* Mentions a \"unique longitudinal dataset,\" \"social network centrality,\" and testing arguments about aggression.\n    *   *Data, Measures, and Methods section:*\n        *   Data source: \"The Context of Adolescent Substance Use study,\" a longitudinal in-school survey.\n        *   Sample: 3,722 students from 19 schools.\n        *   Dependent Variables: Aggression (counts of victims).\n        *   Independent Variables: Social network centrality (specifically \"betweenness centrality\"), cross-gender friendships, school gender segregation (Freeman's segregation index).\n        *   Control Variables: Friends' average aggression, dating involvement, pubertal development, GPA, sports, race, grade, family background.\n        *   *Statistical Methods:*\n            *   \"we estimate negative binomial models\" (this is a type of regression for count data).\n            *   \"include school-level random effects\" (multilevel modeling).\n            *   \"estimate a dynamic regression model with a lagged dependent variable and lagged covariates\" (longitudinal/panel data analysis).\n            *   \"Seemingly Unrelated Regression (SUR)\" (used for robustness checks on reverse causality).\n    *   *Results section:*\n        *   Descriptive statistics (Table 1).\n        *   Multivariate analysis using negative binomial regression (Tables 2, 3, 4).\n        *   Network visualization (Figure 1, Figure 5) using UCINET.\n        *   Testing for curvilinear effects (quadratic terms for centrality).\n        *   Testing for three-way interactions.\n\n    *   *observational_regression:* The authors use negative binomial regression on non-experimental survey data. This fits perfectly.\n    *   *panel_fixed_effects:* They use a longitudinal dataset with two time points and a lagged dependent variable. However, they use \"school-level random effects\" and \"school fixed effects\" (mentioned as producing identical results). Wait, the rule for `panel_fixed_effects` says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". They have people observed twice. They use a lagged dependent variable model. Does this count as `panel_fixed_effects`? Usually, a lagged dependent variable model is a way to handle panel data, but `panel_fixed_effects` specifically refers to the fixed effects estimator (e.g., within-estimator). The text says \"We also tested school fixed effects,\" but schools are the clusters, not the units observed over time (the students are). The students are observed over time. However, the primary model is a negative binomial regression with random effects for schools. The lagged dependent variable is a standard observational regression technique for longitudinal data. Let's check if it fits `panel_fixed_effects`. The rule says \"fixed effects for units observed repeatedly over time\". They didn't use student fixed effects; they used a lagged dependent variable. So, `observational_regression` is the primary fit.\n    *   *network_analysis:* They calculate \"betweenness centrality,\" \"Freeman's segregation index,\" and visualize networks. This is definitely `network_analysis`.\n    *   *descriptive_quantitative:* They report counts and percentages (Table 1), but they *also* report regression results. The rule says \"never list it together with another quantitative method.\" So, I cannot list `descriptive_quantitative`.\n    *   *experiment, difference_in_differences, instrumental_variable, regression_discontinuity, computational_text_analysis, cluster_or_dimension_analysis, simulation:* None of these are used.\n    *   *Qualitative methods (interviews, ethnography, document analysis):* None used.\n\n    *   Main method: The core of the paper is the regression analysis (negative binomial) to test hypotheses.\n    *   Secondary method: Network analysis is used to create the key independent variables (centrality, segregation).\n\n    *   *observational_regression:* \"we estimate negative binomial models that include a parameter that captures the overdispersion of the dependent variable\"\n    *   *network_analysis:* \"We examine betweenness centrality, which is calculated by first determining the shortest paths, or geodesics, between all pairs of actors\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `network_analysis`\n\n    *   Wait, did they use `panel_fixed_effects`? They mention \"We also tested school fixed effects and the results are identical.\" But schools are not the units observed over time; they are the clusters. The students are the units. They didn't use student fixed effects. They used a lagged dependent variable. This falls under `observational_regression`.\n    *   Is `network_analysis` a main method? Yes, they are calculating centrality and segregation indices from sociometric data.\n\n    *   `observational_regression`: \"we estimate negative binomial models that include a parameter that captures the overdispersion of the dependent variable\"\n    *   `network_analysis`: \"We examine betweenness centrality, which is calculated by first determining the shortest paths, or geodesics, between all pairs of actors\"\n\n    *   `methods`: [\n        {\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we estimate negative binomial models that include a parameter that captures the overdispersion of the dependent variable\"},\n        {\"label\": \"network_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We examine betweenness centrality, which is calculated by first determining the shortest paths, or geodesics, between all pairs of actors\"}\n    ]\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Rule 1: Report every method. (Regression and Network Analysis).\n    *   Rule 3: Main method first. (Regression is the primary tool for hypothesis testing).\n    *   Rule 4: List all. (Both listed).\n    *   Rule 5: Use labels. (Used).\n    *   Rule 6: `only_theory` = 0. (Correct).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Status Struggles: Network Centrality and Gender Segregation in Same- and Cross-Gender Aggression\").\n\n    *   *Abstract:* Mentions a \"unique longitudinal dataset,\" \"social network centrality,\" and testing arguments about aggression.\n    *   *Data, Measures, and Methods section:*\n        *   Data source: \"The Context of Adolescent Substance Use study,\" a longitudinal in-school survey.\n        *   Sample: 3,722 students from 19 schools.\n        *   Dependent Variables: Aggression (counts of victims).\n        *   Independent Variables: Social network centrality (specifically \"betweenness centrality\"), cross-gender friendships, school gender segregation (Freeman's segregation index).\n        *   Control Variables: Friends' average aggression, dating involvement, pubertal development, GPA, sports, race, grade, family background.\n        *   *Statistical Methods:*\n            *   \"we estimate negative binomial models\" (this is a type of regression for count data).\n            *   \"include school-level random effects\" (multilevel modeling).\n            *   \"estimate a dynamic regression model with a lagged dependent variable and lagged covariates\" (longitudinal/panel data analysis).\n            *   \"Seemingly Unrelated Regression (SUR)\" (used for robustness checks on reverse causality).\n    *   *Results section:*\n        *   Descriptive statistics (Table 1).\n        *   Multivariate analysis using negative binomial regression (Tables 2, 3, 4).\n        *   Network visualization (Figure 1, Figure 5) using UCINET.\n        *   Testing for curvilinear effects (quadratic terms for centrality).\n        *   Testing for three-way interactions.\n\n    *   *observational_regression:* The authors use negative binomial regression on non-experimental survey data. This fits perfectly.\n    *   *panel_fixed_effects:* They use a longitudinal dataset with two time points and a lagged dependent variable. However, they use \"school-level random effects\" and \"school fixed effects\" (mentioned as producing identical results). Wait, the rule for `panel_fixed_effects` says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". They have people observed twice. They use a lagged dependent variable model. Does this count as `panel_fixed_effects`? Usually, a lagged dependent variable model is a way to handle panel data, but `panel_fixed_effects` specifically refers to the fixed effects estimator (e.g., within-estimator). The text says \"We also tested school fixed effects,\" but schools are the clusters, not the units observed over time (the students are). The students are observed over time. However, the primary model is a negative binomial regression with random effects for schools. The lagged dependent variable is a standard observational regression technique for longitudinal data. Let's check if it fits `panel_fixed_effects`. The rule says \"fixed effects for units observed repeatedly over time\". They didn't use student fixed effects; they used a lagged dependent variable. So, `observational_regression` is the primary fit.\n    *   *network_analysis:* They calculate \"betweenness centrality,\" \"Freeman's segregation index,\" and visualize networks. This is definitely `network_analysis`.\n    *   *descriptive_quantitative:* They report counts and percentages (Table 1), but they *also* report regression results. The rule says \"never list it together with another quantitative method.\" So, I cannot list `descriptive_quantitative`.\n    *   *experiment, difference_in_differences, instrumental_variable, regression_discontinuity, computational_text_analysis, cluster_or_dimension_analysis, simulation:* None of these are used.\n    *   *Qualitative methods (interviews, ethnography, document analysis):* None used.\n\n    *   Main method: The core of the paper is the regression analysis (negative binomial) to test hypotheses.\n    *   Secondary method: Network analysis is used to create the key independent variables (centrality, segregation).\n\n    *   *observational_regression:* \"we estimate negative binomial models that include a parameter that captures the overdispersion of the dependent variable\"\n    *   *network_analysis:* \"We examine betweenness centrality, which is calculated by first determining the shortest paths, or geodesics, between all pairs of actors\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `network_analysis`\n\n    *   Wait, did they use `panel_fixed_effects`? They mention \"We also tested school fixed effects and the results are identical.\" But schools are not the units observed over time; they are the clusters. The students are the units. They didn't use student fixed effects. They used a lagged dependent variable. This falls under `observational_regression`.\n    *   Is `network_analysis` a main method? Yes, they are calculating centrality and segregation indices from sociometric data.\n\n    *   `observational_regression`: \"we estimate negative binomial models that include a parameter that captures the overdispersion of the dependent variable\"\n    *   `network_analysis`: \"We examine betweenness centrality, which is calculated by first determining the shortest paths, or geodesics, between all pairs of actors\"\n\n    *   `methods`: [\n        {\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we estimate negative binomial models that include a parameter that captures the overdispersion of the dependent variable\"},\n        {\"label\": \"network_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We examine betweenness centrality, which is calculated by first determining the shortest paths, or geodesics, between all pairs of actors\"}\n    ]\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Rule 1: Report every method. (Regression and Network Analysis).\n    *   Rule 3: Main method first. (Regression is the primary tool for hypothesis testing).\n    *   Rule 4: List all. (Both listed).\n    *   Rule 5: Use labels. (Used).\n    *   Rule 6: `only_theory` = 0. (Correct).",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 23535,
+   "completion_tokens": 1532,
+   "total_tokens": 25067,
+   "cost": 0.00406241,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00406241,
+    "upstream_inference_prompt_cost": 0.00344961,
+    "upstream_inference_completions_cost": 0.0006128
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1378,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

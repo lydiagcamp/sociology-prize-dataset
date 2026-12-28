@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_esr_jcad045",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "97f4fe0b4d05e4a340b4b3802ba8a4359927e7bbdddc7bcb3a3083ae7c0970d8",
+ "sent_at_utc": "2026-12-27T23:33:46+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414394-WL1e7MnZrA8waTqLyvTu",
+  "object": "chat.completion",
+  "created": 1798414394,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"In a field intervention, cyclists were approached with a request for help that required them to leave their bicycles alone for a short time.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Leaving the bike unlocked: trust discrimination in inter-ethnic encounters\").\n\n    *   *Abstract:* Mentions a \"field intervention,\" \"experimentally manipulated the presence and the ethnic background of a bystander,\" \"operationalized trust as the decision to leave the bike unlocked and unattended.\"\n    *   *Introduction:* Mentions a \"natural field experiment (n = 436).\"\n    *   *Research Design - Field Experiment:* Describes the setup: confederates asking for help, bystanders (native vs. ethnic minority) positioned to see if cyclists leave bikes unlocked.\n    *   *Data Description:* Mentions 444 trials, 436 observations.\n    *   *Results:*\n        *   Chi-Squared tests are used for comparing rates of distrust (e.g., \"Chi-Squared = 5.581; P = 0.018\").\n        *   Logistic regression models are used (Table 2 and Table 3). \"In Table 2, Models (1) and (2) demonstrate that both differences were robust when controlling for site fixed effects and confederate fixed effects.\" \"Model (3), I included a categorical variable... and control for individual characteristics and field variables.\"\n        *   The regression results are reported as \"average marginal effects.\"\n        *   Fixed effects are used (site and confederate).\n\n    *   *Experiment:* The authors explicitly state they conducted a \"field experiment\" and \"experimentally manipulated\" the conditions. This is a primary method.\n    *   *Observational Regression:* The authors used logistic regression to analyze the experimental data. According to the rules: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   *Panel Fixed Effects:* The authors mention \"site fixed effects and confederate fixed effects.\" However, the rule for `panel_fixed_effects` says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members.\" In this case, the fixed effects are for *sites* and *confederates* (the researchers' assistants/actors), not the experimental subjects (the cyclists). The cyclists are not observed repeatedly over time. Therefore, this is not `panel_fixed_effects`. It falls under `observational_regression` (which includes \"multilevel\" or general regressions on non-experimental data, but here it's experimental data analyzed via regression). Wait, the label `observational_regression` says \"any regression on non-experimental data\". This is experimental data.\n    *   *Wait, let's re-read the labels:*\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This fits perfectly.\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\".\n        *   If the regression is performed on *experimental* data, does it count as `observational_regression`? Usually, in these classification tasks, if it's an experiment, the regression is the analysis of the experiment. However, the rules say \"list them all, even when they are related\". But `observational_regression` specifically says \"on non-experimental data\".\n        *   Let's check other labels. `difference_in_differences`, `instrumental_variable`, `regression_discontinuity` are specific experimental/quasi-experimental designs. This is a simple randomized field experiment.\n        *   Is there a general \"regression\" label? No.\n        *   Is it `descriptive_quantitative`? No, because they did regressions.\n        *   Is it `panel_fixed_effects`? No, as established.\n    *   *Conclusion on Regression:* Since the regression is on *experimental* data, it does not fit the definition of `observational_regression` (\"non-experimental data\").\n\n    *   *Main Method:* `experiment`.\n    *   *Other methods?*\n        *   Chi-squared tests: These are descriptive/basic quantitative tests. The rule for `descriptive_quantitative` says \"never list it together with another quantitative method\". Since `experiment` is a quantitative method (producing results from manipulated conditions), I should not list `descriptive_quantitative`.\n        *   Fixed effects: As noted, these are for sites/confederates, not the subjects.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In a field intervention, cyclists were approached with a request for help that required them to leave their bicycles alone for a short time.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: The authors used logistic regression to analyze the experimental data, but since the data is experimental, it doesn't fit the \"non-experimental\" requirement of `observational_regression`.\n\n    *   \"I experimentally manipulated the presence and the ethnic background of a bystander positioned close to the spot where the cyclists left their bikes behind and operationalized trust as the decision to leave the bike unlocked and unattended.\"\n    *   \"The natural field experiment (n = 436) demonstrated that...\"\n\n    *   Rule 1: Report every method.\n    *   Rule 4: List all, even if related.\n    *   Rule 5: Use only labels.\n    *   Rule 6: `only_theory` = 0.\n\n    Wait, let me double-check the `observational_regression` definition again: \"any regression on non-experimental data that is not one of the designs below\".\n    The data here is from a field experiment. Therefore, the regression is *not* on non-experimental data. It is on experimental data.\n    Is there any other regression label? No.\n    So, only `experiment` applies.\n\n    Wait, let me check if there's any other method.\n    - \"A manipulation check further demonstrates that they were identified correctly as natives or ethnic minorities among a German-speaking sample (n = 399) in a study conducted on Prolific.co\". This is another small experiment/survey, but it's a manipulation check. Does it count as a separate method? It's part of the experimental process.\n    - \"Chi-Squared test\": This is descriptive/basic. Rule: \"never list it together with another quantitative method\".\n\n    Final check on `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The units here are the cyclists. They are not observed repeatedly. The fixed effects are for the *sites* and *confederates*. This is a way to control for cluster effects, not a panel design.\n\n    Final Method: `experiment`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Leaving the bike unlocked: trust discrimination in inter-ethnic encounters\").\n\n    *   *Abstract:* Mentions a \"field intervention,\" \"experimentally manipulated the presence and the ethnic background of a bystander,\" \"operationalized trust as the decision to leave the bike unlocked and unattended.\"\n    *   *Introduction:* Mentions a \"natural field experiment (n = 436).\"\n    *   *Research Design - Field Experiment:* Describes the setup: confederates asking for help, bystanders (native vs. ethnic minority) positioned to see if cyclists leave bikes unlocked.\n    *   *Data Description:* Mentions 444 trials, 436 observations.\n    *   *Results:*\n        *   Chi-Squared tests are used for comparing rates of distrust (e.g., \"Chi-Squared = 5.581; P = 0.018\").\n        *   Logistic regression models are used (Table 2 and Table 3). \"In Table 2, Models (1) and (2) demonstrate that both differences were robust when controlling for site fixed effects and confederate fixed effects.\" \"Model (3), I included a categorical variable... and control for individual characteristics and field variables.\"\n        *   The regression results are reported as \"average marginal effects.\"\n        *   Fixed effects are used (site and confederate).\n\n    *   *Experiment:* The authors explicitly state they conducted a \"field experiment\" and \"experimentally manipulated\" the conditions. This is a primary method.\n    *   *Observational Regression:* The authors used logistic regression to analyze the experimental data. According to the rules: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\"\n    *   *Panel Fixed Effects:* The authors mention \"site fixed effects and confederate fixed effects.\" However, the rule for `panel_fixed_effects` says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members.\" In this case, the fixed effects are for *sites* and *confederates* (the researchers' assistants/actors), not the experimental subjects (the cyclists). The cyclists are not observed repeatedly over time. Therefore, this is not `panel_fixed_effects`. It falls under `observational_regression` (which includes \"multilevel\" or general regressions on non-experimental data, but here it's experimental data analyzed via regression). Wait, the label `observational_regression` says \"any regression on non-experimental data\". This is experimental data.\n    *   *Wait, let's re-read the labels:*\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This fits perfectly.\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\".\n        *   If the regression is performed on *experimental* data, does it count as `observational_regression`? Usually, in these classification tasks, if it's an experiment, the regression is the analysis of the experiment. However, the rules say \"list them all, even when they are related\". But `observational_regression` specifically says \"on non-experimental data\".\n        *   Let's check other labels. `difference_in_differences`, `instrumental_variable`, `regression_discontinuity` are specific experimental/quasi-experimental designs. This is a simple randomized field experiment.\n        *   Is there a general \"regression\" label? No.\n        *   Is it `descriptive_quantitative`? No, because they did regressions.\n        *   Is it `panel_fixed_effects`? No, as established.\n    *   *Conclusion on Regression:* Since the regression is on *experimental* data, it does not fit the definition of `observational_regression` (\"non-experimental data\").\n\n    *   *Main Method:* `experiment`.\n    *   *Other methods?*\n        *   Chi-squared tests: These are descriptive/basic quantitative tests. The rule for `descriptive_quantitative` says \"never list it together with another quantitative method\". Since `experiment` is a quantitative method (producing results from manipulated conditions), I should not list `descriptive_quantitative`.\n        *   Fixed effects: As noted, these are for sites/confederates, not the subjects.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"In a field intervention, cyclists were approached with a request for help that required them to leave their bicycles alone for a short time.\"}]`\n    *   `only_theory`: 0.\n    *   `note`: The authors used logistic regression to analyze the experimental data, but since the data is experimental, it doesn't fit the \"non-experimental\" requirement of `observational_regression`.\n\n    *   \"I experimentally manipulated the presence and the ethnic background of a bystander positioned close to the spot where the cyclists left their bikes behind and operationalized trust as the decision to leave the bike unlocked and unattended.\"\n    *   \"The natural field experiment (n = 436) demonstrated that...\"\n\n    *   Rule 1: Report every method.\n    *   Rule 4: List all, even if related.\n    *   Rule 5: Use only labels.\n    *   Rule 6: `only_theory` = 0.\n\n    Wait, let me double-check the `observational_regression` definition again: \"any regression on non-experimental data that is not one of the designs below\".\n    The data here is from a field experiment. Therefore, the regression is *not* on non-experimental data. It is on experimental data.\n    Is there any other regression label? No.\n    So, only `experiment` applies.\n\n    Wait, let me check if there's any other method.\n    - \"A manipulation check further demonstrates that they were identified correctly as natives or ethnic minorities among a German-speaking sample (n = 399) in a study conducted on Prolific.co\". This is another small experiment/survey, but it's a manipulation check. Does it count as a separate method? It's part of the experimental process.\n    - \"Chi-Squared test\": This is descriptive/basic. Rule: \"never list it together with another quantitative method\".\n\n    Final check on `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". The units here are the cyclists. They are not observed repeatedly. The fixed effects are for the *sites* and *confederates*. This is a way to control for cluster effects, not a panel design.\n\n    Final Method: `experiment`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 16061,
+   "completion_tokens": 1591,
+   "total_tokens": 17652,
+   "cost": 0.00296491,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00296491,
+    "upstream_inference_prompt_cost": 0.00232851,
+    "upstream_inference_completions_cost": 0.0006364
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1498,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00221465211067209",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "95fcf077221af9fd46aae4f9dc2b7a4fd899ea2102deca13095263a63eda0a63",
+ "sent_at_utc": "2026-12-28T00:01:00+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798416006-3urLB2Z0x2wfbCZARjTX",
+  "object": "chat.completion",
+  "created": 1798416006,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We used fixed effects models to determine the effect of PDMPs on overdose mortality (Allison 2009; Halaby 2004; Winship and Morgan 1999).\"\n    },\n    {\n      \"label\": \"difference_in_differences\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Surveillance, Self-Governance, and Mortality: The Impact of Prescription Drug Monitoring Programs on U.S. Overdose Mortality, 2000–2016\").\n\n    *   *Abstract:* Mentions testing whether PDMPs reduced overdose mortality.\n    *   *Data and Methods Section:*\n        *   \"We utilized CDC restricted access mortality files from 2000 to 2016.\" (Quantitative data)\n        *   \"We utilized the Prescription Drug Abuse Policy System for a comprehensive listing of policy passage...\" (Quantitative data)\n        *   \"From the U.S. Census Bureau’s American Community Survey (ACS) and decennial censuses, we included county-level time-varying covariates...\" (Quantitative data)\n    *   *Analysis Section:*\n        *   \"We used fixed effects models to determine the effect of PDMPs on overdose mortality...\"\n        *   \"The method’s strength is the elimination of unobserved heterogeneity by differencing all predictors and the outcome from its county-specific average.\"\n        *   \"all models included fixed effects for year.\"\n        *   \"we included a standard error cluster correction to account for dependencies between counties within states.\"\n        *   \"we took advantage of the fact that all U.S. states but one (Missouri) implemented a PDMP prior to 2016 to recode the measure of the policy as centered around the year of implementation.\" (This is a lead/lag structure often used in panel data analysis).\n        *   \"In models that consider PDMP prescriber/dispenser access and requirements, we used traditional leads and lags...\"\n    *   *Results Section:*\n        *   \"Table 1 provides descriptive statistics...\"\n        *   \"Figure 3 shows the relationship between the timing of PDMP adoption and the overall opioid overdose rate.\" (Based on the fixed effects regression).\n        *   \"Table 2 summarizes results for these four PDMP variables...\" (Fixed effects panel models).\n\n    *   *observational_regression:* The paper uses regressions on non-experimental data.\n    *   *panel_fixed_effects:* The authors explicitly state: \"We used fixed effects models to determine the effect of PDMPs on overdose mortality... The method’s strength is the elimination of unobserved heterogeneity by differencing all predictors and the outcome from its county-specific average.\" They use county-level data observed repeatedly over time (2000-2016). This fits the definition perfectly.\n    *   *difference_in_differences:* While the lead/lag structure and fixed effects are often used to implement a DiD-like logic (comparing changes over time between treated and untreated), the authors explicitly call them \"fixed effects models\" and \"fixed effects panel models.\" They don't explicitly label it as \"difference-in-differences,\" but they do use a \"centered around the year of implementation\" approach. However, the primary label they use is fixed effects.\n    *   *descriptive_quantitative:* They report descriptive statistics (Table 1, Figure 2), but since they also report regression results, `descriptive_quantitative` should *not* be listed (per rule: \"never list it together with another quantitative method\").\n\n    *   Main method: `panel_fixed_effects`.\n    *   Is it `observational_regression` too? The rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\" Panel fixed effects is a specific type of observational regression. Usually, if it's a panel FE, it's a subset of observational regression. Let's check the labels.\n    *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)...\" -> This is exactly what they did (counties over time).\n    *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\". Since `panel_fixed_effects` *is* one of the designs below, and the paper is primarily a panel FE study, `panel_fixed_effects` is the most precise.\n    *   Wait, did they do any *other* regressions that weren't panel FE? No, all the models described (including the ones for access and requirements) are described as \"fixed effects models\" or \"fixed effects panel models.\"\n\n    *   `only_theory`: 0 (They report results from data).\n    *   `methods`: `panel_fixed_effects`.\n\n    *   Quote for `panel_fixed_effects`: \"We used fixed effects models to determine the effect of PDMPs on overdose mortality (Allison 2009; Halaby 2004; Winship and Morgan 1999).\" or \"The method’s strength is the elimination of unobserved heterogeneity by differencing all predictors and the outcome from its county-specific average.\"\n\n    *   Rule 1: Report every method.\n    *   Rule 3: Main method first.\n    *   Rule 4: List all related methods. (Is `observational_regression` required if `panel_fixed_effects` is used? The definition of `observational_regression` says \"any regression... that is **not** one of the designs below\". Since `panel_fixed_effects` is listed below it, if a regression is a panel FE, it is *not* an `observational_regression` by the provided definition).\n    *   Rule 5: Use only labels.\n    *   Rule 6: `only_theory` = 0.\n\n    *   `methods`: `[{\"label\": \"panel_fixed_effects\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We used fixed effects models to determine the effect of PDMPs on overdose mortality (Allison 2009; Halaby 2004; Winship and Morgan 1999).\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Did they use `difference_in_differences`? They use a lead/lag structure centered on the year of adoption. This is essentially an event-study design, which is a form of DiD. However, they call it \"fixed effects models\" and \"fixed effects panel models.\" The prompt says \"Judge what the authors did, not which words appear.\"\n    *   An event study (leads and lags with fixed effects) is a generalization of DiD.\n    *   Let's look at the `difference_in_differences` definition: \"compares changes over time between treated and untreated groups\".\n    *   The authors say: \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\" The \"parallel trends assumption\" is the hallmark of DiD.\n    *   Therefore, they are using a DiD design (specifically an event-study DiD).\n    *   Should I list both `panel_fixed_effects` and `difference_in_differences`? Yes, Rule 4 says \"list them all, even when they are related\".\n\n    *   `panel_fixed_effects`: \"We used fixed effects models to determine the effect of PDMPs on overdose mortality (Allison 2009; Halaby 2004; Winship and Morgan 1999).\"\n    *   `difference_in_differences`: \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\" (Mentioning parallel trends is the strongest indicator of DiD).\n\n    *   `methods`:\n        1. `panel_fixed_effects`\n        2. `difference_in_differences`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, is it `observational_regression`? The definition says \"any regression... that is not one of the designs below\". Since it *is* a panel FE and a DiD, it is *not* an `observational_regression` according to the strict wording of the provided labels.\n\n    *   Let's double check the `difference_in_differences` quote. \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\" This is a good quote.\n\n    *   One more check: Did they do any other methods?\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   Final check on `panel_fixed_effects` vs `observational_regression`.\n        *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)...\" -> Counties over time. Yes.\n        *   `difference_in_differences`: \"compares changes over time between treated and untreated groups\" -> They compare counties that implemented PDMPs at different times against those that hadn't yet, using a lead/lag structure. Yes.\n\n    *   Order: `panel_fixed_effects` is the primary model described.\n\n    *   Wait, looking at the `difference_in_differences` definition again: \"compares changes over time between treated and untreated groups\". The event study design they used (centering on year of implementation) is exactly this.\n\n    *   Final JSON structure check.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Surveillance, Self-Governance, and Mortality: The Impact of Prescription Drug Monitoring Programs on U.S. Overdose Mortality, 2000–2016\").\n\n    *   *Abstract:* Mentions testing whether PDMPs reduced overdose mortality.\n    *   *Data and Methods Section:*\n        *   \"We utilized CDC restricted access mortality files from 2000 to 2016.\" (Quantitative data)\n        *   \"We utilized the Prescription Drug Abuse Policy System for a comprehensive listing of policy passage...\" (Quantitative data)\n        *   \"From the U.S. Census Bureau’s American Community Survey (ACS) and decennial censuses, we included county-level time-varying covariates...\" (Quantitative data)\n    *   *Analysis Section:*\n        *   \"We used fixed effects models to determine the effect of PDMPs on overdose mortality...\"\n        *   \"The method’s strength is the elimination of unobserved heterogeneity by differencing all predictors and the outcome from its county-specific average.\"\n        *   \"all models included fixed effects for year.\"\n        *   \"we included a standard error cluster correction to account for dependencies between counties within states.\"\n        *   \"we took advantage of the fact that all U.S. states but one (Missouri) implemented a PDMP prior to 2016 to recode the measure of the policy as centered around the year of implementation.\" (This is a lead/lag structure often used in panel data analysis).\n        *   \"In models that consider PDMP prescriber/dispenser access and requirements, we used traditional leads and lags...\"\n    *   *Results Section:*\n        *   \"Table 1 provides descriptive statistics...\"\n        *   \"Figure 3 shows the relationship between the timing of PDMP adoption and the overall opioid overdose rate.\" (Based on the fixed effects regression).\n        *   \"Table 2 summarizes results for these four PDMP variables...\" (Fixed effects panel models).\n\n    *   *observational_regression:* The paper uses regressions on non-experimental data.\n    *   *panel_fixed_effects:* The authors explicitly state: \"We used fixed effects models to determine the effect of PDMPs on overdose mortality... The method’s strength is the elimination of unobserved heterogeneity by differencing all predictors and the outcome from its county-specific average.\" They use county-level data observed repeatedly over time (2000-2016). This fits the definition perfectly.\n    *   *difference_in_differences:* While the lead/lag structure and fixed effects are often used to implement a DiD-like logic (comparing changes over time between treated and untreated), the authors explicitly call them \"fixed effects models\" and \"fixed effects panel models.\" They don't explicitly label it as \"difference-in-differences,\" but they do use a \"centered around the year of implementation\" approach. However, the primary label they use is fixed effects.\n    *   *descriptive_quantitative:* They report descriptive statistics (Table 1, Figure 2), but since they also report regression results, `descriptive_quantitative` should *not* be listed (per rule: \"never list it together with another quantitative method\").\n\n    *   Main method: `panel_fixed_effects`.\n    *   Is it `observational_regression` too? The rules say: \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression).\" Panel fixed effects is a specific type of observational regression. Usually, if it's a panel FE, it's a subset of observational regression. Let's check the labels.\n    *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)...\" -> This is exactly what they did (counties over time).\n    *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\". Since `panel_fixed_effects` *is* one of the designs below, and the paper is primarily a panel FE study, `panel_fixed_effects` is the most precise.\n    *   Wait, did they do any *other* regressions that weren't panel FE? No, all the models described (including the ones for access and requirements) are described as \"fixed effects models\" or \"fixed effects panel models.\"\n\n    *   `only_theory`: 0 (They report results from data).\n    *   `methods`: `panel_fixed_effects`.\n\n    *   Quote for `panel_fixed_effects`: \"We used fixed effects models to determine the effect of PDMPs on overdose mortality (Allison 2009; Halaby 2004; Winship and Morgan 1999).\" or \"The method’s strength is the elimination of unobserved heterogeneity by differencing all predictors and the outcome from its county-specific average.\"\n\n    *   Rule 1: Report every method.\n    *   Rule 3: Main method first.\n    *   Rule 4: List all related methods. (Is `observational_regression` required if `panel_fixed_effects` is used? The definition of `observational_regression` says \"any regression... that is **not** one of the designs below\". Since `panel_fixed_effects` is listed below it, if a regression is a panel FE, it is *not* an `observational_regression` by the provided definition).\n    *   Rule 5: Use only labels.\n    *   Rule 6: `only_theory` = 0.\n\n    *   `methods`: `[{\"label\": \"panel_fixed_effects\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We used fixed effects models to determine the effect of PDMPs on overdose mortality (Allison 2009; Halaby 2004; Winship and Morgan 1999).\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Did they use `difference_in_differences`? They use a lead/lag structure centered on the year of adoption. This is essentially an event-study design, which is a form of DiD. However, they call it \"fixed effects models\" and \"fixed effects panel models.\" The prompt says \"Judge what the authors did, not which words appear.\"\n    *   An event study (leads and lags with fixed effects) is a generalization of DiD.\n    *   Let's look at the `difference_in_differences` definition: \"compares changes over time between treated and untreated groups\".\n    *   The authors say: \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\" The \"parallel trends assumption\" is the hallmark of DiD.\n    *   Therefore, they are using a DiD design (specifically an event-study DiD).\n    *   Should I list both `panel_fixed_effects` and `difference_in_differences`? Yes, Rule 4 says \"list them all, even when they are related\".\n\n    *   `panel_fixed_effects`: \"We used fixed effects models to determine the effect of PDMPs on overdose mortality (Allison 2009; Halaby 2004; Winship and Morgan 1999).\"\n    *   `difference_in_differences`: \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\" (Mentioning parallel trends is the strongest indicator of DiD).\n\n    *   `methods`:\n        1. `panel_fixed_effects`\n        2. `difference_in_differences`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, is it `observational_regression`? The definition says \"any regression... that is not one of the designs below\". Since it *is* a panel FE and a DiD, it is *not* an `observational_regression` according to the strict wording of the provided labels.\n\n    *   Let's double check the `difference_in_differences` quote. \"The tests for leads for both approaches allowed us to test for reverse causality and parallel trends.\" This is a good quote.\n\n    *   One more check: Did they do any other methods?\n        *   `computational_text_analysis`? No.\n        *   `network_analysis`? No.\n        *   `experiment`? No.\n        *   `instrumental_variable`? No.\n        *   `regression_discontinuity`? No.\n        *   `cluster_or_dimension_analysis`? No.\n        *   `simulation`? No.\n        *   `qualitative_interviews`? No.\n        *   `ethnography`? No.\n        *   `document_or_content_analysis`? No.\n\n    *   Final check on `panel_fixed_effects` vs `observational_regression`.\n        *   `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)...\" -> Counties over time. Yes.\n        *   `difference_in_differences`: \"compares changes over time between treated and untreated groups\" -> They compare counties that implemented PDMPs at different times against those that hadn't yet, using a lead/lag structure. Yes.\n\n    *   Order: `panel_fixed_effects` is the primary model described.\n\n    *   Wait, looking at the `difference_in_differences` definition again: \"compares changes over time between treated and untreated groups\". The event study design they used (centering on year of implementation) is exactly this.\n\n    *   Final JSON structure check.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 20866,
+   "completion_tokens": 2330,
+   "total_tokens": 23196,
+   "cost": 0.00398126,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00398126,
+    "upstream_inference_prompt_cost": 0.00304926,
+    "upstream_inference_completions_cost": 0.000932
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2159,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

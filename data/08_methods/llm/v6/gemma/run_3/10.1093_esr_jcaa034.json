@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_esr_jcaa034",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "218ccd2c4996bcb29dcb6839981d6d334e8a03e3cc404e035fa07eee43df794c",
+ "sent_at_utc": "2026-12-27T23:54:23+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415641-KR1Jcp1mjcSbY8kDqgbx",
+  "object": "chat.completion",
+  "created": 1798415641,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We use OLS regression models to assess the DESO on ISEI and income.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"The authors mention 'parental occupation fixed-effects', but since this is a cross-sectional analysis of categories rather than units observed over time or family pairs, it is classified as observational_regression.\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Social-Origins Gap in Labour Market Outcomes: Compensatory and Boosting Advantages Using a Micro-Class Approach\").\n\n    *   *Abstract:* Mentions using a large new dataset (n=144,286). Mentions finding a larger DESO on socioeconomic status among non-degree holders and on income among degree-holders. Mentions mapping origin and destination micro-classes.\n    *   *Section 3.1 (Data):* Pooled data from 54 monthly barometers and two waves of the General Social Survey (GSS) in Spain.\n    *   *Section 3.4 (Methods):*\n        *   \"We use OLS regression models to assess the DESO on ISEI and income.\"\n        *   \"we include an interaction-term between parental ISEI and respondents’ education.\"\n        *   \"we estimate parental occupation fixed-effects to identify which specific parental occupations provide the largest DESO.\"\n        *   \"We also identify: (1) the most common occupational destinations... (2) those respondents’ occupations with largest DESO on income...\" (This part looks like descriptive analysis/ranking).\n    *   *Section 4 (Results):*\n        *   Table 3: OLS regression models.\n        *   Figure 1: Average marginal effects (AMEs) from interaction models.\n        *   Table 4: Parental occupation fixed-effect model.\n        *   Table 5: Descriptive evidence (counts and percentages) of destination occupations.\n    *   *Section 5 (Robustness checks):*\n        *   Quantile regressions for income.\n        *   Generalized ordinal logistic models (gologit) for income categories.\n        *   (Note: The rules say \"Do not report methods used only for robustness checks\").\n\n    *   *OLS Regression:* This is a standard observational regression. Label: `observational_regression`.\n    *   *Interaction Terms:* Part of the regression analysis.\n    *   *Parental Occupation Fixed-Effects:* The authors use fixed effects for units (parental occupations). Label: `panel_fixed_effects`? Wait, let's check the definition. `panel_fixed_effects` is for \"units observed repeatedly over time... or for pairs of twins, siblings or family members\". Here, they are using fixed effects for *occupations* (categories), not units observed over time. This is more like a dummy variable regression for each occupation. In sociology, \"fixed effects\" for a category in a cross-sectional study is usually just `observational_regression`. However, the label `panel_fixed_effects` specifically mentions \"units observed repeatedly over time\". These are not the same units.\n    *   *Descriptive Analysis:* Table 5 reports counts and percentages. Label: `descriptive_quantitative`. But the rules say: \"never list it together with another quantitative method\". Since OLS is used, `descriptive_quantitative` should not be listed.\n\n    *   `observational_regression`: Yes. OLS is used throughout.\n    *   `panel_fixed_effects`: No. The \"fixed effects\" mentioned are for occupational categories in a cross-sectional pooled sample, not for the same individuals over time.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `descriptive_quantitative`: Used, but OLS is also used, so exclude per rule.\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n\n    *   Main method: OLS regression.\n    *   Quote: \"We use OLS regression models to assess the DESO on ISEI and income.\"\n\n    *   `only_theory`: 0 (it has data).\n    *   `methods`: `observational_regression`.\n\n    *   Wait, did they use `panel_fixed_effects`? \"we estimate parental occupation fixed-effects to identify which specific parental occupations provide the largest DESO\". In a cross-sectional dataset, using a dummy for every category is essentially a fixed-effect model for that category. However, the provided definition for `panel_fixed_effects` is very specific: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members\". Parental occupations are not units observed over time, nor are they twins/siblings. They are categories. Therefore, this falls under `observational_regression`.\n\n    *   Check for other methods:\n        *   Quantile regression? (Robustness check - exclude).\n        *   Generalized ordinal logistic models? (Robustness check - exclude).\n        *   Interaction terms? (Part of `observational_regression`).\n\n    *   Final check on `descriptive_quantitative`: \"never list it together with another quantitative method\". OLS is quantitative. So, exclude.\n\n    *   Final check on `only_theory`: 0.\n\n    *   Label: `observational_regression`\n    *   Quote: \"We use OLS regression models to assess the DESO on ISEI and income.\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Social-Origins Gap in Labour Market Outcomes: Compensatory and Boosting Advantages Using a Micro-Class Approach\").\n\n    *   *Abstract:* Mentions using a large new dataset (n=144,286). Mentions finding a larger DESO on socioeconomic status among non-degree holders and on income among degree-holders. Mentions mapping origin and destination micro-classes.\n    *   *Section 3.1 (Data):* Pooled data from 54 monthly barometers and two waves of the General Social Survey (GSS) in Spain.\n    *   *Section 3.4 (Methods):*\n        *   \"We use OLS regression models to assess the DESO on ISEI and income.\"\n        *   \"we include an interaction-term between parental ISEI and respondents’ education.\"\n        *   \"we estimate parental occupation fixed-effects to identify which specific parental occupations provide the largest DESO.\"\n        *   \"We also identify: (1) the most common occupational destinations... (2) those respondents’ occupations with largest DESO on income...\" (This part looks like descriptive analysis/ranking).\n    *   *Section 4 (Results):*\n        *   Table 3: OLS regression models.\n        *   Figure 1: Average marginal effects (AMEs) from interaction models.\n        *   Table 4: Parental occupation fixed-effect model.\n        *   Table 5: Descriptive evidence (counts and percentages) of destination occupations.\n    *   *Section 5 (Robustness checks):*\n        *   Quantile regressions for income.\n        *   Generalized ordinal logistic models (gologit) for income categories.\n        *   (Note: The rules say \"Do not report methods used only for robustness checks\").\n\n    *   *OLS Regression:* This is a standard observational regression. Label: `observational_regression`.\n    *   *Interaction Terms:* Part of the regression analysis.\n    *   *Parental Occupation Fixed-Effects:* The authors use fixed effects for units (parental occupations). Label: `panel_fixed_effects`? Wait, let's check the definition. `panel_fixed_effects` is for \"units observed repeatedly over time... or for pairs of twins, siblings or family members\". Here, they are using fixed effects for *occupations* (categories), not units observed over time. This is more like a dummy variable regression for each occupation. In sociology, \"fixed effects\" for a category in a cross-sectional study is usually just `observational_regression`. However, the label `panel_fixed_effects` specifically mentions \"units observed repeatedly over time\". These are not the same units.\n    *   *Descriptive Analysis:* Table 5 reports counts and percentages. Label: `descriptive_quantitative`. But the rules say: \"never list it together with another quantitative method\". Since OLS is used, `descriptive_quantitative` should not be listed.\n\n    *   `observational_regression`: Yes. OLS is used throughout.\n    *   `panel_fixed_effects`: No. The \"fixed effects\" mentioned are for occupational categories in a cross-sectional pooled sample, not for the same individuals over time.\n    *   `difference_in_differences`: No.\n    *   `instrumental_variable`: No.\n    *   `regression_discontinuity`: No.\n    *   `experiment`: No.\n    *   `network_analysis`: No.\n    *   `computational_text_analysis`: No.\n    *   `cluster_or_dimension_analysis`: No.\n    *   `simulation`: No.\n    *   `descriptive_quantitative`: Used, but OLS is also used, so exclude per rule.\n    *   `qualitative_interviews`: No.\n    *   `ethnography`: No.\n    *   `document_or_content_analysis`: No.\n\n    *   Main method: OLS regression.\n    *   Quote: \"We use OLS regression models to assess the DESO on ISEI and income.\"\n\n    *   `only_theory`: 0 (it has data).\n    *   `methods`: `observational_regression`.\n\n    *   Wait, did they use `panel_fixed_effects`? \"we estimate parental occupation fixed-effects to identify which specific parental occupations provide the largest DESO\". In a cross-sectional dataset, using a dummy for every category is essentially a fixed-effect model for that category. However, the provided definition for `panel_fixed_effects` is very specific: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members\". Parental occupations are not units observed over time, nor are they twins/siblings. They are categories. Therefore, this falls under `observational_regression`.\n\n    *   Check for other methods:\n        *   Quantile regression? (Robustness check - exclude).\n        *   Generalized ordinal logistic models? (Robustness check - exclude).\n        *   Interaction terms? (Part of `observational_regression`).\n\n    *   Final check on `descriptive_quantitative`: \"never list it together with another quantitative method\". OLS is quantitative. So, exclude.\n\n    *   Final check on `only_theory`: 0.\n\n    *   Label: `observational_regression`\n    *   Quote: \"We use OLS regression models to assess the DESO on ISEI and income.\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 28159,
+   "completion_tokens": 1332,
+   "total_tokens": 29491,
+   "cost": 0.00467601,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00467601,
+    "upstream_inference_prompt_cost": 0.00414321,
+    "upstream_inference_completions_cost": 0.0005328
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1205,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

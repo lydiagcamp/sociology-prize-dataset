@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_725389",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "26b96ffd36c8732b713e0a8a80018817307091cb9dadb8db06962c1773501095",
+ "sent_at_utc": "2026-12-27T23:33:10+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414343-lJ9ieqNT8Igxhe4U0zU2",
+  "object": "chat.completion",
+  "created": 1798414343,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We estimate exponential event history models using Stata 16 and group observations by coach to calculate robust standard errors that adjust for non-independent observations.\"\n    },\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"All models in Table 4 include year fixed effects and franchise fixed effects.\"\n    },\n    {\n      \"label\": \"simulation\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"We demonstrate our contribution with two simulated interventions that statistically eliminate racial disparities in representation across positions (i.e., an allocative intervention) or in promotion from within any position (i.e., a valuative intervention).\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Racial disparity in leadership: Evidence of valuative bias in the promotions of National Football League coaches\").\n\n    *   *Data Source:* Career history data for over 1,300 NFL coaches from 1985 to 2015.\n    *   *Dependent Variable:* Promotion events (indicator variable 1 for promotion, 0 otherwise).\n    *   *Independent Variables:* Race (white vs. color), performance measures (team winning %, unit performance percentile rank, position-specific performance), positions (initial, current, playing), network ties (degree centrality, star coach, kinship), experience, etc.\n    *   *Analysis 1 (Replication):* Logistic regression to model the probability of promotion (replicating Solow et al. 2011).\n    *   *Analysis 2 (Primary):* Exponential event history models (using Stata 16) to estimate effects of race and other covariates on promotion.\n    *   *Analysis 3 (Descriptive/T-tests):* Comparison of mean allocation percentages by initial/current position, paired sample t-tests for promotion probabilities.\n    *   *Analysis 4 (Simulations):* \"Two simulated interventions that statistically eliminate racial disparities in representation across positions... or in promotion from within any position.\"\n    *   *Analysis 5 (Robustness/Sensitivity):* Oster (2019) method for omitted variable bias (though the rules say \"Do not report methods used only for robustness checks\", I need to check if this is a main result or just a check. It's presented as a check on omitted variable bias).\n\n    *   *observational_regression:* The paper uses logistic regression and exponential event history models on non-experimental data. This fits perfectly.\n    *   *panel_fixed_effects:* The authors use \"year fixed effects and franchise fixed effects\" and \"fixed effects for each coach’s playing position... as well as their initial and current NFL positions.\" However, the unit of analysis is coach-years. Fixed effects for *units* (coaches) observed repeatedly over time are the hallmark of `panel_fixed_effects`. Let's look closer. They group observations by coach for robust standard errors, but do they use coach fixed effects? No, they use franchise and year fixed effects. Fixed effects for *categories* (like position) are usually just controls in an `observational_regression`. Wait, \"franchise fixed effects\" are for units (franchises) observed over time. But the primary regression is on the *promotion* of the coach. Let's re-read the definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Franchises are firms. So `panel_fixed_effects` applies.\n    *   *difference_in_differences:* They look at before and after the Rooney Rule, but they don't use a formal DiD design (comparing a treated group to a control group over time). They just split the sample or use an interaction term.\n    *   *instrumental_variable:* No.\n    *   *regression_discontinuity:* No.\n    *   *experiment:* No.\n    *   *network_analysis:* They measure \"degree centrality in the prior employment affiliation network\" and \"kinship ties\". However, they use these as *variables* in a regression. The definition of `network_analysis` is \"measures or models ties between actors as a network\". They *measured* the ties to create variables. Does this count? Usually, if it's just a control variable, it's part of the regression. But they explicitly constructed a network of prior employment. Let's see if they report network results. They report the coefficient of degree centrality in the regression. This is more of an `observational_regression` using network metrics.\n    *   *computational_text_analysis:* No.\n    *   *cluster_or_dimension_analysis:* No.\n    *   *simulation:* Yes. \"Simulations demonstrate how racial disparity persists even absent bias in positional allocations\" and \"we demonstrate our contribution with two simulated interventions\".\n    *   *descriptive_quantitative:* They report counts, percentages, and t-tests. However, the rule says \"never list it together with another quantitative method\". Since they have regressions and simulations, `descriptive_quantitative` is excluded.\n    *   *qualitative_interviews:* No.\n    *   *ethnography:* No.\n    *   *document_or_content_analysis:* They collected data from \"annual directories\", \"media guides\", and \"published biographical information\". They also \"coded each coach’s race based on photographs\". This is data collection/coding, not the *analysis* of documents to produce results (like interpreting themes). This is quantitative data construction.\n\n    *   Main method: `observational_regression` (Event history models/Logistic regression).\n    *   Secondary method: `panel_fixed_effects` (Franchise fixed effects).\n    *   Secondary method: `simulation` (Simulated interventions).\n\n    *   *observational_regression:* \"Our replication of Solow et al.’s results utilizes logistic regression to model the probability that a coach is promoted after one season ends and the next one begins.\" OR \"We estimate exponential event history models using Stata 16 and group observations by coach to calculate robust standard errors...\"\n    *   *panel_fixed_effects:* \"All models in Table 4 include year fixed effects and franchise fixed effects.\"\n    *   *simulation:* \"We demonstrate our contribution with two simulated interventions that statistically eliminate racial disparities in representation across positions (i.e., an allocative intervention) or in promotion from within any position (i.e., a valuative intervention).\"\n\n    *   `observational_regression`: Yes.\n    *   `panel_fixed_effects`: Yes (franchise fixed effects).\n    *   `simulation`: Yes.\n    *   `only_theory`: 0.\n\n    *   Wait, is `panel_fixed_effects` distinct here? The definition says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Franchises are firms. They are observed repeatedly over time.\n    *   Is `observational_regression` the main one? Yes, the core of the paper is the event history analysis.\n\n    *   `observational_regression`\n    *   `panel_fixed_effects`\n    *   `simulation`\n\n    *Self-Correction on `panel_fixed_effects`:* The authors use franchise fixed effects. This fits the definition.\n\n    *Self-Correction on `network_analysis`:* They use degree centrality. Is this \"network analysis\"? Usually, in these classification tasks, if the network metric is just a covariate in a regression, it's not listed as a separate method unless they do something like ERGMs or centrality-based results. Here, it's just a control. I will stick to the regressions and simulations.\n\n    *Self-Correction on `document_or_content_analysis`:* They coded race from photos. This is data cleaning/creation, not the method of analysis for the results.\n\n    *   `observational_regression`: \"We estimate exponential event history models using Stata 16 and group observations by coach to calculate robust standard errors that adjust for non-independent observations.\"\n    *   `panel_fixed_effects`: \"All models in Table 4 include year fixed effects and franchise fixed effects.\"\n    *   `simulation`: \"We demonstrate our contribution with two simulated interventions that statistically eliminate racial disparities in representation across positions (i.e., an allocative intervention) or in promotion from within any position (i.e., a valuative intervention).\"\n\n    *   Main method first? Yes.\n    *   All methods listed? Yes.\n    *   Only labels from list? Yes.\n    *   `only_theory` correct? Yes (0).\n    *   JSON format? Yes.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Racial disparity in leadership: Evidence of valuative bias in the promotions of National Football League coaches\").\n\n    *   *Data Source:* Career history data for over 1,300 NFL coaches from 1985 to 2015.\n    *   *Dependent Variable:* Promotion events (indicator variable 1 for promotion, 0 otherwise).\n    *   *Independent Variables:* Race (white vs. color), performance measures (team winning %, unit performance percentile rank, position-specific performance), positions (initial, current, playing), network ties (degree centrality, star coach, kinship), experience, etc.\n    *   *Analysis 1 (Replication):* Logistic regression to model the probability of promotion (replicating Solow et al. 2011).\n    *   *Analysis 2 (Primary):* Exponential event history models (using Stata 16) to estimate effects of race and other covariates on promotion.\n    *   *Analysis 3 (Descriptive/T-tests):* Comparison of mean allocation percentages by initial/current position, paired sample t-tests for promotion probabilities.\n    *   *Analysis 4 (Simulations):* \"Two simulated interventions that statistically eliminate racial disparities in representation across positions... or in promotion from within any position.\"\n    *   *Analysis 5 (Robustness/Sensitivity):* Oster (2019) method for omitted variable bias (though the rules say \"Do not report methods used only for robustness checks\", I need to check if this is a main result or just a check. It's presented as a check on omitted variable bias).\n\n    *   *observational_regression:* The paper uses logistic regression and exponential event history models on non-experimental data. This fits perfectly.\n    *   *panel_fixed_effects:* The authors use \"year fixed effects and franchise fixed effects\" and \"fixed effects for each coach’s playing position... as well as their initial and current NFL positions.\" However, the unit of analysis is coach-years. Fixed effects for *units* (coaches) observed repeatedly over time are the hallmark of `panel_fixed_effects`. Let's look closer. They group observations by coach for robust standard errors, but do they use coach fixed effects? No, they use franchise and year fixed effects. Fixed effects for *categories* (like position) are usually just controls in an `observational_regression`. Wait, \"franchise fixed effects\" are for units (franchises) observed over time. But the primary regression is on the *promotion* of the coach. Let's re-read the definition: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Franchises are firms. So `panel_fixed_effects` applies.\n    *   *difference_in_differences:* They look at before and after the Rooney Rule, but they don't use a formal DiD design (comparing a treated group to a control group over time). They just split the sample or use an interaction term.\n    *   *instrumental_variable:* No.\n    *   *regression_discontinuity:* No.\n    *   *experiment:* No.\n    *   *network_analysis:* They measure \"degree centrality in the prior employment affiliation network\" and \"kinship ties\". However, they use these as *variables* in a regression. The definition of `network_analysis` is \"measures or models ties between actors as a network\". They *measured* the ties to create variables. Does this count? Usually, if it's just a control variable, it's part of the regression. But they explicitly constructed a network of prior employment. Let's see if they report network results. They report the coefficient of degree centrality in the regression. This is more of an `observational_regression` using network metrics.\n    *   *computational_text_analysis:* No.\n    *   *cluster_or_dimension_analysis:* No.\n    *   *simulation:* Yes. \"Simulations demonstrate how racial disparity persists even absent bias in positional allocations\" and \"we demonstrate our contribution with two simulated interventions\".\n    *   *descriptive_quantitative:* They report counts, percentages, and t-tests. However, the rule says \"never list it together with another quantitative method\". Since they have regressions and simulations, `descriptive_quantitative` is excluded.\n    *   *qualitative_interviews:* No.\n    *   *ethnography:* No.\n    *   *document_or_content_analysis:* They collected data from \"annual directories\", \"media guides\", and \"published biographical information\". They also \"coded each coach’s race based on photographs\". This is data collection/coding, not the *analysis* of documents to produce results (like interpreting themes). This is quantitative data construction.\n\n    *   Main method: `observational_regression` (Event history models/Logistic regression).\n    *   Secondary method: `panel_fixed_effects` (Franchise fixed effects).\n    *   Secondary method: `simulation` (Simulated interventions).\n\n    *   *observational_regression:* \"Our replication of Solow et al.’s results utilizes logistic regression to model the probability that a coach is promoted after one season ends and the next one begins.\" OR \"We estimate exponential event history models using Stata 16 and group observations by coach to calculate robust standard errors...\"\n    *   *panel_fixed_effects:* \"All models in Table 4 include year fixed effects and franchise fixed effects.\"\n    *   *simulation:* \"We demonstrate our contribution with two simulated interventions that statistically eliminate racial disparities in representation across positions (i.e., an allocative intervention) or in promotion from within any position (i.e., a valuative intervention).\"\n\n    *   `observational_regression`: Yes.\n    *   `panel_fixed_effects`: Yes (franchise fixed effects).\n    *   `simulation`: Yes.\n    *   `only_theory`: 0.\n\n    *   Wait, is `panel_fixed_effects` distinct here? The definition says \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Franchises are firms. They are observed repeatedly over time.\n    *   Is `observational_regression` the main one? Yes, the core of the paper is the event history analysis.\n\n    *   `observational_regression`\n    *   `panel_fixed_effects`\n    *   `simulation`\n\n    *Self-Correction on `panel_fixed_effects`:* The authors use franchise fixed effects. This fits the definition.\n\n    *Self-Correction on `network_analysis`:* They use degree centrality. Is this \"network analysis\"? Usually, in these classification tasks, if the network metric is just a covariate in a regression, it's not listed as a separate method unless they do something like ERGMs or centrality-based results. Here, it's just a control. I will stick to the regressions and simulations.\n\n    *Self-Correction on `document_or_content_analysis`:* They coded race from photos. This is data cleaning/creation, not the method of analysis for the results.\n\n    *   `observational_regression`: \"We estimate exponential event history models using Stata 16 and group observations by coach to calculate robust standard errors that adjust for non-independent observations.\"\n    *   `panel_fixed_effects`: \"All models in Table 4 include year fixed effects and franchise fixed effects.\"\n    *   `simulation`: \"We demonstrate our contribution with two simulated interventions that statistically eliminate racial disparities in representation across positions (i.e., an allocative intervention) or in promotion from within any position (i.e., a valuative intervention).\"\n\n    *   Main method first? Yes.\n    *   All methods listed? Yes.\n    *   Only labels from list? Yes.\n    *   `only_theory` correct? Yes (0).\n    *   JSON format? Yes.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 35788,
+   "completion_tokens": 1965,
+   "total_tokens": 37753,
+   "cost": 0.00607356,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00607356,
+    "upstream_inference_prompt_cost": 0.00528756,
+    "upstream_inference_completions_cost": 0.000786
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1730,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

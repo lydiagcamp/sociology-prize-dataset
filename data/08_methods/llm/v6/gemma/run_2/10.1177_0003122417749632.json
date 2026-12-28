@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122417749632",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "6c8c12b35a20ee8aa7ce6aaae315c9077ef137e67506c470fbeb6a109c5e68f6",
+ "sent_at_utc": "2026-12-27T23:38:27+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414660-FeUEt3FdA9j0PY6sFuVT",
+  "object": "chat.completion",
+  "created": 1798414660,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Two online vignette experiments on a simulated college election support our theory.\"}], \"only_theory\": 0, \"note\": \"The paper also uses a post-election survey with descriptive statistics (t-tests, correlations), but descriptive_quantitative is not listed when another quantitative method like experiment is present.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The Authentic Appeal of the Lying Demagogue\").\n\n    *   *Abstract:* Mentions \"Two online vignette experiments on a simulated college election support our theory.\" Also mentions a \"post-election survey\" used to reproduce a puzzling pattern.\n    *   *Introduction:* Mentions \"three results drawn from a post-election survey, which we present in the Appendix.\"\n    *   *Empirical Overview:* \"We now lay out the architecture of the two experiments that test our theoretical proposition.\"\n    *   *Recruitment (Study 1 & 2):* \"For Study 1... we recruited 424 unique participants through Amazon’s Mechanical Turk (MTurk) tool. For Study 2... we recruited 400 unique participants.\"\n    *   *Procedure (Study 1 & 2):* Describes the experimental design: \"2 (incumbent/ outsider) × 2 (legitimacy crisis/no crisis) × 2 (anti-ban candidate is a lying demagogue/not).\" This is a classic experimental design.\n    *   *Main Results (Study 1 & 2):* Reports results using \"Mann-Whitney z-score\" and \"p < .001\". These are statistical tests comparing means/distributions across experimental conditions.\n    *   *Appendix (Post-Election Survey):* \"The post-election survey was conducted on November 16th, 2017... on Amazon Mechanical Turk.\" It reports results using t-tests (\"t = 2.26; p < .05\") and correlations (\"corr. = .22; t = 3.02; p < .01\").\n\n    *   *Experiment:* The authors conducted two online vignette experiments. They randomly assigned participants to conditions (incumbent/outsider, crisis/no crisis, lying demagogue/baseline). This fits the `experiment` label perfectly.\n    *   *Post-Election Survey:* The authors conducted a survey to gather data on perceptions of Trump and Clinton. They report counts, percentages, t-tests, and correlations.\n        *   Is this `observational_regression`? No, they didn't run regressions.\n        *   Is this `descriptive_quantitative`? The rules say: \"counts, percentages, trends, cross-tabulations, t-tests... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n        *   Wait, the paper *does* use another quantitative method: `experiment`.\n        *   The rule for `descriptive_quantitative` says \"never list it together with another quantitative method\".\n        *   Does the survey count as a separate method or just descriptive analysis of survey data? The survey is used to provide \"external validity\" and \"reproduce a puzzling pattern.\"\n        *   Let's re-read the `experiment` definition: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". The main studies are experiments.\n        *   The survey in the Appendix is *not* an experiment (no random assignment of conditions to participants; it's a survey of existing voters).\n        *   Since `descriptive_quantitative` cannot be listed with another quantitative method (like `experiment`), and the survey results are essentially descriptive (t-tests, correlations, percentages), I cannot list `descriptive_quantitative` if I list `experiment`.\n        *   However, is the survey an `observational_regression`? No.\n        *   Is it `other`? No, it's quantitative.\n        *   Let's look at the rules again. \"Report every method the authors use to produce the key paper's results... A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\"\n        *   The survey is definitely a method used to produce results.\n        *   If I can't use `descriptive_quantitative` because `experiment` is present, and it's not a regression, what is it?\n        *   Actually, the rule \"never list it together with another quantitative method\" means that if the paper has *any* regression or experiment, you don't use the `descriptive_quantitative` label for the descriptive parts.\n        *   Is the survey an `observational_regression`? No.\n        *   Is it an `experiment`? No.\n        *   Is it `other`? The survey uses t-tests and correlations. These are quantitative.\n        *   Let's re-evaluate the survey. It's a survey. Surveys are often `observational_regression` if they use regression. If they only use t-tests, they are descriptive.\n        *   If the paper uses both an experiment and a descriptive survey, and the rule says \"never list [descriptive_quantitative] together with another quantitative method\", then the survey's descriptive results are essentially absorbed or ignored in the labeling *unless* they fit another category.\n        *   Wait, the survey is a distinct data collection effort. But the *method* of analysis is descriptive.\n        *   Let's check if there are any regressions in the survey. \"t = 2.26\", \"corr. = .22\". No regressions.\n        *   So the survey is purely descriptive quantitative.\n        *   Since `experiment` is the main method, and `descriptive_quantitative` is forbidden when another quantitative method is present, I should only list `experiment`.\n\n    *   *Main Method:* `experiment`.\n    *   *Quote for experiment:* \"Two online vignette experiments on a simulated college election support our theory.\" or \"In each experiment, online participants were manipulated to see themselves as members of one or another social category...\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`: `experiment`.\n\n    *   Did they use `observational_regression`? No.\n    *   `panel_fixed_effects`? No.\n    *   `difference_in_differences`? No.\n    *   `instrumental_variable`? No.\n    *   `regression_discontinuity`? No.\n    *   `network_analysis`? No.\n    *   `computational_text_analysis`? No.\n    *   `cluster_or_dimension_analysis`? No.\n    *   `simulation`? No (they used a \"simulated college election\", but that's the *setting* of the experiment, not a computer simulation generating data).\n    *   `qualitative_interviews`? No.\n    *   `ethnography`? No.\n    *   `document_or_content_analysis`? No.\n\n    *   The survey in the appendix is a separate data collection. It uses t-tests and correlations.\n    *   The rule: \"descriptive_quantitative: ... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method\".\n    *   Since they report results from an `experiment`, I cannot list `descriptive_quantitative`.\n    *   Is the survey an `experiment`? No.\n    *   Is it `observational_regression`? No.\n    *   Therefore, the survey's analysis method doesn't get a label because it's descriptive and there's a more advanced quantitative method (`experiment`) present.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Two online vignette experiments on a simulated college election support our theory.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, let me double check the survey again. Did they do any regression?\n    *   \"Trump voters were also more likely to see Trump as authentic the less they took the statement literally (corr. = .22; t = 3.02; p < .01; DF = 184).\" -> Correlation.\n    *   \"Trump voters were also more likely to see Trump as authentic the more they saw the statement as a challenge to elites (corr. = .36; t = 3.61; p < .001; DF = 89).\" -> Correlation.\n    *   T-tests are used throughout.\n    *   No regressions.\n    *   So the survey is indeed descriptive quantitative.\n    *   The rule \"never list it together with another quantitative method\" is strict.\n\n    *   One more check: \"Two online vignette experiments on a simulated college election support our theory.\"\n    *   The participants were randomly assigned to conditions. This is definitely an `experiment`.\n\n    *   Is there any other method?\n    *   They mention \"the nonpartisan fact-checking organization Politifact\" and \"the reporter found...\". These are used as background/examples, not as a method the authors used to produce results.\n    *   They mention \"the Klee and Kandinsky test\". This is part of the experimental manipulation.\n\n    *   Final check on `only_theory`: 0.\n\n    *   Wait, I should check if the survey is considered an \"experiment\" in some broad sense? No, it's a post-election survey of voters.\n    *   Is it `observational_regression`? No.\n    *   Is it `other`? No, it's standard descriptive stats.\n\n    *   Conclusion: Only `experiment` fits and is allowed to be listed.\n\n    *   Wait, let me re-read the `experiment` label: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n    *   The vignette studies are exactly this.\n\n    *   One last look at the survey. Could it be `observational_regression`?\n    *   \"Trump voters’ perception of Trump’s authenticity was higher than Clinton voters’ perception of Clinton’s authenticity (M for Trump voters on Trump = 2.48 versus M for Clinton voters on Clinton = 3.68; t = 7.02; p < .001; DF = 361).\"\n    *   This is a t-test.\n    *   No regression.\n\n    *   Okay, the result is `experiment`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The Authentic Appeal of the Lying Demagogue\").\n\n    *   *Abstract:* Mentions \"Two online vignette experiments on a simulated college election support our theory.\" Also mentions a \"post-election survey\" used to reproduce a puzzling pattern.\n    *   *Introduction:* Mentions \"three results drawn from a post-election survey, which we present in the Appendix.\"\n    *   *Empirical Overview:* \"We now lay out the architecture of the two experiments that test our theoretical proposition.\"\n    *   *Recruitment (Study 1 & 2):* \"For Study 1... we recruited 424 unique participants through Amazon’s Mechanical Turk (MTurk) tool. For Study 2... we recruited 400 unique participants.\"\n    *   *Procedure (Study 1 & 2):* Describes the experimental design: \"2 (incumbent/ outsider) × 2 (legitimacy crisis/no crisis) × 2 (anti-ban candidate is a lying demagogue/not).\" This is a classic experimental design.\n    *   *Main Results (Study 1 & 2):* Reports results using \"Mann-Whitney z-score\" and \"p < .001\". These are statistical tests comparing means/distributions across experimental conditions.\n    *   *Appendix (Post-Election Survey):* \"The post-election survey was conducted on November 16th, 2017... on Amazon Mechanical Turk.\" It reports results using t-tests (\"t = 2.26; p < .05\") and correlations (\"corr. = .22; t = 3.02; p < .01\").\n\n    *   *Experiment:* The authors conducted two online vignette experiments. They randomly assigned participants to conditions (incumbent/outsider, crisis/no crisis, lying demagogue/baseline). This fits the `experiment` label perfectly.\n    *   *Post-Election Survey:* The authors conducted a survey to gather data on perceptions of Trump and Clinton. They report counts, percentages, t-tests, and correlations.\n        *   Is this `observational_regression`? No, they didn't run regressions.\n        *   Is this `descriptive_quantitative`? The rules say: \"counts, percentages, trends, cross-tabulations, t-tests... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method, but it can be listed with qualitative methods.\"\n        *   Wait, the paper *does* use another quantitative method: `experiment`.\n        *   The rule for `descriptive_quantitative` says \"never list it together with another quantitative method\".\n        *   Does the survey count as a separate method or just descriptive analysis of survey data? The survey is used to provide \"external validity\" and \"reproduce a puzzling pattern.\"\n        *   Let's re-read the `experiment` definition: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". The main studies are experiments.\n        *   The survey in the Appendix is *not* an experiment (no random assignment of conditions to participants; it's a survey of existing voters).\n        *   Since `descriptive_quantitative` cannot be listed with another quantitative method (like `experiment`), and the survey results are essentially descriptive (t-tests, correlations, percentages), I cannot list `descriptive_quantitative` if I list `experiment`.\n        *   However, is the survey an `observational_regression`? No.\n        *   Is it `other`? No, it's quantitative.\n        *   Let's look at the rules again. \"Report every method the authors use to produce the key paper's results... A source of data that is mentioned only once also counts, if the authors say they collected or analyzed it for this paper.\"\n        *   The survey is definitely a method used to produce results.\n        *   If I can't use `descriptive_quantitative` because `experiment` is present, and it's not a regression, what is it?\n        *   Actually, the rule \"never list it together with another quantitative method\" means that if the paper has *any* regression or experiment, you don't use the `descriptive_quantitative` label for the descriptive parts.\n        *   Is the survey an `observational_regression`? No.\n        *   Is it an `experiment`? No.\n        *   Is it `other`? The survey uses t-tests and correlations. These are quantitative.\n        *   Let's re-evaluate the survey. It's a survey. Surveys are often `observational_regression` if they use regression. If they only use t-tests, they are descriptive.\n        *   If the paper uses both an experiment and a descriptive survey, and the rule says \"never list [descriptive_quantitative] together with another quantitative method\", then the survey's descriptive results are essentially absorbed or ignored in the labeling *unless* they fit another category.\n        *   Wait, the survey is a distinct data collection effort. But the *method* of analysis is descriptive.\n        *   Let's check if there are any regressions in the survey. \"t = 2.26\", \"corr. = .22\". No regressions.\n        *   So the survey is purely descriptive quantitative.\n        *   Since `experiment` is the main method, and `descriptive_quantitative` is forbidden when another quantitative method is present, I should only list `experiment`.\n\n    *   *Main Method:* `experiment`.\n    *   *Quote for experiment:* \"Two online vignette experiments on a simulated college election support our theory.\" or \"In each experiment, online participants were manipulated to see themselves as members of one or another social category...\"\n\n    *   `only_theory`: 0 (they have data).\n    *   `methods`: `experiment`.\n\n    *   Did they use `observational_regression`? No.\n    *   `panel_fixed_effects`? No.\n    *   `difference_in_differences`? No.\n    *   `instrumental_variable`? No.\n    *   `regression_discontinuity`? No.\n    *   `network_analysis`? No.\n    *   `computational_text_analysis`? No.\n    *   `cluster_or_dimension_analysis`? No.\n    *   `simulation`? No (they used a \"simulated college election\", but that's the *setting* of the experiment, not a computer simulation generating data).\n    *   `qualitative_interviews`? No.\n    *   `ethnography`? No.\n    *   `document_or_content_analysis`? No.\n\n    *   The survey in the appendix is a separate data collection. It uses t-tests and correlations.\n    *   The rule: \"descriptive_quantitative: ... are the only quantitative results, and the authors report no regression results; never list it together with another quantitative method\".\n    *   Since they report results from an `experiment`, I cannot list `descriptive_quantitative`.\n    *   Is the survey an `experiment`? No.\n    *   Is it `observational_regression`? No.\n    *   Therefore, the survey's analysis method doesn't get a label because it's descriptive and there's a more advanced quantitative method (`experiment`) present.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Two online vignette experiments on a simulated college election support our theory.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   Wait, let me double check the survey again. Did they do any regression?\n    *   \"Trump voters were also more likely to see Trump as authentic the less they took the statement literally (corr. = .22; t = 3.02; p < .01; DF = 184).\" -> Correlation.\n    *   \"Trump voters were also more likely to see Trump as authentic the more they saw the statement as a challenge to elites (corr. = .36; t = 3.61; p < .001; DF = 89).\" -> Correlation.\n    *   T-tests are used throughout.\n    *   No regressions.\n    *   So the survey is indeed descriptive quantitative.\n    *   The rule \"never list it together with another quantitative method\" is strict.\n\n    *   One more check: \"Two online vignette experiments on a simulated college election support our theory.\"\n    *   The participants were randomly assigned to conditions. This is definitely an `experiment`.\n\n    *   Is there any other method?\n    *   They mention \"the nonpartisan fact-checking organization Politifact\" and \"the reporter found...\". These are used as background/examples, not as a method the authors used to produce results.\n    *   They mention \"the Klee and Kandinsky test\". This is part of the experimental manipulation.\n\n    *   Final check on `only_theory`: 0.\n\n    *   Wait, I should check if the survey is considered an \"experiment\" in some broad sense? No, it's a post-election survey of voters.\n    *   Is it `observational_regression`? No.\n    *   Is it `other`? No, it's standard descriptive stats.\n\n    *   Conclusion: Only `experiment` fits and is allowed to be listed.\n\n    *   Wait, let me re-read the `experiment` label: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\".\n    *   The vignette studies are exactly this.\n\n    *   One last look at the survey. Could it be `observational_regression`?\n    *   \"Trump voters’ perception of Trump’s authenticity was higher than Clinton voters’ perception of Clinton’s authenticity (M for Trump voters on Trump = 2.48 versus M for Clinton voters on Clinton = 3.68; t = 7.02; p < .001; DF = 361).\"\n    *   This is a t-test.\n    *   No regression.\n\n    *   Okay, the result is `experiment`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 29476,
+   "completion_tokens": 2356,
+   "total_tokens": 31832,
+   "cost": 0.00528316,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00528316,
+    "upstream_inference_prompt_cost": 0.00434076,
+    "upstream_inference_completions_cost": 0.0009424
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2266,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_692983",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "6d6e878f294975f5402ed7715678dd6c9b8e2804bfdb1baf84cdb27328ec193c",
+ "sent_at_utc": "2026-12-27T23:52:38+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415487-aYgmZXnMT72iDaBccGvy",
+  "object": "chat.completion",
+  "created": 1798415487,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"difference_in_differences\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"To provide a quasi-causal estimate of the law\\u2019s public opinion effects, I employ a difference-in-difference estimation technique and rely on immigration-related tweets published in a neighboring state, Nevada.\"\n    },\n    {\n      \"label\": \"computational_text_analysis\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Using sentiment analysis, I analyze more than 250,000 immigration-related tweets published by Arizona residents to assess the law\\u2019s impact on attitudes toward immigrants, Mexicans, and Hispanics.\"\n    },\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I employed fixed effects models, which rule out potential differences across individuals because they only rely on within-subject information to estimate the statistical influence of the independent variables on the outcome variable\"\n    },\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I then ran an ordinary least squares (OLS) regression, predicting the number of messages posted about immigrants, and included a dummy for each one of these groups by state.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Do Anti-Immigrant Laws Shape Public Sentiment? A Study of Arizona’s SB 1070 Using Twitter Data\").\n\n    *   *Abstract:* Mentions \"sentiment analysis\" and a \"difference-in-difference approach\" to analyze >250,000 tweets.\n    *   *Introduction:* Confirms the use of \"sentiment analysis\" and \"difference-in-difference estimation technique\" using Arizona and Nevada.\n    *   *Data and Methods:*\n        *   Data: >250,000 tweets from Arizona and Nevada.\n        *   Method 1: \"sentiment analysis\" (computational text analysis). The author describes building a lexicon, using a scoring algorithm based on distance from opinion targets.\n        *   Method 2: \"difference-in-difference strategy\" (difference_in_differences). Comparing Arizona (treated) and Nevada (control) before and after April 2010.\n    *   *Results:*\n        *   Table 3: OLS Regression predicting sentiment score. This is the implementation of the DiD.\n        *   Mechanism 1: \"panel data model\" using \"fixed effects models\" (panel_fixed_effects). Specifically, \"I employed fixed effects models... to estimate whether there were within-user changes in public sentiment toward immigrants.\" (Table 4).\n        *   Mechanism 2: Robustness checks (excluding top 1% and 5% of users). *Rule 1 says do not report methods used only for robustness checks.*\n        *   Mechanism 3: OLS regression predicting the *number* of messages posted. This is a regression on non-experimental data. (Table 6/Appendix Table A1). This fits `observational_regression`.\n        *   Mechanism 4: OLS regression predicting sentiment score by first message timing. (Table 7). This fits `observational_regression`.\n    *   *Other mentions:*\n        *   Newspaper search: \"I searched the four largest newspapers... for mentions of SB 1070.\" This was used to check for \"cross-state contamination\" (a validity check/robustness check for the DiD design).\n        *   Border Patrol data: \"using data from the United States Border Patrol, I find no evidence of any significant change in the flow of undocumented immigrants.\" (Another validity check for the parallel trends assumption).\n        *   Spanish-language tweets: \"I use the same difference-indifference model... I find that the passage of SB 1070 did not have the same effect on Spanish-language tweets.\" (This is a result, so it's part of the DiD).\n\n    *   *Computational Text Analysis:* Yes. \"Using sentiment analysis... to analyze more than 250,000 tweets\".\n    *   *Difference-in-Differences:* Yes. \"I employ a difference-in-difference estimation technique\".\n    *   *Panel Fixed Effects:* Yes. \"I employed fixed effects models... to estimate whether there were within-user changes in public sentiment toward immigrants.\"\n    *   *Observational Regression:* Yes. The author uses OLS regressions to test mechanisms (e.g., predicting the number of messages posted in Mechanism 3 and sentiment in Mechanism 4).\n\n    *   Main method: The paper is primarily a DiD study using sentiment analysis.\n    *   Order: `difference_in_differences`, `computational_text_analysis`, `panel_fixed_effects`, `observational_regression`.\n\n    *   `difference_in_differences`: \"To provide a quasi-causal estimate of the law’s public opinion effects, I employ a difference-in-difference estimation technique and rely on immigration-related tweets published in a neighboring state, Nevada.\"\n    *   `computational_text_analysis`: \"Using sentiment analysis, I analyze more than 250,000 immigration-related tweets published by Arizona residents to assess the law’s impact on attitudes toward immigrants, Mexicans, and Hispanics.\"\n    *   `panel_fixed_effects`: \"I employed fixed effects models, which rule out potential differences across individuals because they only rely on within-subject information to estimate the statistical influence of the independent variables on the outcome variable\"\n    *   `observational_regression`: \"I then ran an ordinary least squares (OLS) regression, predicting the number of messages posted about immigrants, and included a dummy for each one of these groups by state.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `note`: The author uses OLS for the DiD and for other mechanism tests. I will list DiD separately as it's a specific design, and OLS for the other tests as observational_regression.\n\n    *   Rule 1: Report every method. (DiD, Sentiment Analysis, Fixed Effects, OLS).\n    *   Rule 2: Judge what they did. (They did a DiD, they did sentiment analysis, they did FE, they did OLS).\n    *   Rule 3: Main method first. (DiD is the core causal strategy).\n    *   Rule 4: List all related methods. (DiD and observational_regression are both present).\n    *   Rule 5: Use labels. (Checked).\n    *   Rule 6: `only_theory` = 0. (Checked).",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Do Anti-Immigrant Laws Shape Public Sentiment? A Study of Arizona’s SB 1070 Using Twitter Data\").\n\n    *   *Abstract:* Mentions \"sentiment analysis\" and a \"difference-in-difference approach\" to analyze >250,000 tweets.\n    *   *Introduction:* Confirms the use of \"sentiment analysis\" and \"difference-in-difference estimation technique\" using Arizona and Nevada.\n    *   *Data and Methods:*\n        *   Data: >250,000 tweets from Arizona and Nevada.\n        *   Method 1: \"sentiment analysis\" (computational text analysis). The author describes building a lexicon, using a scoring algorithm based on distance from opinion targets.\n        *   Method 2: \"difference-in-difference strategy\" (difference_in_differences). Comparing Arizona (treated) and Nevada (control) before and after April 2010.\n    *   *Results:*\n        *   Table 3: OLS Regression predicting sentiment score. This is the implementation of the DiD.\n        *   Mechanism 1: \"panel data model\" using \"fixed effects models\" (panel_fixed_effects). Specifically, \"I employed fixed effects models... to estimate whether there were within-user changes in public sentiment toward immigrants.\" (Table 4).\n        *   Mechanism 2: Robustness checks (excluding top 1% and 5% of users). *Rule 1 says do not report methods used only for robustness checks.*\n        *   Mechanism 3: OLS regression predicting the *number* of messages posted. This is a regression on non-experimental data. (Table 6/Appendix Table A1). This fits `observational_regression`.\n        *   Mechanism 4: OLS regression predicting sentiment score by first message timing. (Table 7). This fits `observational_regression`.\n    *   *Other mentions:*\n        *   Newspaper search: \"I searched the four largest newspapers... for mentions of SB 1070.\" This was used to check for \"cross-state contamination\" (a validity check/robustness check for the DiD design).\n        *   Border Patrol data: \"using data from the United States Border Patrol, I find no evidence of any significant change in the flow of undocumented immigrants.\" (Another validity check for the parallel trends assumption).\n        *   Spanish-language tweets: \"I use the same difference-indifference model... I find that the passage of SB 1070 did not have the same effect on Spanish-language tweets.\" (This is a result, so it's part of the DiD).\n\n    *   *Computational Text Analysis:* Yes. \"Using sentiment analysis... to analyze more than 250,000 tweets\".\n    *   *Difference-in-Differences:* Yes. \"I employ a difference-in-difference estimation technique\".\n    *   *Panel Fixed Effects:* Yes. \"I employed fixed effects models... to estimate whether there were within-user changes in public sentiment toward immigrants.\"\n    *   *Observational Regression:* Yes. The author uses OLS regressions to test mechanisms (e.g., predicting the number of messages posted in Mechanism 3 and sentiment in Mechanism 4).\n\n    *   Main method: The paper is primarily a DiD study using sentiment analysis.\n    *   Order: `difference_in_differences`, `computational_text_analysis`, `panel_fixed_effects`, `observational_regression`.\n\n    *   `difference_in_differences`: \"To provide a quasi-causal estimate of the law’s public opinion effects, I employ a difference-in-difference estimation technique and rely on immigration-related tweets published in a neighboring state, Nevada.\"\n    *   `computational_text_analysis`: \"Using sentiment analysis, I analyze more than 250,000 immigration-related tweets published by Arizona residents to assess the law’s impact on attitudes toward immigrants, Mexicans, and Hispanics.\"\n    *   `panel_fixed_effects`: \"I employed fixed effects models, which rule out potential differences across individuals because they only rely on within-subject information to estimate the statistical influence of the independent variables on the outcome variable\"\n    *   `observational_regression`: \"I then ran an ordinary least squares (OLS) regression, predicting the number of messages posted about immigrants, and included a dummy for each one of these groups by state.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `note`: The author uses OLS for the DiD and for other mechanism tests. I will list DiD separately as it's a specific design, and OLS for the other tests as observational_regression.\n\n    *   Rule 1: Report every method. (DiD, Sentiment Analysis, Fixed Effects, OLS).\n    *   Rule 2: Judge what they did. (They did a DiD, they did sentiment analysis, they did FE, they did OLS).\n    *   Rule 3: Main method first. (DiD is the core causal strategy).\n    *   Rule 4: List all related methods. (DiD and observational_regression are both present).\n    *   Rule 5: Use labels. (Checked).\n    *   Rule 6: `only_theory` = 0. (Checked).",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 33983,
+   "completion_tokens": 1533,
+   "total_tokens": 35516,
+   "cost": 0.00563001,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00563001,
+    "upstream_inference_prompt_cost": 0.00501681,
+    "upstream_inference_completions_cost": 0.0006132
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1178,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

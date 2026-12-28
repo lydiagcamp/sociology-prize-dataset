@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_socpro_spab027",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "80468d8948986c1a0519c210cb197991295a15919dad3e952f6d7df74c90641b",
+ "sent_at_utc": "2026-12-27T23:55:58+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415736-Jj7lg0o4ARDoozOPhDqS",
+  "object": "chat.completion",
+  "created": 1798415736,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We then conduct two vignette experiments (N=308; N=630) to examine whether these racialized frames shape public support for treatment or criminalization.\"}, {\"label\": \"document_or_content_analysis\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We first use qualitative content analysis of articles covering both crises from the New York Times and Washington Post to establish the extent to which criminal and medical frames were employed in each period\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Criminalized or Medicalized? Examining the Role of Race in Responses to Drug Use\").\n\n    *   *Abstract:* Mentions analyzing 400 articles from NYT and Washington Post. Mentions two vignette experiments (N=308, N=630).\n    *   *Research Design and Methods section:*\n        *   \"We employed content analysis of news articles covering both crises as well as two vignette experiments.\"\n        *   *Qualitative Content Analysis:* \"we randomly selected 400 news articles... We used summative and directed content analysis methods... manually completed the coding using line-by-line coding techniques.\" (This is `document_or_content_analysis`).\n        *   *Quantitative Vignette Experiments:* \"We conducted two experiments... experiment 1 where drug type was the sole treatment (n=308), and experiment 2 which varied both drug type and race (n=630).\" (This is `experiment`).\n        *   *Analysis of Experiments:* \"we rely primarily on bivariate tests, but also refer to regression models (i.e., logistic regression for the binary outcome and OLS regression for the scales) in Appendices A and B...\" (This is `observational_regression`? No, wait. The data comes from an *experiment*. The rules say \"experiment: the researchers randomly assign conditions\". The regression is used to analyze the experimental data. Usually, if it's an experiment, the primary label is `experiment`. However, rule 4 says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". But `observational_regression` is defined as \"any regression on *non-experimental* data\". Since this is experimental data, `observational_regression` does not apply. The regression is just the tool for the experiment).\n\n    *   *Method 1: Content Analysis*\n        *   Label: `document_or_content_analysis`.\n        *   Quote: \"We first use qualitative content analysis of articles covering both crises from the New York Times and Washington Post to establish the extent to which criminal and medical frames were employed in each period...\"\n\n    *   *Method 2: Vignette Experiments*\n        *   Label: `experiment`.\n        *   Quote: \"We then conduct two vignette experiments (N=308; N=630) to examine whether these racialized frames shape public support for treatment or criminalization.\"\n\n    *   *Check for other methods:*\n        *   Did they use `descriptive_quantitative`? They report percentages and t-tests/chi-squares. However, they also use regressions (logistic and OLS) to analyze the experimental data. The rule for `descriptive_quantitative` says \"never list it together with another quantitative method\". Since `experiment` is a quantitative method, I should not list `descriptive_quantitative`.\n        *   Did they use `observational_regression`? No, the regressions are on experimental data.\n        *   Did they use `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`, `network_analysis`, `computational_text_analysis`, `cluster_or_dimension_analysis`, `simulation`? No.\n        *   Did they use `qualitative_interviews` or `ethnography`? No.\n        *   Is it `only_theory`? No, they have data.\n\n    *   The paper uses both content analysis and experiments.\n    *   The abstract and the \"Research Design and Methods\" section present them as complementary. The content analysis sets the stage, and the experiments test the hypotheses.\n    *   Which is \"main\"? The experiments provide the core test of the public opinion hypothesis, but the content analysis is a significant part of the results. I'll list `experiment` first as it's the primary way they test the causal effect of race/drug type on support. Actually, the abstract lists the content analysis first. Let's look at the structure. The content analysis is used to \"establish the extent to which criminal and medical frames were employed\", and the experiments \"examine whether these racialized frames shape public support\". The experiments are the core contribution to the \"public opinion\" part of the title. I'll list `experiment` first.\n\n    *   `experiment`: \"We then conduct two vignette experiments (N=308; N=630) to examine whether these racialized frames shape public support for treatment or criminalization.\"\n    *   `document_or_content_analysis`: \"We first use qualitative content analysis of articles covering both crises from the New York Times and Washington Post to establish the extent to which criminal and medical frames were employed in each period...\"\n\n    *   `only_theory`: 0.\n    *   `note`: Empty.\n\n    *   Wait, the content analysis is described as \"qualitative content analysis\". The label `document_or_content_analysis` fits perfectly.\n    *   The experiments are clearly `experiment`.\n    *   The regressions are on experimental data, so they are part of the `experiment` method, not `observational_regression`.\n\n    *   `methods`:\n        1.  `experiment`\n        2.  `document_or_content_analysis`\n    *   `only_theory`: 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Criminalized or Medicalized? Examining the Role of Race in Responses to Drug Use\").\n\n    *   *Abstract:* Mentions analyzing 400 articles from NYT and Washington Post. Mentions two vignette experiments (N=308, N=630).\n    *   *Research Design and Methods section:*\n        *   \"We employed content analysis of news articles covering both crises as well as two vignette experiments.\"\n        *   *Qualitative Content Analysis:* \"we randomly selected 400 news articles... We used summative and directed content analysis methods... manually completed the coding using line-by-line coding techniques.\" (This is `document_or_content_analysis`).\n        *   *Quantitative Vignette Experiments:* \"We conducted two experiments... experiment 1 where drug type was the sole treatment (n=308), and experiment 2 which varied both drug type and race (n=630).\" (This is `experiment`).\n        *   *Analysis of Experiments:* \"we rely primarily on bivariate tests, but also refer to regression models (i.e., logistic regression for the binary outcome and OLS regression for the scales) in Appendices A and B...\" (This is `observational_regression`? No, wait. The data comes from an *experiment*. The rules say \"experiment: the researchers randomly assign conditions\". The regression is used to analyze the experimental data. Usually, if it's an experiment, the primary label is `experiment`. However, rule 4 says \"If the paper uses two or more methods, list them all, even when they are related (for example difference_in_differences and observational_regression)\". But `observational_regression` is defined as \"any regression on *non-experimental* data\". Since this is experimental data, `observational_regression` does not apply. The regression is just the tool for the experiment).\n\n    *   *Method 1: Content Analysis*\n        *   Label: `document_or_content_analysis`.\n        *   Quote: \"We first use qualitative content analysis of articles covering both crises from the New York Times and Washington Post to establish the extent to which criminal and medical frames were employed in each period...\"\n\n    *   *Method 2: Vignette Experiments*\n        *   Label: `experiment`.\n        *   Quote: \"We then conduct two vignette experiments (N=308; N=630) to examine whether these racialized frames shape public support for treatment or criminalization.\"\n\n    *   *Check for other methods:*\n        *   Did they use `descriptive_quantitative`? They report percentages and t-tests/chi-squares. However, they also use regressions (logistic and OLS) to analyze the experimental data. The rule for `descriptive_quantitative` says \"never list it together with another quantitative method\". Since `experiment` is a quantitative method, I should not list `descriptive_quantitative`.\n        *   Did they use `observational_regression`? No, the regressions are on experimental data.\n        *   Did they use `panel_fixed_effects`, `difference_in_differences`, `instrumental_variable`, `regression_discontinuity`, `network_analysis`, `computational_text_analysis`, `cluster_or_dimension_analysis`, `simulation`? No.\n        *   Did they use `qualitative_interviews` or `ethnography`? No.\n        *   Is it `only_theory`? No, they have data.\n\n    *   The paper uses both content analysis and experiments.\n    *   The abstract and the \"Research Design and Methods\" section present them as complementary. The content analysis sets the stage, and the experiments test the hypotheses.\n    *   Which is \"main\"? The experiments provide the core test of the public opinion hypothesis, but the content analysis is a significant part of the results. I'll list `experiment` first as it's the primary way they test the causal effect of race/drug type on support. Actually, the abstract lists the content analysis first. Let's look at the structure. The content analysis is used to \"establish the extent to which criminal and medical frames were employed\", and the experiments \"examine whether these racialized frames shape public support\". The experiments are the core contribution to the \"public opinion\" part of the title. I'll list `experiment` first.\n\n    *   `experiment`: \"We then conduct two vignette experiments (N=308; N=630) to examine whether these racialized frames shape public support for treatment or criminalization.\"\n    *   `document_or_content_analysis`: \"We first use qualitative content analysis of articles covering both crises from the New York Times and Washington Post to establish the extent to which criminal and medical frames were employed in each period...\"\n\n    *   `only_theory`: 0.\n    *   `note`: Empty.\n\n    *   Wait, the content analysis is described as \"qualitative content analysis\". The label `document_or_content_analysis` fits perfectly.\n    *   The experiments are clearly `experiment`.\n    *   The regressions are on experimental data, so they are part of the `experiment` method, not `observational_regression`.\n\n    *   `methods`:\n        1.  `experiment`\n        2.  `document_or_content_analysis`\n    *   `only_theory`: 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 20097,
+   "completion_tokens": 1316,
+   "total_tokens": 21413,
+   "cost": 0.00346031,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00346031,
+    "upstream_inference_prompt_cost": 0.00293391,
+    "upstream_inference_completions_cost": 0.0005264
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1177,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00031224251384151",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "8da952df9dc9e88e985a91b241ae0d6604b160543e3492f57563139bfa9d8c26",
+ "sent_at_utc": "2026-12-27T23:39:48+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414758-IwMRX1CAdQWaEz6dxFdO",
+  "object": "chat.completion",
+  "created": 1798414758,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [{\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"We use Cox proportional hazard models to estimate the hazard rates because the exact date of adoption is known, and because Cox models require fewer assumptions than parametric specifications\"}, {\"label\": \"qualitative_interviews\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"we conducted semi-structured, in-depth interviews with city and county attorneys.\"}], \"only_theory\": 0, \"note\": \"\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Organizational Scarring, Legal Consciousness, and the Diffusion of Local Government Litigation Against Opioid Manufacturers\").\n\n    *   *Abstract:* Mentions a \"mixed-methods approach that draws on in-depth interviews and event-history analysis.\"\n    *   *Qualitative Study Section:*\n        *   \"we conducted semi-structured, in-depth interviews with city and county attorneys.\"\n        *   \"We conducted 34 interviews: 29 with city and county attorneys from 18 states and five with private attorneys.\"\n        *   \"Because the number of interviews was relatively small, we coded interviews and managed codes by hand.\"\n    *   *Quantitative Study Section:*\n        *   \"we assembled a unique dataset of lawsuits filed by U.S. counties against opioid manufacturers, distributors, and pharmacies.\"\n        *   \"We then performed event-history analysis on the full population of U.S. counties between January 2017 and December 2020.\"\n        *   \"We use Cox proportional hazard models to estimate the hazard rates...\"\n        *   \"We also ran supplementary analyses using logistic regression...\"\n        *   \"We then ran OLS regression models predicting the percentage of counties filing...\" (Table 5).\n        *   \"Figure 3 depicts our proxy for organizational scarring... for counties that filed... and never filed...\" (Descriptive quantitative).\n\n    *   *Qualitative Interviews:* The authors conducted 34 semi-structured, in-depth interviews. This fits `qualitative_interviews`.\n    *   *Event-History Analysis (Cox Proportional Hazard Model):* This is a type of regression on non-experimental data. It's not a difference-in-differences, IV, RD, or experiment. It's not panel fixed effects (it's a hazard model for a binary event). It fits `observational_regression`.\n    *   *Logistic Regression:* Used for supplementary analyses. Fits `observational_regression`.\n    *   *OLS Regression:* Used for state-level analysis (Table 5). Fits `observational_regression`.\n    *   *Descriptive Quantitative:* The authors report counts, percentages, and a figure (Figure 3) showing average proportions. However, the rules state: \"never list it together with another quantitative method\". Since they use `observational_regression` (Cox, Logistic, OLS), `descriptive_quantitative` should not be listed.\n\n    *   Main method: The paper is a mixed-methods study. The quantitative part (event-history analysis) is the systematic test of the theory generated by the interviews. Usually, the quantitative part is seen as the \"main\" result in these types of papers, but the interviews are equally central to the theory. I will list `observational_regression` first as it's the primary testing mechanism, followed by `qualitative_interviews`.\n\n    *   `observational_regression`: \"We use Cox proportional hazard models to estimate the hazard rates because the exact date of adoption is known, and because Cox models require fewer assumptions than parametric specifications\"\n    *   `qualitative_interviews`: \"we conducted semi-structured, in-depth interviews with city and county attorneys.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `qualitative_interviews`\n\n    *   Did I miss anything?\n        *   Network analysis? No.\n        *   Computational text analysis? No.\n        *   Cluster/Dimension analysis? No.\n        *   Simulation? No.\n        *   Ethnography? No.\n        *   Document analysis? They used Bloomberg Law and Westlaw to *collect* data for the regression, but they didn't \"read and interpret\" them as a qualitative method (content analysis). They were building a dataset.\n    *   Is it `panel_fixed_effects`? No, they used Cox proportional hazard models and logistic regression. They mentioned \"clustered standard errors by state,\" but that's not the same as fixed effects for units observed repeatedly over time in the way the label defines it (though they have county-month data, the model is a hazard model).\n    *   Is it `difference_in_differences`? No.\n\n    *   `observational_regression`: \"We use Cox proportional hazard models to estimate the hazard rates because the exact date of adoption is known, and because Cox models require fewer assumptions than parametric specifications\"\n    *   `qualitative_interviews`: \"we conducted semi-structured, in-depth interviews with city and county attorneys.\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Organizational Scarring, Legal Consciousness, and the Diffusion of Local Government Litigation Against Opioid Manufacturers\").\n\n    *   *Abstract:* Mentions a \"mixed-methods approach that draws on in-depth interviews and event-history analysis.\"\n    *   *Qualitative Study Section:*\n        *   \"we conducted semi-structured, in-depth interviews with city and county attorneys.\"\n        *   \"We conducted 34 interviews: 29 with city and county attorneys from 18 states and five with private attorneys.\"\n        *   \"Because the number of interviews was relatively small, we coded interviews and managed codes by hand.\"\n    *   *Quantitative Study Section:*\n        *   \"we assembled a unique dataset of lawsuits filed by U.S. counties against opioid manufacturers, distributors, and pharmacies.\"\n        *   \"We then performed event-history analysis on the full population of U.S. counties between January 2017 and December 2020.\"\n        *   \"We use Cox proportional hazard models to estimate the hazard rates...\"\n        *   \"We also ran supplementary analyses using logistic regression...\"\n        *   \"We then ran OLS regression models predicting the percentage of counties filing...\" (Table 5).\n        *   \"Figure 3 depicts our proxy for organizational scarring... for counties that filed... and never filed...\" (Descriptive quantitative).\n\n    *   *Qualitative Interviews:* The authors conducted 34 semi-structured, in-depth interviews. This fits `qualitative_interviews`.\n    *   *Event-History Analysis (Cox Proportional Hazard Model):* This is a type of regression on non-experimental data. It's not a difference-in-differences, IV, RD, or experiment. It's not panel fixed effects (it's a hazard model for a binary event). It fits `observational_regression`.\n    *   *Logistic Regression:* Used for supplementary analyses. Fits `observational_regression`.\n    *   *OLS Regression:* Used for state-level analysis (Table 5). Fits `observational_regression`.\n    *   *Descriptive Quantitative:* The authors report counts, percentages, and a figure (Figure 3) showing average proportions. However, the rules state: \"never list it together with another quantitative method\". Since they use `observational_regression` (Cox, Logistic, OLS), `descriptive_quantitative` should not be listed.\n\n    *   Main method: The paper is a mixed-methods study. The quantitative part (event-history analysis) is the systematic test of the theory generated by the interviews. Usually, the quantitative part is seen as the \"main\" result in these types of papers, but the interviews are equally central to the theory. I will list `observational_regression` first as it's the primary testing mechanism, followed by `qualitative_interviews`.\n\n    *   `observational_regression`: \"We use Cox proportional hazard models to estimate the hazard rates because the exact date of adoption is known, and because Cox models require fewer assumptions than parametric specifications\"\n    *   `qualitative_interviews`: \"we conducted semi-structured, in-depth interviews with city and county attorneys.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `qualitative_interviews`\n\n    *   Did I miss anything?\n        *   Network analysis? No.\n        *   Computational text analysis? No.\n        *   Cluster/Dimension analysis? No.\n        *   Simulation? No.\n        *   Ethnography? No.\n        *   Document analysis? They used Bloomberg Law and Westlaw to *collect* data for the regression, but they didn't \"read and interpret\" them as a qualitative method (content analysis). They were building a dataset.\n    *   Is it `panel_fixed_effects`? No, they used Cox proportional hazard models and logistic regression. They mentioned \"clustered standard errors by state,\" but that's not the same as fixed effects for units observed repeatedly over time in the way the label defines it (though they have county-month data, the model is a hazard model).\n    *   Is it `difference_in_differences`? No.\n\n    *   `observational_regression`: \"We use Cox proportional hazard models to estimate the hazard rates because the exact date of adoption is known, and because Cox models require fewer assumptions than parametric specifications\"\n    *   `qualitative_interviews`: \"we conducted semi-structured, in-depth interviews with city and county attorneys.\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 37283,
+   "completion_tokens": 1130,
+   "total_tokens": 38413,
+   "cost": 0.00596381,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00596381,
+    "upstream_inference_prompt_cost": 0.00551181,
+    "upstream_inference_completions_cost": 0.000452
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1013,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

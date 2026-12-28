@@ -1,0 +1,156 @@
+{
+ "key": "10.1086_432780",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "74422d204d106452a68d3c1998a36ed5a9cbc4be94cb188210932ceb0808008d",
+ "sent_at_utc": "2026-12-27T23:50:33+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415395-znvpenKMRxg18WFVzTxe",
+  "object": "chat.completion",
+  "created": 1798415395,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The predicted mean wage for workers and prison and jail inmates is obtained from the regression, \\u03b1\\u03bc_j = \\u0392'_j \\u03a5_j\"\n    },\n    {\n      \"label\": \"simulation\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The mean and variance of this distribution can be found by simulating from the posterior distribution for the coefficients, \\u03b2_j.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"Black-White Wage Inequality, Employment Rates, and Incarceration\" by Western and Pettit).\n\n    *   *Abstract:* Mentions estimating the black-white gap in hourly wages, adjusting for sample selection effect of labor inactivity. Mentions \"predictive Bayesian analysis of the wage adjustment\".\n    *   *Recent Trends in Wages and Employment:* Reports mean log hourly wages (Table 1) and percentages of jobless males (Table 2). This looks like descriptive quantitative work.\n    *   *Data and Method:*\n        *   Uses CPS (Current Population Survey) and correctional surveys of inmates.\n        *   Calculates adjusted means for wages.\n        *   Uses a regression model: $\\bar{y}_j = \\bar{X}_j' b$. Specifically, a nonparametric approach where age and education are interacted (dummy variables for each cell).\n        *   Mentions \"matching estimator\" (AE adjustment) where nonworkers/inmates are matched to mean wages of workers.\n        *   Mentions \"AEI (age-edu-cation-incarceration) adjustment\" using preincarceration wages from correctional surveys.\n        *   Describes a \"predictive Bayesian analysis\" to calculate standard errors and confidence intervals.\n        *   Mentions \"simulating from the posterior distribution for the coefficients\".\n    *   *Results:* Reports adjusted mean earnings, selection effects, and time series of wage differentials.\n\n    *   *Observational Regression:* The authors use a regression model ($\\bar{y}_j = \\bar{X}_j' b$) to predict wages based on age and education. Even though they call it a \"matching estimator\" or \"nonparametric approach\" using dummy variables for cells, it is fundamentally a regression on non-experimental data.\n    *   *Simulation:* The authors explicitly state: \"The mean and variance of this distribution can be found by simulating from the posterior distribution for the coefficients\" and \"We randomly draw from the predictive mean distribution by taking 5,000 random draws...\". This is a simulation used to generate results (standard errors and confidence intervals for the selection effect).\n    *   *Descriptive Quantitative:* The paper reports means, percentages, and trends (Table 1, Table 2). However, the rules state: \"never list it together with another quantitative method\". Since they use regression and simulation, `descriptive_quantitative` should not be listed.\n    *   *Other methods:* Bayesian analysis is mentioned. Is it a separate method or part of the simulation/regression? The simulation is the *way* they implement the Bayesian analysis. The regression is the *model* they are simulating.\n\n    *   *Main Method:* The core of the paper is the adjustment of the wage gap using regression-based imputation and Bayesian simulation.\n    *   *Regression:* \"The predicted mean wage for workers and prison and jail inmates is obtained from the regression, $\\bar{y}_j = \\bar{X}_j' b$\". This fits `observational_regression`.\n    *   *Simulation:* \"The mean and variance of this distribution can be found by simulating from the posterior distribution for the coefficients\". This fits `simulation`.\n\n    *   `observational_regression`: Yes. Quote: \"The predicted mean wage for workers and prison and jail inmates is obtained from the regression, $\\bar{y}_j = \\bar{X}_j' b$\".\n    *   `simulation`: Yes. Quote: \"The mean and variance of this distribution can be found by simulating from the posterior distribution for the coefficients\".\n\n    *   `only_theory`: 0 (they report results from data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `simulation`\n\n    *   Wait, is the \"matching\" part a separate method? The rules say \"matching or weighting models\" fall under `observational_regression`.\n    *   Is the Bayesian analysis \"other\"? The simulation is the computational method used to produce the Bayesian results. Usually, in these classifications, if a simulation is used to generate the results/distributions, `simulation` is the label.\n    *   Let's double-check the `observational_regression` definition: \"any regression on non-experimental data... including... matching or weighting models\". The AE adjustment is described as a matching estimator implemented via regression.\n\n    *   Method 1: `observational_regression`. Quote: \"The predicted mean wage for workers and prison and jail inmates is obtained from the regression, $\\bar{y}_j = \\bar{X}_j' b$\".\n    *   Method 2: `simulation`. Quote: \"The mean and variance of this distribution can be found by simulating from the posterior distribution for the coefficients\".\n\n    *   Is there any `document_or_content_analysis`? No.\n    *   Is there any `qualitative_interviews`? No.\n    *   Is there any `panel_fixed_effects`? No.\n    *   Is there any `difference_in_differences`? No.\n    *   Is there any `instrumental_variable`? No.\n    *   Is there any `regression_discontinuity`? No.\n    *   Is there any `experiment`? No.\n    *   Is there any `network_analysis`? No.\n    *   Is there any `computational_text_analysis`? No.\n    *   Is there any `cluster_or_dimension_analysis`? No.\n\n    *   The authors use a regression to predict wages and then use a Bayesian simulation to handle the uncertainty of the missing data (the jobless). Both are used to produce the final results (the adjusted wage gap and its confidence intervals).\n\n    *   `observational_regression`: \"The predicted mean wage for workers and prison and jail inmates is obtained from the regression, $\\bar{y}_j = \\bar{X}_j' b$\".\n    *   `simulation`: \"The mean and variance of this distribution can be found by simulating from the posterior distribution for the coefficients\".\n\n    *   Wait, the prompt says \"List the main method first\". The regression is the primary tool for the imputation, and the simulation is the tool for the Bayesian inference. The regression is more central to the \"what\" and the simulation to the \"how\" of the uncertainty. I'll list regression first.\n\n    *   One more check: \"descriptive_quantitative... never list it together with another quantitative method\". Correct, I will omit it.\n\n    *   Final check on `only_theory`: 0.\n\n    *   JSON structure:\n        `methods`: [\n          {\"label\": \"observational_regression\", ...},\n          {\"label\": \"simulation\", ...}\n        ]\n        `only_theory`: 0\n        `note`: \"\"",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"Black-White Wage Inequality, Employment Rates, and Incarceration\" by Western and Pettit).\n\n    *   *Abstract:* Mentions estimating the black-white gap in hourly wages, adjusting for sample selection effect of labor inactivity. Mentions \"predictive Bayesian analysis of the wage adjustment\".\n    *   *Recent Trends in Wages and Employment:* Reports mean log hourly wages (Table 1) and percentages of jobless males (Table 2). This looks like descriptive quantitative work.\n    *   *Data and Method:*\n        *   Uses CPS (Current Population Survey) and correctional surveys of inmates.\n        *   Calculates adjusted means for wages.\n        *   Uses a regression model: $\\bar{y}_j = \\bar{X}_j' b$. Specifically, a nonparametric approach where age and education are interacted (dummy variables for each cell).\n        *   Mentions \"matching estimator\" (AE adjustment) where nonworkers/inmates are matched to mean wages of workers.\n        *   Mentions \"AEI (age-edu-cation-incarceration) adjustment\" using preincarceration wages from correctional surveys.\n        *   Describes a \"predictive Bayesian analysis\" to calculate standard errors and confidence intervals.\n        *   Mentions \"simulating from the posterior distribution for the coefficients\".\n    *   *Results:* Reports adjusted mean earnings, selection effects, and time series of wage differentials.\n\n    *   *Observational Regression:* The authors use a regression model ($\\bar{y}_j = \\bar{X}_j' b$) to predict wages based on age and education. Even though they call it a \"matching estimator\" or \"nonparametric approach\" using dummy variables for cells, it is fundamentally a regression on non-experimental data.\n    *   *Simulation:* The authors explicitly state: \"The mean and variance of this distribution can be found by simulating from the posterior distribution for the coefficients\" and \"We randomly draw from the predictive mean distribution by taking 5,000 random draws...\". This is a simulation used to generate results (standard errors and confidence intervals for the selection effect).\n    *   *Descriptive Quantitative:* The paper reports means, percentages, and trends (Table 1, Table 2). However, the rules state: \"never list it together with another quantitative method\". Since they use regression and simulation, `descriptive_quantitative` should not be listed.\n    *   *Other methods:* Bayesian analysis is mentioned. Is it a separate method or part of the simulation/regression? The simulation is the *way* they implement the Bayesian analysis. The regression is the *model* they are simulating.\n\n    *   *Main Method:* The core of the paper is the adjustment of the wage gap using regression-based imputation and Bayesian simulation.\n    *   *Regression:* \"The predicted mean wage for workers and prison and jail inmates is obtained from the regression, $\\bar{y}_j = \\bar{X}_j' b$\". This fits `observational_regression`.\n    *   *Simulation:* \"The mean and variance of this distribution can be found by simulating from the posterior distribution for the coefficients\". This fits `simulation`.\n\n    *   `observational_regression`: Yes. Quote: \"The predicted mean wage for workers and prison and jail inmates is obtained from the regression, $\\bar{y}_j = \\bar{X}_j' b$\".\n    *   `simulation`: Yes. Quote: \"The mean and variance of this distribution can be found by simulating from the posterior distribution for the coefficients\".\n\n    *   `only_theory`: 0 (they report results from data).\n    *   `methods`:\n        1.  `observational_regression`\n        2.  `simulation`\n\n    *   Wait, is the \"matching\" part a separate method? The rules say \"matching or weighting models\" fall under `observational_regression`.\n    *   Is the Bayesian analysis \"other\"? The simulation is the computational method used to produce the Bayesian results. Usually, in these classifications, if a simulation is used to generate the results/distributions, `simulation` is the label.\n    *   Let's double-check the `observational_regression` definition: \"any regression on non-experimental data... including... matching or weighting models\". The AE adjustment is described as a matching estimator implemented via regression.\n\n    *   Method 1: `observational_regression`. Quote: \"The predicted mean wage for workers and prison and jail inmates is obtained from the regression, $\\bar{y}_j = \\bar{X}_j' b$\".\n    *   Method 2: `simulation`. Quote: \"The mean and variance of this distribution can be found by simulating from the posterior distribution for the coefficients\".\n\n    *   Is there any `document_or_content_analysis`? No.\n    *   Is there any `qualitative_interviews`? No.\n    *   Is there any `panel_fixed_effects`? No.\n    *   Is there any `difference_in_differences`? No.\n    *   Is there any `instrumental_variable`? No.\n    *   Is there any `regression_discontinuity`? No.\n    *   Is there any `experiment`? No.\n    *   Is there any `network_analysis`? No.\n    *   Is there any `computational_text_analysis`? No.\n    *   Is there any `cluster_or_dimension_analysis`? No.\n\n    *   The authors use a regression to predict wages and then use a Bayesian simulation to handle the uncertainty of the missing data (the jobless). Both are used to produce the final results (the adjusted wage gap and its confidence intervals).\n\n    *   `observational_regression`: \"The predicted mean wage for workers and prison and jail inmates is obtained from the regression, $\\bar{y}_j = \\bar{X}_j' b$\".\n    *   `simulation`: \"The mean and variance of this distribution can be found by simulating from the posterior distribution for the coefficients\".\n\n    *   Wait, the prompt says \"List the main method first\". The regression is the primary tool for the imputation, and the simulation is the tool for the Bayesian inference. The regression is more central to the \"what\" and the simulation to the \"how\" of the uncertainty. I'll list regression first.\n\n    *   One more check: \"descriptive_quantitative... never list it together with another quantitative method\". Correct, I will omit it.\n\n    *   Final check on `only_theory`: 0.\n\n    *   JSON structure:\n        `methods`: [\n          {\"label\": \"observational_regression\", ...},\n          {\"label\": \"simulation\", ...}\n        ]\n        `only_theory`: 0\n        `note`: \"\"",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 16629,
+   "completion_tokens": 1663,
+   "total_tokens": 18292,
+   "cost": 0.00307891,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00307891,
+    "upstream_inference_prompt_cost": 0.00241371,
+    "upstream_inference_completions_cost": 0.0006652
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1480,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

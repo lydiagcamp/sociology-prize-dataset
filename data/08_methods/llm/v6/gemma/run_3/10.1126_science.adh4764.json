@@ -1,0 +1,156 @@
+{
+ "key": "10.1126_science.adh4764",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "357d103831c58493aedc262129a37fe95413e282c6910e112e6dbd36bc3dce06",
+ "sent_at_utc": "2026-12-27T23:57:33+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415812-0iXyaCtI9yABwOWD26n2",
+  "object": "chat.completion",
+  "created": 1798415812,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Using a single between-subjects experiment with random assignment to treatments, consistent measures and control conditions, and the same sampled population, allows us to compare the relative efficacy of treatments.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"KEY PAPER\").\n\n    *   *Title:* Megastudy testing 25 treatments to reduce anti-democratic attitudes and partisan animosity.\n    *   *Abstract:* Mentions a \"megastudy (n=32,059 participants) testing 25 treatments\".\n    *   *Method Section:*\n        *   \"We issued an open call to crowdsource treatments...\" (This is part of the design process, not the analysis method for results).\n        *   \"Experimental participants were recruited from non-probability opt-in internet panels.\"\n        *   \"Using a single between-subjects experiment with random assignment to treatments...\"\n        *   \"In addition to the preregistered outcomes... we also measured five other outcomes...\"\n    *   *Results Section:*\n        *   \"Figure 1 shows levels of... reported by control condition participants... (M = 68.1, SD = 20.5)...\" (Descriptive stats).\n        *   \"Republicans expressed significantly more support... than Democrats...\" (T-tests or similar, but regression is used later).\n        *   \"In preregistered analyses, we found that 23 out of the 25 treatments significantly reduced partisan animosity (Figure 2a, Table S6.1...)\"\n        *   \"Figure 2a-c show regression coefficients and 95% confidence intervals for the effects of the 25 treatments... based on preregistered regression models.\"\n        *   \"As an additional measure of partisan animosity, we collected a real-stakes, behavioral measure... in which participants were given $0.50 to divide with a stranger... (dictator game).\" (This is part of the experiment).\n        *   \"We tested the durability of experimental effects approximately two weeks later in a preregistered follow-up survey (N = 8,644)...\" (Another experiment/survey).\n        *   \"Figure 3a presents a network visualization in which outcome variables with more positively correlated effect sizes in response to treatments are presented closer to one another...\" (This is a correlation analysis of the *results* of the experiment).\n        *   \"We surveyed both academics (N = 106) and practitioners (N = 51)... asking them to forecast the treatment effects...\" (This is a separate survey, but the main results come from the experiment).\n        *   \"We find limited evidence for heterogeneous treatment effects (HTEs)... in analyses using generalized random forests...\" (This is a specific type of regression/ML for HTE).\n\n    *   *Experiment:* The core of the paper is a \"megastudy\" which is explicitly described as an \"experiment testing a large number of treatments simultaneously\" with \"random assignment to treatments\". This is definitely an `experiment`.\n    *   *Observational Regression:* The authors use regression models to analyze the experimental results (\"regression coefficients and 95% confidence intervals... based on preregistered regression models\"). However, the data is experimental, not observational. The label `observational_regression` is for \"non-experimental data\". Since this is an experiment, the regression is part of the `experiment` analysis.\n    *   *Descriptive Quantitative:* They report means, SDs, and percentages (Figure 1). However, the rules say: \"never list it together with another quantitative method\". Since `experiment` is the main method, `descriptive_quantitative` should not be listed.\n    *   *Network Analysis:* They use a \"network visualization\" (Figure 3a) to show correlations between effect sizes. The label `network_analysis` is for \"measures or models ties between actors as a network\". Here, the \"actors\" are outcome variables, and the \"ties\" are correlations of effect sizes. This is a conceptual network of variables, not a social network of actors. I should check if this fits. Usually, `network_analysis` in sociology refers to Social Network Analysis (SNA). This is a correlation network. Let's re-read the label: \"measures or models ties between actors as a network\". Outcome variables are not \"actors\". So, this is likely not `network_analysis`.\n    *   *Other:* The \"generalized random forests\" mentioned in the limitations section is a method to identify HTEs. This is a form of regression/ML. Since it's used for results (even if limited), it's a method. But it's essentially a regression on experimental data.\n\n    *   Main method: `experiment`.\n    *   Quote: \"Using a single between-subjects experiment with random assignment to treatments, consistent measures and control conditions, and the same sampled population, allows us to compare the relative efficacy of treatments.\"\n\n    *   `only_theory`: 0 (They have data).\n    *   `methods`: `experiment`.\n\n    *   Did they use `observational_regression`? No, the data is experimental.\n    *   Did they use `panel_fixed_effects`? No.\n    *   Did they use `difference_in_differences`? No.\n    *   Did they use `instrumental_variable`? No.\n    *   Did they use `regression_discontinuity`? No.\n    *   Did they use `network_analysis`? No (it's a correlation network of variables, not actors).\n    *   Did they use `computational_text_analysis`? No.\n    *   Did they use `cluster_or_dimension_analysis`? They used \"Classical multidimensional scaling (principal coordinates analysis)\" for the visualization in Figure 3a. The label `cluster_or_dimension_analysis` includes \"factor or correspondence analysis... when the groups or dimensions are reported as a result or used as variables in the analysis\". MDS is a dimension reduction technique. They used it to calculate coordinates for the visualization. Does this count as a \"result\"? The visualization *is* a result.\n    *   Wait, let's look at the `cluster_or_dimension_analysis` definition again: \"finds groups or underlying dimensions in data... when the groups or dimensions are reported as a result or used as variables in the analysis\". The MDS was used to place the variables in a 2D space to visualize correlations. This is a standard way to present a correlation matrix. It's more of a visualization tool than a primary method of finding latent dimensions in the *participants'* data. I'll stick with `experiment`.\n\n    *   Wait, they also did a \"forecasting survey with academics (N = 106) and practitioners (N = 51)\". This is a separate data collection. Is it an experiment? No, it's a survey. Is it `observational_regression`? They report correlations (\"rforecasted effect size = .46\"). This is descriptive quantitative. But again, `descriptive_quantitative` cannot be listed with another quantitative method.\n\n    *   The primary method is clearly the `experiment`.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Using a single between-subjects experiment with random assignment to treatments, consistent measures and control conditions, and the same sampled population, allows us to compare the relative efficacy of treatments.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   The paper mentions \"regression coefficients\" and \"regression models\". In the context of an experiment, this is the standard way to analyze the treatment effect (comparing means). It is not \"observational regression\".\n    *   The \"generalized random forests\" is also a way to analyze experimental data.\n    *   The \"network visualization\" is a correlation analysis of the *results* of the experiment.\n\n    Final check on `cluster_or_dimension_analysis`: \"Classical multidimensional scaling (principal coordinates analysis) was used to calculate two dimensional coordinates for each vertex.\" This is used to create Figure 3a. Figure 3a is a result. However, the primary result is the correlation between effect sizes. MDS is just the mapping technique. I will omit it to be conservative, as the core method is the experiment.\n\n    Final check on `descriptive_quantitative`: They report means and SDs in Figure 1. But they also report regressions. Rule: \"never list it together with another quantitative method\".\n\n    Final check on `network_analysis`: \"measures or models ties between actors as a network\". The \"actors\" here are outcome variables. This is not a social network.\n\n    Result: `experiment`.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"KEY PAPER\").\n\n    *   *Title:* Megastudy testing 25 treatments to reduce anti-democratic attitudes and partisan animosity.\n    *   *Abstract:* Mentions a \"megastudy (n=32,059 participants) testing 25 treatments\".\n    *   *Method Section:*\n        *   \"We issued an open call to crowdsource treatments...\" (This is part of the design process, not the analysis method for results).\n        *   \"Experimental participants were recruited from non-probability opt-in internet panels.\"\n        *   \"Using a single between-subjects experiment with random assignment to treatments...\"\n        *   \"In addition to the preregistered outcomes... we also measured five other outcomes...\"\n    *   *Results Section:*\n        *   \"Figure 1 shows levels of... reported by control condition participants... (M = 68.1, SD = 20.5)...\" (Descriptive stats).\n        *   \"Republicans expressed significantly more support... than Democrats...\" (T-tests or similar, but regression is used later).\n        *   \"In preregistered analyses, we found that 23 out of the 25 treatments significantly reduced partisan animosity (Figure 2a, Table S6.1...)\"\n        *   \"Figure 2a-c show regression coefficients and 95% confidence intervals for the effects of the 25 treatments... based on preregistered regression models.\"\n        *   \"As an additional measure of partisan animosity, we collected a real-stakes, behavioral measure... in which participants were given $0.50 to divide with a stranger... (dictator game).\" (This is part of the experiment).\n        *   \"We tested the durability of experimental effects approximately two weeks later in a preregistered follow-up survey (N = 8,644)...\" (Another experiment/survey).\n        *   \"Figure 3a presents a network visualization in which outcome variables with more positively correlated effect sizes in response to treatments are presented closer to one another...\" (This is a correlation analysis of the *results* of the experiment).\n        *   \"We surveyed both academics (N = 106) and practitioners (N = 51)... asking them to forecast the treatment effects...\" (This is a separate survey, but the main results come from the experiment).\n        *   \"We find limited evidence for heterogeneous treatment effects (HTEs)... in analyses using generalized random forests...\" (This is a specific type of regression/ML for HTE).\n\n    *   *Experiment:* The core of the paper is a \"megastudy\" which is explicitly described as an \"experiment testing a large number of treatments simultaneously\" with \"random assignment to treatments\". This is definitely an `experiment`.\n    *   *Observational Regression:* The authors use regression models to analyze the experimental results (\"regression coefficients and 95% confidence intervals... based on preregistered regression models\"). However, the data is experimental, not observational. The label `observational_regression` is for \"non-experimental data\". Since this is an experiment, the regression is part of the `experiment` analysis.\n    *   *Descriptive Quantitative:* They report means, SDs, and percentages (Figure 1). However, the rules say: \"never list it together with another quantitative method\". Since `experiment` is the main method, `descriptive_quantitative` should not be listed.\n    *   *Network Analysis:* They use a \"network visualization\" (Figure 3a) to show correlations between effect sizes. The label `network_analysis` is for \"measures or models ties between actors as a network\". Here, the \"actors\" are outcome variables, and the \"ties\" are correlations of effect sizes. This is a conceptual network of variables, not a social network of actors. I should check if this fits. Usually, `network_analysis` in sociology refers to Social Network Analysis (SNA). This is a correlation network. Let's re-read the label: \"measures or models ties between actors as a network\". Outcome variables are not \"actors\". So, this is likely not `network_analysis`.\n    *   *Other:* The \"generalized random forests\" mentioned in the limitations section is a method to identify HTEs. This is a form of regression/ML. Since it's used for results (even if limited), it's a method. But it's essentially a regression on experimental data.\n\n    *   Main method: `experiment`.\n    *   Quote: \"Using a single between-subjects experiment with random assignment to treatments, consistent measures and control conditions, and the same sampled population, allows us to compare the relative efficacy of treatments.\"\n\n    *   `only_theory`: 0 (They have data).\n    *   `methods`: `experiment`.\n\n    *   Did they use `observational_regression`? No, the data is experimental.\n    *   Did they use `panel_fixed_effects`? No.\n    *   Did they use `difference_in_differences`? No.\n    *   Did they use `instrumental_variable`? No.\n    *   Did they use `regression_discontinuity`? No.\n    *   Did they use `network_analysis`? No (it's a correlation network of variables, not actors).\n    *   Did they use `computational_text_analysis`? No.\n    *   Did they use `cluster_or_dimension_analysis`? They used \"Classical multidimensional scaling (principal coordinates analysis)\" for the visualization in Figure 3a. The label `cluster_or_dimension_analysis` includes \"factor or correspondence analysis... when the groups or dimensions are reported as a result or used as variables in the analysis\". MDS is a dimension reduction technique. They used it to calculate coordinates for the visualization. Does this count as a \"result\"? The visualization *is* a result.\n    *   Wait, let's look at the `cluster_or_dimension_analysis` definition again: \"finds groups or underlying dimensions in data... when the groups or dimensions are reported as a result or used as variables in the analysis\". The MDS was used to place the variables in a 2D space to visualize correlations. This is a standard way to present a correlation matrix. It's more of a visualization tool than a primary method of finding latent dimensions in the *participants'* data. I'll stick with `experiment`.\n\n    *   Wait, they also did a \"forecasting survey with academics (N = 106) and practitioners (N = 51)\". This is a separate data collection. Is it an experiment? No, it's a survey. Is it `observational_regression`? They report correlations (\"rforecasted effect size = .46\"). This is descriptive quantitative. But again, `descriptive_quantitative` cannot be listed with another quantitative method.\n\n    *   The primary method is clearly the `experiment`.\n\n    *   `methods`: `[{\"label\": \"experiment\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"Using a single between-subjects experiment with random assignment to treatments, consistent measures and control conditions, and the same sampled population, allows us to compare the relative efficacy of treatments.\"}]`\n    *   `only_theory`: 0\n    *   `note`: \"\"\n\n    *   The paper mentions \"regression coefficients\" and \"regression models\". In the context of an experiment, this is the standard way to analyze the treatment effect (comparing means). It is not \"observational regression\".\n    *   The \"generalized random forests\" is also a way to analyze experimental data.\n    *   The \"network visualization\" is a correlation analysis of the *results* of the experiment.\n\n    Final check on `cluster_or_dimension_analysis`: \"Classical multidimensional scaling (principal coordinates analysis) was used to calculate two dimensional coordinates for each vertex.\" This is used to create Figure 3a. Figure 3a is a result. However, the primary result is the correlation between effect sizes. MDS is just the mapping technique. I will omit it to be conservative, as the core method is the experiment.\n\n    Final check on `descriptive_quantitative`: They report means and SDs in Figure 1. But they also report regressions. Rule: \"never list it together with another quantitative method\".\n\n    Final check on `network_analysis`: \"measures or models ties between actors as a network\". The \"actors\" here are outcome variables. This is not a social network.\n\n    Result: `experiment`.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 24438,
+   "completion_tokens": 1959,
+   "total_tokens": 26397,
+   "cost": 0.00436866,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00436866,
+    "upstream_inference_prompt_cost": 0.00358506,
+    "upstream_inference_completions_cost": 0.0007836
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1857,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

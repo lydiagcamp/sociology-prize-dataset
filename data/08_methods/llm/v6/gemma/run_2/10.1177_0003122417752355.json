@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0003122417752355",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "1bf14b3b40278a2d0151923d538260aa76ef06ccdf314eaf186316b5e33c9e3c",
+ "sent_at_utc": "2026-12-27T23:38:10+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414661-pwga2z0McttFBGx44ovO",
+  "object": "chat.completion",
+  "created": 1798414661,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"experiment\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Using an original survey experiment and a large-scale audit study, I test the relative strength of these three résumé signals.\"\n    },\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"Table 1 presents findings from OLS linear regressions for each of the résumé ratings, with fixed effects for respondent.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"From Opt Out to Blocked Out...\").\n\n    *   *Study 1:* \"I use an original national survey experiment of 1,000 U.S. respondents to test social-psychological perceptions...\"\n        *   Method: Survey experiment.\n        *   Analysis: \"OLS linear regressions... with fixed effects for respondent.\"\n    *   *Study 2:* \"I conducted a large-scale audit study in which 3,407 job applications were submitted... recording callbacks for each application.\"\n        *   Method: Audit study (which is a type of field experiment).\n        *   Analysis: \"simple t-tests of mean differences\" and \"logistic regressions predicting a callback.\"\n    *   *Study 3:* \"I exploit variation across the audit study cities to examine how these signals vary in strength as local labor market contexts vary.\"\n        *   Method: This uses the data from the audit study (Study 2) and combines it with external data (American Community Survey - ACS).\n        *   Analysis: \"logistic regressions to predict a callback, interacting experimental condition with the local job-seeker rate.\"\n\n    *   *Experiment:* The author explicitly mentions a \"survey experiment\" (Study 1) and an \"audit study\" (Study 2), which is described as a \"type of field experiment.\"\n    *   *Observational Regression:* Study 3 uses regression on data that includes an experimental component (the audit study) but also observational data (ACS job-seeker rates). However, the core of the data generation for the callback is experimental. Wait, let's look at the labels.\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This fits perfectly for Study 1 and Study 2.\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\". Study 3 is a regression on experimental data (callbacks) interacted with observational data (city rates). Usually, if the primary data is from an experiment, it's classified as an experiment.\n    *   *Panel Fixed Effects:* Study 1 uses \"OLS linear regressions... with fixed effects for respondent.\" The respondents are observed repeatedly (rating different résumés). This fits `panel_fixed_effects`.\n\n    *   Study 1: Survey experiment $\\rightarrow$ `experiment`.\n    *   Study 1 Analysis: Fixed effects for respondent $\\rightarrow$ `panel_fixed_effects`.\n    *   Study 2: Audit study $\\rightarrow$ `experiment`.\n    *   Study 3: Analysis of audit study data with city-level variables $\\rightarrow$ still part of the `experiment` framework (audit study), but the analysis is a regression.\n\n    *Refining the list:*\n    1.  `experiment`: The main method. (Survey experiment and Audit study).\n    2.  `panel_fixed_effects`: Used in Study 1 for respondent fixed effects.\n\n    *Wait, let's double-check `observational_regression`.* Study 3 uses ACS data. Is that \"non-experimental data\"? The *outcome* (callback) is experimental. The *predictor* (job-seeker rate) is observational. Usually, in these classification tasks, if the primary identification comes from an experiment, it's an experiment. However, the prompt says \"list them all, even when they are related\".\n    Is the regression in Study 3 \"observational\"? No, the treatment is randomly assigned. It's an experimental regression.\n    Is the regression in Study 2 \"observational\"? No, it's an experimental regression.\n    Is the regression in Study 1 \"observational\"? No, it's an experimental regression with fixed effects.\n\n    *Let's re-evaluate `panel_fixed_effects`.* \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members\". In Study 1, respondents are observed repeatedly (rating multiple résumés). This fits.\n\n    *   `experiment`: \"Using an original survey experiment and a large-scale audit study, I test the relative strength of these three résumé signals.\"\n    *   `panel_fixed_effects`: \"Table 1 presents findings from OLS linear regressions for each of the résumé ratings, with fixed effects for respondent.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `experiment`\n        2.  `panel_fixed_effects`\n\n    *Self-Correction on `observational_regression`:* The prompt defines `observational_regression` as \"any regression on non-experimental data\". Since the callback data is experimental, the regressions in Study 2 and 3 are not observational regressions.\n\n    *Self-Correction on `panel_fixed_effects`:* The definition says \"units observed repeatedly over time\". In Study 1, the respondents are observed repeatedly (rating different applicants). While not \"over time\" in a longitudinal sense, it is repeated observation of the same unit. In sociology, this is typically treated as a panel/fixed-effects design.\n\n    *   Main method: `experiment`.\n    *   Secondary method: `panel_fixed_effects`.\n\n    *Wait, let's look at Study 3 again.* \"I then used logistic regressions to predict a callback, interacting experimental condition with the local job-seeker rate\". This is a standard analysis of an experiment.\n\n    *Check for other methods:*\n    - `computational_text_analysis`? No.\n    - `network_analysis`? No.\n    - `document_or_content_analysis`? No.\n    - `descriptive_quantitative`? The author reports means and percentages, but since they also report regressions, `descriptive_quantitative` should not be listed (per rule: \"never list it together with another quantitative method\").\n\n    *Final check on `panel_fixed_effects`:* \"regression with fixed effects for units observed repeatedly over time (such as people...)\"\n    Study 1: \"Table 1 presents findings from OLS linear regressions for each of the résumé ratings, with fixed effects for respondent.\"\n    The respondents are the units. They are observed multiple times (once for each résumé they rate). This fits.\n\n    *Final check on `experiment`:* \"Using an original survey experiment and a large-scale audit study, I test the relative strength of these three résumé signals.\"\n\n    *   `methods`:\n        *   `label`: \"experiment\", `quote`: \"Using an original survey experiment and a large-scale audit study, I test the relative strength of these three résumé signals.\"\n        *   `label`: \"panel_fixed_effects\", `quote`: \"Table 1 presents findings from OLS linear regressions for each of the résumé ratings, with fixed effects for respondent.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\".",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"From Opt Out to Blocked Out...\").\n\n    *   *Study 1:* \"I use an original national survey experiment of 1,000 U.S. respondents to test social-psychological perceptions...\"\n        *   Method: Survey experiment.\n        *   Analysis: \"OLS linear regressions... with fixed effects for respondent.\"\n    *   *Study 2:* \"I conducted a large-scale audit study in which 3,407 job applications were submitted... recording callbacks for each application.\"\n        *   Method: Audit study (which is a type of field experiment).\n        *   Analysis: \"simple t-tests of mean differences\" and \"logistic regressions predicting a callback.\"\n    *   *Study 3:* \"I exploit variation across the audit study cities to examine how these signals vary in strength as local labor market contexts vary.\"\n        *   Method: This uses the data from the audit study (Study 2) and combines it with external data (American Community Survey - ACS).\n        *   Analysis: \"logistic regressions to predict a callback, interacting experimental condition with the local job-seeker rate.\"\n\n    *   *Experiment:* The author explicitly mentions a \"survey experiment\" (Study 1) and an \"audit study\" (Study 2), which is described as a \"type of field experiment.\"\n    *   *Observational Regression:* Study 3 uses regression on data that includes an experimental component (the audit study) but also observational data (ACS job-seeker rates). However, the core of the data generation for the callback is experimental. Wait, let's look at the labels.\n        *   `experiment`: \"the researchers randomly assign conditions (survey, laboratory, field or audit experiment)\". This fits perfectly for Study 1 and Study 2.\n        *   `observational_regression`: \"any regression on non-experimental data that is not one of the designs below\". Study 3 is a regression on experimental data (callbacks) interacted with observational data (city rates). Usually, if the primary data is from an experiment, it's classified as an experiment.\n    *   *Panel Fixed Effects:* Study 1 uses \"OLS linear regressions... with fixed effects for respondent.\" The respondents are observed repeatedly (rating different résumés). This fits `panel_fixed_effects`.\n\n    *   Study 1: Survey experiment $\\rightarrow$ `experiment`.\n    *   Study 1 Analysis: Fixed effects for respondent $\\rightarrow$ `panel_fixed_effects`.\n    *   Study 2: Audit study $\\rightarrow$ `experiment`.\n    *   Study 3: Analysis of audit study data with city-level variables $\\rightarrow$ still part of the `experiment` framework (audit study), but the analysis is a regression.\n\n    *Refining the list:*\n    1.  `experiment`: The main method. (Survey experiment and Audit study).\n    2.  `panel_fixed_effects`: Used in Study 1 for respondent fixed effects.\n\n    *Wait, let's double-check `observational_regression`.* Study 3 uses ACS data. Is that \"non-experimental data\"? The *outcome* (callback) is experimental. The *predictor* (job-seeker rate) is observational. Usually, in these classification tasks, if the primary identification comes from an experiment, it's an experiment. However, the prompt says \"list them all, even when they are related\".\n    Is the regression in Study 3 \"observational\"? No, the treatment is randomly assigned. It's an experimental regression.\n    Is the regression in Study 2 \"observational\"? No, it's an experimental regression.\n    Is the regression in Study 1 \"observational\"? No, it's an experimental regression with fixed effects.\n\n    *Let's re-evaluate `panel_fixed_effects`.* \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries), or for pairs of twins, siblings or family members\". In Study 1, respondents are observed repeatedly (rating multiple résumés). This fits.\n\n    *   `experiment`: \"Using an original survey experiment and a large-scale audit study, I test the relative strength of these three résumé signals.\"\n    *   `panel_fixed_effects`: \"Table 1 presents findings from OLS linear regressions for each of the résumé ratings, with fixed effects for respondent.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `experiment`\n        2.  `panel_fixed_effects`\n\n    *Self-Correction on `observational_regression`:* The prompt defines `observational_regression` as \"any regression on non-experimental data\". Since the callback data is experimental, the regressions in Study 2 and 3 are not observational regressions.\n\n    *Self-Correction on `panel_fixed_effects`:* The definition says \"units observed repeatedly over time\". In Study 1, the respondents are observed repeatedly (rating different applicants). While not \"over time\" in a longitudinal sense, it is repeated observation of the same unit. In sociology, this is typically treated as a panel/fixed-effects design.\n\n    *   Main method: `experiment`.\n    *   Secondary method: `panel_fixed_effects`.\n\n    *Wait, let's look at Study 3 again.* \"I then used logistic regressions to predict a callback, interacting experimental condition with the local job-seeker rate\". This is a standard analysis of an experiment.\n\n    *Check for other methods:*\n    - `computational_text_analysis`? No.\n    - `network_analysis`? No.\n    - `document_or_content_analysis`? No.\n    - `descriptive_quantitative`? The author reports means and percentages, but since they also report regressions, `descriptive_quantitative` should not be listed (per rule: \"never list it together with another quantitative method\").\n\n    *Final check on `panel_fixed_effects`:* \"regression with fixed effects for units observed repeatedly over time (such as people...)\"\n    Study 1: \"Table 1 presents findings from OLS linear regressions for each of the résumé ratings, with fixed effects for respondent.\"\n    The respondents are the units. They are observed multiple times (once for each résumé they rate). This fits.\n\n    *Final check on `experiment`:* \"Using an original survey experiment and a large-scale audit study, I test the relative strength of these three résumé signals.\"\n\n    *   `methods`:\n        *   `label`: \"experiment\", `quote`: \"Using an original survey experiment and a large-scale audit study, I test the relative strength of these three résumé signals.\"\n        *   `label`: \"panel_fixed_effects\", `quote`: \"Table 1 presents findings from OLS linear regressions for each of the résumé ratings, with fixed effects for respondent.\"\n    *   `only_theory`: 0.\n    *   `note`: \"\".",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 23708,
+   "completion_tokens": 1675,
+   "total_tokens": 25383,
+   "cost": 0.00414556,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00414556,
+    "upstream_inference_prompt_cost": 0.00347556,
+    "upstream_inference_completions_cost": 0.00067
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1521,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

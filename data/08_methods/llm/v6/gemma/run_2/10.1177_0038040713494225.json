@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_0038040713494225",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "b0d24b20e81317292cb33dc5edd97c19424e3bd71dc62bd16c07dcfba6f4316a",
+ "sent_at_utc": "2026-12-27T23:40:23+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798414801-XsPn5pUEWqwshRuxwf11",
+  "object": "chat.completion",
+  "created": 1798414801,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"panel_fixed_effects\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I use school and neighborhood fixed-effects models to assess the causal relationship between changes in school violent crime and student test scores and grades.\"\n    },\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The first two columns show naı¨ve regression models without fixed effects.\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"School Violent Crime and Academic Achievement in Chicago\" by Julia Burdick-Will).\n\n    *   *Abstract:* Mentions \"school and neighborhood fixed-effects models\" to estimate the effect of violent crime on test scores and grades.\n    *   *Data and Methods - Violent Crime:* Uses incident reports from the Chicago Police Department.\n    *   *Data and Methods - Student Demographics and Achievement:* Uses administrative records from Chicago Public Schools (CPS).\n    *   *Data and Methods - Neighborhood Variables:* Uses 2000 census data and neighborhood-level crime data.\n    *   *Data and Methods - School Climate:* Uses surveys from the Consortium on Chicago School Research (CCSR). Mentions \"multilevel Rasch models\" to generate school-level measures.\n    *   *Empirical Strategy:*\n        *   \"Individual achievement will be estimated using models that control for prior achievement as well as both school and neighborhood fixed effects.\"\n        *   The formal model equation (1) includes $s_j$ (school dummy variables) and $b_k$ (neighborhood dummy variables).\n        *   \"I will also compare test scores to later violent crime rates...\" (This is a timing check/robustness check, but the core is the fixed effects model).\n        *   \"The school-level data will be used to describe the trends in school violent crime and school climate...\" (Descriptive stats).\n    *   *Results - Violent Crime in Chicago Public High Schools:* Reports means, standard deviations, correlations, and trends (Table 1, Table 2, Figure 1, Figure 2).\n    *   *Results - School Violent Crime and Individual Achievement:*\n        *   Table 3: Descriptive characteristics of students.\n        *   Table 4: \"Estimated effects of school violent crime on individual achievement.\" It shows \"naïve regression models without fixed effects\" and \"fixed-effect models\" (which include school and neighborhood dummy variables).\n    *   *Testing Alternative Explanations:*\n        *   Uses timing checks (predicting freshman/sophomore tests with later crime rates).\n        *   Compares coefficients for violent vs. nonviolent crimes.\n        *   Table 5: Correlations between crime, climate, and achievement.\n\n    *   *Panel Fixed Effects:* The author explicitly uses \"school and neighborhood fixed-effects models\" to control for unobserved differences between schools and neighborhoods over time. The data is longitudinal (2002-2010). This fits `panel_fixed_effects`.\n    *   *Observational Regression:* The author also runs \"naïve regression models without fixed effects\" (Table 4). This fits `observational_regression`.\n    *   *Descriptive Quantitative:* The author reports means, standard deviations, correlations, and trends (Table 1, 2, 3, 5, Figures 1, 2). However, the rules state: \"never list it together with another quantitative method\". Since `panel_fixed_effects` and `observational_regression` are used, `descriptive_quantitative` should not be listed.\n    *   *Other methods?*\n        *   Rasch models: Mentioned as a way the CCSR generated the school-level measures. The author *uses* these measures but didn't necessarily perform the Rasch analysis for the results of *this* paper (the CCSR did it). Even if she did, it's a way to create a variable for the regression.\n        *   Qualitative methods? None. No interviews, ethnography, or content analysis performed by the author.\n\n    *   Main method: `panel_fixed_effects`.\n    *   Secondary method: `observational_regression`.\n\n    *   `panel_fixed_effects`: \"I use school and neighborhood fixed-effects models to assess the causal relationship between changes in school violent crime and student test scores and grades.\"\n    *   `observational_regression`: \"The first two columns show naı¨ve regression models without fixed effects.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `panel_fixed_effects`\n        2.  `observational_regression`\n\n    *   Rule 1: Report every method. (Fixed effects and naïve regression are both used).\n    *   Rule 3: Main method first. (Fixed effects is the primary strategy).\n    *   Rule 4: List all related methods. (Both listed).\n    *   Rule 5: Use labels. (Labels match).\n    *   Rule 6: `only_theory` = 0.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"School Violent Crime and Academic Achievement in Chicago\" by Julia Burdick-Will).\n\n    *   *Abstract:* Mentions \"school and neighborhood fixed-effects models\" to estimate the effect of violent crime on test scores and grades.\n    *   *Data and Methods - Violent Crime:* Uses incident reports from the Chicago Police Department.\n    *   *Data and Methods - Student Demographics and Achievement:* Uses administrative records from Chicago Public Schools (CPS).\n    *   *Data and Methods - Neighborhood Variables:* Uses 2000 census data and neighborhood-level crime data.\n    *   *Data and Methods - School Climate:* Uses surveys from the Consortium on Chicago School Research (CCSR). Mentions \"multilevel Rasch models\" to generate school-level measures.\n    *   *Empirical Strategy:*\n        *   \"Individual achievement will be estimated using models that control for prior achievement as well as both school and neighborhood fixed effects.\"\n        *   The formal model equation (1) includes $s_j$ (school dummy variables) and $b_k$ (neighborhood dummy variables).\n        *   \"I will also compare test scores to later violent crime rates...\" (This is a timing check/robustness check, but the core is the fixed effects model).\n        *   \"The school-level data will be used to describe the trends in school violent crime and school climate...\" (Descriptive stats).\n    *   *Results - Violent Crime in Chicago Public High Schools:* Reports means, standard deviations, correlations, and trends (Table 1, Table 2, Figure 1, Figure 2).\n    *   *Results - School Violent Crime and Individual Achievement:*\n        *   Table 3: Descriptive characteristics of students.\n        *   Table 4: \"Estimated effects of school violent crime on individual achievement.\" It shows \"naïve regression models without fixed effects\" and \"fixed-effect models\" (which include school and neighborhood dummy variables).\n    *   *Testing Alternative Explanations:*\n        *   Uses timing checks (predicting freshman/sophomore tests with later crime rates).\n        *   Compares coefficients for violent vs. nonviolent crimes.\n        *   Table 5: Correlations between crime, climate, and achievement.\n\n    *   *Panel Fixed Effects:* The author explicitly uses \"school and neighborhood fixed-effects models\" to control for unobserved differences between schools and neighborhoods over time. The data is longitudinal (2002-2010). This fits `panel_fixed_effects`.\n    *   *Observational Regression:* The author also runs \"naïve regression models without fixed effects\" (Table 4). This fits `observational_regression`.\n    *   *Descriptive Quantitative:* The author reports means, standard deviations, correlations, and trends (Table 1, 2, 3, 5, Figures 1, 2). However, the rules state: \"never list it together with another quantitative method\". Since `panel_fixed_effects` and `observational_regression` are used, `descriptive_quantitative` should not be listed.\n    *   *Other methods?*\n        *   Rasch models: Mentioned as a way the CCSR generated the school-level measures. The author *uses* these measures but didn't necessarily perform the Rasch analysis for the results of *this* paper (the CCSR did it). Even if she did, it's a way to create a variable for the regression.\n        *   Qualitative methods? None. No interviews, ethnography, or content analysis performed by the author.\n\n    *   Main method: `panel_fixed_effects`.\n    *   Secondary method: `observational_regression`.\n\n    *   `panel_fixed_effects`: \"I use school and neighborhood fixed-effects models to assess the causal relationship between changes in school violent crime and student test scores and grades.\"\n    *   `observational_regression`: \"The first two columns show naı¨ve regression models without fixed effects.\"\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `panel_fixed_effects`\n        2.  `observational_regression`\n\n    *   Rule 1: Report every method. (Fixed effects and naïve regression are both used).\n    *   Rule 3: Main method first. (Fixed effects is the primary strategy).\n    *   Rule 4: List all related methods. (Both listed).\n    *   Rule 5: Use labels. (Labels match).\n    *   Rule 6: `only_theory` = 0.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 17779,
+   "completion_tokens": 1165,
+   "total_tokens": 18944,
+   "cost": 0.00305221,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00305221,
+    "upstream_inference_prompt_cost": 0.00258621,
+    "upstream_inference_completions_cost": 0.000466
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1013,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

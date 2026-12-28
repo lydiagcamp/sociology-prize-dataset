@@ -1,0 +1,156 @@
+{
+ "key": "10.1177_00031224211004187",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "8ea46a3e0c5b43fa9497c14619b63797991d9dc4827a9e1a9dd4cc975a081e70",
+ "sent_at_utc": "2026-12-27T23:59:50+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415936-9h22eBjxEUgLAUdbYxTy",
+  "object": "chat.completion",
+  "created": 1798415936,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\"methods\": [\n  {\n    \"label\": \"document_or_content_analysis\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"we review the 2018 volume of the American Sociological Review (ASR), and we illustrate how our framework would transform quantitative research through two in-depth examples.\"\n  },\n  {\n    \"label\": \"observational_regression\",\n    \"other_name\": \"\",\n    \"other_kind\": \"\",\n    \"quote\": \"Our focus in this example is estimation... we use regression to predict the unknown conditional expectations\"\n  }\n],\n\"only_theory\": 0,\n\"note\": \"The authors conduct a content analysis of ASR articles and perform empirical exercises using regression and stratification on survey data.\"}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"What Is Your Estimand? Defining the Target Quantity Connects Statistical Evidence to Theory\").\n\n    *   *Abstract/Introduction:* The paper proposes a methodological framework for quantitative social science. It's primarily a conceptual/methodological paper.\n    *   *Section \"The Theoretical Estimand\":* Discusses concepts, uses examples from other papers (Pager 2003).\n    *   *Section \"Identification\":* Discusses DAGs and conceptual links.\n    *   *Section \"Estimation\":* Discusses general estimation strategies.\n    *   *Section \"Concrete Estimation Example: The Family Gap in Pay\":*\n        *   The authors conduct an exercise.\n        *   Data: \"Annual Social and Economic Supplement of the March Current Population Survey... most recent data collected in 2019\".\n        *   Method: \"Our focus in this example is estimation... we use regression to predict the unknown conditional expectations... This estimation strategy is known as the parametric g-formula... and the imputation estimator\".\n        *   They compare different estimation strategies: \"stratification estimator\" (nonparametric), \"Generalized Additive Model (GAM)\", and \"OLS regression\".\n        *   They report results: \"Our conclusion bolsters the claims of the original authors... paternal incarceration increases the probability of maternal depression by 4 percentage points\". (Wait, that's the other example).\n        *   Back to the Family Gap: They analyze the gap in log hourly wages between mothers and childless women.\n    *   *Section \"Statistical Practice in a Top Journal...\":*\n        *   The authors review the 2018 volume of the *American Sociological Review* (ASR).\n        *   \"we review the 2018 volume of the American Sociological Review... Figure 7 summarizes our review of all 32 articles using quantitative data in the 2018 volume of the American Sociological Review.\"\n        *   \"Two of us read each paper and iterated to come to a joint assessment.\"\n        *   This is a content analysis of existing research papers to see if they specify estimands.\n\n    *   *Method 1: The \"Family Gap in Pay\" analysis.*\n        *   They use regression (OLS, GAM) and stratification on survey data.\n        *   Is it `observational_regression`? Yes. They use OLS and GAMs to estimate a target quantity from non-experimental data.\n        *   Is it `descriptive_quantitative`? They use means/stratification, but they also use regression. The rules say \"never list it together with another quantitative method\". Since they use regression, `observational_regression` is the correct label.\n\n    *   *Method 2: The review of ASR 2018.*\n        *   They read 32 articles and classify them based on whether they specify unit-specific quantities and target populations.\n        *   This is `document_or_content_analysis`. They are interpreting texts (research papers) to produce results (the percentages in Figure 7).\n        *   They report counts/percentages (e.g., \"16 percent\", \"28 percent\"). The rules say: \"if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed\".\n        *   Wait, the \"Family Gap\" part already uses `observational_regression`. Does that \"other quantitative method\" apply to the *whole paper* or just that specific analysis?\n        *   Rule 1: \"Report every method the authors use to produce the key paper's results\".\n        *   The ASR review is a distinct part of the paper producing distinct results.\n        *   The ASR review uses `document_or_content_analysis`.\n        *   Does it also use `descriptive_quantitative`? Yes, they report percentages.\n        *   However, the rule says \"never list [descriptive_quantitative] together with another quantitative method\". `observational_regression` is a quantitative method.\n        *   Let's re-read: \"never list it together with another quantitative method, but it can be listed with qualitative methods\".\n        *   Since `observational_regression` is present in the paper, `descriptive_quantitative` should be omitted.\n\n    *   *Method 3: The \"Paternal Incarceration\" example.*\n        *   \"Our replication recovers a similar estimate of .28... we convert the model into an estimate of a nonparametric estimand... paternal incarceration increases the probability of maternal depression by 4 percentage points\".\n        *   They use logistic regression and simulation/bootstrapping for CIs.\n        *   This is also `observational_regression`.\n\n    *   *Main Method:* The paper is primarily a methodological proposal, but it uses a content analysis of ASR and some empirical examples to support its claims. The ASR review is a significant part of the \"results\" section. The empirical examples are \"exercises\".\n    *   Actually, the ASR review is a systematic analysis of a body of literature to prove a point. The empirical examples are applications of the framework.\n    *   Let's list `document_or_content_analysis` and `observational_regression`.\n\n    *   *Observational Regression:* \"we use regression to predict the unknown conditional expectations\" or \"we fit a statistical model for Y as a function of {X, D, M}, plug in the new values d and m... and average over units\".\n    *   *Document/Content Analysis:* \"we review the 2018 volume of the American Sociological Review and show that we cannot consistently determine the theoretical estimand.\"\n\n    *   `only_theory`: 0 (they report results from the ASR review and the empirical examples).\n    *   `methods`:\n        1.  `document_or_content_analysis` (The ASR review is a core result).\n        2.  `observational_regression` (The empirical examples).\n\n    *Self-Correction on Main Method:* The paper's primary *contribution* is the framework (theory), but the *methods used to produce results* are the ASR review and the empirical applications. The ASR review is presented as a way to \"demonstrate the prevalence of the problems\". The empirical examples \"illustrate how our framework would transform quantitative research\". The ASR review feels more like a \"result\" of the paper's investigation into the state of the field.\n\n    *Wait, is the ASR review `document_or_content_analysis`?*\n    \"Two of us read each paper and iterated to come to a joint assessment.\"\n    Yes, this is the researchers reading and interpreting documents.\n\n    *Is the \"Family Gap\" and \"Paternal Incarceration\" `observational_regression`?*\n    Yes, they use OLS, Logistic Regression, and GAMs on non-experimental data.\n\n    *Check for other methods:*\n    - `experiment`? No.\n    - `panel_fixed_effects`? No.\n    - `difference_in_differences`? No.\n    - `instrumental_variable`? No.\n    - `regression_discontinuity`? No.\n    - `network_analysis`? No.\n    - `computational_text_analysis`? No.\n    - `cluster_or_dimension_analysis`? No.\n    - `simulation`? They mention \"10,000 simulated draws\" for the CIs in the paternal incarceration example. However, this is a standard way to get CIs for a regression/imputation model, not a \"computer model that generates its own data\" (like an ABM). It's part of the estimation process.\n\n    *Final Method List:*\n    1. `document_or_content_analysis`\n    2. `observational_regression`\n\n    *Wait, which one is main?*\n    The paper is a methodological framework. The ASR review is the primary evidence that the framework is needed. The empirical examples are demonstrations. I'll put `document_or_content_analysis` first as it's the primary \"study\" conducted by the authors to justify the paper's premise.\n\n    *Refining quotes:*\n    - Content Analysis: \"we review the 2018 volume of the American Sociological Review and show that we cannot consistently determine the theoretical estimand.\"\n    - Regression: \"we use regression to predict the unknown conditional expectations\"\n\n    *Double check `descriptive_quantitative`:*\n    The ASR review reports percentages. The \"Family Gap\" uses stratification (means).\n    Rule: \"never list it together with another quantitative method\".\n    `observational_regression` is a quantitative method. So `descriptive_quantitative` is out.\n\n    *Double check `only_theory`:*\n    They report results from the ASR review (percentages of papers) and the empirical examples (wage gaps, depression probabilities). So `only_theory` = 0.\n\n    *One last check on the ASR review:*\n    Is it `document_or_content_analysis`?\n    \"Two of us read each paper and iterated to come to a joint assessment.\"\n    Yes.\n\n    *One last check on the empirical examples:*\n    \"we use regression to predict the unknown conditional expectations\"\n    \"we fit a statistical model for Y as a function of {X, D, M}\"\n    Yes, `observational_regression`.\n\n    *Wait, is the ASR review the \"main\" method?*\n    The paper is titled \"What Is Your Estimand?\". The bulk of the paper is the framework. The ASR review is a supporting analysis. The empirical examples are supporting analyses.\n    Actually, the ASR review is a systematic review/content analysis.\n    I will list `document_or_content_analysis` first because it's the most \"original\" data collection they did for the paper (analyzing 32 ASR articles).\n\n    *Wait, looking at the prompt's labels again:*\n    `observational_regression`: \"any regression on non-experimental data... including... weighting models\".\n    The \"imputation estimator\" and \"parametric g-formula\" are essentially regression-based weighting/prediction models.\n\n    *Final check on labels:*\n    - `document_or_content_analysis`: \"the researchers themselves read and interpret documents... even if they also count what they find\". (Perfect fit for the ASR review).\n    - `observational_regression`: \"any regression on non-experimental data\". (Perfect fit for the empirical examples).\n\n    *Wait, is the ASR review \"main\"?*\n    The authors say: \"We then demonstrate the prevalence of the problems we address through a review of the 2018 volume of American Sociological Review (ASR)\".\n    The empirical examples \"illustrate how our framework would transform quantitative research\".\n    The ASR review is the \"evidence\" for the problem. The examples are \"evidence\" for the solution.\n    I'll stick with `document_or_content_analysis` first.\n\n    *Wait, looking at the \"Family Gap\" example again:*\n    \"In a large sample, we may often be able to estimate the empirical estimand by more credible assumptions than parametric models. Using the stratification estimator weakens the estimation assumptions...\"\n    Stratification is `descriptive_quantitative`. But they also use OLS and GAMs.\n    Rule: \"never list [descriptive_quantitative] together with another quantitative method\".\n    So `observational_regression` covers the quantitative part.\n\n    *Final JSON structure check:*\n    - `methods`: list of objects.\n    - `only_theory`: 0.\n    - `note`: empty or short.\n\n    *Quote for content analysis:* \"we review the 2018 volume of the American Sociological Review and show that we cannot consistently determine the theoretical estimand.\"\n    *Quote for regression:* \"we use regression to predict the unknown conditional expectations\"\n\n    *Wait, is the ASR review \"main\"?*\n    Actually, the paper is a \"methodological framework\". The ASR review is a \"review\". The empirical examples are \"exercises\".\n    The ASR review is the only part where they systematically analyze a dataset (the 32 papers) to produce a generalizable result about the field.\n    I'll put it first.\n\n    *One more check:*\n    Did they use `simulation`?\n    \"Estimates are the mean and the .025 and .977 quantiles of 10,000 simulated draws calculated by 100 likelihood-based samples from parameters estimated in each of 100 multiply-imputed datasets.\"\n    This is a bootstrapping/sampling distribution technique for calculating confidence intervals.\n    The definition of `simulation` is \"a computer model that generates its own data, such as an agent-based model, or any analysis the authors themselves call a simulation\".\n    Bootstrapping for CIs is generally considered part of the estimation/inference process of the regression, not a \"simulation\" in the sense of an ABM or a theoretical simulation. I will exclude it.\n\n    *Final check on `document_or_content_analysis`:*\n    \"Two of us read each paper and iterated to come to a joint assessment.\"\n    This is definitely content analysis.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"What Is Your Estimand? Defining the Target Quantity Connects Statistical Evidence to Theory\").\n\n    *   *Abstract/Introduction:* The paper proposes a methodological framework for quantitative social science. It's primarily a conceptual/methodological paper.\n    *   *Section \"The Theoretical Estimand\":* Discusses concepts, uses examples from other papers (Pager 2003).\n    *   *Section \"Identification\":* Discusses DAGs and conceptual links.\n    *   *Section \"Estimation\":* Discusses general estimation strategies.\n    *   *Section \"Concrete Estimation Example: The Family Gap in Pay\":*\n        *   The authors conduct an exercise.\n        *   Data: \"Annual Social and Economic Supplement of the March Current Population Survey... most recent data collected in 2019\".\n        *   Method: \"Our focus in this example is estimation... we use regression to predict the unknown conditional expectations... This estimation strategy is known as the parametric g-formula... and the imputation estimator\".\n        *   They compare different estimation strategies: \"stratification estimator\" (nonparametric), \"Generalized Additive Model (GAM)\", and \"OLS regression\".\n        *   They report results: \"Our conclusion bolsters the claims of the original authors... paternal incarceration increases the probability of maternal depression by 4 percentage points\". (Wait, that's the other example).\n        *   Back to the Family Gap: They analyze the gap in log hourly wages between mothers and childless women.\n    *   *Section \"Statistical Practice in a Top Journal...\":*\n        *   The authors review the 2018 volume of the *American Sociological Review* (ASR).\n        *   \"we review the 2018 volume of the American Sociological Review... Figure 7 summarizes our review of all 32 articles using quantitative data in the 2018 volume of the American Sociological Review.\"\n        *   \"Two of us read each paper and iterated to come to a joint assessment.\"\n        *   This is a content analysis of existing research papers to see if they specify estimands.\n\n    *   *Method 1: The \"Family Gap in Pay\" analysis.*\n        *   They use regression (OLS, GAM) and stratification on survey data.\n        *   Is it `observational_regression`? Yes. They use OLS and GAMs to estimate a target quantity from non-experimental data.\n        *   Is it `descriptive_quantitative`? They use means/stratification, but they also use regression. The rules say \"never list it together with another quantitative method\". Since they use regression, `observational_regression` is the correct label.\n\n    *   *Method 2: The review of ASR 2018.*\n        *   They read 32 articles and classify them based on whether they specify unit-specific quantities and target populations.\n        *   This is `document_or_content_analysis`. They are interpreting texts (research papers) to produce results (the percentages in Figure 7).\n        *   They report counts/percentages (e.g., \"16 percent\", \"28 percent\"). The rules say: \"if they report counts or percentages as results, list descriptive_quantitative too, unless another quantitative method is listed\".\n        *   Wait, the \"Family Gap\" part already uses `observational_regression`. Does that \"other quantitative method\" apply to the *whole paper* or just that specific analysis?\n        *   Rule 1: \"Report every method the authors use to produce the key paper's results\".\n        *   The ASR review is a distinct part of the paper producing distinct results.\n        *   The ASR review uses `document_or_content_analysis`.\n        *   Does it also use `descriptive_quantitative`? Yes, they report percentages.\n        *   However, the rule says \"never list [descriptive_quantitative] together with another quantitative method\". `observational_regression` is a quantitative method.\n        *   Let's re-read: \"never list it together with another quantitative method, but it can be listed with qualitative methods\".\n        *   Since `observational_regression` is present in the paper, `descriptive_quantitative` should be omitted.\n\n    *   *Method 3: The \"Paternal Incarceration\" example.*\n        *   \"Our replication recovers a similar estimate of .28... we convert the model into an estimate of a nonparametric estimand... paternal incarceration increases the probability of maternal depression by 4 percentage points\".\n        *   They use logistic regression and simulation/bootstrapping for CIs.\n        *   This is also `observational_regression`.\n\n    *   *Main Method:* The paper is primarily a methodological proposal, but it uses a content analysis of ASR and some empirical examples to support its claims. The ASR review is a significant part of the \"results\" section. The empirical examples are \"exercises\".\n    *   Actually, the ASR review is a systematic analysis of a body of literature to prove a point. The empirical examples are applications of the framework.\n    *   Let's list `document_or_content_analysis` and `observational_regression`.\n\n    *   *Observational Regression:* \"we use regression to predict the unknown conditional expectations\" or \"we fit a statistical model for Y as a function of {X, D, M}, plug in the new values d and m... and average over units\".\n    *   *Document/Content Analysis:* \"we review the 2018 volume of the American Sociological Review and show that we cannot consistently determine the theoretical estimand.\"\n\n    *   `only_theory`: 0 (they report results from the ASR review and the empirical examples).\n    *   `methods`:\n        1.  `document_or_content_analysis` (The ASR review is a core result).\n        2.  `observational_regression` (The empirical examples).\n\n    *Self-Correction on Main Method:* The paper's primary *contribution* is the framework (theory), but the *methods used to produce results* are the ASR review and the empirical applications. The ASR review is presented as a way to \"demonstrate the prevalence of the problems\". The empirical examples \"illustrate how our framework would transform quantitative research\". The ASR review feels more like a \"result\" of the paper's investigation into the state of the field.\n\n    *Wait, is the ASR review `document_or_content_analysis`?*\n    \"Two of us read each paper and iterated to come to a joint assessment.\"\n    Yes, this is the researchers reading and interpreting documents.\n\n    *Is the \"Family Gap\" and \"Paternal Incarceration\" `observational_regression`?*\n    Yes, they use OLS, Logistic Regression, and GAMs on non-experimental data.\n\n    *Check for other methods:*\n    - `experiment`? No.\n    - `panel_fixed_effects`? No.\n    - `difference_in_differences`? No.\n    - `instrumental_variable`? No.\n    - `regression_discontinuity`? No.\n    - `network_analysis`? No.\n    - `computational_text_analysis`? No.\n    - `cluster_or_dimension_analysis`? No.\n    - `simulation`? They mention \"10,000 simulated draws\" for the CIs in the paternal incarceration example. However, this is a standard way to get CIs for a regression/imputation model, not a \"computer model that generates its own data\" (like an ABM). It's part of the estimation process.\n\n    *Final Method List:*\n    1. `document_or_content_analysis`\n    2. `observational_regression`\n\n    *Wait, which one is main?*\n    The paper is a methodological framework. The ASR review is the primary evidence that the framework is needed. The empirical examples are demonstrations. I'll put `document_or_content_analysis` first as it's the primary \"study\" conducted by the authors to justify the paper's premise.\n\n    *Refining quotes:*\n    - Content Analysis: \"we review the 2018 volume of the American Sociological Review and show that we cannot consistently determine the theoretical estimand.\"\n    - Regression: \"we use regression to predict the unknown conditional expectations\"\n\n    *Double check `descriptive_quantitative`:*\n    The ASR review reports percentages. The \"Family Gap\" uses stratification (means).\n    Rule: \"never list it together with another quantitative method\".\n    `observational_regression` is a quantitative method. So `descriptive_quantitative` is out.\n\n    *Double check `only_theory`:*\n    They report results from the ASR review (percentages of papers) and the empirical examples (wage gaps, depression probabilities). So `only_theory` = 0.\n\n    *One last check on the ASR review:*\n    Is it `document_or_content_analysis`?\n    \"Two of us read each paper and iterated to come to a joint assessment.\"\n    Yes.\n\n    *One last check on the empirical examples:*\n    \"we use regression to predict the unknown conditional expectations\"\n    \"we fit a statistical model for Y as a function of {X, D, M}\"\n    Yes, `observational_regression`.\n\n    *Wait, is the ASR review the \"main\" method?*\n    The paper is titled \"What Is Your Estimand?\". The bulk of the paper is the framework. The ASR review is a supporting analysis. The empirical examples are supporting analyses.\n    Actually, the ASR review is a systematic review/content analysis.\n    I will list `document_or_content_analysis` first because it's the most \"original\" data collection they did for the paper (analyzing 32 ASR articles).\n\n    *Wait, looking at the prompt's labels again:*\n    `observational_regression`: \"any regression on non-experimental data... including... weighting models\".\n    The \"imputation estimator\" and \"parametric g-formula\" are essentially regression-based weighting/prediction models.\n\n    *Final check on labels:*\n    - `document_or_content_analysis`: \"the researchers themselves read and interpret documents... even if they also count what they find\". (Perfect fit for the ASR review).\n    - `observational_regression`: \"any regression on non-experimental data\". (Perfect fit for the empirical examples).\n\n    *Wait, is the ASR review \"main\"?*\n    The authors say: \"We then demonstrate the prevalence of the problems we address through a review of the 2018 volume of American Sociological Review (ASR)\".\n    The empirical examples \"illustrate how our framework would transform quantitative research\".\n    The ASR review is the \"evidence\" for the problem. The examples are \"evidence\" for the solution.\n    I'll stick with `document_or_content_analysis` first.\n\n    *Wait, looking at the \"Family Gap\" example again:*\n    \"In a large sample, we may often be able to estimate the empirical estimand by more credible assumptions than parametric models. Using the stratification estimator weakens the estimation assumptions...\"\n    Stratification is `descriptive_quantitative`. But they also use OLS and GAMs.\n    Rule: \"never list [descriptive_quantitative] together with another quantitative method\".\n    So `observational_regression` covers the quantitative part.\n\n    *Final JSON structure check:*\n    - `methods`: list of objects.\n    - `only_theory`: 0.\n    - `note`: empty or short.\n\n    *Quote for content analysis:* \"we review the 2018 volume of the American Sociological Review and show that we cannot consistently determine the theoretical estimand.\"\n    *Quote for regression:* \"we use regression to predict the unknown conditional expectations\"\n\n    *Wait, is the ASR review \"main\"?*\n    Actually, the paper is a \"methodological framework\". The ASR review is a \"review\". The empirical examples are \"exercises\".\n    The ASR review is the only part where they systematically analyze a dataset (the 32 papers) to produce a generalizable result about the field.\n    I'll put it first.\n\n    *One more check:*\n    Did they use `simulation`?\n    \"Estimates are the mean and the .025 and .977 quantiles of 10,000 simulated draws calculated by 100 likelihood-based samples from parameters estimated in each of 100 multiply-imputed datasets.\"\n    This is a bootstrapping/sampling distribution technique for calculating confidence intervals.\n    The definition of `simulation` is \"a computer model that generates its own data, such as an agent-based model, or any analysis the authors themselves call a simulation\".\n    Bootstrapping for CIs is generally considered part of the estimation/inference process of the regression, not a \"simulation\" in the sense of an ABM or a theoretical simulation. I will exclude it.\n\n    *Final check on `document_or_content_analysis`:*\n    \"Two of us read each paper and iterated to come to a joint assessment.\"\n    This is definitely content analysis.",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 26280,
+   "completion_tokens": 3096,
+   "total_tokens": 29376,
+   "cost": 0.00509976,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00509976,
+    "upstream_inference_prompt_cost": 0.00386136,
+    "upstream_inference_completions_cost": 0.0012384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 2915,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}

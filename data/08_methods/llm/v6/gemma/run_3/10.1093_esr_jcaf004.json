@@ -1,0 +1,156 @@
+{
+ "key": "10.1093_esr_jcaf004",
+ "promptbook": "v6",
+ "promptbook_sha256": "aeeb43e5927c18eec6b0eb041aed10814b86714b2535ebdeeb921400da8836ed",
+ "text_sha256": "70121f233a1724e63102bb57dd34f4823aa7ecfed68a9621963c9985b282595e",
+ "sent_at_utc": "2026-12-27T23:54:57+00:00",
+ "request": {
+  "model": "google/gemma-4-31b-it",
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "methods",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "methods": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string",
+          "enum": [
+           "observational_regression",
+           "panel_fixed_effects",
+           "difference_in_differences",
+           "instrumental_variable",
+           "regression_discontinuity",
+           "experiment",
+           "network_analysis",
+           "computational_text_analysis",
+           "cluster_or_dimension_analysis",
+           "simulation",
+           "descriptive_quantitative",
+           "qualitative_interviews",
+           "ethnography",
+           "document_or_content_analysis",
+           "other"
+          ]
+         },
+         "other_name": {
+          "type": "string"
+         },
+         "other_kind": {
+          "type": "string",
+          "enum": [
+           "quantitative",
+           "qualitative",
+           "unsure",
+           ""
+          ]
+         },
+         "quote": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "label",
+         "other_name",
+         "other_kind",
+         "quote"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "only_theory": {
+       "type": "integer",
+       "enum": [
+        0,
+        1
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "methods",
+      "only_theory",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "provider": {
+   "order": [
+    "parasail/fp8"
+   ],
+   "allow_fallbacks": false,
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "max_tokens": 16000,
+  "reasoning": {
+   "effort": "medium"
+  },
+  "temperature": 0,
+  "seed": 1
+ },
+ "response": {
+  "id": "gen-1798415663-T2TX8y9mxPPn1qCSV6km",
+  "object": "chat.completion",
+  "created": 1798415663,
+  "model": "google/gemma-4-31b-it",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"methods\": [\n    {\n      \"label\": \"instrumental_variable\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"I use the due date of the individual as an instrument for SSA as opposed to exact date of birth.\"\n    },\n    {\n      \"label\": \"observational_regression\",\n      \"other_name\": \"\",\n      \"other_kind\": \"\",\n      \"quote\": \"The regression equation estimated is: Ydy = α + β1Januarydy + βYYoBt + βYDoWt + βYHolidayt + ϵdy\"\n    }\n  ],\n  \"only_theory\": 0,\n  \"note\": \"\"\n}",
+     "refusal": null,
+     "reasoning": "The objective is to classify the research methods used in the provided sociology article (\"The later the better? A novel approach to estimating the effect of school starting age on ADHD and academic skills\").\n\n    *   *Abstract:* Mentions using \"due date from the Medical Birth Registry of Norway (MBRN) as an instrumental variable for SSA\". Mentions \"register data covering the entire Norwegian population\". Mentions finding that \"10.1 per cent of births are shifted\".\n    *   *Introduction/Background:* Discusses previous literature using RDD (Regression Discontinuity Design) and month/date of birth.\n    *   *Data, measures, and methods:*\n        *   Sample: Individuals born in Norway 1999-2007.\n        *   Data sources: Medical Birth Registry of Norway (MBRN), Norwegian Population Register, National Education Database, National Health Insurance Scheme (KUHR), National Patient Register (NPR).\n        *   Method 1 (Main): \"I use the due date of the individual as an instrument for SSA... The two-stage least squares (2SLS) regression is used as the main specification, with estimates from ordinary least squares (OLS) regression provided for comparison.\" -> This is `instrumental_variable`.\n        *   Method 2 (Birth Shifting): \"To quantify the shifting of births, I utilize recentered births around January 1st... The regression equation estimated is: $Y_{dy} = \\alpha + \\beta_1 January_{dy} + \\beta Y_{oBt} + \\beta Y_{DoWt} + \\beta Y_{Holidayt} + \\epsilon_{dy}$\". This is a regression on non-experimental data. It uses fixed effects for year of birth, day of week, and holidays.\n            *   Wait, is this `panel_fixed_effects`? The units are \"days per year\" (observations are days). The fixed effects are for year of birth, day of week, and holidays. This isn't exactly a panel of units observed repeatedly over time in the sense of people or firms. It's a cross-sectional regression with categorical controls (fixed effects for categories).\n            *   Let's re-read `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)... with time fixed effects only (such as year or month), use observational_regression\".\n            *   The \"units\" here are days. The fixed effects are for year, day of week, and holiday. This looks more like `observational_regression`.\n        *   Method 3 (Comparison/Robustness): \"Appendix D estimates this effect... using OLS regression, RDD, and 2SLS regression...\". The rules say: \"Do not report methods used only for robustness checks\". Appendix D is explicitly for comparison/robustness.\n        *   Method 4 (Subgroup analysis): \"subgroup analyses by child’s gender and birth order, and parental education level were completed using equation 3.\" Equation 3 is the birth shifting regression.\n        *   Method 5 (Birth type analysis): \"results present the share of births shifted from December to January by birth type using month of birth.\" This uses a regression (Table 4).\n\n    *   *Main Method:* Instrumental Variable (IV) using 2SLS.\n    *   *Secondary Method:* Observational regression to estimate birth shifting (Equation 3).\n\n    *   `instrumental_variable`: Yes. \"I use the due date of the individual as an instrument for SSA as opposed to exact date of birth.\"\n    *   `observational_regression`: Yes. The birth shifting analysis uses a regression with dummy variables for January, year, day of week, and holidays. \"The regression equation estimated is: $Y_{dy} = \\alpha + \\beta_1 January_{dy} + \\beta Y_{oBt} + \\beta Y_{DoWt} + \\beta Y_{Holidayt} + \\epsilon_{dy}$\".\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `instrumental_variable` (Main)\n        2.  `observational_regression` (Birth shifting analysis)\n\n    *   *Check for `panel_fixed_effects`:* The units are days. The fixed effects are for year, day of week, and holiday. This is not a panel of individuals/firms. It's a regression with categorical controls. `observational_regression` is the correct fit.\n    *   *Check for `descriptive_quantitative`:* The paper reports percentages and counts, but it also reports regressions. The rules say: \"never list it together with another quantitative method\". So, no.\n    *   *Check for `regression_discontinuity`:* The author mentions RDD in the literature review and in Appendix D (for comparison), but the *main* results are IV. The rules say: \"Do not report methods used only for robustness checks\". Appendix D is for comparison. The main approach is IV.\n\n    *   Method 1: `instrumental_variable`. Quote: \"I use the due date of the individual as an instrument for SSA as opposed to exact date of birth.\"\n    *   Method 2: `observational_regression`. Quote: \"The regression equation estimated is: $Y_{dy} = \\alpha + \\beta_1 January_{dy} + \\beta Y_{oBt} + \\beta Y_{DoWt} + \\beta Y_{Holidayt} + \\epsilon_{dy}$\" (or similar).\n\n    *   Wait, looking at the birth shifting regression again: \"YoBt are year of birth fixed effects... DoWt are day of week fixed effects, Holidayt are public holiday fixed effects\". This is a standard regression with fixed effects for categories. Since the units aren't people/firms observed over time, but rather days, it's `observational_regression`.\n\n    *   Is there any other method?\n        *   \"subgroup analyses by child’s gender and birth order, and parental education level were completed using equation 3.\" -> Still `observational_regression`.\n        *   \"results present the share of births shifted from December to January by birth type using month of birth.\" -> Still `observational_regression`.\n\n    *   Final check on `only_theory`: 0.\n\n    *   JSON structure:\n        `methods`: [\n            {\"label\": \"instrumental_variable\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"I use the due date of the individual as an instrument for SSA as opposed to exact date of birth.\"},\n            {\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"The regression equation estimated is: Ydy = α + β1Januarydy + βYYoBt + βYDoWt + βYHolidayt + ϵdy\"}\n        ]\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   Wait, let me double check the \"fixed effects\" part of `panel_fixed_effects`. \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Here, the \"units\" are days. Are days observed repeatedly over time? No, a day is a point in time. The \"year of birth\" is a category. This is definitely `observational_regression`.\n\n    *   One more check: Does the author use RDD for any *main* results?\n        \"This method avoids bias... which may bias estimates obtained through a regression discontinuity design (RDD).\"\n        \"Appendix D estimates this effect... using OLS regression, RDD, and 2SLS regression... to compare the effect estimates from these different methods.\"\n        Since RDD is only in the appendix for comparison/robustness, it is excluded.\n\n    *   Final Method List:\n        1. `instrumental_variable`\n        2. `observational_regression`",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "The objective is to classify the research methods used in the provided sociology article (\"The later the better? A novel approach to estimating the effect of school starting age on ADHD and academic skills\").\n\n    *   *Abstract:* Mentions using \"due date from the Medical Birth Registry of Norway (MBRN) as an instrumental variable for SSA\". Mentions \"register data covering the entire Norwegian population\". Mentions finding that \"10.1 per cent of births are shifted\".\n    *   *Introduction/Background:* Discusses previous literature using RDD (Regression Discontinuity Design) and month/date of birth.\n    *   *Data, measures, and methods:*\n        *   Sample: Individuals born in Norway 1999-2007.\n        *   Data sources: Medical Birth Registry of Norway (MBRN), Norwegian Population Register, National Education Database, National Health Insurance Scheme (KUHR), National Patient Register (NPR).\n        *   Method 1 (Main): \"I use the due date of the individual as an instrument for SSA... The two-stage least squares (2SLS) regression is used as the main specification, with estimates from ordinary least squares (OLS) regression provided for comparison.\" -> This is `instrumental_variable`.\n        *   Method 2 (Birth Shifting): \"To quantify the shifting of births, I utilize recentered births around January 1st... The regression equation estimated is: $Y_{dy} = \\alpha + \\beta_1 January_{dy} + \\beta Y_{oBt} + \\beta Y_{DoWt} + \\beta Y_{Holidayt} + \\epsilon_{dy}$\". This is a regression on non-experimental data. It uses fixed effects for year of birth, day of week, and holidays.\n            *   Wait, is this `panel_fixed_effects`? The units are \"days per year\" (observations are days). The fixed effects are for year of birth, day of week, and holidays. This isn't exactly a panel of units observed repeatedly over time in the sense of people or firms. It's a cross-sectional regression with categorical controls (fixed effects for categories).\n            *   Let's re-read `panel_fixed_effects`: \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)... with time fixed effects only (such as year or month), use observational_regression\".\n            *   The \"units\" here are days. The fixed effects are for year, day of week, and holiday. This looks more like `observational_regression`.\n        *   Method 3 (Comparison/Robustness): \"Appendix D estimates this effect... using OLS regression, RDD, and 2SLS regression...\". The rules say: \"Do not report methods used only for robustness checks\". Appendix D is explicitly for comparison/robustness.\n        *   Method 4 (Subgroup analysis): \"subgroup analyses by child’s gender and birth order, and parental education level were completed using equation 3.\" Equation 3 is the birth shifting regression.\n        *   Method 5 (Birth type analysis): \"results present the share of births shifted from December to January by birth type using month of birth.\" This uses a regression (Table 4).\n\n    *   *Main Method:* Instrumental Variable (IV) using 2SLS.\n    *   *Secondary Method:* Observational regression to estimate birth shifting (Equation 3).\n\n    *   `instrumental_variable`: Yes. \"I use the due date of the individual as an instrument for SSA as opposed to exact date of birth.\"\n    *   `observational_regression`: Yes. The birth shifting analysis uses a regression with dummy variables for January, year, day of week, and holidays. \"The regression equation estimated is: $Y_{dy} = \\alpha + \\beta_1 January_{dy} + \\beta Y_{oBt} + \\beta Y_{DoWt} + \\beta Y_{Holidayt} + \\epsilon_{dy}$\".\n\n    *   `only_theory`: 0 (The paper reports results from data).\n    *   `methods`:\n        1.  `instrumental_variable` (Main)\n        2.  `observational_regression` (Birth shifting analysis)\n\n    *   *Check for `panel_fixed_effects`:* The units are days. The fixed effects are for year, day of week, and holiday. This is not a panel of individuals/firms. It's a regression with categorical controls. `observational_regression` is the correct fit.\n    *   *Check for `descriptive_quantitative`:* The paper reports percentages and counts, but it also reports regressions. The rules say: \"never list it together with another quantitative method\". So, no.\n    *   *Check for `regression_discontinuity`:* The author mentions RDD in the literature review and in Appendix D (for comparison), but the *main* results are IV. The rules say: \"Do not report methods used only for robustness checks\". Appendix D is for comparison. The main approach is IV.\n\n    *   Method 1: `instrumental_variable`. Quote: \"I use the due date of the individual as an instrument for SSA as opposed to exact date of birth.\"\n    *   Method 2: `observational_regression`. Quote: \"The regression equation estimated is: $Y_{dy} = \\alpha + \\beta_1 January_{dy} + \\beta Y_{oBt} + \\beta Y_{DoWt} + \\beta Y_{Holidayt} + \\epsilon_{dy}$\" (or similar).\n\n    *   Wait, looking at the birth shifting regression again: \"YoBt are year of birth fixed effects... DoWt are day of week fixed effects, Holidayt are public holiday fixed effects\". This is a standard regression with fixed effects for categories. Since the units aren't people/firms observed over time, but rather days, it's `observational_regression`.\n\n    *   Is there any other method?\n        *   \"subgroup analyses by child’s gender and birth order, and parental education level were completed using equation 3.\" -> Still `observational_regression`.\n        *   \"results present the share of births shifted from December to January by birth type using month of birth.\" -> Still `observational_regression`.\n\n    *   Final check on `only_theory`: 0.\n\n    *   JSON structure:\n        `methods`: [\n            {\"label\": \"instrumental_variable\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"I use the due date of the individual as an instrument for SSA as opposed to exact date of birth.\"},\n            {\"label\": \"observational_regression\", \"other_name\": \"\", \"other_kind\": \"\", \"quote\": \"The regression equation estimated is: Ydy = α + β1Januarydy + βYYoBt + βYDoWt + βYHolidayt + ϵdy\"}\n        ]\n        `only_theory`: 0\n        `note`: \"\"\n\n    *   Wait, let me double check the \"fixed effects\" part of `panel_fixed_effects`. \"regression with fixed effects for units observed repeatedly over time (such as people, firms or countries)\". Here, the \"units\" are days. Are days observed repeatedly over time? No, a day is a point in time. The \"year of birth\" is a category. This is definitely `observational_regression`.\n\n    *   One more check: Does the author use RDD for any *main* results?\n        \"This method avoids bias... which may bias estimates obtained through a regression discontinuity design (RDD).\"\n        \"Appendix D estimates this effect... using OLS regression, RDD, and 2SLS regression... to compare the effect estimates from these different methods.\"\n        Since RDD is only in the appendix for comparison/robustness, it is excluded.\n\n    *   Final Method List:\n        1. `instrumental_variable`\n        2. `observational_regression`",
+       "format": "google-gemini-v1",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 15831,
+   "completion_tokens": 1895,
+   "total_tokens": 17726,
+   "cost": 0.00305201,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 896,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00305201,
+    "upstream_inference_prompt_cost": 0.00229401,
+    "upstream_inference_completions_cost": 0.000758
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1730,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ }
+}
