@@ -17,10 +17,25 @@
 | `Prize_Type` | `Winner`, `Honorable Mention` or `Runner-up`, as read from the prize page by step 1 |
 | `Prize_Rank` | Same as `Prize_Type`; kept so that earlier code still works |
 | `Author_Count` | Number of authors on the article. |
-| `Primary_Method` | Primary methodological approach (not yet coded; currently blank for all rows) |
 | `Source_Award_Page` | URL or citation for the source used to identify the winner |
 | `Notes` | Short notes written by the scripts: the decisions a row uses (with their ID in `decisions.csv`), a DOI chosen by hand, a publisher record accepted although one detail differs, a journal or year taken from the publisher record, corrections, and author spellings made one |
 | `ASA` | `1` if an ASA section award, `0` otherwise (European/other) |
+
+## `data/articles_with_methods.csv` (1,400 rows, provisional)
+
+All columns of `articles.csv`, plus the methods of each article, coded by a language model (step 8, see `code/promptbook/LOG.md`). Provisional until the accuracy is measured on the held-out articles.
+
+| Column | Description |
+|---|---|
+| `Key` | ID of the article, built from the DOI; the same in all files of `08_methods/` |
+| `Method_1`, `Method_2`, ... | Methods listed by at least two of the three runs of the model; the labels are defined in `code/promptbook/v6.md` |
+| `Method_Other_Name`, `Method_Other_Kind` | Name and kind of a method coded `other` |
+| `Only_Theory` | `1` if the article reports no results of its own, `0` otherwise |
+| `Method_Type` | `quantitative`, `qualitative`, `mixed`, `theory` or `uncertain` |
+| `Method_Flags` | `runs disagree` when the three runs did not give the same methods |
+| `Method_Votes` | How many of the three runs listed each method |
+| `Method_Status` | `model`, or `held out`: the methods of these 40 articles are blank until they are coded by hand |
+| `Notes` | The notes of `articles.csv`, in the last column |
 
 ## `data/awards.csv` (66 rows — one per award/prize)
 

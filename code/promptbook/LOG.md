@@ -75,5 +75,6 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
 - [x] 16c. Ran run 2 and run 3 on all articles, took the majority and merged again (2026-12-27)
       Outside the held-out sample, all three runs gave the same methods for 947 of 1,168 articles (81%)
       The other 221 have the flag "runs disagree" in data/articles_with_methods.csv
+- [x] 16d. Removed the empty column Primary_Method from step 3b on, and rebuilt articles.csv; nothing else changed (2026-12-27)
 - [ ] 17. Hand-code the 40 held-out articles, without seeing the model's answers for them
 - [ ] 18. Score the model once against my first codes. Then review the disagreements blind, and report both numbers

@@ -37,7 +37,7 @@ SLOTS = range(1, 10)
 COLUMNS = ["Award_ID", "Award_Name", "Subfield", "Title"] + \
           [f"Author_{n}{end}" for n in SLOTS for end in ("", "_Gender")] + \
           ["Year_Won", "Year_Published", "Journal", "DOI", "Prize_Type", "Prize_Rank", "Author_Count",
-           "Primary_Method", "Source_Award_Page", "Notes", "ASA"]
+           "Source_Award_Page", "Notes", "ASA"]
 
 
 def read(path):
