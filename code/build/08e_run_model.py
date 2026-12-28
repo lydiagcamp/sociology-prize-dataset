@@ -164,6 +164,11 @@ def chosen_keys(sample):
         return [r["Key"] for r in rows if r["Sample"] == "development"]
     if sample == "held_out":
         return [r["Key"] for r in rows if r["Role"] == "code"]
+    if sample == "held_out_30":  # numbers 7 to 36; only once the hand codes are finished and frozen
+        codes = (DATA / "held_out_30_codes.csv").read_text(encoding="utf-8")
+        if fingerprints(DATA / "hand_codes_SHA256SUMS.txt").get("held_out_30_codes.csv") != sha(codes):
+            sys.exit("The hand codes of the held-out articles are not frozen or were changed after they were frozen.")
+        return [r["Key"] for r in csv.DictReader(codes.splitlines())]
     if sample.startswith("round_"):  # the articles of one round of active sampling
         with open(DATA / f"{sample}_selection.csv", newline="") as f:
             return [r["Key"] for r in csv.DictReader(f)]
@@ -175,18 +180,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prompt", required=True, help="promptbook version, for example v1")
     ap.add_argument("--model", required=True, choices=MODELS)
-    ap.add_argument("--sample", required=True, choices=["pilot", "pool", "uncoded", "round_1", "round_2", "round_3", "development", "held_out",
+    ap.add_argument("--sample", required=True, choices=["pilot", "pool", "uncoded", "round_1", "round_2", "round_3", "development", "held_out", "held_out_30",
                                                               "all"])
     ap.add_argument("--run", default="1", help="number of the repeat, to measure stability")
     ap.add_argument("--temperature", type=float, help="instead of the usual one, to find uncertain articles; "
                                                       "saved as run_t<temperature>")
     ap.add_argument("--max-cost", type=float, default=1.0, help="dollars")
     ap.add_argument("--workers", type=int, default=4, help="calls at the same time")
-    ap.add_argument("--final", action="store_true", help="needed for held_out and all")
+    ap.add_argument("--final", action="store_true", help="needed for held_out, held_out_30 and all")
     ap.add_argument("--dry-run", action="store_true", help="count and estimate the cost, send nothing")
     a = ap.parse_args()
 
-    if a.sample in ("held_out", "all") and not (a.final or a.dry_run):
+    if a.sample in ("held_out", "held_out_30", "all") and not (a.final or a.dry_run):
         sys.exit("This sample contains held-out articles. Add --final only once the promptbook and model are final.")
     prompt = (PROMPTS / f"{a.prompt}.md").read_text(encoding="utf-8")
     if fingerprints(PROMPTS / "SHA256SUMS.txt").get(f"{a.prompt}.md") != sha(prompt):
