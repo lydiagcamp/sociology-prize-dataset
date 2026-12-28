@@ -1,21 +1,18 @@
-"""Step 8l: count the verdicts of the review of the 40 held-out articles.
+"""Step 8l: count the blind review of the 30 held-out articles (made by 08k).
 
-The rules were written before any verdict was given:
-    acceptable article    no method is wrong and none is missing (borderline is allowed)
-    fully correct article the same, without anything borderline
-The reviewer saw the model's codes, so this is an expert review and not an agreement between independent coders.
+For the hand codes and each model: in how many articles was the whole answer judged acceptable? Articles on which all
+four agree were not reviewed and count as acceptable.
 
-Reads   data/08_methods/held_out_review.csv    made by 08k, filled in by hand
-Usage: python3 code/build/08l_score_review.py
+Reads   data/08_methods/held_out_30_review.csv, filled in, and the files 08k reads
+Usage: python3 code/build/08l_score_review.py --prompt v6
 """
 
 import argparse
 import importlib
-from collections import Counter, defaultdict
 from math import sqrt
 
 compare = importlib.import_module("08g_compare_with_hand_codes")
-sheet = importlib.import_module("08k_make_review_sheet")
+review = importlib.import_module("08k_make_review_sheet")
 
 
 def share(k, n):
@@ -28,40 +25,20 @@ def share(k, n):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sheet", default=str(sheet.SHEET), help="another sheet, for testing")
+    ap.add_argument("--prompt", required=True)
+    ap.add_argument("--sheet", default=str(review.SHEET), help="another sheet, for testing")
     a = ap.parse_args()
-    rows, problems = compare.read(a.sheet), []
-    articles, per_method, missed = defaultdict(list), defaultdict(Counter), Counter()
-    for r in rows:
-        last = r["Model_Answer"] == sheet.MISSING
-        verdict = r["Verdict"].strip().lower()
-        where = f"article {r['Order']}, {r['Model_Answer']}"
-        if verdict not in (("none", "borderline", "missing") if last else ("correct", "borderline", "wrong")):
-            problems.append(f"{where}: verdict '{verdict}'")
-            continue
-        if verdict not in ("correct", "none") and not r["Reason"].strip():
-            problems.append(f"{where}: no reason")
-        added = [m.strip().lower().replace(" ", "_") for m in r["Missing_Methods"].split(";") if m.strip()]
-        if last and (verdict == "none") == bool(added):
-            problems.append(f"{where}: verdict '{verdict}' and Missing_Methods don't fit together")
-        articles[r["Key"]].append(verdict)
-        if last:
-            missed.update((m, verdict) for m in added)
-        else:
-            per_method[r["Model_Answer"]][verdict] += 1
+    given, verdict, problems = review.answers(a.prompt), {}, []
+    for r in compare.read(a.sheet):
+        v = r["Acceptable"].strip().lower()
+        if v not in ("yes", "no") or (v == "no" and not r["Reason"].strip()):
+            problems.append(f"article {r['Order']}, option {r['Option']}: '{v}'" + (" without a reason" if v == "no" else ""))
+        verdict[r["Key"], r["Methods"]] = v
     if problems:
-        raise SystemExit(f"{len(problems)} lines to finish or fix:\n  " + "\n  ".join(problems[:20]))
-
-    n = len(articles)
-    bad = {"wrong", "missing"}
-    print(f"Acceptable articles     {share(sum(not bad & set(v) for v in articles.values()), n)}")
-    print(f"Fully correct articles  {share(sum(not (bad | {'borderline'}) & set(v) for v in articles.values()), n)}")
-    print("\nThe model's answers       correct  borderline  wrong")
-    for m, c in sorted(per_method.items(), key=lambda x: -sum(x[1].values())):
-        print(f"{m:32}{c['correct']:>3}{c['borderline']:>9}{c['wrong']:>9}")
-    print("\nNot listed by the model")
-    for (m, verdict), k in missed.most_common():
-        print(f"  {m}: {k} ({verdict})")
+        raise SystemExit(f"{len(problems)} lines to finish or fix:\n  " + "\n  ".join(problems))
+    for who in ("hand", *review.MODELS):
+        fine = [len(set(x.values())) == 1 or verdict[key, x[who]] == "yes" for key, x in given.items()]
+        print(f"{who:8}{share(sum(fine), len(fine))}")
 
 
 if __name__ == "__main__":

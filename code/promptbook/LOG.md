@@ -110,6 +110,13 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       My first codes are in data/08_methods/held_out_30_codes.csv, saved before any comparison
       The only edit to them: article 22 has five methods and the sheet had room for four, so the fifth, typed under
       Other_Name, was moved to a new column Method_5
-- [ ] 18. Run Luna and Terra on the 30 articles, once the cost and the key are settled
-- [ ] 19. Score the three models once against my first codes. Then review the disagreements without knowing which answer
-      is whose, and report both numbers
+- [x] 17b. Froze these codes (data/08_methods/hand_codes_SHA256SUMS.txt); step 8e checks them before it runs (2026-12-28)
+- [x] 18. Ran GPT-5.6 Luna and Terra three times each on the 30 articles: 180 valid answers, $2.54 (2026-12-28)
+- [x] 19. Scored the three models once against my first codes (exact set of methods, majority of three runs) (2026-12-28)
+      Gemma 18 of 30 (60%, 95% interval 42% to 75%), Luna 17 (57%, 39% to 73%), Terra 14 (47%, 30% to 64%)
+      Type of paper: Gemma 23, Luna 21, Terra 21. Only theory: 28 each
+      Same methods in all three runs: Gemma 27, Luna 22, Terra 19
+- [ ] 20. Blind review of the 18 articles on which the hand codes and the models are not all the same:
+      data/08_methods/held_out_30_review.csv (made by step 8k, counted by step 8l; both rewritten for this plan)
+      Decided in advance: an answer is acceptable or not as a whole, by promptbook v6, and several can be acceptable.
+      The other 12 articles count as acceptable for all. This number is reported next to the first one, not instead of it
