@@ -106,8 +106,10 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
 - [x] 16j. Redrew the figure by number of runs with Gemma only and all 1,208 articles, without Luna (2026-12-28)
 - [x] 16k. Removed the figure by number of runs (step 8o), because three runs give only two points, and drew the coding
       process: docs/figures/coding_pipeline.tex, .pdf and .png (2026-12-28)
-- [ ] 17. Hand-code articles 7 to 36 in data/08_methods/held_out_codes.csv with promptbook v6, without seeing any model answer,
-      and commit these first codes before comparing
+- [x] 17. Hand-coded articles 7 to 36 with promptbook v6, before seeing any model answer (2026-12-28)
+      My first codes are in data/08_methods/held_out_30_codes.csv, saved before any comparison
+      The only edit to them: article 22 has five methods and the sheet had room for four, so the fifth, typed under
+      Other_Name, was moved to a new column Method_5
 - [ ] 18. Run Luna and Terra on the 30 articles, once the cost and the key are settled
 - [ ] 19. Score the three models once against my first codes. Then review the disagreements without knowing which answer
       is whose, and report both numbers
