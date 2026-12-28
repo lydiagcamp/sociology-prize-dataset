@@ -92,6 +92,10 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       Decided in advance: promptbook v6 does not change, and Gemma (majority of its three runs) stays the source of the dataset
       whatever the result. GPT-5.6 Luna and GPT-5.6 Terra are only a comparison: v6, three runs each, majority, medium
       reasoning, seed 1 (they don't accept a temperature)
+- [x] 16g. Calculated prompt stability scores (Krippendorff's alpha, after Barrie et al., arXiv:2407.02039v3), without
+      new model calls (step 8m) (2026-12-28)
+      Same prompt (v6, three runs, 1,168 articles): type of paper 0.93, exact set of methods 0.86, mean of the 15 methods 0.93
+      Reworded prompt (v5 and its two rewordings, 130 development articles): 0.91, 0.80 and 0.89. This is v5, not v6
 - [ ] 17. Hand-code articles 7 to 36 in data/08_methods/held_out_codes.csv with promptbook v6, without seeing any model answer,
       and commit these first codes before comparing
 - [ ] 18. Run Luna and Terra on the 30 articles, once the cost and the key are settled
