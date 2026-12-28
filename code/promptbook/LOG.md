@@ -83,5 +83,17 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       not agreement with independent hand codes, and it is reported that way
       Decided in advance: an article is acceptable when no method is wrong and none is missing (borderline is allowed),
       borderline is also reported separately, and promptbook v6 does not change because of these 40 articles
-- [ ] 17. Check the model's codes for the 40 held-out articles in data/08_methods/held_out_review.csv (made by step 8k)
-- [ ] 18. Count the verdicts (step 8l) and report them
+- [x] 16f. Changed the plan again: code 30 held-out articles blind, and compare three models on them (2026-12-28)
+      I had not opened the review sheet or seen any model answer for the held-out articles. The blank sheet was removed
+      so that it isn't opened by accident (step 8k can make it again)
+      The 30 are numbers 7 to 36 of the random order. Numbers 1 to 6 are left out because a test of the review sheet
+      printed the model's methods for them on my computer
+      Why: it gives independent agreement, and a fairer comparison of the models than the 30 development articles
+      Decided in advance: promptbook v6 does not change, and Gemma (majority of its three runs) stays the source of the dataset
+      whatever the result. GPT-5.6 Luna and GPT-5.6 Terra are only a comparison: v6, three runs each, majority, medium
+      reasoning, seed 1 (they don't accept a temperature)
+- [ ] 17. Hand-code articles 7 to 36 in data/08_methods/held_out_codes.csv with promptbook v6, without seeing any model answer,
+      and commit these first codes before comparing
+- [ ] 18. Run Luna and Terra on the 30 articles, once the cost and the key are settled
+- [ ] 19. Score the three models once against my first codes. Then review the disagreements without knowing which answer
+      is whose, and report both numbers
