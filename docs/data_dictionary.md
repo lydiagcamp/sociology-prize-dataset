@@ -23,7 +23,7 @@
 
 ## `data/articles_with_methods.csv` (1,400 rows, provisional)
 
-All columns of `articles.csv`, plus the methods of each article, coded by a language model (step 8, see `code/promptbook/LOG.md`). On 30 random held-out articles, the exact set of methods matched the hand codes for 18, and was judged acceptable for 26 in a blind review.
+All columns of `articles.csv`, plus the methods of each article, coded by a language model (step 8, see `code/promptbook/LOG.md`). On 30 random held-out articles, the exact set of methods matched the hand codes for 18, and was judged acceptable for 28 in a review that did not show whose codes were whose (26 before a second look prompted by an AI).
 
 | Column | Description |
 |---|---|

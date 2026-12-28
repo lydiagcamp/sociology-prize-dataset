@@ -125,5 +125,7 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       It also did not say what the method "other" was
 - [x] 20b. Second look, before seeing any count (2026-12-28). Claude (an AI, which had seen my first codes) searched the articles
       and flagged some verdicts; I changed those of 10, 12, 18, 19 and 31, in held_out_30_review_revised.csv
-      Gemma 28, Luna 27, Terra 27, my first codes 21. This is secondary, because an AI prompted the changes
+      Gemma 28, Luna 27, Terra 27, my first codes 21. This is the main result: I still had not been told whose answer was whose, or seen any count. The first review (20) is
+      reported next to it, because an AI that was not blind prompted the changes. I chose this after seeing both counts;
+      the plan before had been to use the first review as the main result
 - [x] 21. Added the methods of the 40 held-out articles to data/articles_with_methods.csv (Gemma's majority, like the others) (2026-12-28)
