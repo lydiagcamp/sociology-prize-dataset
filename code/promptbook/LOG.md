@@ -98,6 +98,7 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       Reworded prompt (v5 and its two rewordings, 130 development articles): 0.91, 0.80 and 0.89. This is v5, not v6
       With the 40 held-out articles (1,208 articles): 0.926, 0.865 and 0.935; the same methods in all three runs for 980 (81%).
       Only these overall numbers were shown and saved, so the answers for the held-out articles are still unseen
+- [x] 16h. Drew the stability scores: docs/figures/prompt_stability.png and .pdf (step 8n) (2026-12-28)
 - [ ] 17. Hand-code articles 7 to 36 in data/08_methods/held_out_codes.csv with promptbook v6, without seeing any model answer,
       and commit these first codes before comparing
 - [ ] 18. Run Luna and Terra on the 30 articles, once the cost and the key are settled
