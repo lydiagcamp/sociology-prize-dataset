@@ -22,8 +22,6 @@ score = importlib.import_module("08l_score_review")
 
 NAMES = {"gemma": "Gemma 4 31B", "luna": "GPT-5.6 Luna", "terra": "GPT-5.6 Terra", "hand": "First hand codes"}
 HAND = "#7d848d"
-NOTE = ("Note: Dots show the percent of articles. Lines show 95% confidence intervals (Wilson), which reflect the\n"
-        "uncertainty from checking a random sample of 30 articles rather than all 1,208.")
 
 
 def main():
@@ -59,9 +57,6 @@ def main():
     ax.spines["bottom"].set_color("#c2c2c2")
     ax.tick_params(length=0, colors=plot.GRAY)
     ax.tick_params(axis="y", labelcolor=plot.INK)
-    fig.canvas.draw()
-    box = ax.get_tightbbox().transformed(fig.transFigure.inverted())
-    fig.text(box.x0, box.y0 - 0.05, NOTE, ha="left", va="top", fontsize=9.5, linespacing=1.35)
     plot.save(fig, "accuracy")
 
 
