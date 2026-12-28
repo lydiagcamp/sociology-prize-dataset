@@ -15,8 +15,9 @@ Differences from the paper: rewordings are written by hand or by a model and app
 temperatures; there are fewer runs and rewordings; and the 95% intervals resample whole articles, because the answers
 for one article belong together (the paper resamples single answers).
 
-The 40 held-out articles are left out, unless --with-held-out is given. Then only the overall scores are shown and saved,
-so that nothing about the answers for these articles is revealed before they are coded by hand.
+The 40 held-out articles are left out, unless --with-held-out is given. Then the number of articles with each method is
+not shown or saved, because comparing it with the number without them would hint at the answers for these articles
+before they are coded by hand.
 
 Reads   data/08_methods/llm/<promptbook>/<model>/run_<n>.csv    made by 08f (held-out articles are left out there)
         with --with-held-out also the saved answers of the held-out articles, run_<n>/*.json
@@ -73,7 +74,7 @@ def main():
     ap.add_argument("--name", required=True)
     ap.add_argument("--sets", nargs="+", required=True, help="at least two, as <promptbook>/<model>/run_<n>")
     ap.add_argument("--same-articles-as", help="use only the articles that are also in this set")
-    ap.add_argument("--with-held-out", action="store_true", help="include the held-out articles, overall scores only")
+    ap.add_argument("--with-held-out", action="store_true", help="include the held-out articles")
     a = ap.parse_args()
     if len(set(a.sets)) < 2 or len(set(a.sets)) != len(a.sets):
         raise SystemExit("Give at least two different sets.")
@@ -101,9 +102,9 @@ def main():
     boot["mean of methods"] = np.nanmean([boot[m] for m in found], axis=0)
 
     rows = []
-    for c in ["type", "all methods", "mean of methods"] + ([] if a.with_held_out else sorted(found, key=lambda m: -score[m])):
+    for c in ["type", "all methods", "mean of methods"] + sorted(found, key=lambda m: -score[m]):
         low, high = np.nanpercentile(boot[c], [2.5, 97.5])
-        listed = sum(any(c in x for x in row) for row in methods) if c in found else ""
+        listed = sum(any(c in x for x in row) for row in methods) if c in found and not a.with_held_out else ""
         rows.append({"Outcome": c, "PSS": f"{score[c]:.3f}", "Low_95": f"{low:.3f}", "High_95": f"{high:.3f}",
                      "Articles": len(keys), "Articles_With_Method": listed, "Sets": "; ".join(a.sets)})
     draw.write(compare.OUT / f"{a.name}_pss.csv", rows)

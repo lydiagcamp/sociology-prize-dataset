@@ -99,6 +99,10 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       With the 40 held-out articles (1,208 articles): 0.926, 0.865 and 0.935; the same methods in all three runs for 980 (81%).
       Only these overall numbers were shown and saved, so the answers for the held-out articles are still unseen
 - [x] 16h. Drew the stability scores: docs/figures/prompt_stability.png and .pdf (step 8n) (2026-12-28)
+- [x] 16i. Redrew the stability figure with the final prompt only and all 1,208 articles. The number of articles with each
+      method is left out, so that it gives no hint about the held-out articles (2026-12-28)
+      Drafted a second figure, stability by number of runs, Gemma and Luna on the 30 development articles (step 8o)
+      With three runs, type of paper: Gemma 0.93, Luna 0.93; exact set of methods: Gemma 0.74, Luna 0.75
 - [ ] 17. Hand-code articles 7 to 36 in data/08_methods/held_out_codes.csv with promptbook v6, without seeing any model answer,
       and commit these first codes before comparing
 - [ ] 18. Run Luna and Terra on the 30 articles, once the cost and the key are settled
