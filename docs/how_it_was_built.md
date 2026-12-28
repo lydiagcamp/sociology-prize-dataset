@@ -27,7 +27,7 @@ Each step reads the files of the step before and writes its own, so every step c
 | 3. Add the metadata | Find each article's DOI, journal and year in Crossref and OpenAlex, then build the table | `code/build/03a`, `03b`; `data/03_metadata/` | Done. 5 articles have no DOI |
 | 4. Clean names, titles and journals | Same style rules for every row, and one spelling per person | `code/build/04a`; `data/04_clean/` | Done |
 | 5. Code gender | Run genderize.io on every first name, then look up uncertain names by hand; write `data/articles.csv` | `code/build/05a`, `05b`; `data/05_gender/`; [`docs/05_gender_coding.md`](05_gender_coding.md) | Done: 1,675 authors coded |
-| 5c. Add institutions | Look up each article in OpenAlex by its DOI, match its authors by name, and add the institution each gave on the article | `code/build/05c`; `data/05_institutions/` | Done December 28, 2026, after the freeze: OpenAlex has 2,029 of 2,142 authors; 110 more were settled by an AI that read the articles (`filled_gaps.csv`), and 3 are missing. Not yet checked by a person, and step 6 did not cover this column |
+| 5c. Add institutions | Look up each article in OpenAlex by its DOI, match its authors by name, and add the institution each gave on the article | `code/build/05c`; `data/05_institutions/` | Done December 28, 2026, after the freeze: OpenAlex has 2,029 of 2,142 authors; 110 more were settled by an AI that read the articles and 3 by Lydia Camp (`filled_gaps.csv`). The AI's are not yet checked by a person, and step 6 did not cover this column |
 | 6. Random check | Draw 160 of the 14,587 cells that can be checked, with a fixed seed, and check each one by hand. 0 or 1 wrong cells means, with 95% confidence, that fewer than 3% of all cells are wrong | `code/build/06a`, `06b` (run on their own, after `run_all.py`); `data/06_random_check/` | Done: 0 of 160 cells wrong, so with 95% confidence fewer than 1.9% of all cells are wrong |
 | 7. Freeze the dataset | Save a final version that no longer changes | git tag `v1.0`; `data/SHA256SUMS.txt` | Done: version 1.0, December 21, 2026 |
 
@@ -49,7 +49,7 @@ What each step should report:
 | 4a | `python3 code/build/04a_clean_table.py` | 1,683 author names, 193 journals |
 | 5a | `python3 code/build/05a_genderize_names.py` | 947 first names, 0 to send |
 | 5b | `python3 code/build/05b_apply_hand_codes.py` | every author has a code; writes `data/articles.csv` |
-| 5c | `python3 code/build/05c_add_institutions.py` | 1,203 DOIs, 0 to look up; 3 of 2,142 authors missing; adds the institutions to `data/articles.csv` |
+| 5c | `python3 code/build/05c_add_institutions.py` | 1,203 DOIs, 0 to look up; 0 of 2,142 authors missing; adds the institutions to `data/articles.csv` |
 
 **Collect everything again.** Use a new date, so the old copies are kept, and then work through the steps one at a time:
 
@@ -79,5 +79,5 @@ The scripts apply the same rules to every row. What the rules cannot settle is w
 | [`data/03_metadata/doi_decisions.csv`](../data/03_metadata/doi_decisions.csv) | 3 | DOIs the searches cannot find, and articles that have none | 7 |
 | [`data/04_clean/corrections.csv`](../data/04_clean/corrections.csv) | 4 | Titles and names the rules cannot know, such as a title the prize page cuts short, or the same person under two surnames | 7 |
 | [`data/05_gender/hand_codes.csv`](../data/05_gender/hand_codes.csv) | 5 | Authors whose gender was looked up by hand, applied after genderize.io | 224 |
-| [`data/05_institutions/filled_gaps.csv`](../data/05_institutions/filled_gaps.csv) | 5c | Authors without an institution in OpenAlex, filled in by an AI from the articles, with the words that show it | 110 |
+| [`data/05_institutions/filled_gaps.csv`](../data/05_institutions/filled_gaps.csv) | 5c | Authors without an institution in OpenAlex, 110 filled in by an AI from the articles, with the words that show it, and 3 by Lydia Camp | 113 |
 
