@@ -27,6 +27,7 @@ Each step reads the files of the step before and writes its own, so every step c
 | 3. Add the metadata | Find each article's DOI, journal and year in Crossref and OpenAlex, then build the table | `code/build/03a`, `03b`; `data/03_metadata/` | Done. 5 articles have no DOI |
 | 4. Clean names, titles and journals | Same style rules for every row, and one spelling per person | `code/build/04a`; `data/04_clean/` | Done |
 | 5. Code gender | Run genderize.io on every first name, then look up uncertain names by hand; write `data/articles.csv` | `code/build/05a`, `05b`; `data/05_gender/`; [`docs/05_gender_coding.md`](05_gender_coding.md) | Done: 1,675 authors coded |
+| 5c. Add institutions | Look up each article in OpenAlex by its DOI, match its authors by name, and add the institution each gave on the article | `code/build/05c`; `data/05_institutions/` | Done December 28, 2026, after the freeze: found for 2,029 of 2,142 authors. Gaps are not filled in, and step 6 did not check this column |
 | 6. Random check | Draw 160 of the 14,587 cells that can be checked, with a fixed seed, and check each one by hand. 0 or 1 wrong cells means, with 95% confidence, that fewer than 3% of all cells are wrong | `code/build/06a`, `06b` (run on their own, after `run_all.py`); `data/06_random_check/` | Done: 0 of 160 cells wrong, so with 95% confidence fewer than 1.9% of all cells are wrong |
 | 7. Freeze the dataset | Save a final version that no longer changes | git tag `v1.0`; `data/SHA256SUMS.txt` | Done: version 1.0, December 21, 2026 |
 
@@ -34,7 +35,7 @@ After the freeze: 8, code the methods of each article; 9, descriptive results.
 
 ## Running it
 
-`python3 code/build/run_all.py` runs steps 1c to 5b in order and writes `data/articles.csv`. It needs no internet and no genderize.io key, because it starts from the prize pages saved on December 19, 2026 and uses the answers of Crossref, OpenAlex and genderize.io saved in the repository (`data/03_metadata/publisher_answers.jsonl.gz` and `data/05_gender/genderize_answers_2026-12-20.json`). Running it again gives the same files.
+`python3 code/build/run_all.py` runs steps 1c to 5c in order and writes `data/articles.csv`. It needs no internet and no genderize.io key, because it starts from the prize pages saved on December 19, 2026 and uses the answers of Crossref, OpenAlex and genderize.io saved in the repository (`data/03_metadata/publisher_answers.jsonl.gz`, `data/05_gender/genderize_answers_2026-12-20.json` and `data/05_institutions/openalex_answers_2026-12-28.jsonl.gz`). Running it again gives the same files.
 
 What each step should report:
 
@@ -48,6 +49,7 @@ What each step should report:
 | 4a | `python3 code/build/04a_clean_table.py` | 1,683 author names, 193 journals |
 | 5a | `python3 code/build/05a_genderize_names.py` | 947 first names, 0 to send |
 | 5b | `python3 code/build/05b_apply_hand_codes.py` | every author has a code; writes `data/articles.csv` |
+| 5c | `python3 code/build/05c_add_institutions.py` | 1,203 DOIs, 0 to look up; 113 of 2,142 authors missing; adds the institutions to `data/articles.csv` |
 
 **Collect everything again.** Use a new date, so the old copies are kept, and then work through the steps one at a time:
 
@@ -63,6 +65,7 @@ What each step should report:
 | 4a | `python3 code/build/04a_clean_table.py` | **By hand:** read `author_name_pairs.csv`; anything the rules get wrong becomes a row in `data/04_clean/corrections.csv`, then rerun |
 | 5a | `python3 code/build/05a_genderize_names.py` | Sends each first name without a saved answer to genderize.io. Needs a key in `GENDERIZE_API_KEY` (to paste it without showing it: `read -rs "GENDERIZE_API_KEY?Key: "; export GENDERIZE_API_KEY`) |
 | 5b | `python3 code/build/05b_apply_hand_codes.py` | **By hand:** look up each author marked `look up` in `uncertain_names.csv`, add a row to `data/05_gender/hand_codes.csv` with the link, and rerun until it says that every author has a code |
+| 5c | `python3 code/build/05c_add_institutions.py` | Looks up new DOIs in OpenAlex; no key needed. Nothing to do by hand |
 
 Then change `PAGE_DATE` in `code/build/run_all.py` to the new date, so the one command uses the new pages. To ask Crossref and OpenAlex again instead of using the saved answers, delete `publisher_answers.jsonl.gz` first; the databases change over time, so the result may differ slightly.
 
