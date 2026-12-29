@@ -4,12 +4,23 @@ The sociology articles that won a prize, and the prizes they won. Built to study
 
 | File | What it holds |
 |---|---|
-| [`data/articles.csv`](data/articles.csv) | One row per article and prize: 1,400 rows, 1,208 articles |
+| [`data/articles.csv`](data/articles.csv) | One row per article and prize: 1,400 rows, 1,208 articles. Includes the authors, their gender and institutions, and the methods |
 | [`data/awards.csv`](data/awards.csv) | One row per prize: 66 prizes, 57 from the American Sociological Association and 9 European |
 
 **Sample:** journal articles in English that won a sociology article prize announced by December 31, 2026, from 1980 on. Student-only and early-career-only prizes are left out. Honorable mentions and runners-up are included and flagged.
 
-**Version:** 1.0, frozen on December 21, 2026 (git tag `v1.0`). A random check of 160 cells found no errors. The fingerprints of both files are in [`data/SHA256SUMS.txt`](data/SHA256SUMS.txt); `shasum -a 256 -c SHA256SUMS.txt`, run in `data/`, confirms you have the current files. On December 27, 2026 the empty column `Primary_Method` was removed from `articles.csv`, because the methods are now coded in step 8; nothing else changed. On December 28, 2026 the columns `Author_1_Institution` to `Author_9_Institution` and eight columns on the prestige of the institutions were added (steps 5c to 5e); the random check did not cover them. The tag `v1.0` holds the file as it was before.
+**Version:** 1.1, December 29, 2026 (git tag `v1.1`). It adds the authors' institutions and the research methods of each article, and corrects 12 gender codes. The first version is still available under the tag `v1.0`.
+
+## How each part was coded and checked
+
+| Part | How it was coded | Check |
+|---|---|---|
+| Prizes, titles, authors, journals | Read from the prize pages, matched with Crossref and OpenAlex | 160 random cells, 0 wrong |
+| Gender | genderize.io, and by hand for uncertain names | Included in the 160 cells; later compared with author biographies in the articles, 12 codes corrected |
+| Institutions | OpenAlex, and a language model for the gaps | 30 random authors, 1 wrong (corrected) |
+| Methods | A language model that read each article three times | 30 random articles, 28 judged acceptable (26 before a second look) |
+
+The full texts of the articles are under copyright and are not included.
 
 ## Rebuild it
 
@@ -20,7 +31,7 @@ pip install -r requirements.txt
 python3 code/build/run_all.py
 ```
 
-This rebuilds `data/articles.csv` from the saved prize pages and the saved answers of Crossref, OpenAlex, genderize.io and a language model. It needs no internet and gives the same table every time.
+This rebuilds `data/articles.csv` from the saved prize pages and the saved answers of Crossref, OpenAlex, genderize.io and the language model. It needs no internet and gives the same table every time. To check your copy, run `shasum -a 256 -c SHA256SUMS.txt` in `data/`.
 
 ## Learn more
 

@@ -129,3 +129,4 @@ These 10 articles are used to improve the prompt, so they do not measure the fin
       reported next to it, because an AI that was not blind prompted the changes. I chose this after seeing both counts;
       the plan before had been to use the first review as the main result
 - [x] 21. Added the methods of the 40 held-out articles to data/articles_with_methods.csv (Gemma's majority, like the others) (2026-12-28)
+- [x] 22. Renamed data/articles_with_methods.csv to data/articles.csv, the one final table. The table without the methods is now data/05_institutions/articles_without_methods.csv (version 1.1, 2026-12-29)

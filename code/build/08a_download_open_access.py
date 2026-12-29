@@ -1,6 +1,6 @@
 """Step 8a: download the free (open-access) copies of the articles.
 
-For each DOI in data/articles.csv, ask OpenAlex where a free copy is, try each
+For each DOI in data/05_institutions/articles_without_methods.csv, ask OpenAlex where a free copy is, try each
 PDF link it lists, and keep the first file that really is a PDF. If none works
 and the article is in PubMed Central, take its full text (XML) from Europe PMC's
 official API instead.
@@ -26,7 +26,7 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTICLES = ROOT / "data/articles.csv"
+ARTICLES = ROOT / "data/05_institutions/articles_without_methods.csv"
 OUT = ROOT / "data/08_methods"
 PDF_DIR = OUT / "pdf"
 XML_DIR = OUT / "xml"

@@ -16,7 +16,7 @@ Every answer is saved in data/05_institutions/openalex_answers_2026-12-28.jsonl.
 fields used here and without e-mail addresses. With that file the script needs no internet and gives
 the same result. To ask OpenAlex again, change the date in ANSWERS; the answers may then differ.
 
-Reads   data/articles.csv
+Reads   data/05_institutions/articles_without_methods.csv
 Writes  data/05_institutions/openalex_institutions.csv   one row per article and author, with Status:
             found                    an institution was found
             campus not known         only the name of a university with several campuses ("University of California System")
@@ -44,7 +44,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 dois = importlib.import_module("03a_find_dois")
 ROOT = Path(__file__).resolve().parents[2]
-ARTICLES, OUT = ROOT / "data/articles.csv", ROOT / "data/05_institutions"
+ARTICLES, OUT = ROOT / "data/05_institutions/articles_without_methods.csv", ROOT / "data/05_institutions"
 ANSWERS = OUT / "openalex_answers_2026-12-28.jsonl.gz"
 SLOTS = range(1, 10)
 SYSTEM = re.compile(r"University.* System$")

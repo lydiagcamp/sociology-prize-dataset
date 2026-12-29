@@ -59,7 +59,7 @@ from pathlib import Path
 import fitz  # PyMuPDF
 
 ROOT = Path(__file__).resolve().parents[2]
-ARTICLES = ROOT / "data/articles.csv"
+ARTICLES = ROOT / "data/05_institutions/articles_without_methods.csv"
 OUT = ROOT / "data/08_methods"
 TEXT_DIR, REMOVED_DIR = OUT / "text", OUT / "text_removed"
 CHECK = OUT / "text_check.csv"

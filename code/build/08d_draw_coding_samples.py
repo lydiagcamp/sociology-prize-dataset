@@ -9,7 +9,7 @@ All articles are put in one random order (by the SHA-256 of the seed and the art
                   the articles on which the model's answers disagree the most.
 The rest are not in any sample.
 
-Reads   data/articles.csv and data/08_methods/text_check.csv (for the Key)
+Reads   data/05_institutions/articles_without_methods.csv and data/08_methods/text_check.csv (for the Key)
 Writes  data/08_methods/coding_samples.csv   the 300 articles: Sample, Order, Role, Key, DOI, ...
         data/08_methods/pilot_codes.csv      empty coding sheet for the 10 pilot articles
         data/08_methods/held_out_codes.csv   empty coding sheet for the 150 held-out articles, in order
@@ -61,11 +61,11 @@ def copy_to_read(rows, folder):
 
 def main():
     articles = {}
-    with open(ROOT / "data/articles.csv", newline="") as f:
+    with open(ROOT / "data/05_institutions/articles_without_methods.csv", newline="") as f:
         for r in csv.DictReader(f):
             articles.setdefault(file_key(r), r)
     with open(OUT / "text_check.csv", newline="") as f:
-        assert set(articles) == {r["Key"] for r in csv.DictReader(f)}, "articles.csv and text_check.csv differ"
+        assert set(articles) == {r["Key"] for r in csv.DictReader(f)}, "articles_without_methods.csv and text_check.csv differ"
 
     order = sorted(articles, key=lambda k: hashlib.sha256(f"{SEED}|{k}".encode()).hexdigest())
     rows = []

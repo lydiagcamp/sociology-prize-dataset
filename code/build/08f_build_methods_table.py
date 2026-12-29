@@ -14,7 +14,7 @@ The model's codes are copied as they are. The script only adds what follows from
 The held-out articles that are checked by hand (Role "code" in coding_samples.csv, see 08k) are left out until
 --with-held-out is given.
 
-Merge with data/articles.csv on Key (built from the DOI, see 08c), and check that DOI agrees.
+Merge with data/05_institutions/articles_without_methods.csv on Key (built from the DOI, see 08c), and check that DOI agrees.
 
 Reads   data/08_methods/llm/<promptbook>/<model>/run_<n>/*.json
 Writes  data/08_methods/llm/<promptbook>/<model>/run_<n>.csv

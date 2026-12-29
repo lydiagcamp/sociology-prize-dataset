@@ -27,13 +27,13 @@ the quote is not empty. Case, spaces, accents and punctuation are ignored in thi
 from one of OpenAlex only in punctuation, "at" or "the" gets the spelling of OpenAlex, and so does a name listed in
 other_names.csv.
 
-Reads   data/articles.csv, data/05_institutions/openalex_institutions.csv, data/05_institutions/manual_institutions.csv,
+Reads   data/05_institutions/articles_without_methods.csv, data/05_institutions/openalex_institutions.csv, data/05_institutions/manual_institutions.csv,
         data/05_institutions/other_names.csv
 Writes  data/05_institutions/model_answers_v2.jsonl every answer, with the settings, the fingerprints of the
                                                     instructions and the text, and whether each quote was found
         data/05_institutions/institutions.csv       one row per article and author, with Source: OpenAlex, model, by hand,
                                                     "independent author" (no institution), or blank if missing
-        data/articles.csv                           with Author_1_Institution ... Author_9_Institution
+        data/05_institutions/articles_without_methods.csv                           with Author_1_Institution ... Author_9_Institution
 """
 
 import argparse
@@ -54,7 +54,7 @@ from threading import Lock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 dois = importlib.import_module("03a_find_dois")
 ROOT = Path(__file__).resolve().parents[2]
-ARTICLES, FOLDER = ROOT / "data/articles.csv", ROOT / "data/05_institutions"
+ARTICLES, FOLDER = ROOT / "data/05_institutions/articles_without_methods.csv", ROOT / "data/05_institutions"
 ANSWERS = FOLDER / "model_answers_v2.jsonl"
 PROMPT = ROOT / "code/promptbook/institutions_v2.md"
 STATES = ["institution", "independent", "not stated"]
@@ -282,7 +282,7 @@ def main():
             x = found.get((article_key(r), int(r["Author_Number"])), {})
             why = "no answer" if not x else "not stated" if x["status"] == "not stated" else "quote not found"
             print(f"  missing: {r['Author']} ({r['Year_Published']}), {why}")
-    print(f"Wrote data/articles.csv: {len(table)} rows")
+    print(f"Wrote data/05_institutions/articles_without_methods.csv: {len(table)} rows")
 
 
 if __name__ == "__main__":

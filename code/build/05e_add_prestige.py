@@ -16,9 +16,9 @@ no ranked sociology program but employs sociologists. Elite is the US top 25 plu
 
 An author with several institutions counts for each of them, and Rank is the best one.
 
-Reads   data/articles.csv, data/05_institutions/institutions.csv, data/05_institutions/sociology_ranking.csv,
+Reads   data/05_institutions/articles_without_methods.csv, data/05_institutions/institutions.csv, data/05_institutions/sociology_ranking.csv,
         data/05_institutions/elite_additions.csv
-Writes  data/articles.csv, with these columns after the authors:
+Writes  data/05_institutions/articles_without_methods.csv, with these columns after the authors:
             US_Any               1 if any author was at an institution in the United States, otherwise 0
             Ivy_Any              1 if any author was at an Ivy League university, otherwise 0
             Ivy_First_Author     1 if the first author was, otherwise 0
@@ -39,7 +39,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 dois = importlib.import_module("03a_find_dois")
 ROOT = Path(__file__).resolve().parents[2]
-ARTICLES, FOLDER = ROOT / "data/articles.csv", ROOT / "data/05_institutions"
+ARTICLES, FOLDER = ROOT / "data/05_institutions/articles_without_methods.csv", ROOT / "data/05_institutions"
 TOP = 25
 IVY = {"Brown University", "Columbia University", "Cornell University", "Dartmouth College", "Harvard University",
        "Princeton University", "University of Pennsylvania", "Yale University"}
@@ -106,7 +106,7 @@ def main():
         k = sum(s[c] for s in summary.values())
         print(f"{c:20}{k:5} of {n} articles ({k / n:.0%})")
     print(f"{'Best_Rank':20}{sum(s['Best_Rank'] != '' for s in summary.values()):5} articles have a ranked author")
-    print(f"Wrote data/articles.csv: {len(table)} rows")
+    print(f"Wrote data/05_institutions/articles_without_methods.csv: {len(table)} rows")
 
 
 if __name__ == "__main__":

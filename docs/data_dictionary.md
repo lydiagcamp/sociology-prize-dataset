@@ -4,13 +4,14 @@
 
 | Column | Description |
 |---|---|
+| `Key` | ID of the article, built from the DOI; the same in all files of `08_methods/` |
 | `Award_ID` | ID for the award; joins to `awards.csv` |
 | `Award_Name` | Full name of the award/prize |
 | `Subfield` | ASA section or subfield the award belongs to |
 | `Title` | Article title |
 | `Author_1`...`Author_9` | Author names in order; blank if the article has fewer authors |
 | `Author_1_Gender`...`Author_9_Gender` | Gender code for the corresponding author: `male`, `female`, `nonbinary`, or `unknown` (researched but undeterminable) |
-| `Author_1_Institution`...`Author_9_Institution` | Institution the author gave on the article: from OpenAlex (step 5c), or, where OpenAlex has none, found in the article by a language model (step 5d); 7 were entered by hand. An author with several institutions has all of them, separated by `; ` (the 7 entered by hand have one each). Their order does not say which is the main one. Blank if the article has fewer authors and for 5 independent authors |
+| `Author_1_Institution`...`Author_9_Institution` | Institution the author gave on the article: from OpenAlex (step 5c), or, where OpenAlex has none, found in the article by a language model (step 5d); 11 were entered by hand. An author with several institutions has all of them, separated by `; `. Their order does not say which is the main one. Blank if the article has fewer authors and for 5 independent authors |
 | `US_Any` | `1` if any author was at an institution in the United States, `0` otherwise (step 5e) |
 | `Ivy_Any`, `Ivy_First_Author` | `1` if any author, or the first author, was at an Ivy League university |
 | `Top25_Any`, `Top25_First_Author` | `1` if any author, or the first author, was at one of the 25 US universities ranked highest in sociology. The ranking covers only the US, so `0` does not mean that a foreign institution is not elite |
@@ -19,21 +20,12 @@
 | `Year_Won` | Year the prize was awarded |
 | `Year_Published` | Year the article was first published, online or in print (the earlier of the publisher's dates) |
 | `Journal` | Journal of publication, with one spelling per journal (193 distinct journals) |
-| `DOI` | Digital Object Identifier, where available (1,204 of 1,208 articles). Matched automatically through Crossref and OpenAlex. |
+| `DOI` | Digital Object Identifier, where available (1,203 of 1,208 articles). Matched automatically through Crossref and OpenAlex. |
 | `Prize_Type` | `Winner`, `Honorable Mention` or `Runner-up`, as read from the prize page by step 1 |
 | `Prize_Rank` | Same as `Prize_Type`; kept so that earlier code still works |
 | `Author_Count` | Number of authors on the article. |
 | `Source_Award_Page` | URL or citation for the source used to identify the winner |
-| `Notes` | Short notes written by the scripts: the decisions a row uses (with their ID in `decisions.csv`), a DOI chosen by hand, a publisher record accepted although one detail differs, a journal or year taken from the publisher record, corrections, and author spellings made one |
 | `ASA` | `1` if an ASA section award, `0` otherwise (European/other) |
-
-## `data/articles_with_methods.csv` (1,400 rows, provisional)
-
-All columns of `articles.csv`, plus the methods of each article, coded by a language model (step 8, see `code/promptbook/LOG.md`). On 30 random held-out articles, the exact set of methods matched the hand codes for 18, and was judged acceptable for 28 in a review that did not show whose codes were whose (26 before a second look prompted by an AI).
-
-| Column | Description |
-|---|---|
-| `Key` | ID of the article, built from the DOI; the same in all files of `08_methods/` |
 | `Method_1`, `Method_2`, ... | Methods listed by at least two of the three runs of the model; the labels are defined in `code/promptbook/v6.md` |
 | `Method_Other_Name`, `Method_Other_Kind` | Name and kind of a method coded `other` |
 | `Only_Theory` | `1` if the article reports no results of its own, `0` otherwise |
@@ -41,7 +33,9 @@ All columns of `articles.csv`, plus the methods of each article, coded by a lang
 | `Method_Flags` | `runs disagree` when the three runs did not give the same methods |
 | `Method_Votes` | How many of the three runs listed each method |
 | `Method_Status` | `model`: coded by the language model (`held out` was used while 40 articles were kept hidden for the accuracy check) |
-| `Notes` | The notes of `articles.csv`, in the last column |
+| `Notes` | Short notes written by the scripts: the decisions a row uses (with their ID in `decisions.csv`), a DOI chosen by hand, a publisher record accepted although one detail differs, a journal or year taken from the publisher record, corrections, and author spellings made one |
+
+The methods were coded by a language model (step 8, see `code/promptbook/LOG.md`). On 30 random articles that were kept aside, the exact set of methods matched the hand codes for 18, and was judged acceptable for 28 in a review that did not show whose codes were whose (26 before a second look prompted by an AI).
 
 ## `data/awards.csv` (66 rows — one per award/prize)
 
@@ -137,6 +131,7 @@ Title style: words are capitalised except small words (a, of, the…) that are n
 | `model_answers_v2.jsonl` | The answers of the language model (Gemma 4 31B) in step 5d, one line per article (90), with the settings, the cost, the fingerprints of the instructions and the text, and whether each quote was found in the article |
 | `model_answers_v1.jsonl` | Not used, kept for the record: the answers to version 1 of the instructions, which asked for only the main institution of each author (92 articles) |
 | `other_names.csv` | Names the model used for an institution that has another name in OpenAlex, and that name |
+| `articles_without_methods.csv` | The table after steps 5b to 5e, with gender, institutions and prestige. Step 8j adds the methods and writes `data/articles.csv` |
 | `manual_institutions.csv` | 11 authors entered by hand: 6 looked up by Lydia Camp, 4 for whom OpenAlex has a wrong university, and 1 for whom the model added a past fellowship |
 | `institutions.csv` | Written by step 5d, one row per article and author: the `Institution` used, its `Country`, its `Source` (OpenAlex, model, by hand, independent author, or blank if missing) and the `Evidence` (the printed affiliation, or the words the model quotes) |
 | `sociology_ranking.csv` | The 192 US universities ranked in sociology by Wapman, Zhang, Clauset and Larremore ([*Nature*, 2022](https://doi.org/10.1038/s41586-022-05222-x)), by where their PhDs were employed as faculty in 2011-2020. `Institution` is the name used here, if the university is in the data. From [their public data](https://github.com/LarremoreLab/us-faculty-hiring-networks) (commit 841e9c9), CC BY 3.0 US; only the sociology rows are kept, and `Rank` starts at 1 instead of 0 |

@@ -1,5 +1,5 @@
 """Step 5b. Combine the genderize.io scores with the hand-checked codes, and write the
-final table, data/articles.csv.
+table that steps 5c to 5e add to, data/05_institutions/articles_without_methods.csv.
 
 Usage, from the project root, after step 5a:  python3 code/build/05b_apply_hand_codes.py
 
@@ -20,7 +20,7 @@ Writes
   data/05_gender/gender_codes.csv      one row per author: the score, the hand code, the code used
   data/05_gender/uncertain_names.csv   authors whose name is uncertain; To_Do says which ones
                                        a person still has to look up
-  data/articles.csv                    the final table
+  data/05_institutions/articles_without_methods.csv   the table with gender
 """
 
 import csv
@@ -98,7 +98,7 @@ def main():
             name = row[f"Author_{n}"].strip()
             in_analysis = name and int(row["Author_Count"]) <= len(SLOTS)  # R12
             row[f"Author_{n}_Gender"] = people[name]["Gender"] if in_analysis else ""
-    write(genderize.ROOT / "data" / "articles.csv", articles, list(articles[0]))
+    write(genderize.ROOT / "data/05_institutions/articles_without_methods.csv", articles, list(articles[0]))
 
     print(f"{len(rows)} authors. genderize.io:", dict(Counter(p["Genderize_Result"] for p in rows)))
     print("Codes:", dict(Counter(p["Gender"] for p in rows)), "| from:", dict(Counter(p["Code_From"] for p in rows)))
@@ -107,7 +107,7 @@ def main():
            and p["Hand_Code"] != p["Genderize_Answer"]])
     missing = sum(not p["Gender"] for p in rows)
     print(f"CHECK: {missing} authors still have no code" if missing else "CHECK: every author has a code")
-    print(f"Wrote data/articles.csv: {len(articles)} rows")
+    print(f"Wrote data/05_institutions/articles_without_methods.csv: {len(articles)} rows")
 
 
 if __name__ == "__main__":

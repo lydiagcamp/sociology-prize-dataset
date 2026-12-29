@@ -6,7 +6,7 @@
 2. **Send every different first name to genderize.io** (`code/build/05a_genderize_names.py`). A first name that is only an initial is not sent. A name with accents uses the answer for the same name without accents ("Balázs" uses "Balazs"). The answers are saved in `data/05_gender/genderize_answers_2026-12-20.json`, so a rerun sends nothing.
 3. **Flag the uncertain names:** probability below 0.90, count below 20, or no answer.
 4. **Look up every flagged author by hand** and record the code and the source in `data/05_gender/hand_codes.csv`. A code is given only where a page uses a pronoun for that person; otherwise the code is `unknown`.
-5. **Apply the codes** (`code/build/05b_apply_hand_codes.py`). A hand-checked code always comes before a genderize.io answer. The script reports any author still without a code, and writes `data/articles.csv`. `data/05_gender/gender_codes.csv` shows, for each author, whether the code comes from genderize.io or from the hand review.
+5. **Apply the codes** (`code/build/05b_apply_hand_codes.py`). A hand-checked code always comes before a genderize.io answer. The script reports any author still without a code, and writes the table with gender, `data/05_institutions/articles_without_methods.csv`. `data/05_gender/gender_codes.csv` shows, for each author, whether the code comes from genderize.io or from the hand review.
 
 ## How two spellings are matched
 
