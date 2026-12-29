@@ -23,6 +23,7 @@ STEPS = [
     ("05a_genderize_names",),                     # step 5: code gender, write data/articles.csv
     ("05b_apply_hand_codes",),
     ("05c_add_institutions",),                    # step 5c: add each author's institution to data/articles.csv
+    ("05d_add_prestige",),                        # step 5d: add the Ivy League and top 25 columns
 ]
 
 for script, *args in STEPS:

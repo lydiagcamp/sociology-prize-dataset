@@ -11,6 +11,10 @@
 | `Author_1`...`Author_9` | Author names in order; blank if the article has fewer authors |
 | `Author_1_Gender`...`Author_9_Gender` | Gender code for the corresponding author: `male`, `female`, `nonbinary`, or `unknown` (researched but undeterminable) |
 | `Author_1_Institution`...`Author_9_Institution` | Institution the author gave on the article, from OpenAlex, or from the article itself where OpenAlex has none (step 5c); several are separated by `; `. Blank if the article has fewer authors and for 4 independent authors |
+| `US_Any` | `1` if any author was at an institution in the United States, `0` otherwise (step 5d) |
+| `Ivy_Any`, `Ivy_First_Author` | `1` if any author, or the first author, was at an Ivy League university |
+| `Top25_Any`, `Top25_First_Author` | `1` if any author, or the first author, was at one of the 25 US universities ranked highest in sociology. The ranking covers only the US, so `0` does not mean that a foreign institution is not elite |
+| `Best_Rank` | The best sociology rank among the authors (1 is the highest, 192 the lowest); blank if none is ranked |
 | `Year_Won` | Year the prize was awarded |
 | `Year_Published` | Year the article was first published, online or in print (the earlier of the publisher's dates) |
 | `Journal` | Journal of publication, with one spelling per journal (193 distinct journals) |
@@ -129,7 +133,12 @@ Title style: words are capitalised except small words (a, of, the…) that are n
 |---|---|
 | `openalex_answers_2026-12-28.jsonl.gz` | The OpenAlex answers, one per DOI, with only the fields used and without e-mail addresses |
 | `institutions.csv` | One row per article and author (2,142): `Status` (whether OpenAlex has an institution, or why not), `Institution`, `Source` (OpenAlex, or that of `filled_gaps.csv`; blank if missing), `Country`, `Institution_ID` (OpenAlex), `Printed_Affiliation` (as OpenAlex has it from the article), `OpenAlex_Name`, and `Matched_By` (how the name was matched) |
-| `filled_gaps.csv` | The 113 authors without an institution in OpenAlex, 110 of them filled in by an AI (Claude) that read the articles: `Institution`, `Source` (the article, 104; the affiliation as OpenAlex has it, 4; another paper by the author, 2; given by Lydia Camp, 3), the words that show it (`Evidence`), and a `Note`, which starts with `CHECK` for 4 doubtful ones and the 3 whose source is not recorded. `Checked_By` is blank until a person has checked the row |
+| `filled_gaps.csv` | The 113 authors without an institution in OpenAlex, 110 of them filled in by an AI (Claude) that read the articles: `Institution`, `Source` (the article, 104; the affiliation as OpenAlex has it, 4; another paper by the author, 2; the author's CV, found by Lydia Camp, 3), the words that show it (`Evidence`), and a `Note`, which starts with `CHECK` for 4 doubtful ones and the 3 from a CV. `Checked_By` is blank until a person has checked the row |
+| `corrections.csv` | 7 authors for whom OpenAlex is wrong or too vague (`OpenAlex_Says`), corrected by an AI from the article. Same columns as `filled_gaps.csv` |
+| `sociology_ranking.csv` | The 192 US universities ranked in sociology by Wapman, Zhang, Clauset and Larremore ([*Nature*, 2022](https://doi.org/10.1038/s41586-022-05222-x)), by where their PhDs were employed as faculty in 2011-2020. `Institution` is the name used here, if the university is in the data. From [their public data](https://github.com/LarremoreLab/us-faculty-hiring-networks) (commit 841e9c9), CC BY 3.0 US; only the sociology rows are kept, and `Rank` starts at 1 instead of 0 |
+| `author_prestige.csv` | Written by step 5d, one row per article and author: `US`, `Ivy`, `Top25` and `Rank` |
+
+The ranking describes the university's sociology PhDs, not the author's own department, and it is one ranking for all years. It does not include universities without a ranked sociology program there, such as MIT and the CUNY Graduate Center.
 
 The institution is the one printed on the article, which can differ from where the work was done or where the author was when the prize was won. The names are the standard names of OpenAlex, matched by a computer. One university can appear under more than one name, such as a campus and its system (`Indiana University Bloomington; Indiana University`).
 
