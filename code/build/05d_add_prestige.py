@@ -11,7 +11,8 @@ data/05_institutions/sociology_ranking.csv holds its sociology rows. There, Rank
 and Institution is the name (or names) the same university has in institutions.csv, matched by hand.
 
 data/05_institutions/elite_additions.csv lists the institutions that count as elite although this ranking does not
-cover them, with the reason. Elite is the top 25 plus these.
+cover them: the 9 non-US universities in the top 25 of the ShanghaiRanking for sociology (2026), and MIT, which has
+no ranked sociology program but employs sociologists. Elite is the US top 25 plus these.
 
 An author with several institutions counts for each of them, and Rank is the best one.
 
