@@ -10,8 +10,8 @@
 | `Title` | Article title |
 | `Author_1`...`Author_9` | Author names in order; blank if the article has fewer authors |
 | `Author_1_Gender`...`Author_9_Gender` | Gender code for the corresponding author: `male`, `female`, `nonbinary`, or `unknown` (researched but undeterminable) |
-| `Author_1_Institution`...`Author_9_Institution` | Institution the author gave on the article, from OpenAlex, or from the article itself where OpenAlex has none (step 5c); several are separated by `; `. Blank if the article has fewer authors and for 4 independent authors |
-| `US_Any` | `1` if any author was at an institution in the United States, `0` otherwise (step 5d) |
+| `Author_1_Institution`...`Author_9_Institution` | Institution the author gave on the article: from OpenAlex (step 5c), or, where OpenAlex has none, found in the article by a language model (step 5d); 4 were entered by hand. Several are separated by `; `. Blank if the article has fewer authors, for 5 independent authors, and for 2 authors whose article does not give one |
+| `US_Any` | `1` if any author was at an institution in the United States, `0` otherwise (step 5e) |
 | `Ivy_Any`, `Ivy_First_Author` | `1` if any author, or the first author, was at an Ivy League university |
 | `Top25_Any`, `Top25_First_Author` | `1` if any author, or the first author, was at one of the 25 US universities ranked highest in sociology. The ranking covers only the US, so `0` does not mean that a foreign institution is not elite |
 | `Elite_Any`, `Elite_First_Author` | `1` if any author, or the first author, was at a top 25 university or at one of the institutions that the US ranking does not cover: the non-US universities in the global top 25 for sociology ([ShanghaiRanking 2026](https://www.shanghairanking.com/rankings/gras/2026/AS0505): Oxford, University College London, Edinburgh, National University of Singapore, Oslo, Melbourne, Toronto, Amsterdam and LSE), and MIT, which has no ranked sociology program but employs sociologists |
@@ -128,17 +128,18 @@ Columns of `winner_matches.csv`:
 
 Title style: words are capitalised except small words (a, of, the…) that are not at the start of a phrase; a full stop at the end is removed; parts written all in capitals are put in normal case. A suffix (Jr., III) on a prize page is kept. Journals have one spelling each. The full list of rules is at the top of `code/build/04a_clean_table.py`.
 
-## `data/05_institutions/` (step 5c)
+## `data/05_institutions/` (steps 5c to 5e)
 
 | File | Description |
 |---|---|
 | `openalex_answers_2026-12-28.jsonl.gz` | The OpenAlex answers, one per DOI, with only the fields used and without e-mail addresses |
-| `institutions.csv` | One row per article and author (2,142): `Status` (whether OpenAlex has an institution, or why not), `Institution`, `Source` (OpenAlex, or that of `filled_gaps.csv`; blank if missing), `Country`, `Institution_ID` (OpenAlex), `Printed_Affiliation` (as OpenAlex has it from the article), `OpenAlex_Name`, and `Matched_By` (how the name was matched) |
-| `filled_gaps.csv` | The 113 authors without an institution in OpenAlex, 110 of them filled in by an AI (Claude) that read the articles: `Institution`, `Source` (the article, 104; the affiliation as OpenAlex has it, 4; another paper by the author, 2; the author's CV, found by Lydia Camp, 3), the words that show it (`Evidence`), and a `Note`, which starts with `CHECK` for 4 doubtful ones and the 3 from a CV. `Checked_By` is blank until a person has checked the row |
-| `corrections.csv` | 7 authors for whom OpenAlex is wrong or too vague (`OpenAlex_Says`), corrected by an AI from the article. Same columns as `filled_gaps.csv` |
+| `openalex_institutions.csv` | Written by step 5c, one row per article and author (2,142): what OpenAlex has, with `Status` (found, or why not), `Printed_Affiliation` and `Matched_By` (how the name was matched) |
+| `model_answers.jsonl` | The answers of the language model (Gemma 4 31B) in step 5d, one line per article (92), with the settings, the cost, the fingerprints of the instructions and the text, and whether each quote was found in the article |
+| `manual_institutions.csv` | 4 authors entered by hand: 3 found on CVs by Lydia Camp, and 1 for whom OpenAlex has the wrong university |
+| `institutions.csv` | Written by step 5d, one row per article and author: the `Institution` used, its `Country`, its `Source` (OpenAlex, model, by hand, independent author, or blank if missing) and the `Evidence` (the printed affiliation, or the words the model quotes) |
 | `sociology_ranking.csv` | The 192 US universities ranked in sociology by Wapman, Zhang, Clauset and Larremore ([*Nature*, 2022](https://doi.org/10.1038/s41586-022-05222-x)), by where their PhDs were employed as faculty in 2011-2020. `Institution` is the name used here, if the university is in the data. From [their public data](https://github.com/LarremoreLab/us-faculty-hiring-networks) (commit 841e9c9), CC BY 3.0 US; only the sociology rows are kept, and `Rank` starts at 1 instead of 0 |
 | `elite_additions.csv` | Institutions that count as elite although the ranking does not cover them, with their `Global_Rank`, the reason, who decided and when |
-| `author_prestige.csv` | Written by step 5d, one row per article and author: `US`, `Ivy`, `Top25`, `Rank` and `Elite` |
+| `author_prestige.csv` | Written by step 5e, one row per article and author: `US`, `Ivy`, `Top25`, `Rank` and `Elite` |
 
 The ranking describes the university's sociology PhDs, not the author's own department, and it is one ranking for all years. It does not include universities without a ranked sociology program there, such as MIT and the CUNY Graduate Center.
 

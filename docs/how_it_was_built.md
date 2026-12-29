@@ -27,17 +27,18 @@ Each step reads the files of the step before and writes its own, so every step c
 | 3. Add the metadata | Find each article's DOI, journal and year in Crossref and OpenAlex, then build the table | `code/build/03a`, `03b`; `data/03_metadata/` | Done. 5 articles have no DOI |
 | 4. Clean names, titles and journals | Same style rules for every row, and one spelling per person | `code/build/04a`; `data/04_clean/` | Done |
 | 5. Code gender | Run genderize.io on every first name, then look up uncertain names by hand; write `data/articles.csv` | `code/build/05a`, `05b`; `data/05_gender/`; [`docs/05_gender_coding.md`](05_gender_coding.md) | Done: 1,675 authors coded |
-| 5c. Add institutions | Look up each article in OpenAlex by its DOI, match its authors by name, and add the institution each gave on the article | `code/build/05c`; `data/05_institutions/` | Done December 28, 2026, after the freeze: OpenAlex has 2,029 of 2,142 authors; 110 more were settled by an AI that read the articles and 3 by Lydia Camp from CVs (`filled_gaps.csv`), and 7 were corrected (`corrections.csv`). The AI's are not yet checked by a person, and step 6 did not cover this column |
-| 5d. Add prestige | Mark the articles with authors in the US, at Ivy League universities, at the 25 US universities ranked highest in sociology, and at these, the 9 non-US universities in the global top 25, or MIT (elite) | `code/build/05d`; `data/05_institutions/` | Done December 28, 2026 |
+| 5c. Look up institutions | Look up each article in OpenAlex by its DOI and match its authors by name | `code/build/05c`; `data/05_institutions/` | Done December 28, 2026, after the freeze: found for 2,023 of 2,142 authors |
+| 5d. Fill in institutions | A language model (Gemma 4 31B) reads the articles of the others, and a script checks that each quote is in the article | `code/build/05d`; `code/promptbook/institutions_v1.md`; `data/05_institutions/` | Done December 28, 2026: 109 institutions and 5 independent authors; 4 entered by hand; 2 missing |
+| 5e. Add prestige | Mark the articles with authors in the US, at Ivy League universities, at the 25 US universities ranked highest in sociology, and at these, the 9 non-US universities in the global top 25, or MIT (elite) | `code/build/05e`; `data/05_institutions/` | Done December 28, 2026 |
 | 6. Random check | Draw 160 of the 14,587 cells that can be checked, with a fixed seed, and check each one by hand. 0 or 1 wrong cells means, with 95% confidence, that fewer than 3% of all cells are wrong | `code/build/06a`, `06b` (run on their own, after `run_all.py`); `data/06_random_check/` | Done: 0 of 160 cells wrong, so with 95% confidence fewer than 1.9% of all cells are wrong |
-| 6c. Check the institutions | Draw 60 of the author institutions at random, plus 15 of those filled in by an AI and the doubtful ones, and check each by hand | `code/build/06c` (run on its own); `data/06_random_check/` | Drawn December 28, 2026; not yet checked |
+| 6c. Check the institutions | Draw 60 of the author institutions at random, plus 20 of those found by the model, and check each by hand | `code/build/06c` (run on its own); `data/06_random_check/` | Drawn December 28, 2026; not yet checked |
 | 7. Freeze the dataset | Save a final version that no longer changes | git tag `v1.0`; `data/SHA256SUMS.txt` | Done: version 1.0, December 21, 2026 |
 
 After the freeze: 8, code the methods of each article; 9, descriptive results.
 
 ## Running it
 
-`python3 code/build/run_all.py` runs steps 1c to 5d in order and writes `data/articles.csv`. It needs no internet and no genderize.io key, because it starts from the prize pages saved on December 19, 2026 and uses the answers of Crossref, OpenAlex and genderize.io saved in the repository (`data/03_metadata/publisher_answers.jsonl.gz`, `data/05_gender/genderize_answers_2026-12-20.json` and `data/05_institutions/openalex_answers_2026-12-28.jsonl.gz`). Running it again gives the same files.
+`python3 code/build/run_all.py` runs steps 1c to 5e in order and writes `data/articles.csv`. It needs no internet and no genderize.io key, because it starts from the prize pages saved on December 19, 2026 and uses the answers of Crossref, OpenAlex and genderize.io saved in the repository (`data/03_metadata/publisher_answers.jsonl.gz`, `data/05_gender/genderize_answers_2026-12-20.json` and `data/05_institutions/openalex_answers_2026-12-28.jsonl.gz`), and the answers of the language model (`data/05_institutions/model_answers.jsonl`). Running it again gives the same files.
 
 What each step should report:
 
@@ -51,8 +52,9 @@ What each step should report:
 | 4a | `python3 code/build/04a_clean_table.py` | 1,683 author names, 193 journals |
 | 5a | `python3 code/build/05a_genderize_names.py` | 947 first names, 0 to send |
 | 5b | `python3 code/build/05b_apply_hand_codes.py` | every author has a code; writes `data/articles.csv` |
-| 5c | `python3 code/build/05c_add_institutions.py` | 1,203 DOIs, 0 to look up; 0 of 2,142 authors missing; adds the institutions to `data/articles.csv` |
-| 5d | `python3 code/build/05d_add_prestige.py` | 175 articles with an Ivy League author, 506 with a top 25 author, 570 with an elite author |
+| 5c | `python3 code/build/05c_openalex_institutions.py` | 1,203 DOIs, 0 to look up; 119 of 2,142 authors to fill in |
+| 5d | `python3 code/build/05d_fill_institutions.py` | 2,022 from OpenAlex, 109 from the model, 5 independent, 4 by hand, 2 missing; adds the institutions to `data/articles.csv` |
+| 5e | `python3 code/build/05e_add_prestige.py` | 174 articles with an Ivy League author, 505 with a top 25 author, 569 with an elite author |
 
 **Collect everything again.** Use a new date, so the old copies are kept, and then work through the steps one at a time:
 
@@ -68,14 +70,15 @@ What each step should report:
 | 4a | `python3 code/build/04a_clean_table.py` | **By hand:** read `author_name_pairs.csv`; anything the rules get wrong becomes a row in `data/04_clean/corrections.csv`, then rerun |
 | 5a | `python3 code/build/05a_genderize_names.py` | Sends each first name without a saved answer to genderize.io. Needs a key in `GENDERIZE_API_KEY` (to paste it without showing it: `read -rs "GENDERIZE_API_KEY?Key: "; export GENDERIZE_API_KEY`) |
 | 5b | `python3 code/build/05b_apply_hand_codes.py` | **By hand:** look up each author marked `look up` in `uncertain_names.csv`, add a row to `data/05_gender/hand_codes.csv` with the link, and rerun until it says that every author has a code |
-| 5c | `python3 code/build/05c_add_institutions.py` | Looks up new DOIs in OpenAlex; no key needed. **By hand:** for each author without a `Source` in `institutions.csv`, look in the article and add a row to `filled_gaps.csv`, then rerun |
-| 5d | `python3 code/build/05d_add_prestige.py` | **By hand:** add the name of any new ranked university to `Institution` in `sociology_ranking.csv` |
+| 5c | `python3 code/build/05c_openalex_institutions.py` | Looks up new DOIs in OpenAlex; no key needed |
+| 5d | `python3 code/build/05d_fill_institutions.py --ask` | Asks the model about the authors OpenAlex does not have. Needs the texts of step 8c and an OpenRouter key; all 92 articles cost $0.09. **By hand:** an author still missing can be added to `manual_institutions.csv` |
+| 5e | `python3 code/build/05e_add_prestige.py` | **By hand:** add the name of any new ranked university to `Institution` in `sociology_ranking.csv` |
 
 Then change `PAGE_DATE` in `code/build/run_all.py` to the new date, so the one command uses the new pages. To ask Crossref and OpenAlex again instead of using the saved answers, delete `publisher_answers.jsonl.gz` first; the databases change over time, so the result may differ slightly.
 
 ## What was done by hand
 
-The scripts apply the same rules to every row. What the rules cannot settle is written in seven files, each row with the reason, who decided and when:
+The scripts apply the same rules to every row. What the rules cannot settle is written in six files, each row with the reason, who decided and when:
 
 | File | Step | What it holds | Rows |
 |---|---|---|---|
@@ -83,7 +86,6 @@ The scripts apply the same rules to every row. What the rules cannot settle is w
 | [`data/03_metadata/doi_decisions.csv`](../data/03_metadata/doi_decisions.csv) | 3 | DOIs the searches cannot find, and articles that have none | 7 |
 | [`data/04_clean/corrections.csv`](../data/04_clean/corrections.csv) | 4 | Titles and names the rules cannot know, such as a title the prize page cuts short, or the same person under two surnames | 7 |
 | [`data/05_gender/hand_codes.csv`](../data/05_gender/hand_codes.csv) | 5 | Authors whose gender was looked up by hand, applied after genderize.io | 224 |
-| [`data/05_institutions/filled_gaps.csv`](../data/05_institutions/filled_gaps.csv) | 5c | Authors without an institution in OpenAlex, 110 filled in by an AI from the articles, with the words that show it, and 3 by Lydia Camp from CVs | 113 |
-| [`data/05_institutions/corrections.csv`](../data/05_institutions/corrections.csv) | 5c | Authors for whom OpenAlex is wrong or too vague, corrected by an AI from the articles | 7 |
-| [`data/05_institutions/elite_additions.csv`](../data/05_institutions/elite_additions.csv) | 5d | Institutions counted as elite although the US ranking does not cover them | 11 |
+| [`data/05_institutions/manual_institutions.csv`](../data/05_institutions/manual_institutions.csv) | 5d | Authors whose institution was entered by hand | 4 |
+| [`data/05_institutions/elite_additions.csv`](../data/05_institutions/elite_additions.csv) | 5e | Institutions counted as elite although the US ranking does not cover them | 11 |
 

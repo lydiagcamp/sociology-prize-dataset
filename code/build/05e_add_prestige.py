@@ -1,6 +1,6 @@
-"""Step 5d. Say which articles have authors at Ivy League or top-ranked institutions.
+"""Step 5e. Say which articles have authors at Ivy League or top-ranked institutions.
 
-Usage, from the project root, after step 5c:  python3 code/build/05d_add_prestige.py
+Usage, from the project root, after step 5d:  python3 code/build/05e_add_prestige.py
 
 The ranking is the sociology ranking of Wapman, Zhang, Clauset and Larremore, "Quantifying hierarchy and
 dynamics in US faculty hiring and retention", Nature 2022 (doi.org/10.1038/s41586-022-05222-x). It ranks 192

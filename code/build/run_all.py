@@ -3,7 +3,7 @@
 Usage, from the project root:  python3 code/build/run_all.py
 
 It starts from the award pages saved on PAGE_DATE (steps 1a and 1b, which download the
-pages, are not rerun) and uses the saved Crossref, OpenAlex and genderize.io answers, so it needs
+pages, are not rerun) and uses the saved answers of Crossref, OpenAlex, genderize.io and the language model of step 5d, so it needs
 no internet connection and no key, and it gives the same articles.csv every time.
 To start from new pages, run steps 1a and 1b, then change PAGE_DATE to their date.
 """
@@ -22,8 +22,9 @@ STEPS = [
     ("04a_clean_table",),                         # step 4: clean titles, names and journals
     ("05a_genderize_names",),                     # step 5: code gender, write data/articles.csv
     ("05b_apply_hand_codes",),
-    ("05c_add_institutions",),                    # step 5c: add each author's institution to data/articles.csv
-    ("05d_add_prestige",),                        # step 5d: add the Ivy League and top 25 columns
+    ("05c_openalex_institutions",),               # step 5c: look up each author's institution in OpenAlex
+    ("05d_fill_institutions",),                   # step 5d: fill in the rest with the model's saved answers
+    ("05e_add_prestige",),                        # step 5e: add the Ivy League and top 25 columns
 ]
 
 for script, *args in STEPS:

@@ -1,18 +1,17 @@
 """Step 6c. Draw the random check of the author institutions (step 5c), and count it once it is filled in.
 
-Usage, from the project root, after step 5d:
+Usage, from the project root, after step 5e:
     python3 code/build/06c_check_institutions.py            draws the sample and writes the checklist
     python3 code/build/06c_check_institutions.py --count    counts the filled-in checklist
 
-The checklist has three groups:
+The checklist has two groups:
     random     60 of all authors with an institution. Only this group is used for the error rate of the column
-    filled     15 more of the authors whose institution was filled in or corrected by an AI
-    doubtful   the authors the AI marked CHECK in filled_gaps.csv, except those found on a CV
+    model      20 more of the authors whose institution was filled in by the language model (step 5d)
 The draw is fixed: each author gets a number from a hash of SEED, the article and the author, and the smallest
 numbers are drawn. The Ivy League, top 25 and elite columns are calculated from the institutions, so they are
 right when the institution is.
 
-Reads   data/05_institutions/institutions.csv, data/05_institutions/filled_gaps.csv
+Reads   data/05_institutions/institutions.csv
 Writes  data/06_random_check/institutions_checklist.csv    to fill in: OK (yes or no), Notes (what is right, if no)
         data/06_random_check/institutions_checklist.html   the same, with links to click
         data/06_random_check/institutions_results.csv      with --count
@@ -34,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT, PLACES = ROOT / "data/06_random_check", ROOT / "data/05_institutions"
 SHEET = OUT / "institutions_checklist.csv"
 SEED = "2026-12-28"
-SIZES = {"random": 60, "filled": 15}
+SIZES = {"random": 60, "model": 20}
 TASK = ("The article gives this institution for this author. Another name for the same place is fine. "
         "It is wrong if an institution shown here is not the author's, or if the main one is missing")
 
@@ -63,12 +62,9 @@ def draw():
     if SHEET.exists() and any(r["OK"].strip() or r["Notes"].strip() for r in read(SHEET)):
         raise SystemExit(f"{SHEET.name} already has answers in it; nothing was written")
     authors = sorted((r for r in read(PLACES / "institutions.csv") if r["Institution"]), key=number)
-    unsure = {name(r) for r in read(PLACES / "filled_gaps.csv") if r["Note"].startswith("CHECK") and "CV" not in r["Source"]}
     groups = {"random": authors[:SIZES["random"]]}
     taken = {name(r) for r in groups["random"]}
-    groups["doubtful"] = [r for r in authors if name(r) in unsure - taken]
-    by_ai = [r for r in authors if r["Source"] not in ("OpenAlex", "the author's CV") and name(r) not in taken | unsure]
-    groups["filled"] = by_ai[:SIZES["filled"]]
+    groups["model"] = [r for r in authors if r["Source"] == "model" and name(r) not in taken][:SIZES["model"]]
 
     rows, cards, e = [], [], html.escape
     for group, drawn in groups.items():
