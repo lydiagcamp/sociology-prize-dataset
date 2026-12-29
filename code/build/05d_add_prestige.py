@@ -10,15 +10,21 @@ github.com/LarremoreLab/us-faculty-hiring-networks, data/institution-stats.csv, 
 data/05_institutions/sociology_ranking.csv holds its sociology rows. There, Rank is their OrdinalPrestigeRank + 1,
 and Institution is the name (or names) the same university has in institutions.csv, matched by hand.
 
+data/05_institutions/elite_additions.csv lists the institutions that count as elite although this ranking does not
+cover them, with the reason. Elite is the top 25 plus these.
+
 An author with several institutions counts for each of them, and Rank is the best one.
 
-Reads   data/articles.csv, data/05_institutions/institutions.csv, data/05_institutions/sociology_ranking.csv
+Reads   data/articles.csv, data/05_institutions/institutions.csv, data/05_institutions/sociology_ranking.csv,
+        data/05_institutions/elite_additions.csv
 Writes  data/articles.csv, with these columns after the authors:
             US_Any               1 if any author was at an institution in the United States, otherwise 0
             Ivy_Any              1 if any author was at an Ivy League university, otherwise 0
             Ivy_First_Author     1 if the first author was, otherwise 0
             Top25_Any            1 if any author was at one of the 25 highest-ranked universities, otherwise 0
             Top25_First_Author   1 if the first author was, otherwise 0
+            Elite_Any            1 if any author was at a top 25 university or an institution in elite_additions.csv
+            Elite_First_Author   1 if the first author was, otherwise 0
             Best_Rank            the best rank among the authors, 1 to 192; blank if none is ranked, as outside the US
         data/05_institutions/author_prestige.csv    the same for each article and author
 """
@@ -36,7 +42,8 @@ ARTICLES, FOLDER = ROOT / "data/articles.csv", ROOT / "data/05_institutions"
 TOP = 25
 IVY = {"Brown University", "Columbia University", "Cornell University", "Dartmouth College", "Harvard University",
        "Princeton University", "University of Pennsylvania", "Yale University"}
-NEW = ["US_Any", "Ivy_Any", "Ivy_First_Author", "Top25_Any", "Top25_First_Author", "Best_Rank"]
+NEW = ["US_Any", "Ivy_Any", "Ivy_First_Author", "Top25_Any", "Top25_First_Author", "Elite_Any", "Elite_First_Author",
+       "Best_Rank"]
 
 
 def read(path):
@@ -58,7 +65,8 @@ def article_key(row):
 def main():
     authors = read(FOLDER / "institutions.csv")
     rank = {name: int(r["Rank"]) for r in read(FOLDER / "sociology_ranking.csv") for name in r["Institution"].split("; ") if name}
-    unknown = (IVY | set(rank)) - {name for a in authors for name in a["Institution"].split("; ")}
+    added = {r["Institution"] for r in read(FOLDER / "elite_additions.csv")}
+    unknown = (IVY | set(rank) | added) - {name for a in authors for name in a["Institution"].split("; ")}
     if unknown:
         raise SystemExit(f"Not in institutions.csv: {sorted(unknown)}")
 
@@ -69,6 +77,7 @@ def main():
         row = {**{c: a[c] for c in ("DOI", "Title", "Year_Published", "Author_Number", "Author", "Institution")},
                "US": int("US" in a["Country"].split("; ")), "Ivy": int(bool(IVY & set(places))),
                "Top25": int(best != "" and best <= TOP), "Rank": best}
+        row["Elite"] = int(row["Top25"] or bool(added & set(places)))
         out.append(row)
         by_article[article_key(a)].append(row)
     write(FOLDER / "author_prestige.csv", out)
@@ -78,6 +87,7 @@ def main():
         first = next(r for r in rows if r["Author_Number"] == "1")
         summary[key] = dict(zip(NEW, (max(r["US"] for r in rows), max(r["Ivy"] for r in rows), first["Ivy"],
                                       max(r["Top25"] for r in rows), first["Top25"],
+                                      max(r["Elite"] for r in rows), first["Elite"],
                                       min((r["Rank"] for r in rows if r["Rank"] != ""), default=""))))
     table = []
     for r in read(ARTICLES):

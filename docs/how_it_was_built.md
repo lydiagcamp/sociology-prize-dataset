@@ -28,7 +28,7 @@ Each step reads the files of the step before and writes its own, so every step c
 | 4. Clean names, titles and journals | Same style rules for every row, and one spelling per person | `code/build/04a`; `data/04_clean/` | Done |
 | 5. Code gender | Run genderize.io on every first name, then look up uncertain names by hand; write `data/articles.csv` | `code/build/05a`, `05b`; `data/05_gender/`; [`docs/05_gender_coding.md`](05_gender_coding.md) | Done: 1,675 authors coded |
 | 5c. Add institutions | Look up each article in OpenAlex by its DOI, match its authors by name, and add the institution each gave on the article | `code/build/05c`; `data/05_institutions/` | Done December 28, 2026, after the freeze: OpenAlex has 2,029 of 2,142 authors; 110 more were settled by an AI that read the articles and 3 by Lydia Camp from CVs (`filled_gaps.csv`), and 7 were corrected (`corrections.csv`). The AI's are not yet checked by a person, and step 6 did not cover this column |
-| 5d. Add prestige | Mark the articles with authors in the US, at Ivy League universities, and at the 25 US universities ranked highest in sociology | `code/build/05d`; `data/05_institutions/` | Done December 28, 2026 |
+| 5d. Add prestige | Mark the articles with authors in the US, at Ivy League universities, at the 25 US universities ranked highest in sociology, and at these or four added by hand (elite) | `code/build/05d`; `data/05_institutions/` | Done December 28, 2026 |
 | 6. Random check | Draw 160 of the 14,587 cells that can be checked, with a fixed seed, and check each one by hand. 0 or 1 wrong cells means, with 95% confidence, that fewer than 3% of all cells are wrong | `code/build/06a`, `06b` (run on their own, after `run_all.py`); `data/06_random_check/` | Done: 0 of 160 cells wrong, so with 95% confidence fewer than 1.9% of all cells are wrong |
 | 7. Freeze the dataset | Save a final version that no longer changes | git tag `v1.0`; `data/SHA256SUMS.txt` | Done: version 1.0, December 21, 2026 |
 
@@ -51,7 +51,7 @@ What each step should report:
 | 5a | `python3 code/build/05a_genderize_names.py` | 947 first names, 0 to send |
 | 5b | `python3 code/build/05b_apply_hand_codes.py` | every author has a code; writes `data/articles.csv` |
 | 5c | `python3 code/build/05c_add_institutions.py` | 1,203 DOIs, 0 to look up; 0 of 2,142 authors missing; adds the institutions to `data/articles.csv` |
-| 5d | `python3 code/build/05d_add_prestige.py` | 175 articles with an Ivy League author, 506 with a top 25 author |
+| 5d | `python3 code/build/05d_add_prestige.py` | 175 articles with an Ivy League author, 506 with a top 25 author, 558 with an elite author |
 
 **Collect everything again.** Use a new date, so the old copies are kept, and then work through the steps one at a time:
 
@@ -74,7 +74,7 @@ Then change `PAGE_DATE` in `code/build/run_all.py` to the new date, so the one c
 
 ## What was done by hand
 
-The scripts apply the same rules to every row. What the rules cannot settle is written in six files, each row with the reason, who decided and when:
+The scripts apply the same rules to every row. What the rules cannot settle is written in seven files, each row with the reason, who decided and when:
 
 | File | Step | What it holds | Rows |
 |---|---|---|---|
@@ -84,4 +84,5 @@ The scripts apply the same rules to every row. What the rules cannot settle is w
 | [`data/05_gender/hand_codes.csv`](../data/05_gender/hand_codes.csv) | 5 | Authors whose gender was looked up by hand, applied after genderize.io | 224 |
 | [`data/05_institutions/filled_gaps.csv`](../data/05_institutions/filled_gaps.csv) | 5c | Authors without an institution in OpenAlex, 110 filled in by an AI from the articles, with the words that show it, and 3 by Lydia Camp from CVs | 113 |
 | [`data/05_institutions/corrections.csv`](../data/05_institutions/corrections.csv) | 5c | Authors for whom OpenAlex is wrong or too vague, corrected by an AI from the articles | 7 |
+| [`data/05_institutions/elite_additions.csv`](../data/05_institutions/elite_additions.csv) | 5d | Institutions counted as elite although the ranking does not cover them | 5 |
 

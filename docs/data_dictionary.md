@@ -14,6 +14,7 @@
 | `US_Any` | `1` if any author was at an institution in the United States, `0` otherwise (step 5d) |
 | `Ivy_Any`, `Ivy_First_Author` | `1` if any author, or the first author, was at an Ivy League university |
 | `Top25_Any`, `Top25_First_Author` | `1` if any author, or the first author, was at one of the 25 US universities ranked highest in sociology. The ranking covers only the US, so `0` does not mean that a foreign institution is not elite |
+| `Elite_Any`, `Elite_First_Author` | `1` if any author, or the first author, was at a top 25 university or at one of the institutions added by hand because the ranking does not cover them: Oxford, LSE, Toronto and MIT |
 | `Best_Rank` | The best sociology rank among the authors (1 is the highest, 192 the lowest); blank if none is ranked |
 | `Year_Won` | Year the prize was awarded |
 | `Year_Published` | Year the article was first published, online or in print (the earlier of the publisher's dates) |
@@ -136,7 +137,8 @@ Title style: words are capitalised except small words (a, of, the…) that are n
 | `filled_gaps.csv` | The 113 authors without an institution in OpenAlex, 110 of them filled in by an AI (Claude) that read the articles: `Institution`, `Source` (the article, 104; the affiliation as OpenAlex has it, 4; another paper by the author, 2; the author's CV, found by Lydia Camp, 3), the words that show it (`Evidence`), and a `Note`, which starts with `CHECK` for 4 doubtful ones and the 3 from a CV. `Checked_By` is blank until a person has checked the row |
 | `corrections.csv` | 7 authors for whom OpenAlex is wrong or too vague (`OpenAlex_Says`), corrected by an AI from the article. Same columns as `filled_gaps.csv` |
 | `sociology_ranking.csv` | The 192 US universities ranked in sociology by Wapman, Zhang, Clauset and Larremore ([*Nature*, 2022](https://doi.org/10.1038/s41586-022-05222-x)), by where their PhDs were employed as faculty in 2011-2020. `Institution` is the name used here, if the university is in the data. From [their public data](https://github.com/LarremoreLab/us-faculty-hiring-networks) (commit 841e9c9), CC BY 3.0 US; only the sociology rows are kept, and `Rank` starts at 1 instead of 0 |
-| `author_prestige.csv` | Written by step 5d, one row per article and author: `US`, `Ivy`, `Top25` and `Rank` |
+| `elite_additions.csv` | Institutions that count as elite although the ranking does not cover them, with the reason, who decided and when |
+| `author_prestige.csv` | Written by step 5d, one row per article and author: `US`, `Ivy`, `Top25`, `Rank` and `Elite` |
 
 The ranking describes the university's sociology PhDs, not the author's own department, and it is one ranking for all years. It does not include universities without a ranked sociology program there, such as MIT and the CUNY Graduate Center.
 
