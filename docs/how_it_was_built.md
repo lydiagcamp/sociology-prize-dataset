@@ -28,7 +28,7 @@ Each step reads the files of the step before and writes its own, so every step c
 | 4. Clean names, titles and journals | Same style rules for every row, and one spelling per person | `code/build/04a`; `data/04_clean/` | Done |
 | 5. Code gender | Run genderize.io on every first name, then look up uncertain names by hand; write `data/articles.csv` | `code/build/05a`, `05b`; `data/05_gender/`; [`docs/05_gender_coding.md`](05_gender_coding.md) | Done: 1,675 authors coded |
 | 5c. Look up institutions | Look up each article in OpenAlex by its DOI and match its authors by name | `code/build/05c`; `data/05_institutions/` | Done December 28, 2026, after the freeze: found for 2,023 of 2,142 authors |
-| 5d. Fill in institutions | A language model (Gemma 4 31B) reads the articles of the others, and a script checks that each quote is in the article | `code/build/05d`; `code/promptbook/institutions_v1.md`; `data/05_institutions/` | Done December 28, 2026: 109 institutions and 5 independent authors; 6 entered by hand; none missing |
+| 5d. Fill in institutions | A language model (Gemma 4 31B) reads the articles of the others, and a script checks that each quote is in the article | `code/build/05d`; `code/promptbook/institutions_v2.md`; `data/05_institutions/` | Done December 28, 2026: 109 authors with one or more institutions and 5 independent authors; 6 entered by hand; none missing |
 | 5e. Add prestige | Mark the articles with authors in the US, at Ivy League universities, at the 25 US universities ranked highest in sociology, and at these, the 9 non-US universities in the global top 25, or MIT (elite) | `code/build/05e`; `data/05_institutions/` | Done December 28, 2026 |
 | 6. Random check | Draw 160 of the 14,587 cells that can be checked, with a fixed seed, and check each one by hand. 0 or 1 wrong cells means, with 95% confidence, that fewer than 3% of all cells are wrong | `code/build/06a`, `06b` (run on their own, after `run_all.py`); `data/06_random_check/` | Done: 0 of 160 cells wrong, so with 95% confidence fewer than 1.9% of all cells are wrong |
 | 6c. Check the institutions | Draw 60 of the author institutions at random, plus 20 of those found by the model, and check each by hand | `code/build/06c` (run on its own); `data/06_random_check/` | Drawn December 28, 2026; not yet checked |
@@ -38,7 +38,7 @@ After the freeze: 8, code the methods of each article; 9, descriptive results.
 
 ## Running it
 
-`python3 code/build/run_all.py` runs steps 1c to 5e in order and writes `data/articles.csv`. It needs no internet and no genderize.io key, because it starts from the prize pages saved on December 19, 2026 and uses the answers of Crossref, OpenAlex and genderize.io saved in the repository (`data/03_metadata/publisher_answers.jsonl.gz`, `data/05_gender/genderize_answers_2026-12-20.json` and `data/05_institutions/openalex_answers_2026-12-28.jsonl.gz`), and the answers of the language model (`data/05_institutions/model_answers.jsonl`). Running it again gives the same files.
+`python3 code/build/run_all.py` runs steps 1c to 5e in order and writes `data/articles.csv`. It needs no internet and no genderize.io key, because it starts from the prize pages saved on December 19, 2026 and uses the answers of Crossref, OpenAlex and genderize.io saved in the repository (`data/03_metadata/publisher_answers.jsonl.gz`, `data/05_gender/genderize_answers_2026-12-20.json` and `data/05_institutions/openalex_answers_2026-12-28.jsonl.gz`), and the answers of the language model (`data/05_institutions/model_answers_v2.jsonl`). Running it again gives the same files.
 
 What each step should report:
 
@@ -71,7 +71,7 @@ What each step should report:
 | 5a | `python3 code/build/05a_genderize_names.py` | Sends each first name without a saved answer to genderize.io. Needs a key in `GENDERIZE_API_KEY` (to paste it without showing it: `read -rs "GENDERIZE_API_KEY?Key: "; export GENDERIZE_API_KEY`) |
 | 5b | `python3 code/build/05b_apply_hand_codes.py` | **By hand:** look up each author marked `look up` in `uncertain_names.csv`, add a row to `data/05_gender/hand_codes.csv` with the link, and rerun until it says that every author has a code |
 | 5c | `python3 code/build/05c_openalex_institutions.py` | Looks up new DOIs in OpenAlex; no key needed |
-| 5d | `python3 code/build/05d_fill_institutions.py --ask` | Asks the model about the authors OpenAlex does not have. Needs the texts of step 8c and an OpenRouter key; all 92 articles cost $0.09. **By hand:** an author still missing can be added to `manual_institutions.csv` |
+| 5d | `python3 code/build/05d_fill_institutions.py --ask` | Asks the model about the authors OpenAlex does not have. Needs the texts of step 8c and an OpenRouter key; all 90 articles cost $0.10. **By hand:** an author still missing can be added to `manual_institutions.csv` |
 | 5e | `python3 code/build/05e_add_prestige.py` | **By hand:** add the name of any new ranked university to `Institution` in `sociology_ranking.csv` |
 
 Then change `PAGE_DATE` in `code/build/run_all.py` to the new date, so the one command uses the new pages. To ask Crossref and OpenAlex again instead of using the saved answers, delete `publisher_answers.jsonl.gz` first; the databases change over time, so the result may differ slightly.

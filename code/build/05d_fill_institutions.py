@@ -8,21 +8,28 @@ For each author, the institution is
   1. the one in data/05_institutions/manual_institutions.csv, if there is one (looked up by a person)
   2. otherwise the one OpenAlex has (step 5c)
   3. otherwise the one the model finds in the article
+An author can have several institutions; all are kept, separated by "; ", as in step 5c.
 
 --ask sends one article per call to Gemma 4 31B through OpenRouter, with the model, host and settings of step 8e:
-the instructions (code/promptbook/institutions_v1.md), the names of the institutions OpenAlex found for the other
+the instructions (code/promptbook/institutions_v2.md), the names of the institutions OpenAlex found for the other
 authors, the authors to look for, and the parts of the article where an affiliation can be: the first 8,000
 characters, the last 4,000, the 600 before the references, and each passage where an author's surname is near a word
 such as "university" or an e-mail address. It needs the texts made by step 8c, which are
 copyrighted and not on GitHub, and an OpenRouter key: asked for (hidden), or read from OPENROUTER_API_KEY. The key is
-never saved. Each answer is saved as soon as it arrives, so a run that stops can be started again. To ask again for every article, first move the file with the answers elsewhere.
+never saved. Each answer is saved as soon as it arrives, so a run that stops can be started again. To ask again for
+every article, first move the file with the answers elsewhere.
 
-The model's answer is only used if its quote is really in the article, or in the affiliation OpenAlex recorded, and
+Version 1 of the instructions asked for only the main institution of each author. Its answers are kept in
+model_answers_v1.jsonl for the record, and are not used.
+
+Each institution the model gives is only used if its quote is really in the article, or in the affiliation OpenAlex recorded, and
 the quote is not empty. Case, spaces, accents and punctuation are ignored in this comparison. A name that differs
-from one of OpenAlex only in punctuation, "at" or "the" gets the spelling of OpenAlex.
+from one of OpenAlex only in punctuation, "at" or "the" gets the spelling of OpenAlex, and so does a name listed in
+other_names.csv.
 
-Reads   data/articles.csv, data/05_institutions/openalex_institutions.csv, data/05_institutions/manual_institutions.csv
-Writes  data/05_institutions/model_answers.jsonl    every answer, with the settings, the fingerprints of the
+Reads   data/articles.csv, data/05_institutions/openalex_institutions.csv, data/05_institutions/manual_institutions.csv,
+        data/05_institutions/other_names.csv
+Writes  data/05_institutions/model_answers_v2.jsonl every answer, with the settings, the fingerprints of the
                                                     instructions and the text, and whether each quote was found
         data/05_institutions/institutions.csv       one row per article and author, with Source: OpenAlex, model, by hand,
                                                     "independent author" (no institution), or blank if missing
@@ -48,14 +55,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 dois = importlib.import_module("03a_find_dois")
 ROOT = Path(__file__).resolve().parents[2]
 ARTICLES, FOLDER = ROOT / "data/articles.csv", ROOT / "data/05_institutions"
-ANSWERS = FOLDER / "model_answers.jsonl"
-PROMPT = ROOT / "code/promptbook/institutions_v1.md"
+ANSWERS = FOLDER / "model_answers_v2.jsonl"
+PROMPT = ROOT / "code/promptbook/institutions_v2.md"
 STATES = ["institution", "independent", "not stated"]
-FIELDS = {"number": {"type": "integer"}, "status": {"type": "string", "enum": STATES}, "institution": {"type": "string"},
-          "country": {"type": "string"}, "quote": {"type": "string"}}
+TEXT = {"type": "string"}
+PLACE_FIELDS = {"institution": TEXT, "country": TEXT, "quote": TEXT}
+
+
+def schema_of(fields):
+    return {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
+
+
+FIELDS = {"number": {"type": "integer"}, "status": {"type": "string", "enum": STATES}, "quote": TEXT,
+          "affiliations": {"type": "array", "items": schema_of(PLACE_FIELDS)}}
 PLACE = re.compile(r"universi|college|institut|professor|department|lecturer|scholar|fellow|correspond|@", re.I)
 REFERENCES = re.compile(r"\n\s*(references|bibliography|works cited|literature cited)\s*\n", re.I)
-ATTEMPTS = 3  # times an article is sent when the answer is not in the right format
+ATTEMPTS = 3  # times an article is sent when the answer is not in the right format, each time with the next seed
 
 
 def read(path):
@@ -121,9 +136,7 @@ def ask(gaps, names, max_cost):
     known = run.fingerprints(run.DATA / "text_SHA256SUMS.txt")
     spec, prompt = run.MODELS["gemma"], PROMPT.read_text(encoding="utf-8")
     key = os.environ.get("OPENROUTER_API_KEY") or getpass("OpenRouter key (hidden): ")
-    item = {"type": "object", "properties": FIELDS, "required": list(FIELDS), "additionalProperties": False}
-    schema = {"type": "object", "properties": {"authors": {"type": "array", "items": item}}, "required": ["authors"],
-              "additionalProperties": False}
+    schema = schema_of({"authors": {"type": "array", "items": schema_of(FIELDS)}})
     spent, new, stop, lock = [], [], [], Lock()
 
     def one(article):
@@ -138,7 +151,9 @@ def ask(gaps, names, max_cost):
         body = run.request_body(spec, "", "", ["x"]) | {
             "messages": [{"role": "user", "content": content}],
             "response_format": {"type": "json_schema", "json_schema": {"name": "institutions", "strict": True, "schema": schema}}}
-        for _ in range(ATTEMPTS):
+        first_seed = body["seed"]
+        for attempt in range(ATTEMPTS):
+            body["seed"] = first_seed + attempt  # the same request would give the same bad answer
             if stop or sum(spent) >= max_cost:
                 return
             try:
@@ -150,20 +165,25 @@ def ask(gaps, names, max_cost):
             try:
                 found = json.loads(data["choices"][0]["message"]["content"])["authors"]
                 good = (sorted(x["number"] for x in found) == sorted(int(a["Author_Number"]) for a in authors)
-                        and all(set(x) == set(FIELDS) and x["status"] in STATES for x in found))
+                        and all(set(x) == set(FIELDS) and x["status"] in STATES
+                                and bool(x["affiliations"]) == (x["status"] == "institution")
+                                and all(set(p) == set(PLACE_FIELDS) for p in x["affiliations"]) for x in found))
             except (KeyError, IndexError, TypeError, ValueError):
                 good = False
             if good:
                 break
+            print(f"{article}: answer not in the right format (seed {body['seed']}, "
+                  f"ended by {data['choices'][0].get('finish_reason')})", flush=True)
         else:
             print(f"{article}: no valid answer after {ATTEMPTS} tries")
             return
         for x in found:
             author = next(a for a in authors if int(a["Author_Number"]) == x["number"])
-            quote = letters(x["quote"])
-            x["quote_found"] = ("article" if quote and quote in letters(text) else
-                                "database record" if in_record(x["quote"], author) else "no")
-            x["quote"] = re.sub(r"\S+@\S+", "[e-mail]", x["quote"])
+            for part in [x, *x["affiliations"]]:
+                quote = letters(part["quote"])
+                part["quote_found"] = ("article" if quote and quote in letters(text) else
+                                       "database record" if in_record(part["quote"], author) else "no")
+                part["quote"] = re.sub(r"\S+@\S+", "[e-mail]", part["quote"])
         answer = {"article": article, "authors": found, "model": data.get("model"), "host": data.get("provider"),
                 "settings": {k: v for k, v in body.items() if k not in ("messages", "response_format")},
                 "prompt_sha256": sha(prompt), "names_sha256": sha("\n".join(names)), "text_sha256": sha(text),
@@ -193,6 +213,7 @@ def main():
     ids = {n: i for r in rows if r["Status"] == "found"
            for n, i in zip(r["Institution"].split("; "), r["Institution_ID"].split("; "))}
     spelling = {words(n): n for n in sorted(country)}
+    spelling |= {words(r["Model_Name"]): r["Standard_Name"] for r in read(FOLDER / "other_names.csv")}
     gaps = defaultdict(list)
     for r in rows:
         if r["Status"] != "found" and (article_key(r), r["Author"]) not in manual:
@@ -220,11 +241,21 @@ def main():
         elif r["Status"] == "found":
             new = {c: r[c] for c in ("Institution", "Country", "Institution_ID")} | {"Source": "OpenAlex",
                                                                                   "Evidence": r["Printed_Affiliation"]}
-        elif x and x["status"] != "not stated" and (x["quote_found"] != "no" or in_record(x["quote"], r)):
-            name = x["institution"].strip() if x["status"] == "institution" else ""
-            name = spelling.get(words(name), name)
-            new = {"Institution": name, "Country": country.get(name, x["country"]) if name else "", "Institution_ID": ids.get(name, ""),
-                   "Source": "model" if name else "independent author", "Evidence": x["quote"]}
+        elif x and x["status"] == "independent" and x["quote_found"] != "no":
+            new |= {"Source": "independent author", "Evidence": x["quote"]}
+        elif x:
+            places = {}
+            for p in x["affiliations"]:
+                name = p["institution"].strip()
+                name = spelling.get(words(name), name)
+                if name and p["quote_found"] != "no":
+                    places.setdefault(name, p)
+                else:
+                    print(f"  not used: {r['Author']} ({r['Year_Published']}), {name}: quote not found: {p['quote']}")
+            if places:
+                new = {"Institution": "; ".join(places), "Country": "; ".join(country.get(n, p["country"]) for n, p in places.items()),
+                       "Institution_ID": "; ".join(ids.get(n, "") for n in places), "Source": "model",
+                       "Evidence": " | ".join(dict.fromkeys(p["quote"] for p in places.values()))}
         out.append({c: r[c] for c in ("DOI", "Title", "Year_Published", "Author_Number", "Author")} | new
                    | {"OpenAlex_Status": r["Status"]})
         cells[k][n] = new["Institution"]
@@ -249,7 +280,7 @@ def main():
     for r in out:
         if not r["Source"]:
             x = found.get((article_key(r), int(r["Author_Number"])), {})
-            why = "no answer" if not x else "not stated" if x["status"] == "not stated" else f"quote not found: {x['quote']}"
+            why = "no answer" if not x else "not stated" if x["status"] == "not stated" else "quote not found"
             print(f"  missing: {r['Author']} ({r['Year_Published']}), {why}")
     print(f"Wrote data/articles.csv: {len(table)} rows")
 
