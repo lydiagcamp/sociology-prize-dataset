@@ -28,7 +28,7 @@ Each step reads the files of the step before and writes its own, so every step c
 | 4. Clean names, titles and journals | Same style rules for every row, and one spelling per person | `code/build/04a`; `data/04_clean/` | Done |
 | 5. Code gender | Run genderize.io on every first name, then look up uncertain names by hand; write `data/articles.csv` | `code/build/05a`, `05b`; `data/05_gender/`; [`docs/05_gender_coding.md`](05_gender_coding.md) | Done: 1,675 authors coded |
 | 5c. Look up institutions | Look up each article in OpenAlex by its DOI and match its authors by name | `code/build/05c`; `data/05_institutions/` | Done December 28, 2026, after the freeze: found for 2,023 of 2,142 authors |
-| 5d. Fill in institutions | A language model (Gemma 4 31B) reads the articles of the others, and a script checks that each quote is in the article | `code/build/05d`; `code/promptbook/institutions_v2.md`; `data/05_institutions/` | Done December 28, 2026: 109 authors with one or more institutions and 5 independent authors; 6 entered by hand; none missing |
+| 5d. Fill in institutions | A language model (Gemma 4 31B) reads the articles of the others, and a script checks that each quote is in the article | `code/build/05d`; `code/promptbook/institutions_v2.md`; `data/05_institutions/` | Done December 28, 2026: 108 authors with one or more institutions and 5 independent authors; 7 entered by hand; none missing |
 | 5e. Add prestige | Mark the articles with authors in the US, at Ivy League universities, at the 25 US universities ranked highest in sociology, and at these, the 9 non-US universities in the global top 25, or MIT (elite) | `code/build/05e`; `data/05_institutions/` | Done December 28, 2026 |
 | 6. Random check | Draw 160 of the 14,587 cells that can be checked, with a fixed seed, and check each one by hand. 0 or 1 wrong cells means, with 95% confidence, that fewer than 3% of all cells are wrong | `code/build/06a`, `06b` (run on their own, after `run_all.py`); `data/06_random_check/` | Done: 0 of 160 cells wrong, so with 95% confidence fewer than 1.9% of all cells are wrong |
 | 6c. Check the institutions | Draw 30 of the author institutions at random, plus 20 of those found by the model, and check each by hand | `code/build/06c` (run on its own); `data/06_random_check/` | Drawn December 28, 2026; not yet checked |
@@ -53,8 +53,8 @@ What each step should report:
 | 5a | `python3 code/build/05a_genderize_names.py` | 947 first names, 0 to send |
 | 5b | `python3 code/build/05b_apply_hand_codes.py` | every author has a code; writes `data/articles.csv` |
 | 5c | `python3 code/build/05c_openalex_institutions.py` | 1,203 DOIs, 0 to look up; 119 of 2,142 authors to fill in |
-| 5d | `python3 code/build/05d_fill_institutions.py` | 2,022 from OpenAlex, 109 from the model, 5 independent, 6 by hand, 0 missing; adds the institutions to `data/articles.csv` |
-| 5e | `python3 code/build/05e_add_prestige.py` | 175 articles with an Ivy League author, 506 with a top 25 author, 570 with an elite author |
+| 5d | `python3 code/build/05d_fill_institutions.py` | 2,022 from OpenAlex, 108 from the model, 5 independent, 7 by hand, 0 missing; adds the institutions to `data/articles.csv` |
+| 5e | `python3 code/build/05e_add_prestige.py` | 175 articles with an Ivy League author, 507 with a top 25 author, 571 with an elite author |
 
 **Collect everything again.** Use a new date, so the old copies are kept, and then work through the steps one at a time:
 
@@ -86,6 +86,6 @@ The scripts apply the same rules to every row. What the rules cannot settle is w
 | [`data/03_metadata/doi_decisions.csv`](../data/03_metadata/doi_decisions.csv) | 3 | DOIs the searches cannot find, and articles that have none | 7 |
 | [`data/04_clean/corrections.csv`](../data/04_clean/corrections.csv) | 4 | Titles and names the rules cannot know, such as a title the prize page cuts short, or the same person under two surnames | 7 |
 | [`data/05_gender/hand_codes.csv`](../data/05_gender/hand_codes.csv) | 5 | Authors whose gender was looked up by hand, applied after genderize.io | 224 |
-| [`data/05_institutions/manual_institutions.csv`](../data/05_institutions/manual_institutions.csv) | 5d | Authors whose institution was entered by hand | 6 |
+| [`data/05_institutions/manual_institutions.csv`](../data/05_institutions/manual_institutions.csv) | 5d | Authors whose institution was entered by hand | 7 |
 | [`data/05_institutions/elite_additions.csv`](../data/05_institutions/elite_additions.csv) | 5e | Institutions counted as elite although the US ranking does not cover them | 11 |
 
