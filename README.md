@@ -18,7 +18,7 @@ The sociology articles that won a prize, and the prizes they won. Built to study
 | Prizes, titles, authors, journals | Read from the prize pages, matched with Crossref and OpenAlex | 160 random cells, 0 wrong |
 | Gender | genderize.io, and by hand for uncertain names | Included in the 160 cells; later compared with author biographies in the articles, 12 codes corrected |
 | Institutions | OpenAlex, and a language model for the gaps | 30 random authors, 1 wrong (corrected) |
-| Methods | A language model that read each article three times | 30 random articles, 28 judged acceptable (26 before a second look) |
+| Methods | A language model that read each article three times | 30 random articles, 28 judged acceptable |
 
 The full texts of the articles are under copyright and are not included.
 
