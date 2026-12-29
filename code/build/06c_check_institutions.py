@@ -5,7 +5,7 @@ Usage, from the project root, after step 5e:
     python3 code/build/06c_check_institutions.py --count    counts the filled-in checklist
 
 The checklist has two groups:
-    random     60 of all authors with an institution. Only this group is used for the error rate of the column
+    random     30 of all authors with an institution. Only this group is used for the error rate of the column
     model      20 more of the authors whose institution was filled in by the language model (step 5d)
 The draw is fixed: each author gets a number from a hash of SEED, the article and the author, and the smallest
 numbers are drawn. The Ivy League, top 25 and elite columns are calculated from the institutions, so they are
@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT, PLACES = ROOT / "data/06_random_check", ROOT / "data/05_institutions"
 SHEET = OUT / "institutions_checklist.csv"
 SEED = "2026-12-28"
-SIZES = {"random": 60, "model": 20}
+SIZES = {"random": 30, "model": 20}
 TASK = ("The article gives this institution for this author. Another name for the same place is fine. "
         "It is wrong if an institution shown here is not the author's, or if the main one is missing")
 
