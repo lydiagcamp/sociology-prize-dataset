@@ -33,7 +33,7 @@ def main():
     fig, ax = plt.subplots(figsize=(6.4, 3.7))
     right = ax.get_yaxis_transform()
     y, ticks, names = 0, [], []
-    for title, result in (("Exact match with hand codes", exact), ("Judged acceptable in review", final)):
+    for title, result in (("Exact match with hand codes", exact), ("Judged acceptable in blind review", final)):
         ax.text(-0.02, y, title, transform=right, ha="right", va="center", fontproperties=plot.BOLD, fontsize=11)
         for who in [w for w in NAMES if w in result]:
             y += 1
