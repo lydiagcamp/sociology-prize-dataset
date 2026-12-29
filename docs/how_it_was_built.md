@@ -85,7 +85,7 @@ The scripts apply the same rules to every row. What the rules cannot settle is w
 | [`data/02_apply_rules/decisions.csv`](../data/02_apply_rules/decisions.csv) | 2 | The decision log: the sample rules, the prizes kept or left out, and winners added, excluded or corrected by hand | 59 |
 | [`data/03_metadata/doi_decisions.csv`](../data/03_metadata/doi_decisions.csv) | 3 | DOIs the searches cannot find, and articles that have none | 7 |
 | [`data/04_clean/corrections.csv`](../data/04_clean/corrections.csv) | 4 | Titles and names the rules cannot know, such as a title the prize page cuts short, or the same person under two surnames | 7 |
-| [`data/05_gender/hand_codes.csv`](../data/05_gender/hand_codes.csv) | 5 | Authors whose gender was looked up by hand, applied after genderize.io | 224 |
+| [`data/05_gender/hand_codes.csv`](../data/05_gender/hand_codes.csv) | 5 | Authors whose gender was looked up by hand, applied after genderize.io | 229 |
 | [`data/05_institutions/manual_institutions.csv`](../data/05_institutions/manual_institutions.csv) | 5d | Authors whose institution was entered by hand | 11 |
 | [`data/05_institutions/elite_additions.csv`](../data/05_institutions/elite_additions.csv) | 5e | Institutions counted as elite although the US ranking does not cover them | 11 |
 

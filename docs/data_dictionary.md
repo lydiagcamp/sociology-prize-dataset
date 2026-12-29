@@ -155,7 +155,7 @@ Gender codes (`male`/`female`/`nonbinary`/`unknown`) come from genderize.io and 
 |---|---|
 | `genderize_answers_2026-12-20.json` | Every genderize.io answer, saved so the names need not be sent again |
 | `scores.csv` | Written by step 5a, one row per first name: `First_Name`, `Gender`, `Probability`, `Count`, and `Needs_Review` (`True` if the probability is below 0.90, the count below 20, or there is no answer) |
-| `hand_codes.csv` | Authors looked up by hand (224): `Gender`, when it was checked, the `Source` (a link, or `not recorded`), and a `Note` that quotes the pronoun found or says who checked the page |
+| `hand_codes.csv` | Authors looked up by hand (229): `Gender`, when it was checked, the `Source` (a link, or `not recorded`), and a `Note` that quotes the pronoun found or says who checked the page |
 | `gender_codes.csv` | Written by step 5b, one row per author: the genderize.io answer, the hand code, the code used (`Gender`) and where it comes from (`Code_From`) |
 | `uncertain_names.csv` | Written by step 5b: the authors whose first name is uncertain. `To_Do` is `look up` for those that still need a hand code |
 
